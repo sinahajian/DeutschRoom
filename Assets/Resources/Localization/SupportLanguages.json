@@ -1291,11 +1291,11 @@
       "uk": "Дивись і прицілюйся"
     },
     {
-      "source": "Look around by dragging the right side of the screen or moving the mouse. The mark in the middle helps you point at things. You can look around next to walls normally; the camera keeps nearby walls visible automatically, with no extra touch gesture or key. Look down to see your character’s body and hands, or look in the bathroom mirror to see the whole character. Your character’s steps follow your movement, including moving backwards and sideways. No extra buttons are needed.",
-      "en": "Look around by dragging the right side of the screen or moving the mouse. The mark in the middle helps you point at things. You can look around next to walls normally; the camera keeps nearby walls visible automatically, with no extra touch gesture or key. Look down to see your character’s body and hands, or look in the bathroom mirror to see the whole character. Your character’s steps follow your movement, including moving backwards and sideways. No extra buttons are needed.",
-      "fa": "با کشیدن سمت راست صفحه یا حرکت ماوس، اطراف را نگاه کن. نشانهٔ وسط صفحه کمک می‌کند به اشیا اشاره کنی. پایین را نگاه کن تا بدن و دست‌های شخصیتت را ببینی؛ در آینهٔ حمام می‌توانی تمام شخصیت را ببینی. قدم‌های شخصیت با جهت حرکتت هماهنگ می‌شوند، حتی وقتی عقب یا به طرفین می‌روی. دکمهٔ اضافه‌ای لازم نیست. کنار دیوار هم معمولی به اطراف نگاه کنید؛ دوربین خودکار دیوار نزدیک را نشان می‌دهد و لمس یا کلید اضافه‌ای لازم نیست.",
-      "ar": "انظر حولك بسحب الجانب الأيمن من الشاشة أو تحريك الفأرة. تساعدك العلامة في الوسط على الإشارة إلى الأشياء. انظر إلى الأسفل لترى جسم شخصيتك ويديها، أو إلى مرآة الحمّام لترى الشخصية كاملة. تتبع خطوات الشخصية اتجاه حركتك، بما في ذلك الرجوع إلى الخلف والتحرك جانبياً. لا تحتاج إلى أزرار إضافية. يمكنك النظر حولك بجانب الجدران بشكل عادي؛ تُبقي الكاميرا الجدران القريبة مرئية تلقائياً دون إيماءة أو مفتاح إضافي.",
-      "uk": "Озирайся, проводячи пальцем по правій частині екрана або рухаючи мишею. Позначка посередині допомагає вказувати на предмети. Подивись униз, щоб побачити тіло й руки персонажа, або в дзеркало у ванній, щоб побачити його повністю. Кроки персонажа відповідають напрямку руху, зокрема назад і вбік. Додаткові кнопки не потрібні. Біля стін можна оглядатися як завжди; камера автоматично зберігає видимість близьких стін без додаткових жестів чи клавіш."
+      "source": "Look around by dragging the right side of the screen or moving the mouse. The mark in the middle helps you point at things. You can look around next to walls normally; the camera keeps nearby walls visible automatically, with no extra touch gesture or key. Look down to see your character’s feet, hands and the outside of the body. Your view stays outside the torso automatically. Look in the bathroom mirror to see the whole character. Your character’s steps follow your movement, including moving backwards and sideways. No extra buttons are needed.",
+      "en": "Look around by dragging the right side of the screen or moving the mouse. The mark in the middle helps you point at things. You can look around next to walls normally; the camera keeps nearby walls visible automatically, with no extra touch gesture or key. Look down to see your character’s feet, hands and the outside of the body. Your view stays outside the torso automatically. Look in the bathroom mirror to see the whole character. Your character’s steps follow your movement, including moving backwards and sideways. No extra buttons are needed.",
+      "fa": "با کشیدن سمت راست صفحه یا حرکت ماوس، اطراف را نگاه کن. نشانهٔ وسط صفحه کمک می‌کند به اشیا اشاره کنی. پایین را نگاه کن تا بدن و دست‌های شخصیتت را ببینی؛ در آینهٔ حمام می‌توانی تمام شخصیت را ببینی. قدم‌های شخصیت با جهت حرکتت هماهنگ می‌شوند، حتی وقتی عقب یا به طرفین می‌روی. دکمهٔ اضافه‌ای لازم نیست. کنار دیوار هم معمولی به اطراف نگاه کنید؛ دوربین خودکار دیوار نزدیک را نشان می‌دهد و لمس یا کلید اضافه‌ای لازم نیست. با نگاه به پایین، پاها، دست‌ها و سطح بیرونی بدن دیده می‌شوند؛ دید خودکار بیرون بالاتنه می‌ماند. بازخورد شیء اشتباه در حالت دوزبانه ترجمه دارد و پاسخ را نشان نمی‌دهد.",
+      "ar": "انظر حولك بسحب الجانب الأيمن من الشاشة أو تحريك الفأرة. تساعدك العلامة في الوسط على الإشارة إلى الأشياء. انظر إلى الأسفل لترى جسم شخصيتك ويديها، أو إلى مرآة الحمّام لترى الشخصية كاملة. تتبع خطوات الشخصية اتجاه حركتك، بما في ذلك الرجوع إلى الخلف والتحرك جانبياً. لا تحتاج إلى أزرار إضافية. يمكنك النظر حولك بجانب الجدران بشكل عادي؛ تُبقي الكاميرا الجدران القريبة مرئية تلقائياً دون إيماءة أو مفتاح إضافي. عند النظر إلى الأسفل ترى القدمين واليدين والسطح الخارجي للجسم؛ يبقى المنظور خارج الجذع تلقائياً. تُترجم رسالة اختيار الشيء الخطأ في الوضع الثنائي دون كشف الإجابة.",
+      "uk": "Озирайся, проводячи пальцем по правій частині екрана або рухаючи мишею. Позначка посередині допомагає вказувати на предмети. Подивись униз, щоб побачити тіло й руки персонажа, або в дзеркало у ванній, щоб побачити його повністю. Кроки персонажа відповідають напрямку руху, зокрема назад і вбік. Додаткові кнопки не потрібні. Біля стін можна оглядатися як завжди; камера автоматично зберігає видимість близьких стін без додаткових жестів чи клавіш. Коли дивишся вниз, видно стопи, руки й зовнішню поверхню тіла; камера автоматично залишається зовні тулуба. Повідомлення про неправильний предмет має переклад у двомовному режимі без розкриття відповіді."
     },
     {
       "source": "Look at a nearby object and tap AUFHEBEN to pick it up, or press E. The same button opens and closes doors and drawers. You can carry one thing at a time. Your hand holds the object automatically; cutlery is held by its handle.",
@@ -1459,11 +1459,11 @@
       "uk": "Neu anordnen скидає практику, а не ваш прогрес."
     },
     {
-      "source": "New here? Choose How to play in the menu. We'll show you around, one step at a time. You can leave the guide and come back later. This reference is paused; use Next, Back or Skip.",
-      "en": "New here? Choose How to play in the menu. We'll show you around, one step at a time. You can leave the guide and come back later. This reference is paused; use Next, Back or Skip.",
-      "fa": "تازه شروع کرده‌اید؟ از منو آموزش بازی را باز کنید تا قدم‌به‌قدم با بازی آشنا شوید. هر وقت خواستید می‌توانید خارج شوید و بعداً برگردید. در این راهنما بازی متوقف است؛ از بعدی، قبلی یا رد کردن استفاده کنید.",
-      "ar": "هل بدأت للتو؟ اختر كيفية اللعب من القائمة لنرشدك خطوة بخطوة. يمكنك المغادرة والعودة لاحقًا. اللعبة متوقفة في هذا الدليل؛ استخدم التالي أو السابق أو تخطي.",
-      "uk": "Вперше тут? Виберіть Як грати в меню, і ми допоможемо крок за кроком. Можна вийти й повернутися пізніше. У цьому довіднику гра на паузі; користуйтеся Далі, Назад або Пропустити."
+      "source": "New here? Choose How to play in the menu. We'll show you around, one step at a time. You can leave the guide and come back later. This reference is paused; use Next, Back or Skip. Your first tasks keep the screen simple: the name-listening button appears after one completed task, the map after three, and the part-name button after five. Move, look, pick up, place and the menu remain available from the start. Rotate appears when you carry an object. Tutorials show their own controls. Keyboard shortcuts remain available.",
+      "en": "New here? Choose How to play in the menu. We'll show you around, one step at a time. You can leave the guide and come back later. This reference is paused; use Next, Back or Skip. Your first tasks keep the screen simple: the name-listening button appears after one completed task, the map after three, and the part-name button after five. Move, look, pick up, place and the menu remain available from the start. Rotate appears when you carry an object. Tutorials show their own controls. Keyboard shortcuts remain available.",
+      "fa": "تازه شروع کرده‌اید؟ از منو آموزش بازی را باز کنید تا قدم‌به‌قدم با بازی آشنا شوید. هر وقت خواستید می‌توانید خارج شوید و بعداً برگردید. در این راهنما بازی متوقف است؛ از بعدی، قبلی یا رد کردن استفاده کنید. در وظایف اول صفحه ساده‌تر است: دکمهٔ شنیدن نام پس از تکمیل یک وظیفه، نقشه پس از سه وظیفه و دکمهٔ نام اجزا پس از پنج وظیفه ظاهر می‌شود. حرکت، نگاه، برداشتن، گذاشتن و منو از ابتدا در دسترس‌اند. هنگام حمل شیء، چرخاندن ظاهر می‌شود. آموزش کنترل‌های خودش را نشان می‌دهد. میان‌برهای صفحه‌کلید در دسترس می‌مانند.",
+      "ar": "هل بدأت للتو؟ اختر كيفية اللعب من القائمة لنرشدك خطوة بخطوة. يمكنك المغادرة والعودة لاحقًا. اللعبة متوقفة في هذا الدليل؛ استخدم التالي أو السابق أو تخطي. تبقى الشاشة بسيطة في المهام الأولى: يظهر زر سماع الاسم بعد إكمال مهمة واحدة، والخريطة بعد ثلاث، وزر أسماء الأجزاء بعد خمس. الحركة والنظر والالتقاط والوضع والقائمة متاحة منذ البداية. يظهر التدوير عند حمل شيء. يعرض التدريب أدواته الخاصة. تبقى اختصارات لوحة المفاتيح متاحة.",
+      "uk": "Вперше тут? Виберіть Як грати в меню, і ми допоможемо крок за кроком. Можна вийти й повернутися пізніше. У цьому довіднику гра на паузі; користуйтеся Далі, Назад або Пропустити. Перші завдання мають простіший екран: кнопка прослуховування назви з’являється після одного виконаного завдання, карта після трьох, а кнопка назв частин після п’яти. Рух, огляд, підняття, розміщення та меню доступні від початку. Обертання з’являється під час перенесення предмета. Навчання показує власні елементи керування. Клавіатурні скорочення залишаються доступними."
     },
     {
       "source": "Next",
@@ -1494,11 +1494,11 @@
       "uk": "Відкрийте Fall lesen / hören і прочитайте потрібні сторінки."
     },
     {
-      "source": "Open Fall lesen / hören. Read the required pages, tap Anhören to listen, Weiter or Zurück to change pages and Zur Aufgabe to return.",
-      "en": "Open Fall lesen / hören. Read the required pages, tap Anhören to listen, Weiter or Zurück to change pages and Zur Aufgabe to return.",
-      "fa": "Fall lesen / hören را باز کنید. صفحات مورد نیاز را بخوانید، روی Anhören برای گوش دادن، Weiter یا Zurück برای تغییر صفحات و Zur Aufgabe برای بازگشت ضربه بزنید.",
-      "ar": "افتح Fall lesen / hören. اقرأ الصفحات المطلوبة، انقر فوق Anhören للاستماع، أو Weiter أو Zurück لتغيير الصفحات، ثم انقر فوق Zur Aufgabe للعودة.",
-      "uk": "Відкрийте Fall lesen / hören. Прочитайте потрібні сторінки, натисніть Anhören, щоб прослухати, Weiter або Zurück, щоб змінити сторінки, і Zur Aufgabe, щоб повернутися."
+      "source": "Open Fall lesen / hören. Read the required pages, tap Anhören to listen, Weiter or Zurück to change pages and Zur Aufgabe to return. Scroll long pages by dragging inside the text on touch, or by holding Alt and using the mouse wheel on desktop.",
+      "en": "Open Fall lesen / hören. Read the required pages, tap Anhören to listen, Weiter or Zurück to change pages and Zur Aufgabe to return. Scroll long pages by dragging inside the text on touch, or by holding Alt and using the mouse wheel on desktop.",
+      "fa": "Fall lesen / hören را باز کنید. صفحات مورد نیاز را بخوانید، روی Anhören برای گوش دادن، Weiter یا Zurück برای تغییر صفحات و Zur Aufgabe برای بازگشت ضربه بزنید. برای صفحه‌های بلند، داخل متن با انگشت بکشید یا روی رایانه Alt را نگه دارید و چرخ ماوس را بچرخانید.",
+      "ar": "افتح Fall lesen / hören. اقرأ الصفحات المطلوبة، انقر فوق Anhören للاستماع، أو Weiter أو Zurück لتغيير الصفحات، ثم انقر فوق Zur Aufgabe للعودة. لتمرير الصفحات الطويلة اسحب داخل النص، أو اضغط Alt واستخدم عجلة الفأرة على الحاسوب.",
+      "uk": "Відкрийте Fall lesen / hören. Прочитайте потрібні сторінки, натисніть Anhören, щоб прослухати, Weiter або Zurück, щоб змінити сторінки, і Zur Aufgabe, щоб повернутися. Довгі сторінки прокручуються рухом пальця всередині тексту або колесом миші з утриманням Alt на комп’ютері."
     },
     {
       "source": "Open and close the detergent drawer without opening the drum door; describe both parts. Select the language response from three choices.",
@@ -3566,11 +3566,11 @@
       "uk": "Налаштування та збережений прогрес"
     },
     {
-      "source": "Settings changes your support language, bilingual display, text/voice mode and sound tests. Translation starts enabled; every 50 completed tasks you can choose again. Instructions appear briefly in the centre with translation below German, then fade together. Tap the small task-number card to repeat; on desktop hold Alt and click it. Progress saves locally. Start / Continue resumes; restarting asks for confirmation. How to play and Controls reference replay training in your selected language.",
-      "en": "Settings changes your support language, bilingual display, text/voice mode and sound tests. Translation starts enabled; every 50 completed tasks you can choose again. Instructions appear briefly in the centre with translation below German, then fade together. Tap the small task-number card to repeat; on desktop hold Alt and click it. Progress saves locally. Start / Continue resumes; restarting asks for confirmation. How to play and Controls reference replay training in your selected language.",
-      "fa": "در تنظیمات، زبان راهنما، نمایش دوزبانه، حالت متن/صدا و آزمایش صدا را تغییر دهید. ترجمه ابتدا فعال است؛ پس از هر ۵۰ مرحله دوباره انتخاب می‌کنید. دستور و ترجمهٔ زیر آن موقتاً وسط صفحه می‌آیند و با هم محو می‌شوند. برای تکرار، کارت کوچک شماره را لمس کنید؛ در رایانه Alt را نگه دارید و روی آن کلیک کنید. پیشرفت محلی ذخیره می‌شود. شروع / ادامه بازی را ادامه می‌دهد؛ بازنشانی تأیید می‌خواهد. آموزش بازی و راهنمای کنترل‌ها، آموزش زبان انتخابی را تکرار می‌کنند.",
-      "ar": "غيّر لغة المساعدة والعرض باللغتين ووضع النص/الصوت واختبار الصوت في الإعدادات. الترجمة مفعّلة أولًا؛ ويمكنك الاختيار مجددًا بعد كل 50 مهمة. تظهر التعليمات وترجمتها تحتها مؤقتًا وسط الشاشة وتختفيان معًا. للتكرار اضغط بطاقة الرقم الصغيرة؛ وعلى الكمبيوتر اضغط مطولًا Alt وانقرها. يُحفظ التقدم محليًا. ابدأ / تابع يستأنف اللعب؛ وإعادة البدء تتطلب تأكيدًا. كيفية اللعب ودليل التحكم يعيدان التدريب بلغتك.",
-      "uk": "У налаштуваннях змінюйте мову підказок, двомовний показ, режим тексту/голосу та перевіряйте звук. Переклад спочатку ввімкнено; після кожних 50 завдань можна вибрати знову. Інструкції з перекладом під ними ненадовго з’являються в центрі й зникають разом. Для повторення торкніться маленької картки номера; на комп’ютері утримуйте Alt і клацніть її. Прогрес зберігається локально. Почати / Продовжити відновлює гру; перезапуск потребує підтвердження. Як грати та довідник керування повторюють навчання вибраною мовою."
+      "source": "Settings changes your support language, bilingual display, text/voice mode and sound tests. Translation starts enabled; every 50 completed tasks you can choose again. Wrong-object feedback also shows your selected translation below German when bilingual display is enabled; it does not reveal the correct object. Instructions appear briefly in the centre with translation below German, then fade together. Tap the small task-number card to repeat; on desktop hold Alt and click it. Progress saves locally. Start / Continue resumes; restarting asks for confirmation. How to play and Controls reference replay training in your selected language.",
+      "en": "Settings changes your support language, bilingual display, text/voice mode and sound tests. Translation starts enabled; every 50 completed tasks you can choose again. Wrong-object feedback also shows your selected translation below German when bilingual display is enabled; it does not reveal the correct object. Instructions appear briefly in the centre with translation below German, then fade together. Tap the small task-number card to repeat; on desktop hold Alt and click it. Progress saves locally. Start / Continue resumes; restarting asks for confirmation. How to play and Controls reference replay training in your selected language.",
+      "fa": "در تنظیمات، زبان راهنما، نمایش دوزبانه، حالت متن/صدا و آزمایش صدا را تغییر دهید. ترجمه ابتدا فعال است؛ پس از هر ۵۰ مرحله دوباره انتخاب می‌کنید. دستور و ترجمهٔ زیر آن موقتاً وسط صفحه می‌آیند و با هم محو می‌شوند. برای تکرار، کارت کوچک شماره را لمس کنید؛ در رایانه Alt را نگه دارید و روی آن کلیک کنید. پیشرفت محلی ذخیره می‌شود. شروع / ادامه بازی را ادامه می‌دهد؛ بازنشانی تأیید می‌خواهد. آموزش بازی و راهنمای کنترل‌ها، آموزش زبان انتخابی را تکرار می‌کنند. با نگاه به پایین، پاها، دست‌ها و سطح بیرونی بدن دیده می‌شوند؛ دید خودکار بیرون بالاتنه می‌ماند. بازخورد شیء اشتباه در حالت دوزبانه ترجمه دارد و پاسخ را نشان نمی‌دهد.",
+      "ar": "غيّر لغة المساعدة والعرض باللغتين ووضع النص/الصوت واختبار الصوت في الإعدادات. الترجمة مفعّلة أولًا؛ ويمكنك الاختيار مجددًا بعد كل 50 مهمة. تظهر التعليمات وترجمتها تحتها مؤقتًا وسط الشاشة وتختفيان معًا. للتكرار اضغط بطاقة الرقم الصغيرة؛ وعلى الكمبيوتر اضغط مطولًا Alt وانقرها. يُحفظ التقدم محليًا. ابدأ / تابع يستأنف اللعب؛ وإعادة البدء تتطلب تأكيدًا. كيفية اللعب ودليل التحكم يعيدان التدريب بلغتك. عند النظر إلى الأسفل ترى القدمين واليدين والسطح الخارجي للجسم؛ يبقى المنظور خارج الجذع تلقائياً. تُترجم رسالة اختيار الشيء الخطأ في الوضع الثنائي دون كشف الإجابة.",
+      "uk": "У налаштуваннях змінюйте мову підказок, двомовний показ, режим тексту/голосу та перевіряйте звук. Переклад спочатку ввімкнено; після кожних 50 завдань можна вибрати знову. Інструкції з перекладом під ними ненадовго з’являються в центрі й зникають разом. Для повторення торкніться маленької картки номера; на комп’ютері утримуйте Alt і клацніть її. Прогрес зберігається локально. Почати / Продовжити відновлює гру; перезапуск потребує підтвердження. Як грати та довідник керування повторюють навчання вибраною мовою. Коли дивишся вниз, видно стопи, руки й зовнішню поверхню тіла; камера автоматично залишається зовні тулуба. Повідомлення про неправильний предмет має переклад у двомовному режимі без розкриття відповіді."
     },
     {
       "source": "Shift + F / Detail names the part you are aiming at.",
@@ -3594,11 +3594,11 @@
       "uk": "Пропустити"
     },
     {
-      "source": "Some later tasks offer Fall lesen / hören. Open the case, read each required page, use Anhören to listen, and use Weiter or Zurück to change pages. Return with Zur Aufgabe. Arrow keys also change pages.",
-      "en": "Some later tasks offer Fall lesen / hören. Open the case, read each required page, use Anhören to listen, and use Weiter or Zurück to change pages. Return with Zur Aufgabe. Arrow keys also change pages.",
-      "fa": "برخی از کارهای بعدی Fall lesen / hören را ارائه می‌دهند. کیس را باز کنید، هر صفحه مورد نیاز را بخوانید، از Anhören برای گوش دادن و از Weiter یا Zurück برای تغییر صفحات استفاده کنید. با Zur Aufgabe برگردید. کلیدهای جهت دار نیز صفحات را تغییر می دهند.",
-      "ar": "تقدم بعض المهام اللاحقة Fall lesen / hören. افتح الحالة، واقرأ كل صفحة مطلوبة، واستخدم Anhören للاستماع، واستخدم Weiter أو Zurück لتغيير الصفحات. العودة مع Zur Aufgabe. تعمل مفاتيح الأسهم أيضًا على تغيير الصفحات.",
-      "uk": "Деякі наступні завдання пропонують Fall lesen / hören. Відкрийте футляр, прочитайте кожну необхідну сторінку, використовуйте Anhören, щоб прослухати, і використовуйте Weiter або Zurück, щоб змінити сторінки. Поверніться з Zur Aufgabe. Клавіші зі стрілками також змінюють сторінки."
+      "source": "Some later tasks offer Fall lesen / hören. Open the case, read each required page, use Anhören to listen, and use Weiter or Zurück to change pages. Return with Zur Aufgabe. Arrow keys also change pages. Scroll long pages by dragging inside the text on touch, or by holding Alt and using the mouse wheel on desktop.",
+      "en": "Some later tasks offer Fall lesen / hören. Open the case, read each required page, use Anhören to listen, and use Weiter or Zurück to change pages. Return with Zur Aufgabe. Arrow keys also change pages. Scroll long pages by dragging inside the text on touch, or by holding Alt and using the mouse wheel on desktop.",
+      "fa": "برخی از کارهای بعدی Fall lesen / hören را ارائه می‌دهند. کیس را باز کنید، هر صفحه مورد نیاز را بخوانید، از Anhören برای گوش دادن و از Weiter یا Zurück برای تغییر صفحات استفاده کنید. با Zur Aufgabe برگردید. کلیدهای جهت دار نیز صفحات را تغییر می دهند. برای صفحه‌های بلند، داخل متن با انگشت بکشید یا روی رایانه Alt را نگه دارید و چرخ ماوس را بچرخانید.",
+      "ar": "تقدم بعض المهام اللاحقة Fall lesen / hören. افتح الحالة، واقرأ كل صفحة مطلوبة، واستخدم Anhören للاستماع، واستخدم Weiter أو Zurück لتغيير الصفحات. العودة مع Zur Aufgabe. تعمل مفاتيح الأسهم أيضًا على تغيير الصفحات. لتمرير الصفحات الطويلة اسحب داخل النص، أو اضغط Alt واستخدم عجلة الفأرة على الحاسوب.",
+      "uk": "Деякі наступні завдання пропонують Fall lesen / hören. Відкрийте футляр, прочитайте кожну необхідну сторінку, використовуйте Anhören, щоб прослухати, і використовуйте Weiter або Zurück, щоб змінити сторінки. Поверніться з Zur Aufgabe. Клавіші зі стрілками також змінюють сторінки. Довгі сторінки прокручуються рухом пальця всередині тексту або колесом миші з утриманням Alt на комп’ютері."
     },
     {
       "source": "Someone remarks it is dark; offer light and switch it on after agreement. Select the language response; free production is not assessed.",
@@ -3825,11 +3825,11 @@
       "uk": "Завдання ненадовго з’являється в центрі. Прочитайте велику німецьку інструкцію, а потім переклад під нею. Утримуйте палець на повідомленні, щоб мати більше часу; перетягуйте, щоб читати довгий текст. На комп’ютері утримуйте Alt і наведіть вказівник на повідомлення, щоб воно залишалося відкритим; гортайте коліщатком. × закриває його. Торкніться маленької картки з піктограмою повторення, щоб знову побачити інструкцію й почути німецьку; на комп’ютері утримуйте Alt і клацніть. Мову й переклад змінюйте в налаштуваннях; після кожних 50 завдань можна вибрати знову. Підказка не дає відповідей і не завершує завдання. Щоб одразу закрити повідомлення, торкніться або клацніть X угорі праворуч чи будь-де поза рамкою. Ця дія лише закриває повідомлення."
     },
     {
-      "source": "To put something down, look at a nearby tabletop or shelf and tap ABLEGEN, or press G. Wait for your hand to let go before doing the next thing.",
-      "en": "To put something down, look at a nearby tabletop or shelf and tap ABLEGEN, or press G. Wait for your hand to let go before doing the next thing.",
-      "fa": "برای گذاشتن وسیله، به سطح میز یا قفسهٔ نزدیک نگاه کنید و ABLEGEN را لمس کنید یا G را بزنید. پیش از کار بعدی صبر کنید دستتان وسیله را رها کند.",
-      "ar": "لوضع شيء، انظر إلى طاولة أو رف قريب واضغط ABLEGEN أو G. انتظر حتى تتركه يدك قبل الخطوة التالية.",
-      "uk": "Щоб покласти річ, подивіться на стіл чи полицю поруч і торкніться ABLEGEN або натисніть G. Перед наступною дією зачекайте, поки рука відпустить річ."
+      "source": "To put something down, look at a nearby tabletop or shelf and tap ABLEGEN, or press G. Wait for your hand to let go before doing the next thing. ABLEGEN stays available while carrying. If an action fails, a readable message explains why; bilingual mode shows your selected translation below German without giving the answer. Long messages scroll: drag inside the panel on touch, or hold Alt and use the mouse wheel on desktop. Hold a finger on a message, or hold Alt and point at it, to keep it visible while reading.",
+      "en": "To put something down, look at a nearby tabletop or shelf and tap ABLEGEN, or press G. Wait for your hand to let go before doing the next thing. ABLEGEN stays available while carrying. If an action fails, a readable message explains why; bilingual mode shows your selected translation below German without giving the answer. Long messages scroll: drag inside the panel on touch, or hold Alt and use the mouse wheel on desktop. Hold a finger on a message, or hold Alt and point at it, to keep it visible while reading.",
+      "fa": "برای گذاشتن وسیله، به سطح میز یا قفسهٔ نزدیک نگاه کنید و ABLEGEN را لمس کنید یا G را بزنید. پیش از کار بعدی صبر کنید دستتان وسیله را رها کند. دکمهٔ ABLEGEN هنگام حمل در دسترس می‌ماند. اگر عملی ناموفق باشد، پیام خوانا دلیل را توضیح می‌دهد؛ حالت دوزبانه ترجمهٔ انتخابی را زیر آلمانی بدون افشای جواب نشان می‌دهد. برای پیام بلند داخل پنل با انگشت بکشید یا روی رایانه Alt را نگه دارید و چرخ ماوس را بچرخانید. برای ماندن پیام هنگام خواندن، انگشت را روی آن نگه دارید یا Alt را گرفته و اشاره‌گر را روی پیام ببرید.",
+      "ar": "لوضع شيء، انظر إلى طاولة أو رف قريب واضغط ABLEGEN أو G. انتظر حتى تتركه يدك قبل الخطوة التالية. يبقى ABLEGEN متاحاً أثناء الحمل. عند فشل إجراء توضح رسالة مقروءة السبب؛ يعرض الوضع الثنائي الترجمة المختارة تحت الألمانية دون كشف الإجابة. لقراءة الرسائل الطويلة اسحب داخل اللوحة، أو اضغط Alt واستخدم عجلة الفأرة. أبق إصبعك على الرسالة، أو اضغط Alt وضع المؤشر عليها، لتبقى ظاهرة أثناء القراءة.",
+      "uk": "Щоб покласти річ, подивіться на стіл чи полицю поруч і торкніться ABLEGEN або натисніть G. Перед наступною дією зачекайте, поки рука відпустить річ. ABLEGEN залишається доступною під час перенесення. Якщо дія не вдається, читабельне повідомлення пояснює причину; двомовний режим показує обраний переклад під німецьким текстом без розкриття відповіді. Довгі повідомлення прокручуються: проведіть пальцем усередині панелі або утримуйте Alt і використовуйте колесо миші. Утримуйте палець на повідомленні або Alt з курсором над ним, щоб воно залишалося видимим під час читання."
     },
     {
       "source": "To sit, swipe down and hold briefly. Let go and repeat to lie down; swipe up and hold to get up. On a keyboard, use C to sit or lie down and X to get up. Move away from low furniture if you cannot stand.",
@@ -4096,6 +4096,97 @@
       "fa": "زبان راهنمای شما",
       "ar": "لغة المساعدة",
       "uk": "Мова підказок"
+    },
+    {
+      "source": "That is not the requested object yet. Try again.",
+      "en": "That is not the requested object yet. Try again.",
+      "fa": "این هنوز شیء خواسته‌شده نیست. دوباره تلاش کن.",
+      "ar": "هذا ليس الشيء المطلوب بعد. حاول مرة أخرى.",
+      "uk": "Це ще не потрібний предмет. Спробуйте ще раз."
+    },
+    {
+      "source": "Put down the object you are carrying before picking up another one.",
+      "en": "Put down the object you are carrying before picking up another one.",
+      "fa": "پیش از برداشتن شیء دیگر، چیزی را که در دست داری بگذار.",
+      "ar": "ضع الشيء الذي تحمله قبل التقاط شيء آخر.",
+      "uk": "Покладіть предмет, який тримаєте, перш ніж брати інший."
+    },
+    {
+      "source": "You can put down the object you are carrying now.",
+      "en": "You can put down the object you are carrying now.",
+      "fa": "اکنون می‌توانی شیء در دستت را بگذاری.",
+      "ar": "يمكنك الآن وضع الشيء الذي تحمله.",
+      "uk": "Тепер можна покласти предмет, який ви тримаєте."
+    },
+    {
+      "source": "Move closer to the object, then try again.",
+      "en": "Move closer to the object, then try again.",
+      "fa": "به شیء نزدیک‌تر شو، سپس دوباره تلاش کن.",
+      "ar": "اقترب من الشيء ثم حاول مرة أخرى.",
+      "uk": "Підійдіть ближче до предмета та спробуйте знову."
+    },
+    {
+      "source": "Aim at a nearby object, then try again.",
+      "en": "Aim at a nearby object, then try again.",
+      "fa": "به یک شیء نزدیک نگاه کن، سپس دوباره تلاش کن.",
+      "ar": "وجّه نظرك إلى شيء قريب ثم حاول مرة أخرى.",
+      "uk": "Наведіть погляд на предмет поблизу та спробуйте знову."
+    },
+    {
+      "source": "Aim at a nearby surface to put the object down.",
+      "en": "Aim at a nearby surface to put the object down.",
+      "fa": "برای گذاشتن شیء به یک سطح نزدیک نگاه کن.",
+      "ar": "وجّه نظرك إلى سطح قريب لوضع الشيء.",
+      "uk": "Щоб покласти предмет, наведіть погляд на поверхню поблизу."
+    },
+    {
+      "source": "Aim at a horizontal surface to put the object down.",
+      "en": "Aim at a horizontal surface to put the object down.",
+      "fa": "برای گذاشتن شیء به یک سطح افقی نگاه کن.",
+      "ar": "وجّه نظرك إلى سطح أفقي لوضع الشيء.",
+      "uk": "Щоб покласти предмет, наведіть погляд на горизонтальну поверхню."
+    },
+    {
+      "source": "Wait for the movement to finish, then try again.",
+      "en": "Wait for the movement to finish, then try again.",
+      "fa": "صبر کن حرکت تمام شود، سپس دوباره تلاش کن.",
+      "ar": "انتظر حتى تنتهي الحركة ثم حاول مرة أخرى.",
+      "uk": "Зачекайте завершення руху та спробуйте знову."
+    },
+    {
+      "source": "This surface is not available for this exercise. Read the task again.",
+      "en": "This surface is not available for this exercise. Read the task again.",
+      "fa": "این سطح برای این تمرین قابل استفاده نیست. دستور را دوباره بخوان.",
+      "ar": "هذا السطح غير متاح لهذا التمرين. اقرأ المهمة مرة أخرى.",
+      "uk": "Ця поверхня недоступна для цієї вправи. Прочитайте завдання ще раз."
+    },
+    {
+      "source": "The supporting surface moved or became unavailable. Try placing the object again.",
+      "en": "The supporting surface moved or became unavailable. Try placing the object again.",
+      "fa": "سطح زیر شیء جابه‌جا شد یا دیگر در دسترس نیست. دوباره برای گذاشتن شیء تلاش کن.",
+      "ar": "تحرك سطح الإسناد أو لم يعد متاحاً. حاول وضع الشيء مرة أخرى.",
+      "uk": "Опорна поверхня змістилася або стала недоступною. Спробуйте покласти предмет знову."
+    },
+    {
+      "source": "This object stays on the table as a reference for this exercise.",
+      "en": "This object stays on the table as a reference for this exercise.",
+      "fa": "این شیء به‌عنوان مرجع این تمرین روی میز می‌ماند.",
+      "ar": "يبقى هذا الشيء على الطاولة كمرجع لهذا التمرين.",
+      "uk": "Цей предмет залишається на столі як орієнтир для цієї вправи."
+    },
+    {
+      "source": "This action is not available in the current task. Read the task again.",
+      "en": "This action is not available in the current task. Read the task again.",
+      "fa": "این عمل در وظیفهٔ جاری در دسترس نیست. دستور را دوباره بخوان.",
+      "ar": "هذا الإجراء غير متاح في المهمة الحالية. اقرأ المهمة مرة أخرى.",
+      "uk": "Ця дія недоступна в поточному завданні. Прочитайте завдання ще раз."
+    },
+    {
+      "source": "Object placed.",
+      "en": "Object placed.",
+      "fa": "شیء گذاشته شد.",
+      "ar": "تم وضع الشيء.",
+      "uk": "Предмет покладено."
     }
   ]
 }

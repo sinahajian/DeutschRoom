@@ -14,9 +14,14 @@ extra=['Choose your support language','Language','German + translation','German 
 sources.update(extra)
 sources.update(["You're ready!",'Nice work! You can now explore the room and start your lesson.'])
 sources.add('Stage')
+sources.add('That is not the requested object yet. Try again.')
 sources.update(['BASICS','LESSON TOOLS','LATER TASKS','MENU & SOUND'])
 sources.update(['Menu','Pause','Text & voice','Text only','Voice only','Both','Voice','Test voice','I cannot hear sound','Sound works','Save & back'])
 sources.update(['Repeat instruction', 'Take your time', 'Hold to read · X or outside to close', 'Hold and scroll to read · X or outside to close', 'Alt + scroll to read · X or outside to close', 'Restart course', 'Controls: touch', 'Controls: mouse + keyboard', 'Music on', 'Music off', 'Restart this course?', 'Your saved course progress will be cleared.', 'Keep my progress', 'Start over'])
+# Feedback English keys are authored alongside the German runtime messages.
+feedback=(root/'Assets/scripts/GermanLessonSpeech.cs').read_text()
+feedback=feedback[feedback.index('public static string FeedbackEnglish'):feedback.index('public static string Stage')]
+sources.update(json.loads('"'+literal+'"') for literal in re.findall(r'=> "((?:[^"\\]|\\.)*)"',feedback))
 def collect_sources():
  return sorted(sources)
 
