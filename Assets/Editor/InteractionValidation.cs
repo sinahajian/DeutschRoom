@@ -337,10 +337,10 @@ public static class InteractionValidation
     private static void CheckContextualButtons(MobileControlsUI ui)
     {
         Check((ui.Layout.InteractButton.width > 0) == player.CanUseFocused, "Use button visibility does not match usable target.");
-        Check((ui.Layout.PlaceButton.width > 0) == player.CanPlaceHeld, "Place button visible without a suitable surface.");
+        Check((ui.Layout.PlaceButton.width > 0) == (player.HeldItem != null && !player.IsPlacing), "Place button must remain available while carrying, including invalid-surface feedback.");
         Check((ui.Layout.RotateButton.width > 0) == player.CanRotateHeld, "Rotate button does not match carry/placement state.");
-        Check((ui.Layout.HearButton.width > 0) == player.CanIdentify, "Whole-object hearing button missing or duplicated.");
-        Check((ui.Layout.PartButton.width > 0) == player.CanIdentifyPart, "Detail button does not match the focused part.");
+        Check((ui.Layout.HearButton.width > 0) == (player.CanIdentify && player.GetComponent<RoomExperience>().ShowNameTools), "Whole-object hearing button missing or duplicated.");
+        Check((ui.Layout.PartButton.width > 0) == (player.CanIdentifyPart && player.GetComponent<RoomExperience>().ShowDetailTools), "Detail button does not match the focused part.");
         foreach (Rect rect in new[] { ui.Layout.InteractButton, ui.Layout.PlaceButton, ui.Layout.RotateButton, ui.Layout.HearButton, ui.Layout.PartButton })
             if (rect.width > 0) Check(ui.Layout.SafeArea.Contains(rect.min) && ui.Layout.SafeArea.Contains(rect.max - Vector2.one), "Active action button outside safe area.");
     }

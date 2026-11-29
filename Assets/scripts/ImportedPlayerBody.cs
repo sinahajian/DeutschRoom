@@ -24,6 +24,8 @@ public sealed class ImportedPlayerBody : MonoBehaviour
     private Vector3 previousPosition,basePosition;
     private bool mirrorVisible;
     private int state=-1;
+    private readonly List<TorsoEnvelope> torsoEnvelopes=new List<TorsoEnvelope>();
+    private struct TorsoEnvelope { public Transform bone; public Bounds bounds; }
     private readonly List<Mesh> ownedMeshes=new List<Mesh>();
     private readonly List<SkinnedMeshRenderer> fullRenderers=new List<SkinnedMeshRenderer>();
     private readonly List<SkinnedMeshRenderer> viewRenderers=new List<SkinnedMeshRenderer>();
@@ -98,15 +100,39 @@ public sealed class ImportedPlayerBody : MonoBehaviour
         VisualRoot.localPosition=new Vector3(-bounds.center.x*scale,feet-bounds.min.y*scale,-.10f);
         foreach(var skin in skins)
         {
-            if(skin.sharedMesh==null || !skin.sharedMesh.isReadable)throw new InvalidOperationException("Player mesh needs Read/Write enabled for first-person head masking.");
+            if(skin.sharedMesh==null || !skin.sharedMesh.isReadable)throw new InvalidOperationException("Player mesh needs Read/Write enabled for first-person body masking.");
             Mesh body=Instantiate(skin.sharedMesh);body.name="Imported player first-person body";ownedMeshes.Add(body);
-            var weights=body.boneWeights;var headBones=new bool[skin.bones.Length];
-            for(int i=0;i<headBones.Length;i++)headBones[i]=skin.bones[i]!=null && (skin.bones[i]==head || skin.bones[i].IsChildOf(head));
+            var weights=body.boneWeights;var hiddenBones=new bool[skin.bones.Length];
+            // Keep the outer torso: only the head/neck are omitted from self-view.
+            var neck=Bone(HumanBodyBones.Neck);
+            var torsoBones=new HashSet<Transform> {hips,Bone(HumanBodyBones.Spine),Bone(HumanBodyBones.Chest),Bone(HumanBodyBones.UpperChest)};
+            var envelopes=new Dictionary<Transform,Bounds>();
+            var sample=new Mesh();
+            skin.BakeMesh(sample,true);
+            Vector3[] vertices=sample.vertices;
+            for(int i=0;i<hiddenBones.Length;i++)hiddenBones[i]=skin.bones[i]!=null &&
+                (skin.bones[i]==head || skin.bones[i].IsChildOf(head) || skin.bones[i]==neck);
+            // Store conservative bone-local envelopes once, avoiding per-frame mesh baking.
+            for(int i=0;i<weights.Length;i++)
+            {
+                BoneWeight w=weights[i];
+                int index=w.boneIndex0;float weight=w.weight0;
+                if(w.weight1>weight){index=w.boneIndex1;weight=w.weight1;}
+                if(w.weight2>weight){index=w.boneIndex2;weight=w.weight2;}
+                if(w.weight3>weight){index=w.boneIndex3;}
+                Transform bone=skin.bones[index];
+                if(bone==null || !torsoBones.Contains(bone))continue;
+                Vector3 point=bone.InverseTransformPoint(skin.transform.TransformPoint(vertices[i]));
+                if(!envelopes.TryGetValue(bone,out Bounds envelope))envelope=new Bounds(point,Vector3.zero);
+                envelope.Encapsulate(point);envelopes[bone]=envelope;
+            }
+            Destroy(sample);
+            foreach(var pair in envelopes)torsoEnvelopes.Add(new TorsoEnvelope {bone=pair.Key,bounds=pair.Value});
             for(int sub=0;sub<body.subMeshCount;sub++)
             {
                 var kept=new List<int>();int[] triangles=body.GetTriangles(sub);
                 for(int i=0;i<triangles.Length;i+=3)
-                    if(!IsHead(weights[triangles[i]],headBones) && !IsHead(weights[triangles[i+1]],headBones) && !IsHead(weights[triangles[i+2]],headBones))
+                    if(!IsFirstPersonHidden(weights[triangles[i]],hiddenBones) && !IsFirstPersonHidden(weights[triangles[i+1]],hiddenBones) && !IsFirstPersonHidden(weights[triangles[i+2]],hiddenBones))
                     {kept.Add(triangles[i]);kept.Add(triangles[i+1]);kept.Add(triangles[i+2]);}
                 body.SetTriangles(kept,sub,false);
             }
@@ -119,13 +145,13 @@ public sealed class ImportedPlayerBody : MonoBehaviour
             fullRenderers.Add(skin);viewRenderers.Add(view);
         }
     }
-    private static bool IsHead(BoneWeight w,bool[] headBones)
+    private static bool IsFirstPersonHidden(BoneWeight w,bool[] hiddenBones)
     {
         float weight=0;
-        if(w.boneIndex0<headBones.Length && headBones[w.boneIndex0])weight+=w.weight0;
-        if(w.boneIndex1<headBones.Length && headBones[w.boneIndex1])weight+=w.weight1;
-        if(w.boneIndex2<headBones.Length && headBones[w.boneIndex2])weight+=w.weight2;
-        if(w.boneIndex3<headBones.Length && headBones[w.boneIndex3])weight+=w.weight3;
+        if(w.boneIndex0<hiddenBones.Length && hiddenBones[w.boneIndex0])weight+=w.weight0;
+        if(w.boneIndex1<hiddenBones.Length && hiddenBones[w.boneIndex1])weight+=w.weight1;
+        if(w.boneIndex2<hiddenBones.Length && hiddenBones[w.boneIndex2])weight+=w.weight2;
+        if(w.boneIndex3<hiddenBones.Length && hiddenBones[w.boneIndex3])weight+=w.weight3;
         return weight>=.45f;
     }
     public void ShowHeadInMirror(bool visible)
@@ -179,6 +205,7 @@ public sealed class ImportedPlayerBody : MonoBehaviour
             p.y=Mathf.Lerp(p.y,feet+.48f,sit*(1-lie));hips.position=transform.TransformPoint(p);
             SeatLeg(leftThigh,leftShin,leftFoot,-1,sit*(1-lie));SeatLeg(rightThigh,rightShin,rightFoot,1,sit*(1-lie));
         }
+        KeepEyeOutsideTorso(lie);
         if(head!=null && movement.playerCamera!=null)
         {
             float pitch=Mathf.Clamp(Mathf.DeltaAngle(0,movement.playerCamera.localEulerAngles.x)*.55f,-35,45);
@@ -209,6 +236,25 @@ public sealed class ImportedPlayerBody : MonoBehaviour
             CurlFingers(interaction.HandClosure*blend);
             interaction.AlignSettledCarryToPalm(PalmContact);
         }
+    }
+    private void KeepEyeOutsideTorso(float lying)
+    {
+        if(movement.playerCamera==null)return;
+        // Move only the visual, never the camera or collision capsule. When prone,
+        // clearance is above the chest rather than in front of the standing body.
+        Vector3 outward=Vector3.Slerp(transform.forward,transform.up,lying).normalized;
+        float limit=Vector3.Dot(movement.playerCamera.position,outward)-.08f;
+        float excess=0;
+        foreach(var envelope in torsoEnvelopes)
+        {
+            Vector3 center=envelope.bounds.center,extent=envelope.bounds.extents;
+            for(int i=0;i<8;i++)
+            {
+                Vector3 corner=center+Vector3.Scale(extent,new Vector3((i&1)==0?-1:1,(i&2)==0?-1:1,(i&4)==0?-1:1));
+                excess=Mathf.Max(excess,Vector3.Dot(envelope.bone.TransformPoint(corner),outward)-limit);
+            }
+        }
+        VisualRoot.position-=outward*excess;
     }
     public Vector3 PalmContact
     {

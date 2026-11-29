@@ -58,6 +58,7 @@ public sealed class PlayerInteraction : MonoBehaviour
     private float placementYaw;
     private string message;
     private float messageUntil;
+    public void HoldFeedback(float seconds) { if (Time.unscaledTime < messageUntil) messageUntil += Mathf.Max(0, seconds); }
     private GUIStyle promptStyle;
     public LearningProgress Learning { get; private set; }
 
@@ -124,16 +125,27 @@ public sealed class PlayerInteraction : MonoBehaviour
             Learning.StartLessons();
         if (!controls.UsesTouch && Input.GetKeyDown(KeyCode.H))
             Learning.RevealReviewTarget();
-        if (controls.InteractPressed && CanInteract)
+        if (controls.InteractPressed)
         {
-            focused.Interact(this);
+            if (CanInteract) focused.Interact(this);
+            else if (!placing && Practice == null)
+            {
+                if (HeldItem != null && focused is PickupItem) ShowMessage("Lege zuerst den Gegenstand ab.");
+                else if (focused is Openable door && door.IsMoving) ShowMessage("Warte, bis die Bewegung beendet ist.");
+                else if (!hasHit)
+                {
+                    bool distant = RaycastWorld(new Ray(playerCamera.position, playerCamera.forward), interactionDistance * 2, out var farHit) &&
+                        farHit.collider.GetComponentInParent<KitchenInteractable>() != null;
+                    ShowMessage(distant ? "Komm näher an den Gegenstand heran." : "Schau auf einen Gegenstand in deiner Nähe.");
+                }
+            }
         }
         if (controls.RotatePressed && CanRotateHeld && (Practice == null || Practice.AllowsRotation))
         { placementYaw += 45f; RotationSequence = unchecked(RotationSequence + 1); }
         if (controls.PlacePressed && HeldItem != null && !placing)
         {
-            if (!hasHit || !TryPlaceHeld(focusHit))
-                ShowMessage("Schau auf eine Oberfläche in deiner Nähe.");
+            if (!hasHit) ShowMessage("Schau auf eine Oberfläche in deiner Nähe.");
+            else TryPlaceHeld(focusHit);
         }
     }
 
@@ -163,14 +175,15 @@ public sealed class PlayerInteraction : MonoBehaviour
         if (Practice != null && !Practice.AllowsPickup(item)) return false;
         if (Practice == null && Learning.IsPlacementReference(item))
         {
+            ShowMessage("Dieser Gegenstand bleibt als Bezugspunkt auf dem Tisch.");
             Voice.Speak("Dieser Gegenstand bleibt als Bezugspunkt auf dem Tisch.");
             return false;
         }
         if (Practice == null && !Learning.CanScenarioPickup(item))
-        { ShowMessage(Learning.ScenarioSession.Status); return false; }
+        { ShowMessage("Diese Aktion ist in der aktuellen Aufgabe nicht verfügbar."); return false; }
         if (item == null || HeldItem != null || item.IsHeld)
         {
-            ShowMessage(controls != null && controls.UsesTouch ? "Lege zuerst den Gegenstand ab." : "Lege zuerst den Gegenstand ab (G).");
+            ShowMessage("Lege zuerst den Gegenstand ab.");
             return false;
         }
         placementYaw = item.transform.eulerAngles.y;
@@ -183,9 +196,11 @@ public sealed class PlayerInteraction : MonoBehaviour
 
     public bool TryPlaceHeld(RaycastHit surface)
     {
-        if (placing || HeldItem == null || surface.collider == null || surface.normal.y < .25f)
-            return false;
-        if (Practice != null && !Practice.AllowsPlacement(surface.collider.transform)) return false;
+        if (placing || HeldItem == null) return false;
+        if (surface.collider == null) { ShowMessage("Schau auf eine Oberfläche in deiner Nähe."); return false; }
+        if (surface.normal.y < .25f) { ShowMessage("Wähle eine waagerechte Oberfläche zum Ablegen."); return false; }
+        if (Practice != null && !Practice.AllowsPlacement(surface.collider.transform))
+        { ShowMessage("Diese Fläche ist für diese Übung nicht geeignet. Lies die Aufgabe noch einmal."); return false; }
         Quaternion rotation = HeldItem.PlacementRotation(placementYaw);
         Bounds rotated = HeldItem.BoundsAt(Vector3.zero, rotation);
         Vector3 position = surface.point - new Vector3(rotated.center.x, rotated.min.y, rotated.center.z) + Vector3.up * .01f;
@@ -205,6 +220,7 @@ public sealed class PlayerInteraction : MonoBehaviour
             placementSurface.TransformDirection(placeLocalNormal).y<.25f)
         {
             placing=false;placementCollider=null;placementSurface=null;
+            ShowMessage("Die Ablagefläche hat sich bewegt. Versuche es noch einmal.");
             if(HeldItem!=null){pickupStart=HeldItem.transform.position;pickupStartRotation=HeldItem.transform.rotation;pickupElapsed=0;}
             return;
         }
@@ -230,7 +246,14 @@ public sealed class PlayerInteraction : MonoBehaviour
         Camera camera = playerCamera.GetComponent<Camera>();
         if (camera == null) return false;
         Physics.SyncTransforms();
-        if (!RaycastWorld(camera.ScreenPointToRay(screenPosition),interactionDistance,out RaycastHit hit)) return false;
+        Ray ray = camera.ScreenPointToRay(screenPosition);
+        if (!RaycastWorld(ray,interactionDistance,out RaycastHit hit))
+        {
+            if (Practice == null && RaycastWorld(ray,interactionDistance * 2,out var farHit) &&
+                farHit.collider.GetComponentInParent<KitchenInteractable>() != null)
+                ShowMessage("Komm näher an den Gegenstand heran.");
+            return false;
+        }
         var part=hit.collider.GetComponentInParent<VocabularyPart>();
         var item=part != null && part.Owner != null ? part.Owner : hit.collider.GetComponentInParent<KitchenInteractable>();
         if (item == null || Practice != null && !Practice.AllowsIdentification(item)) return false;
@@ -284,10 +307,12 @@ public sealed class PlayerInteraction : MonoBehaviour
         return false;
     }
 
+    public void ClearFeedback() { message = ""; messageUntil = 0; }
+
     public void ShowMessage(string text)
     {
         message = text;
-        messageUntil = Time.unscaledTime + 2.5f;
+        messageUntil = Time.unscaledTime + (text == "Abgelegt." ? 3 : 9);
     }
 
     private bool RaycastWorld(Ray ray, float distance, out RaycastHit closest)
@@ -341,7 +366,10 @@ public sealed class PlayerInteraction : MonoBehaviour
             return;
         }
         GUI.Label(new Rect(Screen.width / 2f - 5f, Screen.height / 2f - 12f, 20f, 24f), "+");
-        string prompt = "E · Benutzen    G · Ablegen    R · Drehen    Esc · Menü";
+        string prompt = "Esc · Menü";
+        if (CanUseFocused) prompt = "E · Benutzen    " + prompt;
+        if (HeldItem != null && !placing) prompt = "G · Ablegen    " + prompt;
+        if (HeldItem != null && CanRotateHeld) prompt = "R · Drehen    " + prompt;
         GUI.Box(new Rect(Screen.width / 2f - 290f, Screen.height - 65f, 580f, 45f), prompt, promptStyle);
     }
 }

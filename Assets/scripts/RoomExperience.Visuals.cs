@@ -13,8 +13,23 @@ public sealed partial class RoomExperience
     private Vector2 noticeScroll;
     private bool noticeHeld;
     private bool TaskNoticeVisible => !MenuOpen && !TutorialOpen && !ModalOpen && !mapExpanded &&
-        !player.Learning.IsPreview && transitionElapsed<TaskNoticeDuration && string.IsNullOrEmpty(player.IdentifiedName);
+        !FeedbackVisible && !player.Learning.IsPreview && transitionElapsed<TaskNoticeDuration && string.IsNullOrEmpty(player.IdentifiedName);
     private Rect NoticeCloseRect => new Rect(taskNoticeRect.xMax-54,taskNoticeRect.y+10,44,44);
+
+    private Rect feedbackRect, feedbackViewport;
+    private Vector2 feedbackScroll;
+    private GUIStyle feedbackGermanStyle, feedbackSupportStyle;
+    private string lastFeedbackText;
+    private bool feedbackHeld;
+    private string FeedbackGerman => !string.IsNullOrEmpty(player.FeedbackText) ? player.FeedbackText : player.Voice.CurrentCaption;
+    private bool FeedbackVisible => !MenuOpen && !TutorialOpen && !ModalOpen && !mapExpanded &&
+        (!string.IsNullOrEmpty(player.FeedbackText) ||
+         (presentation.ShowText && !player.Voice.IsIdentification && !player.Learning.IsPreview &&
+          !player.Learning.IsScenarioTask && captionElapsed < 7 &&
+          !string.IsNullOrEmpty(player.Voice.CurrentCaption) && player.Voice.CurrentCaption != player.Learning.TaskSpeech &&
+          transitionElapsed >= TaskNoticeDuration));
+    private bool FeedbackPointerReading => FeedbackVisible && (feedbackHeld || (!controls.UsesTouch &&
+        (Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt)) && feedbackRect.Contains(ToUI(Input.mousePosition))));
 
     private static void UiLine(Vector2 start,Vector2 end,Color color,float thickness=2)
     {

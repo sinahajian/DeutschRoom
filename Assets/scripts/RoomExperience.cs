@@ -6,6 +6,15 @@ public sealed partial class RoomExperience : MonoBehaviour
 {
     public bool MenuOpen { get; private set; } = true;
     public bool MapExpanded => mapExpanded;
+    // Presentation only: completed-task count is already persisted by LearningProgress.
+    // Tutorials bypass this so every taught control remains visible and usable.
+    public bool ShowNameTools => TutorialOpen || CompletedStartTasks >= 1;
+    public bool ShowDetailTools => TutorialOpen || CompletedStartTasks >= 5;
+    public bool ShowMapTools => TutorialOpen || CompletedStartTasks >= 3 ||
+        (player != null && player.Learning != null &&
+         (player.Learning.IsReviewTask || player.Learning.IsPlacementTask || player.Learning.IsScenarioTask));
+    private int CompletedStartTasks => player != null && player.Learning != null ? player.Learning.Stage : 0;
+
     public bool GrammarAnswerOpen => !MenuOpen && !HandsOnActive && player != null && player.Learning != null && player.Learning.GrammarAnswerOpen;
     public bool CaseReaderOpen => !MenuOpen && !HandsOnActive && player != null && player.Learning != null && player.Learning.IsScenarioTask && player.Learning.ScenarioSession?.CaseReaderOpen == true;
     public bool DialogueOpen => !MenuOpen && !HandsOnActive && !CaseReaderOpen && player != null && player.Learning != null && player.Learning.IsScenarioTask && player.Learning.ScenarioSession?.DialogueOpen == true;
@@ -122,11 +131,12 @@ public sealed partial class RoomExperience : MonoBehaviour
         if (!MenuOpen)
         {
             transitionElapsed=TaskNoticeTiming.Advance(transitionElapsed,Time.unscaledDeltaTime,
-                ModalOpen || !string.IsNullOrEmpty(player.IdentifiedName) || NoticePointerReading);
+                ModalOpen || !string.IsNullOrEmpty(player.IdentifiedName) || NoticePointerReading || !string.IsNullOrEmpty(player.FeedbackText));
             string caption = player.Voice.CurrentCaption;
             if (!player.Voice.IsIdentification && caption != lastCaption && !string.IsNullOrEmpty(caption)) captionElapsed = 0;
             lastCaption = caption;
-            captionElapsed += Time.unscaledDeltaTime;
+            if (!FeedbackPointerReading) captionElapsed += Time.unscaledDeltaTime;
+            else player.HoldFeedback(Time.unscaledDeltaTime);
         }
     }
 
@@ -145,6 +155,7 @@ public sealed partial class RoomExperience : MonoBehaviour
 
     public void ShowStageTransition()
     {
+        player.ClearFeedback();
         checkpointPending = true;
         transitionStage = player.Learning.Stage;
         transitionComplete = player.Learning.IsComplete;
@@ -180,9 +191,9 @@ public sealed partial class RoomExperience : MonoBehaviour
         }
     }
     private Rect UIArea => new Rect(0, 0, SafeScreenArea.width / UIScale, SafeScreenArea.height / UIScale);
-    public Rect QuickMenuRect => new Rect(148, 18, 48, 48);
-    public Rect PauseRect => new Rect(148, 74, 120, 44);
-    public Rect MusicRect => new Rect(148, 124, 120, 44);
+    public Rect QuickMenuRect => new Rect(ShowMapTools ? 148 : 18, 18, 48, 48);
+    public Rect PauseRect => new Rect(QuickMenuRect.x, 74, 120, 44);
+    public Rect MusicRect => new Rect(QuickMenuRect.x, 124, 120, 44);
     public Rect HearRect => new Rect(UIArea.width - 94, UIArea.height - 210, 76, 76);
     public Rect PartRect => new Rect(UIArea.width - 180, UIArea.height - 210, 76, 76);
     private Texture2D actionCircle;
@@ -202,6 +213,7 @@ public sealed partial class RoomExperience : MonoBehaviour
     {
         Vector2 ui = ToUI(position);
         if (languageChoiceOpen || languageCheckpointOpen) return true;
+        if (!MenuOpen && !TutorialOpen && !ModalOpen && FeedbackVisible && feedbackRect.Contains(ui)) return true;
         if(TaskNoticeVisible)
         {
             if(!taskNoticeRect.Contains(ui) || NoticeCloseRect.Contains(ui))
@@ -219,7 +231,7 @@ public sealed partial class RoomExperience : MonoBehaviour
             if (HandsOnCard.Contains(ui) || HandsOn.Complete) return true;
             Rect hear = controls.UsesTouch && mobile != null ? mobile.Layout.HearButton : HearRect;
             Vector2 at = controls.UsesTouch ? position : ui;
-            if (player.CanIdentify && InCircle(hear, at)) { player.IdentifyFocused(); return true; }
+            if (ShowNameTools && player.CanIdentify && InCircle(hear, at)) { player.IdentifyFocused(); return true; }
             return false;
         }
         if (tutorialOpen)
@@ -255,28 +267,27 @@ public sealed partial class RoomExperience : MonoBehaviour
         if (quickMenuOpen && MusicRect.Contains(ui)) { music.Toggle(); return true; }
         if (!mapExpanded && player.Learning.ScenarioNeedsConfirmation && ScenarioConfirmRect.Contains(ui))
         { player.Learning.ConfirmScenario(); return true; }
-        if (!mapExpanded && player.Learning.IsScenarioTask && ScenarioStatusRect.Contains(ui)) return true;
+        if (!mapExpanded && !FeedbackVisible && player.Learning.IsScenarioTask && ScenarioStatusRect.Contains(ui)) return true;
         if (!mapExpanded && (player.Learning.IsPlacementTask || player.Learning.IsScenarioTask) && PlacementResetRect.Contains(ui))
         { player.Learning.ResetPlacementPractice(); return true; }
         if (!mapExpanded && player.Learning.IsReviewTask && !player.Learning.ReviewHintRequested && ReviewHintRect.Contains(ui))
         { player.Learning.RevealReviewTarget(); return true; }
-        if (MinimapRect.Contains(ui)) { mapExpanded = !mapExpanded; quickMenuOpen = false; controls.ResetInput(); return true; }
+        if (ShowMapTools && MinimapRect.Contains(ui)) { mapExpanded = !mapExpanded; quickMenuOpen = false; controls.ResetInput(); return true; }
         if (mapExpanded) { mapExpanded = false; return true; }
         if (controls.UsesTouch && mobile != null)
         {
             TouchControlLayout buttons = mobile.Layout;
-            if (player.CanIdentify && InCircle(buttons.HearButton, position)) { player.IdentifyFocused(); return true; }
-            if (player.CanIdentifyPart && InCircle(buttons.PartButton, position)) { player.IdentifyFocusedPart(); return true; }
+            if (ShowNameTools && player.CanIdentify && InCircle(buttons.HearButton, position)) { player.IdentifyFocused(); return true; }
+            if (ShowDetailTools && player.CanIdentifyPart && InCircle(buttons.PartButton, position)) { player.IdentifyFocusedPart(); return true; }
             if (InCircle(buttons.InteractButton, position) || InCircle(buttons.PlaceButton, position) || InCircle(buttons.RotateButton, position)) return false;
         }
         else
         {
-            if (player.CanIdentify && InCircle(HearRect, ui)) { player.IdentifyFocused(); return true; }
-            if (player.CanIdentifyPart && InCircle(PartRect, ui)) { player.IdentifyFocusedPart(); return true; }
+            if (ShowNameTools && player.CanIdentify && InCircle(HearRect, ui)) { player.IdentifyFocused(); return true; }
+            if (ShowDetailTools && player.CanIdentifyPart && InCircle(PartRect, ui)) { player.IdentifyFocusedPart(); return true; }
         }
         if (presentation.ShowAudioWarning && ui.y >= 180 && ui.y <= 238)
         { SetMenu(true); settingsOpen = true; return true; }
-        if (presentation.ShowText && !player.Voice.IsIdentification && !player.Learning.IsPreview && captionElapsed < 7 && CaptionRect.Contains(ui)) return true;
         if (controls.UsesTouch && mobile != null)
         {
             TouchControlLayout layout = mobile.Layout;
@@ -482,13 +493,13 @@ public sealed partial class RoomExperience : MonoBehaviour
             bool touch = controls.UsesTouch;
             switch (tutorialPage)
             {
-                case 0: return "New here? Choose How to play in the menu. We'll show you around, one step at a time. You can leave the guide and come back later. This reference is paused; use Next, Back or Skip.";
-                case 1: return "Look around by dragging the right side of the screen or moving the mouse. The mark in the middle helps you point at things. You can look around next to walls normally; the camera keeps nearby walls visible automatically, with no extra touch gesture or key. Look down to see your character’s body and hands, or look in the bathroom mirror to see the whole character. Your character’s steps follow your movement, including moving backwards and sideways. No extra buttons are needed.";
+                case 0: return "New here? Choose How to play in the menu. We'll show you around, one step at a time. You can leave the guide and come back later. This reference is paused; use Next, Back or Skip. Your first tasks keep the screen simple: the name-listening button appears after one completed task, the map after three, and the part-name button after five. Move, look, pick up, place and the menu remain available from the start. Rotate appears when you carry an object. Tutorials show their own controls. Keyboard shortcuts remain available.";
+                case 1: return "Look around by dragging the right side of the screen or moving the mouse. The mark in the middle helps you point at things. You can look around next to walls normally; the camera keeps nearby walls visible automatically, with no extra touch gesture or key. Look down to see your character’s feet, hands and the outside of the body. Your view stays outside the torso automatically. Look in the bathroom mirror to see the whole character. Your character’s steps follow your movement, including moving backwards and sideways. No extra buttons are needed.";
                 case 2: return "To sit, swipe down and hold briefly. Let go and repeat to lie down; swipe up and hold to get up. On a keyboard, use C to sit or lie down and X to get up. Move away from low furniture if you cannot stand.";
                 case 3: return "Look at a nearby object and tap AUFHEBEN to pick it up, or press E. The same button opens and closes doors and drawers. You can carry one thing at a time. Your hand holds the object automatically; cutlery is held by its handle.";
                 case 4: return "Curious about something nearby? Tap it to see its German name. On a computer, aim at it and click; hold Alt if you prefer to move the pointer. You can also use Anh\u00f6ren or F. Looking up a name does not pick up or open the object.";
                 case 5: return "Want to know the name of a part, such as a handle? Look at it and tap DETAIL, or press Shift + F. The button appears when that part has its own name.";
-                case 6: return "To put something down, look at a nearby tabletop or shelf and tap ABLEGEN, or press G. Wait for your hand to let go before doing the next thing.";
+                case 6: return "To put something down, look at a nearby tabletop or shelf and tap ABLEGEN, or press G. Wait for your hand to let go before doing the next thing. ABLEGEN stays available while carrying. If an action fails, a readable message explains why; bilingual mode shows your selected translation below German without giving the answer. Long messages scroll: drag inside the panel on touch, or hold Alt and use the mouse wheel on desktop. Hold a finger on a message, or hold Alt and point at it, to keep it visible while reading.";
                 case 7: return "While holding something, tap DREHEN or press R to turn it. Try turning it before you put it down.";
                 case 8: return "Lost your way? Tap the map to make it bigger. It shows where you are and helps you find your way through the rooms. Tap again to return to the game.";
                 case 9: return "The task appears briefly in the centre. Read the large German instruction, then your translation underneath. Hold a finger on the notice to take more time; drag to read longer text. On a computer, hold Alt and point at the notice to keep it open; use the mouse wheel to scroll. Tap or click the visible X in the top-right corner, or anywhere outside the notice, to close it immediately. That press only dismisses the notice. Tap the small task card with the replay icon to show it again and repeat German; on desktop use Alt and click. Settings changes language or translation; every 50 completed tasks you can choose again. Help never gives answers or completes tasks.";
@@ -497,12 +508,12 @@ public sealed partial class RoomExperience : MonoBehaviour
                 case 12: return "Later placement and scenario tasks offer Neu anordnen. Use it to restore the practice setup and retry the same task.";
                 case 13: return "Later scenarios show instructions and the current situation here. Follow their rules and requested actions. These controls are previews when the current task does not use them.";
                 case 14: return touch ? "When a scenario asks for confirmation, tap its Bestätigen button after doing the requested action." : "When a scenario asks for confirmation, its button appears here. Tap it or press T. Only confirm after performing the requested action.";
-                case 15: return touch ? "Open Fall lesen / hören. Read the required pages, tap Anhören to listen, Weiter or Zurück to change pages and Zur Aufgabe to return." : "Some later tasks offer Fall lesen / hören. Open the case, read each required page, use Anhören to listen, and use Weiter or Zurück to change pages. Return with Zur Aufgabe. Arrow keys also change pages.";
+                case 15: return touch ? "Open Fall lesen / hören. Read the required pages, tap Anhören to listen, Weiter or Zurück to change pages and Zur Aufgabe to return. Scroll long pages by dragging inside the text on touch, or by holding Alt and using the mouse wheel on desktop." : "Some later tasks offer Fall lesen / hören. Open the case, read each required page, use Anhören to listen, and use Weiter or Zurück to change pages. Return with Zur Aufgabe. Arrow keys also change pages. Scroll long pages by dragging inside the text on touch, or by holding Alt and using the mouse wheel on desktop.";
                 case 16: return touch ? "After the required action, tap one of the three answers. You can retry a mistake; this guide does not reveal answers." : "After the required action, a question may appear with three choices. Tap or click an answer, or press 1, 2 or 3. A mistake lets you try again; this tour does not reveal answers.";
                 case 17: return touch ? "Tap Menu to open Pause and Musik." : "Tap or click Menu to open the quick controls for Pause and Musik.";
                 case 18: return touch ? "Tap Pause to open the main menu. The world pauses; Start / Continue resumes." : "Choose Pause to open the main menu. On a keyboard, Escape also pauses. Pausing freezes movement and world animation; Start / Continue resumes.";
                 case 19: return "Musik toggles background music separately from the spoken German instructions. Your choice is saved.";
-                case 20: return "Settings changes your support language, bilingual display, text/voice mode and sound tests. Translation starts enabled; every 50 completed tasks you can choose again. Instructions appear briefly in the centre with translation below German, then fade together. Tap the small task-number card to repeat; on desktop hold Alt and click it. Progress saves locally. Start / Continue resumes; restarting asks for confirmation. How to play and Controls reference replay training in your selected language.";
+                case 20: return "Settings changes your support language, bilingual display, text/voice mode and sound tests. Translation starts enabled; every 50 completed tasks you can choose again. Wrong-object feedback also shows your selected translation below German when bilingual display is enabled; it does not reveal the correct object. Instructions appear briefly in the centre with translation below German, then fade together. Tap the small task-number card to repeat; on desktop hold Alt and click it. Progress saves locally. Start / Continue resumes; restarting asks for confirmation. How to play and Controls reference replay training in your selected language.";
                 default: return "";
             }
         }
@@ -800,8 +811,8 @@ public sealed partial class RoomExperience : MonoBehaviour
             }
             if (!controls.UsesTouch && !mapExpanded)
             {
-                if (player.CanIdentify) DrawActionCircle(HearRect, "Anhören");
-                if (player.CanIdentifyPart) DrawActionCircle(PartRect, "Detail");
+                if (ShowNameTools && player.CanIdentify) DrawActionCircle(HearRect, "Anhören");
+                if (ShowDetailTools && player.CanIdentifyPart) DrawActionCircle(PartRect, "Detail");
             }
             DrawTaskBadge();
             if (!mapExpanded && player.Learning.IsReviewTask && !player.Learning.ReviewHintRequested)
@@ -813,13 +824,16 @@ public sealed partial class RoomExperience : MonoBehaviour
             { Fill(PlacementResetRect, panel); GUI.Label(PlacementResetRect, "Neu anordnen", small); }
             if (!mapExpanded && player.Learning.IsScenarioTask && !ModalOpen)
             {
-                Fill(ScenarioStatusRect, panel);
-                GUI.Label(new Rect(ScenarioStatusRect.x+8,ScenarioStatusRect.y+4,ScenarioStatusRect.width-16,ScenarioStatusRect.height-8),
-                    player.Learning.ScenarioSession.Status, small);
+                if (!FeedbackVisible)
+                {
+                    Fill(ScenarioStatusRect, panel);
+                    GUI.Label(new Rect(ScenarioStatusRect.x+8,ScenarioStatusRect.y+4,ScenarioStatusRect.width-16,ScenarioStatusRect.height-8),
+                        player.Learning.ScenarioSession.Status, small);
+                }
                 if (player.Learning.ScenarioNeedsConfirmation)
                 { Fill(ScenarioConfirmRect, panel); GUI.Label(ScenarioConfirmRect, player.Learning.ScenarioSession.ConfirmationLabel + (controls.UsesTouch ? "" : " (T)"), small); }
                 var camera = player.GetComponentInChildren<Camera>();
-                if (camera != null)
+                if (camera != null && !FeedbackVisible)
                     foreach (var marker in player.Learning.ScenarioSession.Labels)
                     {
                         Vector3 screen = camera.WorldToScreenPoint(marker.point);
@@ -837,7 +851,14 @@ public sealed partial class RoomExperience : MonoBehaviour
                 Fill(GrammarPanel,panel);
                 GUI.Label(new Rect(GrammarPanel.x+12,GrammarPanel.y+6,GrammarPanel.width-135,34),session.CaseTitle+" · "+(session.CasePageIndex+1)+" / "+session.CasePageCount,small);
                 if(session.CanCloseCase){Fill(CaseCloseRect,new Color(.15f,.35f,.39f,1));GUI.Label(CaseCloseRect,"Zur Aufgabe",small);}
-                GUI.Label(new Rect(GrammarPanel.x+14,GrammarPanel.y+44,GrammarPanel.width-28,184),session.CurrentCasePage,small);
+                if (lastCaseText != session.CurrentCasePage) { lastCaseText = session.CurrentCasePage; caseTextScroll = Vector2.zero; }
+                if (caseTextStyle == null) caseTextStyle = new GUIStyle(subtitle) { fontSize = 17, alignment = TextAnchor.UpperLeft, richText = false };
+                caseTextViewport = new Rect(GrammarPanel.x+14,GrammarPanel.y+44,GrammarPanel.width-28,184);
+                float caseWidth = caseTextViewport.width - 20;
+                float caseHeight = Mathf.Max(caseTextViewport.height, caseTextStyle.CalcHeight(new GUIContent(session.CurrentCasePage), caseWidth));
+                caseTextScroll = GUI.BeginScrollView(caseTextViewport, caseTextScroll, new Rect(0,0,caseWidth,caseHeight));
+                GUI.Label(new Rect(0,0,caseWidth,caseHeight),session.CurrentCasePage,caseTextStyle);
+                GUI.EndScrollView();
                 string[] captions={"Zurück","Anhören",session.CasePageIndex+1==session.CasePageCount?"Zur Aufgabe":"Weiter"};
                 for(int i=0;i<3;i++){Fill(CasePageButtonRect(i),new Color(.15f,.35f,.39f,1));GUI.Label(CasePageButtonRect(i),captions[i],small);}
             }
@@ -860,23 +881,24 @@ public sealed partial class RoomExperience : MonoBehaviour
                 }
             }
 
-            if (presentation.ShowAudioWarning && !ModalOpen)
+            if (presentation.ShowAudioWarning && !ModalOpen && !FeedbackVisible && !TaskNoticeVisible)
             {
                 float width = Mathf.Min(540, area.width - 36);
                 Rect warning = new Rect((area.width - width) / 2, 180, width, 58);
                 Fill(warning, new Color(.35f, .19f, .06f, .98f));
                 GUI.Label(new Rect(warning.x + 12, warning.y + 4, warning.width - 24, 50), presentation.WarningText + "  Einstellungen öffnen", small);
             }
-            if (!mapExpanded && !ModalOpen && !player.Learning.IsScenarioTask) DrawCaption(area);
-            if (!mapExpanded && !ModalOpen && (presentation.ShowText || player.PointerNameVisible) && !string.IsNullOrEmpty(player.IdentifiedName))
+            if (!mapExpanded && !ModalOpen) DrawCaption(area);
+            if (!mapExpanded && !ModalOpen && (presentation.ShowText || player.PointerNameVisible) && !FeedbackVisible && !string.IsNullOrEmpty(player.IdentifiedName))
             {
-                float width = Mathf.Min(360, area.width - 36);
-                Rect name = new Rect((area.width - width) / 2, Mathf.Max(180, CaptionRect.y - 64), width, 58);
+                float width = Mathf.Max(Mathf.Min(220, area.width - 36), Mathf.Min(360, area.width - (ShowMapTools ? 320 : 36)));
+                float top = ShowMapTools && area.width < 700 ? MinimapRect.yMax + 10 : 94;
+                Rect name = new Rect((area.width - width) / 2, top, width, 58);
                 Fill(name, panel);
                 GUI.Label(name, player.IdentifiedName, player.IdentifiedName.Contains("\n") ? partNameStyle : nameStyle);
             }
         }
-        if (!MenuOpen && (!ModalOpen || tutorialOpen))
+        if (!MenuOpen && ShowMapTools && (!ModalOpen || tutorialOpen))
         {
             if (mapExpanded) Fill(new Rect(0, 80, area.width, area.height - 80), new Color(.025f, .065f, .09f, .97f));
             minimap.Draw(MinimapRect);
@@ -917,34 +939,51 @@ public sealed partial class RoomExperience : MonoBehaviour
         { presentation.Save(); player.Voice.Stop(); settingsOpen = false; }
     }
 
-    private Rect CaptionRect
-    {
-        get
-        {
-            Rect area = UIArea;
-            float width = Mathf.Min(590, area.width > 700 ? area.width - 500 : area.width - 36);
-            float y = area.height - 198;
-            if (controls.UsesTouch && area.width < 700) y = Mathf.Min(y, 302);
-            if (presentation.ShowAudioWarning) y = Mathf.Max(y, 248);
-            if (!string.IsNullOrEmpty(player.IdentifiedName)) y = Mathf.Max(y, presentation.ShowAudioWarning ? 316 : 246);
-            else if (transitionElapsed < 3.5f)
-                y = Mathf.Max(y, presentation.ShowAudioWarning ? (area.height < 520 ? 300 : 394) : 326);
-            return new Rect((area.width - width) / 2, y, width, 82);
-        }
-    }
-
     private void DrawCaption(Rect area)
     {
-        bool pendingVoice = player.Learning.IsIntroCourse && player.Voice.NeedsTextFallback;
-        if (!presentation.ShowText || player.Voice.IsIdentification || player.Learning.IsPreview || (!pendingVoice && captionElapsed >= 7)) return;
-        Color before = GUI.color;
-        GUI.color = new Color(before.r, before.g, before.b, before.a * (pendingVoice ? 1 : 1 - Mathf.SmoothStep(0, 1, Mathf.Clamp01(captionElapsed - 6))));
-        string text = string.IsNullOrEmpty(player.Voice.CurrentCaption) ? player.Learning.TaskSpeech : player.Voice.CurrentCaption;
-        if(text==player.Learning.TaskSpeech || transitionElapsed<TaskNoticeDuration) {GUI.color=before;return;}
-        Rect card = CaptionRect;
-        Fill(card, panel);
-        GUI.Label(new Rect(card.x + 14, card.y + 7, card.width - 28, card.height - 14), text, subtitle);
-        GUI.color = before;
+        if (!FeedbackVisible) return;
+        string text = FeedbackGerman;
+        if (lastFeedbackText != text)
+        { lastFeedbackText = text; feedbackScroll = Vector2.zero; }
+        if (feedbackGermanStyle == null)
+        {
+            feedbackGermanStyle = new GUIStyle(subtitle) { fontSize = 18, alignment = TextAnchor.UpperLeft, richText = false };
+            feedbackSupportStyle = new GUIStyle(SupportStyle()) { fontSize = 17, richText = false };
+        }
+        feedbackGermanStyle.normal.textColor = feedbackSupportStyle.normal.textColor = UiText;
+        feedbackSupportStyle.font = SupportLanguages.FontFor(SupportLanguages.Selected);
+        feedbackSupportStyle.alignment = SupportLanguages.IsRightToLeft ? TextAnchor.UpperRight : TextAnchor.UpperLeft;
+        float width = Mathf.Min(540, area.width - (ShowMapTools ? 320 : 36));
+        width = Mathf.Max(Mathf.Min(220, area.width - 36), width);
+        float textWidth = width - 46;
+        string source = GermanLessonSpeech.FeedbackEnglish(text);
+        string translated = SupportLanguages.Bilingual && source != null ? SupportLayout(source, feedbackSupportStyle, textWidth) : "";
+        float germanHeight = feedbackGermanStyle.CalcHeight(new GUIContent(text), textWidth);
+        float translationHeight = translated.Length == 0 ? 0 : feedbackSupportStyle.CalcHeight(new GUIContent(translated), textWidth) + 16;
+        float contentHeight = germanHeight + translationHeight;
+        float top = ShowMapTools && area.width < 700 ? MinimapRect.yMax + 10 : 94;
+        float bottom = area.height - 24;
+        if (controls.UsesTouch && mobile != null)
+        {
+            var layout = mobile.Layout;
+            void AvoidButton(Rect rect)
+            { if (rect.width > 0) bottom = Mathf.Min(bottom, ToUI(new Vector2(rect.xMin, rect.yMax)).y - 10); }
+            AvoidButton(layout.InteractButton); AvoidButton(layout.PlaceButton); AvoidButton(layout.RotateButton);
+            AvoidButton(layout.HearButton); AvoidButton(layout.PartButton);
+            bottom = Mathf.Min(bottom, ToUI(layout.JoystickCenter + Vector2.up * layout.JoystickRadius).y - 10);
+        }
+        float height = Mathf.Min(contentHeight + 28, Mathf.Max(60, bottom - top));
+        feedbackRect = new Rect((area.width - width) / 2, top, width, height);
+        UiSurfaceBox(feedbackRect);
+        feedbackViewport = new Rect(feedbackRect.x + 14, feedbackRect.y + 12, width - 28, height - 24);
+        feedbackScroll = GUI.BeginScrollView(feedbackViewport, feedbackScroll, new Rect(0, 0, textWidth, Mathf.Max(contentHeight, feedbackViewport.height)));
+        GUI.Label(new Rect(0, 0, textWidth, germanHeight), text, feedbackGermanStyle);
+        if (translationHeight > 0)
+        {
+            Fill(new Rect(0, germanHeight + 7, textWidth, 1), UiBorder);
+            GUI.Label(new Rect(0, germanHeight + 16, textWidth, translationHeight - 16), translated, feedbackSupportStyle);
+        }
+        GUI.EndScrollView();
     }
 
     private void OnDestroy()

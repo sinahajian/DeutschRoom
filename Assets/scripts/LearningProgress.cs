@@ -243,8 +243,13 @@ public sealed class LearningProgress : MonoBehaviour
                 else if (GrammarTask != null) player.Voice.Speak(GrammarAnswerHelp, GrammarTask.question);
                 else CompleteIntroTask();
             }
-            else SpeakWithGuidance((introCatalog.tasks[data.stage].RequiresPickup || IsPlacementTask) ? GermanLessonSpeech.WrongPickup :
-                GermanLessonSpeech.IdentifyGuidance(controls!=null && controls.UsesTouch));
+            else
+            {
+                bool wrongObject = introCatalog.tasks[data.stage].RequiresPickup || IsPlacementTask;
+                if (wrongObject) player.ShowMessage(GermanLessonSpeech.WrongPickup);
+                SpeakWithGuidance(wrongObject ? GermanLessonSpeech.WrongPickup :
+                    GermanLessonSpeech.IdentifyGuidance(controls!=null && controls.UsesTouch));
+            }
             return;
         }
     }

@@ -21,6 +21,25 @@ public static class GermanLessonSpeech
         if(line==PickupHelpKeyboard || line==IdentifyHelpKeyboard)return !touch;
         return true;
     }
+    // English keys are localized offline; these messages never name the answer.
+    public static string FeedbackEnglish(string german) => german switch
+    {
+        WrongPickup => "That is not the requested object yet. Try again.",
+        ReleaseBeforeNext => "Put down the object you are carrying before picking up another one.",
+        ReleaseOptional => "You can put down the object you are carrying now.",
+        "Lege zuerst den Gegenstand ab." => "Put down the object you are carrying before picking up another one.",
+        "Komm näher an den Gegenstand heran." => "Move closer to the object, then try again.",
+        "Schau auf einen Gegenstand in deiner Nähe." => "Aim at a nearby object, then try again.",
+        "Schau auf eine Oberfläche in deiner Nähe." => "Aim at a nearby surface to put the object down.",
+        "Wähle eine waagerechte Oberfläche zum Ablegen." => "Aim at a horizontal surface to put the object down.",
+        "Warte, bis die Bewegung beendet ist." => "Wait for the movement to finish, then try again.",
+        "Diese Fläche ist für diese Übung nicht geeignet. Lies die Aufgabe noch einmal." => "This surface is not available for this exercise. Read the task again.",
+        "Die Ablagefläche hat sich bewegt. Versuche es noch einmal." => "The supporting surface moved or became unavailable. Try placing the object again.",
+        "Dieser Gegenstand bleibt als Bezugspunkt auf dem Tisch." => "This object stays on the table as a reference for this exercise.",
+        "Diese Aktion ist in der aktuellen Aufgabe nicht verfügbar." => "This action is not available in the current task. Read the task again.",
+        "Abgelegt." => "Object placed.",
+        _ => null
+    };
     public static string Stage(int number) => "Aufgabe " + number + ".";
     public static string Accusative(string name) => name.StartsWith("der ", System.StringComparison.Ordinal) ? "den " + name.Substring(4) : name;
 }

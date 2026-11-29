@@ -97,15 +97,20 @@ public sealed partial class RoomExperience
     }
     private int textScrollFinger = -1;
     private int textScrollTarget;
-    private Rect referenceTextViewport, menuTextViewport;
+    private Rect referenceTextViewport, menuTextViewport, caseTextViewport;
+    private Vector2 caseTextScroll;
+    private string lastCaseText;
+    private GUIStyle caseTextStyle;
     private void HandleHelpTextDrag()
     {
-        noticeHeld=false;
+        noticeHeld=false; feedbackHeld=false;
         if(Input.touchCount==0)textScrollFinger=-1;
         if (languageChoiceOpen || languageCheckpointOpen || mapExpanded) { textScrollFinger=-1; return; }
         Rect viewport=default;
         int target=0;
-        if(TaskNoticeVisible){viewport=taskNoticeRect;target=1;}
+        if(CaseReaderOpen){viewport=caseTextViewport;target=6;}
+        else if(FeedbackVisible){viewport=feedbackViewport;target=5;}
+        else if(TaskNoticeVisible){viewport=taskNoticeRect;target=1;}
         else if (HandsOnActive)
         {
             Rect card=HandsOnCard;
@@ -125,6 +130,7 @@ public sealed partial class RoomExperience
             if (touch.phase==TouchPhase.Began && textScrollFinger<0 && viewport.Contains(ToUI(touch.position)))
             {textScrollFinger=touch.fingerId;textScrollTarget=target;}
             if (touch.fingerId!=textScrollFinger) continue;
+            if(target==5)feedbackHeld=touch.phase!=TouchPhase.Ended && touch.phase!=TouchPhase.Canceled;
             if(target==1)noticeHeld=touch.phase!=TouchPhase.Ended && touch.phase!=TouchPhase.Canceled;
             if (touch.phase==TouchPhase.Moved && textScrollTarget==target)
             {
@@ -132,6 +138,8 @@ public sealed partial class RoomExperience
                 if(target==1)noticeScroll.y=Mathf.Max(0,noticeScroll.y+delta);
                 else if(target==2)tutorialScroll.y=Mathf.Max(0,tutorialScroll.y+delta);
                 else if(target==3)languageSettingsScroll.y=Mathf.Max(0,languageSettingsScroll.y+delta);
+                else if(target==5)feedbackScroll.y=Mathf.Max(0,feedbackScroll.y+delta);
+                else if(target==6)caseTextScroll.y=Mathf.Max(0,caseTextScroll.y+delta);
                 else menuScroll.y=Mathf.Max(0,menuScroll.y+delta);
             }
             if (touch.phase==TouchPhase.Ended || touch.phase==TouchPhase.Canceled) textScrollFinger=-1;

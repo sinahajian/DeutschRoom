@@ -42,8 +42,8 @@ public sealed class HouseMirror : MonoBehaviour
         var shader = Resources.Load<Shader>("Mirrors/HouseMirror");
         if (shader == null) { enabled = false; return; }
         material = new Material(shader);
-        // Match larger screens without letting the reflection exceed 1024 square.
-        int resolution = Mathf.Clamp(Mathf.NextPowerOfTwo(Mathf.Max(Screen.width, Screen.height) / 2), 512, 1024);
+        // Cap mobile reflections at 512 square to reduce fill rate and texture memory.
+        int resolution = Mathf.Clamp(Mathf.NextPowerOfTwo(Mathf.Max(Screen.width, Screen.height) / 2), 512, Application.isMobilePlatform ? 512 : 1024);
         texture = new RenderTexture(resolution, resolution, 24) {
             name = "Live house mirror", filterMode = FilterMode.Bilinear,
             wrapMode = TextureWrapMode.Clamp

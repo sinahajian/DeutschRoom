@@ -5,6 +5,7 @@ public sealed class MobileControlsUI : MonoBehaviour
 {
     private PlayerControls controls;
     private PlayerInteraction interaction;
+    private RoomExperience experience;
     private Canvas canvas;
     private RectTransform safeRoot;
     private RectTransform joystick;
@@ -107,9 +108,10 @@ public sealed class MobileControlsUI : MonoBehaviour
         }
         bool targeting = interaction != null && interaction.CanUseFocused;
         bool holding = interaction != null && interaction.HeldItem != null;
-        bool canPlace = interaction != null && interaction.CanPlaceHeld;
-        bool canHear = interaction != null && interaction.CanIdentify;
-        bool canDetail = interaction != null && interaction.CanIdentifyPart;
+        bool canPlace = holding && !interaction.IsPlacing;
+        if (experience == null) experience = GetComponent<RoomExperience>();
+        bool canHear = interaction != null && interaction.CanIdentify && (experience == null || experience.ShowNameTools);
+        bool canDetail = interaction != null && interaction.CanIdentifyPart && (experience == null || experience.ShowDetailTools);
         // Keep each action in its initialized slot when neighboring controls are hidden.
         SetActionVisible(interactButton,targeting);
         SetActionVisible(hearButton,canHear);
