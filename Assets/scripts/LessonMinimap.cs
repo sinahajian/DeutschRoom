@@ -9,7 +9,7 @@ public sealed class LessonMinimap : MonoBehaviour
     private Bounds[] floors, walls;
     private Openable[] doors;
     public Rect WorldArea { get; private set; }
-    private Texture2D circle, arrow;
+    private Texture2D circle;
     private GUIStyle label;
     private static readonly Color Ink = new Color(.035f, .075f, .10f, .97f);
     private static readonly Color Mint = new Color(.3f, 1f, .8f);
@@ -35,7 +35,7 @@ public sealed class LessonMinimap : MonoBehaviour
         Bounds total = floors[0];
         foreach (Bounds floor in floors) total.Encapsulate(floor);
         WorldArea = new Rect(total.min.x - .3f, total.min.z - .3f, total.size.x + .6f, total.size.z + .6f);
-        circle = Shape(false); arrow = Shape(true);
+        circle = Shape(false);
     }
 
     public static Rect Layout(float width) => new Rect(18, 18, 120, 108);
@@ -83,19 +83,18 @@ public sealed class LessonMinimap : MonoBehaviour
         string footer = "";
         if (hasTarget)
         {
-            Vector2 point = Clamp(Project(target, WorldArea, map), available, 8);
             DrawRoute(player.transform.position, target, map);
-            float pulse = 7 + Mathf.Sin(Time.unscaledTime * 3) * 1.5f;
-            Fill(new Rect(point.x - pulse, point.y - pulse, pulse * 2, pulse * 2), new Color(1, .77f, .25f, .28f), circle);
-            Matrix4x4 before = GUI.matrix; GUIUtility.RotateAroundPivot(45, point);
-            Fill(new Rect(point.x - 3, point.y - 3, 6, 6), Gold); GUI.matrix = before;
             float distance = Vector2.Distance(new Vector2(player.transform.position.x, player.transform.position.z), new Vector2(target.x, target.z));
             footer = (kind == TargetKind.Remove ? "Entfernen" : kind == TargetKind.Table ? "Tisch" : kind == TargetKind.PutAway ? "Ablegen" : "Ziel") + " · " + distance.ToString("0.0") + " m";
         }
         Fill(new Rect(at.x - 8, at.y - 8, 16, 16), Ink, circle);
-        Matrix4x4 matrix = GUI.matrix;
-        GUIUtility.RotateAroundPivot(player.transform.eulerAngles.y, at);
-        Fill(new Rect(at.x - 6, at.y - 7, 12, 14), Mint, arrow); GUI.matrix = matrix;
+        float heading = player.transform.eulerAngles.y * Mathf.Deg2Rad;
+        Vector2 forward = new Vector2(Mathf.Sin(heading), -Mathf.Cos(heading));
+        Vector2 side = new Vector2(-forward.y, forward.x);
+        // Draw heading in the existing scaled GUI space without rotating GUI.matrix.
+        FlatGuiDrawing.Line(at - forward * 5 - side * 4, at + forward * 7, Mint, 2);
+        FlatGuiDrawing.Line(at + forward * 7, at - forward * 5 + side * 4, Mint, 2);
+        FlatGuiDrawing.Line(at - forward * 5 + side * 4, at - forward * 5 - side * 4, Mint, 2);
         GUI.Label(new Rect(panel.x, panel.y - 1, panel.width, 17), panel.width > 200 ? "N · Tippen zum Schließen" : "N · Vergrößern", label);
         GUI.Label(new Rect(panel.x + 3, panel.yMax - 21, panel.width - 6, 20), footer, label);
     }
@@ -190,10 +189,7 @@ public sealed class LessonMinimap : MonoBehaviour
         for (int i = 1; i < route.Count; i++)
         {
             Vector2 a = Project(route[i - 1], WorldArea, map), b = Project(route[i], WorldArea, map);
-            Matrix4x4 before = GUI.matrix;
-            GUIUtility.RotateAroundPivot(Mathf.Atan2(b.y - a.y, b.x - a.x) * Mathf.Rad2Deg, a);
-            Fill(new Rect(a.x, a.y - 1, Vector2.Distance(a, b) + 1, 2), Gold);
-            GUI.matrix = before;
+            FlatGuiDrawing.Line(a, b, Gold, 2);
         }
     }
     private static Vector2 Clamp(Vector2 point, Rect rect, float padding) => new Vector2(Mathf.Clamp(point.x, rect.xMin + padding, rect.xMax - padding), Mathf.Clamp(point.y, rect.yMin + padding, rect.yMax - padding));
@@ -207,5 +203,34 @@ public sealed class LessonMinimap : MonoBehaviour
         }
         texture.Apply(false, true); return texture;
     }
-    private void OnDestroy() { if (circle != null) Destroy(circle); if (arrow != null) Destroy(arrow); }
+    private void OnDestroy() { if (circle != null) Destroy(circle); }
+}
+
+// Rasterize short axis-aligned spans in the caller's GUI coordinate system.
+// RotateAroundPivot can displace marks when combined with the scaled safe-area
+// matrix on mobile; this keeps every pixel next to its intended endpoints.
+internal static class FlatGuiDrawing
+{
+    public static void Line(Vector2 start, Vector2 end, Color color, float thickness = 2)
+    {
+        if (Event.current.type != EventType.Repaint) return;
+        Color previous = GUI.color;
+        GUI.color = color;
+        Vector2 delta = end - start;
+        if (Mathf.Abs(delta.x) < .01f || Mathf.Abs(delta.y) < .01f)
+        {
+            GUI.DrawTexture(new Rect(Mathf.Min(start.x, end.x) - thickness / 2,
+                Mathf.Min(start.y, end.y) - thickness / 2,
+                Mathf.Abs(delta.x) + thickness, Mathf.Abs(delta.y) + thickness), Texture2D.whiteTexture);
+            GUI.color = previous;
+            return;
+        }
+        int steps = Mathf.Max(1, Mathf.CeilToInt(Mathf.Max(Mathf.Abs(delta.x), Mathf.Abs(delta.y))));
+        for (int i = 0; i <= steps; i++)
+        {
+            Vector2 point = start + delta * (i / (float)steps);
+            GUI.DrawTexture(new Rect(point.x - thickness / 2, point.y - thickness / 2, thickness, thickness), Texture2D.whiteTexture);
+        }
+        GUI.color = previous;
+    }
 }

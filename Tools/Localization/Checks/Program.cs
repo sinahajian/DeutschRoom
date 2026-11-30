@@ -38,6 +38,10 @@ foreach(var task in lessons.RootElement.GetProperty("tasks").EnumerateArray())
     }
 }
 Check(SupportLanguages.Text("Pick up the spoon.",SupportLanguage.Persian)=="قاشق را بردارید.","Exact Persian lookup");
+// A Persian half-space must prevent joining without rendering a fallback bar.
+Check(SupportTextLayout.ShapeLine("می\u200cآیند")=="\ufeaa\ufee8\ufbfe\ufe81\ufbfd\ufee3", "ZWNJ joining boundary changed");
+foreach(string text in new[] {"می\u200cآیند", "صفحه\u200cکلید", "می\u200cماند"})
+    Check(SupportTextLayout.DisplayLine(text).All(c=>System.Globalization.CharUnicodeInfo.GetUnicodeCategory(c)!=System.Globalization.UnicodeCategory.Format), "Invisible control reached glyph renderer");
 Check(SupportTextLayout.ShapeLine("سلام")=="\ufee1\ufe8e\ufee0\ufeb3","Arabic joins and direction");
 Check(SupportTextLayout.ShapeLine("بِ")=="\ufe8fِ","Diacritics must stay with their base glyph");
 Check(SupportTextLayout.ShapeLine("دکمه Anhören و Shift + F را بزنید").Contains("Shift + F"),"Latin key combination reversed");

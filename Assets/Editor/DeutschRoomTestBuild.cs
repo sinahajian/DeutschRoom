@@ -28,7 +28,7 @@ public static class DeutschRoomTestBuild
             output = Path.GetFullPath(output);
             Directory.CreateDirectory(Path.GetDirectoryName(output));
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
-                scenes = new[] { "Assets/Scenes/SampleScene.unity" },
+                scenes = new[] { StartupLoadingScreen.StartupScenePath, StartupLoadingScreen.GameplayScenePath },
                 locationPathName = output, target = BuildTarget.Android, options = BuildOptions.None
             });
             if (report.summary.result != BuildResult.Succeeded)

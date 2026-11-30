@@ -196,8 +196,8 @@ public sealed class ImportedPlayerBody : MonoBehaviour
         float lie=Mathf.InverseLerp(Mathf.Max(controller.radius*2,1.05f),controller.radius*2+.02f,controller.height);
         if(lie>.001f)
         {
-            VisualRoot.localRotation=Quaternion.Euler(-90*lie,0,0);
-            VisualRoot.localPosition=Vector3.Lerp(basePosition,new Vector3(basePosition.x,feet+.17f,standingHeight-.10f),lie);
+            VisualRoot.localRotation=Quaternion.Euler(90*lie,0,0);
+            VisualRoot.localPosition=Vector3.Lerp(basePosition,new Vector3(basePosition.x,feet+.30f,-standingHeight+.35f),lie);
         }
         if(sit>.001f && lie<.99f)
         {

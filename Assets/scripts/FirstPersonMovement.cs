@@ -106,6 +106,7 @@ public class FirstPersonMovement : MonoBehaviour
         bool controlsActive = controls.GameplayActive;
         if (controlsActive && controls.LowerPosturePressed) ChangePosture(1);
         if (controlsActive && controls.RaisePosturePressed) ChangePosture(-1);
+        if (controlsActive && controls.StandUpPressed) ChangePosture(-(int)Posture);
         UpdatePosture();
         // Mouse look
         float sensitivity = controls.UsesTouch ? 1f : mouseSensitivity;
@@ -115,7 +116,9 @@ public class FirstPersonMovement : MonoBehaviour
         transform.Rotate(Vector3.up * mouseX);
 
         verticalRotation -= mouseY;
-        verticalRotation = Mathf.Clamp(verticalRotation, -80f, 80f);
+        verticalRotation = Posture == BodyPosture.Lying
+            ? Mathf.Clamp(verticalRotation, -35f, 35f)
+            : Mathf.Clamp(verticalRotation, -80f, 80f);
 
         playerCamera.localRotation =
             Quaternion.Euler(verticalRotation, 0f, 0f);

@@ -15,6 +15,10 @@ public sealed class MobileControlsUI : MonoBehaviour
     private Image rotateButton;
     private Image hearButton;
     private Image partButton;
+    private Image standUpButton;
+    private Text standUpLabel;
+    private Sprite standUpIcon;
+    private FirstPersonMovement movement;
     private Text interactText;
     private Font font;
     private Sprite circle, tile;
@@ -66,6 +70,21 @@ public sealed class MobileControlsUI : MonoBehaviour
         rotateButton = ActionButton("Rotate", new Vector2(-265, 265), "DREHEN", out _);
         hearButton = ActionButton("Hear object", new Vector2(-265, 130), "ANHÖREN", out _);
         partButton = ActionButton("Hear part", new Vector2(-405, 130), "DETAIL", out _);
+        movement = GetComponent<FirstPersonMovement>();
+        standUpButton = Image("Stand up", safeRoot, Color.white, circle);
+        Anchor(standUpButton.rectTransform, Vector2.zero, new Vector2(145, 300), new Vector2(64, 64));
+        standUpButton.gameObject.AddComponent<Mask>().showMaskGraphic = true;
+        Texture2D standTexture = Resources.Load<Texture2D>("UI/standup");
+        if (standTexture != null)
+        {
+            Sprite symbol = Sprite.Create(standTexture, new Rect(0, 0, standTexture.width, standTexture.height), new Vector2(.5f, .5f));
+            standUpIcon = symbol;
+            Image icon = Image("Stand up icon", standUpButton.transform, Color.white, symbol);
+            Anchor(icon.rectTransform, new Vector2(.5f, .5f), Vector2.zero, new Vector2(54, 54));
+        }
+        Text standLabel = Label("Stand up label", safeRoot, "AUFSTEHEN", 16);
+        standUpLabel = standLabel;
+        Anchor(standLabel.rectTransform, Vector2.zero, new Vector2(145, 253), new Vector2(130, 26));
         Text reticle = Label("Aim", root.transform, "+", 30);
         Anchor(reticle.rectTransform, new Vector2(.5f, .5f), Vector2.zero, new Vector2(36, 36));
         RefreshLayout();
@@ -103,9 +122,12 @@ public sealed class MobileControlsUI : MonoBehaviour
             Canvas.ForceUpdateCanvases();
             Rect stick=ScreenRect(joystick);
             geometry=new TouchControlLayout { SafeArea=area,JoystickCenter=stick.center,JoystickRadius=stick.width/2,
-                InteractButton=ScreenRect(interactButton.rectTransform),PlaceButton=ScreenRect(placeButton.rectTransform),
+                StandUpButton=ScreenRect(standUpButton.rectTransform),InteractButton=ScreenRect(interactButton.rectTransform),PlaceButton=ScreenRect(placeButton.rectTransform),
                 RotateButton=ScreenRect(rotateButton.rectTransform),HearButton=ScreenRect(hearButton.rectTransform),PartButton=ScreenRect(partButton.rectTransform) };
         }
+        bool canStand = movement != null && movement.Posture != FirstPersonMovement.BodyPosture.Standing;
+        SetActionVisible(standUpButton, canStand);
+        standUpLabel.gameObject.SetActive(canStand);
         bool targeting = interaction != null && interaction.CanUseFocused;
         bool holding = interaction != null && interaction.HeldItem != null;
         bool canPlace = holding && !interaction.IsPlacing;
@@ -124,6 +146,7 @@ public sealed class MobileControlsUI : MonoBehaviour
             PlaceButton = canPlace ? geometry.PlaceButton : UnityEngine.Rect.zero,
             RotateButton = holding && interaction.CanRotateHeld ? geometry.RotateButton : UnityEngine.Rect.zero,
             HearButton = canHear ? geometry.HearButton : UnityEngine.Rect.zero,
+            StandUpButton = canStand ? geometry.StandUpButton : UnityEngine.Rect.zero,
             PartButton = canDetail ? geometry.PartButton : UnityEngine.Rect.zero
         };
     }
@@ -167,7 +190,7 @@ public sealed class MobileControlsUI : MonoBehaviour
     }
     public void ShowPress(Vector2 point)
     {
-        Image hit = Layout.InteractButton.Contains(point)?interactButton:
+        Image hit = Layout.StandUpButton.Contains(point)?standUpButton:Layout.InteractButton.Contains(point)?interactButton:
             Layout.PlaceButton.Contains(point)?placeButton:Layout.RotateButton.Contains(point)?rotateButton:
             Layout.HearButton.Contains(point)?hearButton:Layout.PartButton.Contains(point)?partButton:null;
         if(hit==null)return;
@@ -352,6 +375,7 @@ public sealed class MobileControlsUI : MonoBehaviour
 
     private void OnGUI()
     {
+        if (StartupLoadingScreen.IsVisible) return;
         if (GetComponent<RoomExperience>()?.MenuOpen == true) return;
         if (controls == null || controls.UsesTouch || Cursor.lockState == CursorLockMode.Locked)
             return;
@@ -360,6 +384,7 @@ public sealed class MobileControlsUI : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (standUpIcon != null) Destroy(standUpIcon);
         if (canvas != null)
             Destroy(canvas.gameObject);
         foreach(var icon in icons) { Destroy(icon.texture); Destroy(icon); }

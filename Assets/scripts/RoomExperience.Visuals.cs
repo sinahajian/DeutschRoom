@@ -33,10 +33,7 @@ public sealed partial class RoomExperience
 
     private static void UiLine(Vector2 start,Vector2 end,Color color,float thickness=2)
     {
-        Matrix4x4 before=GUI.matrix;
-        GUIUtility.RotateAroundPivot(Mathf.Atan2(end.y-start.y,end.x-start.x)*Mathf.Rad2Deg,start);
-        Fill(new Rect(start.x,start.y-thickness/2,Vector2.Distance(start,end),thickness),color);
-        GUI.matrix=before;
+        FlatGuiDrawing.Line(start, end, color, thickness);
     }
     private static void UiSurfaceBox(Rect rect,bool emphasized=false)
     {

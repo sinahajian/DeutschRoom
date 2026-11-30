@@ -89,6 +89,7 @@ public sealed partial class RoomExperience : MonoBehaviour
 
     private void Update()
     {
+        if (StartupLoadingScreen.IsVisible) return;
         if (languageChoiceOpen || languageCheckpointOpen) return;
         HandleHelpTextDrag();
         if (checkpointPending) { CheckLanguageCheckpoint(); if (languageCheckpointOpen) return; }
@@ -279,7 +280,7 @@ public sealed partial class RoomExperience : MonoBehaviour
             TouchControlLayout buttons = mobile.Layout;
             if (ShowNameTools && player.CanIdentify && InCircle(buttons.HearButton, position)) { player.IdentifyFocused(); return true; }
             if (ShowDetailTools && player.CanIdentifyPart && InCircle(buttons.PartButton, position)) { player.IdentifyFocusedPart(); return true; }
-            if (InCircle(buttons.InteractButton, position) || InCircle(buttons.PlaceButton, position) || InCircle(buttons.RotateButton, position)) return false;
+            if (InCircle(buttons.StandUpButton, position) || InCircle(buttons.InteractButton, position) || InCircle(buttons.PlaceButton, position) || InCircle(buttons.RotateButton, position)) return false;
         }
         else
         {
@@ -493,15 +494,15 @@ public sealed partial class RoomExperience : MonoBehaviour
             bool touch = controls.UsesTouch;
             switch (tutorialPage)
             {
-                case 0: return "New here? Choose How to play in the menu. We'll show you around, one step at a time. You can leave the guide and come back later. This reference is paused; use Next, Back or Skip. Your first tasks keep the screen simple: the name-listening button appears after one completed task, the map after three, and the part-name button after five. Move, look, pick up, place and the menu remain available from the start. Rotate appears when you carry an object. Tutorials show their own controls. Keyboard shortcuts remain available.";
+                case 0: return "New here? Choose How to play in the menu. We'll show you around, one step at a time. You can leave the guide and come back later. This reference is paused; use Next, Back or Skip. Your first tasks keep the screen simple: the name-listening button appears after one completed task, the map after three, and the part-name button after five. Move, look, pick up, place and the menu remain available from the start. Rotate appears when you carry an object. Tutorials show their own controls. Keyboard shortcuts remain available. Open DeutschRoom using the house icon with the DE speech bubble; in a browser, the same icon appears on the tab. After the Unity logo, the illustrated loading screen prepares the home and opens the menu automatically; no tap or key is needed.";
                 case 1: return "Look around by dragging the right side of the screen or moving the mouse. The mark in the middle helps you point at things. You can look around next to walls normally; the camera keeps nearby walls visible automatically, with no extra touch gesture or key. Look down to see your character’s feet, hands and the outside of the body. Your view stays outside the torso automatically. Look in the bathroom mirror to see the whole character. Your character’s steps follow your movement, including moving backwards and sideways. No extra buttons are needed.";
-                case 2: return "To sit, swipe down and hold briefly. Let go and repeat to lie down; swipe up and hold to get up. On a keyboard, use C to sit or lie down and X to get up. Move away from low furniture if you cannot stand.";
+                case 2: return "To sit, swipe down and hold briefly. Let go and repeat to lie down; swipe up and hold to get up. While sitting or lying, tap the small AUFSTEHEN icon above the movement joystick to stand directly. Lying is face down with a forward view. On a keyboard, use C to sit or lie down and X to get up one posture at a time. Move away from low furniture if you cannot stand.";
                 case 3: return "Look at a nearby object and tap AUFHEBEN to pick it up, or press E. The same button opens and closes doors and drawers. You can carry one thing at a time. Your hand holds the object automatically; cutlery is held by its handle.";
                 case 4: return "Curious about something nearby? Tap it to see its German name. On a computer, aim at it and click; hold Alt if you prefer to move the pointer. You can also use Anh\u00f6ren or F. Looking up a name does not pick up or open the object.";
                 case 5: return "Want to know the name of a part, such as a handle? Look at it and tap DETAIL, or press Shift + F. The button appears when that part has its own name.";
                 case 6: return "To put something down, look at a nearby tabletop or shelf and tap ABLEGEN, or press G. Wait for your hand to let go before doing the next thing. ABLEGEN stays available while carrying. If an action fails, a readable message explains why; bilingual mode shows your selected translation below German without giving the answer. Long messages scroll: drag inside the panel on touch, or hold Alt and use the mouse wheel on desktop. Hold a finger on a message, or hold Alt and point at it, to keep it visible while reading.";
                 case 7: return "While holding something, tap DREHEN or press R to turn it. Try turning it before you put it down.";
-                case 8: return "Lost your way? Tap the map to make it bigger. It shows where you are and helps you find your way through the rooms. Tap again to return to the game.";
+                case 8: return "Lost your way? Tap the map to make it bigger. It shows your position and facing direction. A gold route and distance guide you towards the current target; there is no yellow target dot. Tap again to return to the game.";
                 case 9: return "The task appears briefly in the centre. Read the large German instruction, then your translation underneath. Hold a finger on the notice to take more time; drag to read longer text. On a computer, hold Alt and point at the notice to keep it open; use the mouse wheel to scroll. Tap or click the visible X in the top-right corner, or anywhere outside the notice, to close it immediately. That press only dismisses the notice. Tap the small task card with the replay icon to show it again and repeat German; on desktop use Alt and click. Settings changes language or translation; every 50 completed tasks you can choose again. Help never gives answers or completes tasks.";
                 case 10: return "The task appears briefly in the centre. Read the large German instruction, then your translation underneath. Hold a finger on the notice to take more time; drag to read longer text. On a computer, hold Alt and point at the notice to keep it open; use the mouse wheel to scroll. Tap or click the visible X in the top-right corner, or anywhere outside the notice, to close it immediately. That press only dismisses the notice. Tap the small task card with the replay icon to show it again and repeat German; on desktop use Alt and click. Settings changes language or translation; every 50 completed tasks you can choose again. Help never gives answers or completes tasks.";
                 case 11: return touch ? "During reviews, Ziel zeigen reveals the target on the map. The next review hides the hint again." : "During reviews, the target is hidden at first. Ziel zeigen (H on keyboard) reveals its current position on the map. The next review hides the hint again.";
@@ -512,7 +513,7 @@ public sealed partial class RoomExperience : MonoBehaviour
                 case 16: return touch ? "After the required action, tap one of the three answers. You can retry a mistake; this guide does not reveal answers." : "After the required action, a question may appear with three choices. Tap or click an answer, or press 1, 2 or 3. A mistake lets you try again; this tour does not reveal answers.";
                 case 17: return touch ? "Tap Menu to open Pause and Musik." : "Tap or click Menu to open the quick controls for Pause and Musik.";
                 case 18: return touch ? "Tap Pause to open the main menu. The world pauses; Start / Continue resumes." : "Choose Pause to open the main menu. On a keyboard, Escape also pauses. Pausing freezes movement and world animation; Start / Continue resumes.";
-                case 19: return "Musik toggles background music separately from the spoken German instructions. Your choice is saved.";
+                case 19: return "Open Menu and tap or click Music on / Music off to toggle background music separately from the spoken German instructions. The label uses your selected support language, and your choice is saved.";
                 case 20: return "Settings changes your support language, bilingual display, text/voice mode and sound tests. Translation starts enabled; every 50 completed tasks you can choose again. Wrong-object feedback also shows your selected translation below German when bilingual display is enabled; it does not reveal the correct object. Instructions appear briefly in the centre with translation below German, then fade together. Tap the small task-number card to repeat; on desktop hold Alt and click it. Progress saves locally. Start / Continue resumes; restarting asks for confirmation. How to play and Controls reference replay training in your selected language.";
                 default: return "";
             }
@@ -695,10 +696,7 @@ public sealed partial class RoomExperience : MonoBehaviour
         { from = new Vector2(focus.xMax, focus.center.y); to = new Vector2(card.x,Mathf.Clamp(from.y,card.y+12,card.yMax-12)); }
         else
         { from = new Vector2(focus.xMin, focus.center.y); to = new Vector2(card.xMax,Mathf.Clamp(from.y,card.y+12,card.yMax-12)); }
-        Matrix4x4 before = GUI.matrix;
-        GUIUtility.RotateAroundPivot(Mathf.Atan2(to.y-from.y,to.x-from.x)*Mathf.Rad2Deg,from);
-        Fill(new Rect(from.x,from.y-1,Vector2.Distance(from,to),2),mint);
-        GUI.matrix = before;
+        UiLine(from, to, mint);
     }
 
     private void DrawTutorialControl()
@@ -737,6 +735,7 @@ public sealed partial class RoomExperience : MonoBehaviour
 
     private void OnGUI()
     {
+        if (StartupLoadingScreen.IsVisible) return;
         Styles();
         Matrix4x4 before = GUI.matrix;
         Color previousColor = GUI.color;
@@ -807,7 +806,7 @@ public sealed partial class RoomExperience : MonoBehaviour
                 Fill(PauseRect, panel);
                 SupportLabel(PauseRect,"Pause",true);
                 Fill(MusicRect, panel);
-                GUI.Label(MusicRect, SupportLanguages.Text(music.MusicEnabled?"Music on":"Music off"), button);
+                SupportLabel(MusicRect, music.MusicEnabled ? "Music on" : "Music off", true);
             }
             if (!controls.UsesTouch && !mapExpanded)
             {

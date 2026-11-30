@@ -181,7 +181,13 @@ public static class SupportTextLayout
             while(i+1<clusters.Count && leftToRight[i+1]) i++;
             clusters.Reverse(start,i-start+1);
         }
-        return string.Concat(clusters);
+        // Keep ZWNJ during joining so Persian compounds stay separated, but
+        // never send invisible format controls to the native glyph renderer.
+        var visual=new StringBuilder();
+        foreach(string cluster in clusters)
+            foreach(char c in cluster)
+                if(CharUnicodeInfo.GetUnicodeCategory(c)!=UnicodeCategory.Format) visual.Append(c);
+        return visual.ToString();
     }
     private static bool IsArabic(char c) => c>='\u0600' && c<='\u08ff' || c>='\ufb50' && c<='\ufeff';
     private static bool IsLatinOrNumber(char c) => char.IsDigit(c) || char.IsLetter(c) && !IsArabic(c);
