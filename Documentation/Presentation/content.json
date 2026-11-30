@@ -1,0 +1,1614 @@
+{
+  "languages": [
+    "fa",
+    "en",
+    "de"
+  ],
+  "date": "2026-11-30",
+  "pages": [
+    {
+      "title": {
+        "fa": "بازی در یک نگاه",
+        "en": "The game at a glance",
+        "de": "Das Spiel auf einen Blick"
+      },
+      "kicker": {
+        "fa": "هویت و چشم‌انداز",
+        "en": "Identity & vision",
+        "de": "Identität & Leitidee"
+      },
+      "blocks": [
+        {
+          "type": "lead",
+          "text": {
+            "fa": "DeutschRoom یک بازی آموزشی سه‌بعدی اول‌شخص است که یادگیری آلمانی را به کارهای روزمرهٔ خانه پیوند می‌دهد. بازیکن واژه را می‌شنود، شیء را در محیط پیدا می‌کند و دستور را با یک عمل مشخص پاسخ می‌دهد.",
+            "en": "DeutschRoom is a first-person 3D learning game that connects German to everyday activities at home. Players hear a word, find the object in its surroundings and respond to an instruction through a concrete action.",
+            "de": "DeutschRoom ist ein dreidimensionales Lernspiel aus der Ich-Perspektive. Es verbindet Deutsch mit Alltagshandlungen zu Hause: ein Wort hören, den Gegenstand im Raum finden und eine Anweisung handelnd beantworten."
+          }
+        },
+        {
+          "type": "table",
+          "headers": {
+            "fa": [
+              "ویژگی",
+              "تعریف"
+            ],
+            "en": [
+              "Attribute",
+              "Description"
+            ],
+            "de": [
+              "Merkmal",
+              "Beschreibung"
+            ]
+          },
+          "rows": [
+            {
+              "fa": [
+                "گونه",
+                "بازی آموزشی، اکتشاف و تعامل با محیط"
+              ],
+              "en": [
+                "Genre",
+                "Educational exploration and environmental interaction"
+              ],
+              "de": [
+                "Genre",
+                "Lernspiel mit Erkundung und Umgebungsinteraktion"
+              ]
+            },
+            {
+              "fa": [
+                "شیوهٔ بازی",
+                "تک‌نفره؛ اول‌شخص؛ پیشروی مرحله‌به‌مرحله"
+              ],
+              "en": [
+                "Play format",
+                "Single player; first person; sequential progression"
+              ],
+              "de": [
+                "Spielform",
+                "Einzelspieler; Ich-Perspektive; schrittweiser Lernpfad"
+              ]
+            },
+            {
+              "fa": [
+                "مخاطب",
+                "زبان‌آموزان آلمانی از ۷ سال به بالا؛ با تمرین دیداری، شنیداری و عملی"
+              ],
+              "en": [
+                "Audience",
+                "German learners aged 7 and above, using visual, listening and action-based practice"
+              ],
+              "de": [
+                "Zielgruppe",
+                "Deutschlernende ab 7 Jahren mit visuellen, auditiven und handlungsorientierten Übungen"
+              ]
+            },
+            {
+              "fa": [
+                "محیط",
+                "خانه‌ای مبله با آشپزخانه، پذیرایی، دو اتاق‌خواب، راهرو و حمام"
+              ],
+              "en": [
+                "Setting",
+                "A furnished home with kitchen, living room, two bedrooms, hallway and bathroom"
+              ],
+              "de": [
+                "Schauplatz",
+                "Möblierte Wohnung mit Küche, Wohnzimmer, zwei Schlafzimmern, Flur und Bad"
+              ]
+            },
+            {
+              "fa": [
+                "کنترل",
+                "لمس روی گوشی؛ صفحه‌کلید و ماوس روی رایانه"
+              ],
+              "en": [
+                "Controls",
+                "Touch on mobile; keyboard and mouse on desktop"
+              ],
+              "de": [
+                "Steuerung",
+                "Touch auf Mobilgeräten; Tastatur und Maus am Computer"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "h",
+          "text": {
+            "fa": "ایدهٔ مرکزی",
+            "en": "Central idea",
+            "de": "Grundidee"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fa": "خانه یک فرهنگ لغت قابل‌کاوش است. قاشق فقط واژه‌ای روی کارت نیست؛ روی میز یا داخل کشو قرار دارد، برداشته می‌شود و در جمله‌ای مانند «Nimm den Löffel.» معنا پیدا می‌کند. همین رابطهٔ واژه، مکان و عمل، پایهٔ تجربهٔ بازی است.",
+            "en": "The home is an explorable vocabulary space. A spoon is more than a word on a card: it sits on a table or inside a drawer, can be picked up and gives meaning to “Nimm den Löffel.” This connection between word, place and action defines the experience.",
+            "de": "Die Wohnung bildet einen begehbaren Wortschatzraum. Ein Löffel ist mehr als ein Wort auf einer Karte: Er liegt auf dem Tisch oder in einer Schublade, lässt sich aufheben und verleiht „Nimm den Löffel.“ Bedeutung. Wort, Ort und Handlung bilden den Kern des Spiels."
+          }
+        },
+        {
+          "type": "call",
+          "text": {
+            "fa": "هدف تجربه: بازیکن دستور آلمانی را بفهمد و نتیجهٔ فهم خود را در محیط ببیند.",
+            "en": "Experience goal: understand a German instruction and see that understanding reflected in the environment.",
+            "de": "Erlebnisziel: Eine deutsche Anweisung verstehen und das eigene Verständnis in der Umgebung sichtbar umsetzen."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "fa": "اصول طراحی",
+        "en": "Design principles",
+        "de": "Gestaltungsprinzipien"
+      },
+      "kicker": {
+        "fa": "یادگیری در دل تجربه",
+        "en": "Learning through experience",
+        "de": "Lernen durch Erleben"
+      },
+      "blocks": [
+        {
+          "type": "lead",
+          "text": {
+            "fa": "تمرین‌ها از شناخت اشیا آغاز می‌شوند و به انتخاب زبانی، چیدمان و تصمیم‌گیری در موقعیت‌های خانگی می‌رسند. چهار اصل، این مسیر را یکپارچه نگه می‌دارند.",
+            "en": "Practice starts with recognizing objects and develops into language choices, spatial arrangement and decisions in household situations. Four principles hold this journey together.",
+            "de": "Die Übungen beginnen mit dem Erkennen von Gegenständen und führen zu Sprachentscheidungen, Anordnungen und Alltagssituationen. Vier Prinzipien verbinden diesen Lernweg."
+          }
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "n": "01",
+              "title": {
+                "fa": "معنا در بافت",
+                "en": "Meaning in context",
+                "de": "Bedeutung im Kontext"
+              },
+              "body": {
+                "fa": "نام‌ها همراه حرف تعریف و در کنار شیء واقعیِ محیط ارائه می‌شوند؛ مانند der Löffel، die Gabel و das Messer.",
+                "en": "Nouns appear with their articles alongside the corresponding in-game object: der Löffel, die Gabel and das Messer.",
+                "de": "Nomen erscheinen mit Artikel am jeweiligen Spielobjekt: der Löffel, die Gabel und das Messer."
+              }
+            },
+            {
+              "n": "02",
+              "title": {
+                "fa": "فهم از راه عمل",
+                "en": "Understanding through action",
+                "de": "Verstehen durch Handeln"
+              },
+              "body": {
+                "fa": "برداشتن، گذاشتن، بازکردن و تغییر وضعیت، پاسخ عملی به دستور هستند. بازیکن پیش از پاسخ زبانی، کار خواسته‌شده را انجام می‌دهد.",
+                "en": "Picking up, placing, opening and changing states are practical responses to instructions. Where required, players act before choosing a language answer.",
+                "de": "Aufheben, Ablegen, Öffnen und Zustandswechsel sind praktische Antworten auf Anweisungen. Wo verlangt, wird vor der Sprachauswahl gehandelt."
+              }
+            },
+            {
+              "n": "03",
+              "title": {
+                "fa": "بازخورد قابل اصلاح",
+                "en": "Feedback that supports retrying",
+                "de": "Rückmeldung mit Korrekturmöglichkeit"
+              },
+              "body": {
+                "fa": "موفقیت، عمل انجام‌شده را روشن بیان می‌کند. خطا توضیحی قابل‌فهم دارد و فرصت اصلاح باقی می‌ماند؛ پاسخ اشتباه پیشرفت را پاک نمی‌کند.",
+                "en": "Success names the completed action. Errors provide understandable explanations and allow correction; a wrong answer does not erase progress.",
+                "de": "Erfolg benennt die ausgeführte Handlung. Fehler werden verständlich erklärt und können korrigiert werden; eine falsche Antwort löscht keinen Fortschritt."
+              }
+            },
+            {
+              "n": "04",
+              "title": {
+                "fa": "کمک به اندازهٔ نیاز",
+                "en": "Help when needed",
+                "de": "Hilfe nach Bedarf"
+              },
+              "body": {
+                "fa": "تکرار دستور، شنیدن نام، ترجمه و نقشه در دسترس‌اند. در تمرین‌های مرور، راهنمای هدف با درخواست بازیکن آشکار می‌شود.",
+                "en": "Instruction replay, object names, translation and a map support practice. Review exercises reveal target guidance when the player requests it.",
+                "de": "Wiederholung, Objektbenennung, Übersetzung und Karte unterstützen das Üben. In Wiederholungsaufgaben wird die Zielhilfe auf Wunsch eingeblendet."
+              }
+            }
+          ]
+        },
+        {
+          "type": "h",
+          "text": {
+            "fa": "انگیزهٔ پیشروی",
+            "en": "Motivation to continue",
+            "de": "Motivation zum Weiterspielen"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fa": "پیشرفت از طریق شمارهٔ وظیفه، بازخورد روشن و گسترش تدریجی مسئولیت بازیکن دیده می‌شود: ابتدا یک وسیله، سپس چند عمل مرتبط و در پایان تصمیمی بر اساس دستورها و اطلاعات یک موقعیت. تمرین آزاد پس از پایان مسیر، خانه را برای مرور واژگان در دسترس نگه می‌دارد.",
+            "en": "Progress is visible through task numbers, clear feedback and a growing scope of responsibility: one object first, then connected actions and finally decisions based on a situation’s instructions and information. Free practice keeps the home available for vocabulary review after the course.",
+            "de": "Aufgabennummern, klare Rückmeldungen und wachsende Verantwortung machen den Fortschritt sichtbar: zunächst ein Gegenstand, dann zusammenhängende Handlungen und schließlich Entscheidungen anhand situativer Informationen. Nach dem Lernpfad bleibt die Wohnung zum freien Wiederholen zugänglich."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "fa": "مسیر تجربهٔ بازیکن",
+        "en": "The player journey",
+        "de": "Der Weg der Spielenden"
+      },
+      "kicker": {
+        "fa": "از ورود تا تمرین مستقل",
+        "en": "From entry to independent practice",
+        "de": "Vom Einstieg zum selbstständigen Üben"
+      },
+      "blocks": [
+        {
+          "type": "lead",
+          "text": {
+            "fa": "پس از نشان Unity، تصویر DeutschRoom و پیشرفت بارگذاری دیده می‌شود؛ با آماده‌شدن خانه، منو خودکار باز می‌شود. سپس زبان راهنما و کنترل‌ها معرفی می‌شوند؛ آموزش کنترل‌ها از مسیر درسی جداست.",
+            "en": "After the Unity logo, DeutschRoom artwork and loading progress appear; the menu opens automatically when the home is ready. Players then choose a support language and learn the controls, separately from course progression.",
+            "de": "Nach dem Unity-Logo erscheinen das DeutschRoom-Motiv und der Ladefortschritt; sobald die Wohnung bereit ist, öffnet sich das Menü automatisch. Danach folgen Hilfssprache und Steuerungseinführung, getrennt vom Lernfortschritt."
+          }
+        },
+        {
+          "type": "flow",
+          "items": [
+            {
+              "fa": [
+                "۱",
+                "انتخاب زبان",
+                "فارسی، انگلیسی، عربی یا اوکراینی برای راهنما و ترجمه"
+              ],
+              "en": [
+                "1",
+                "Choose a language",
+                "Persian, English, Arabic or Ukrainian for help and translation"
+              ],
+              "de": [
+                "1",
+                "Sprache wählen",
+                "Persisch, Englisch, Arabisch oder Ukrainisch für Hilfe und Übersetzung"
+              ]
+            },
+            {
+              "fa": [
+                "۲",
+                "آموزش عملی",
+                "حرکت، نزدیک‌شدن به میز، یافتن و نام‌شنیدن قاشق، برداشتن، چرخاندن و گذاشتن"
+              ],
+              "en": [
+                "2",
+                "Hands-on introduction",
+                "Move, approach the table, find and identify the spoon, pick it up, rotate and place it"
+              ],
+              "de": [
+                "2",
+                "Praktische Einführung",
+                "Bewegen, zum Tisch gehen, Löffel finden und benennen, aufheben, drehen und ablegen"
+              ]
+            },
+            {
+              "fa": [
+                "۳",
+                "شروع مسیر درسی",
+                "خواندن یا شنیدن دستور و انجام نخستین وظیفه با قاشق"
+              ],
+              "en": [
+                "3",
+                "Begin the course",
+                "Read or hear the instruction and complete the first spoon task"
+              ],
+              "de": [
+                "3",
+                "Lernpfad beginnen",
+                "Anweisung lesen oder hören und die erste Löffelaufgabe erledigen"
+              ]
+            },
+            {
+              "fa": [
+                "۴",
+                "تمرین و گسترش",
+                "شناخت اشیا، مرور، دستور زبان و موقعیت‌های ترکیبی"
+              ],
+              "en": [
+                "4",
+                "Practise and expand",
+                "Object recognition, review, grammar and integrated situations"
+              ],
+              "de": [
+                "4",
+                "Üben und erweitern",
+                "Objekte erkennen, wiederholen, Grammatik und kombinierte Situationen"
+              ]
+            },
+            {
+              "fa": [
+                "۵",
+                "ادامه یا مرور آزاد",
+                "ادامهٔ مسیر ذخیره‌شده؛ تمرین آزاد پس از پایان"
+              ],
+              "en": [
+                "5",
+                "Resume or explore freely",
+                "Continue saved progress; practise freely after completion"
+              ],
+              "de": [
+                "5",
+                "Fortsetzen oder frei üben",
+                "Gespeicherten Stand fortsetzen; nach Abschluss frei üben"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "h",
+          "text": {
+            "fa": "چرخهٔ اصلی هر وظیفه",
+            "en": "The core task loop",
+            "de": "Der Ablauf jeder Aufgabe"
+          }
+        },
+        {
+          "type": "call",
+          "text": {
+            "fa": "دستور ← مشاهده و جست‌وجو ← عمل ← پاسخ در صورت درخواست ← بازخورد ← وظیفهٔ بعد",
+            "en": "Instruction → observe and search → act → answer when required → feedback → next task",
+            "de": "Anweisung → beobachten und suchen → handeln → bei Bedarf antworten → Rückmeldung → nächste Aufgabe"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fa": "بازیکن می‌تواند دستور فعلی را دوباره بشنود. اگر عمل انجام‌شده با هدف تمرین مطابقت نداشته باشد، همان وظیفه ادامه پیدا می‌کند. آموزش، ترجمه و مشاهدهٔ راهنما به‌تنهایی وظیفه را کامل نمی‌کنند.",
+            "en": "Players can replay the current instruction. If an action does not match the objective, the task remains active. Viewing the tutorial, translation or guidance does not complete a task by itself.",
+            "de": "Die aktuelle Anweisung lässt sich wiederholen. Entspricht eine Handlung nicht dem Lernziel, bleibt die Aufgabe aktiv. Einführung, Übersetzung und Hilfen allein schließen keine Aufgabe ab."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "fa": "خانه؛ فضای بازی و یادگیری",
+        "en": "The home as a learning space",
+        "de": "Die Wohnung als Lernraum"
+      },
+      "kicker": {
+        "fa": "جهان و محتوای محیط",
+        "en": "World & environmental content",
+        "de": "Welt & Umgebungsinhalt"
+      },
+      "blocks": [
+        {
+          "type": "lead",
+          "text": {
+            "fa": "اتاق‌ها با راهروی مشترک به هم متصل‌اند. هر فضا، گروهی از واژگان و رفتارهای روزمره را به تمرین وارد می‌کند؛ بازیکن برای فهم دستور، هم به زبان و هم به محیط توجه می‌کند.",
+            "en": "Rooms connect through a shared hallway. Each space introduces vocabulary and everyday actions; understanding an instruction requires attention to both language and surroundings.",
+            "de": "Die Räume sind über einen gemeinsamen Flur verbunden. Jeder Bereich führt Wortschatz und Alltagshandlungen ein; zum Verstehen einer Anweisung müssen Sprache und Umgebung beachtet werden."
+          }
+        },
+        {
+          "type": "gallery",
+          "items": [
+            [
+              "kitchen-after.png",
+              {
+                "fa": "آشپزخانه · ظروف، خوراکی‌ها، کابینت و وسایل",
+                "en": "Kitchen · tableware, food, cupboards and appliances",
+                "de": "Küche · Geschirr, Lebensmittel, Schränke und Geräte"
+              }
+            ],
+            [
+              "living-room-after.png",
+              {
+                "fa": "پذیرایی · نشیمن، روشنایی و وسایل خانه",
+                "en": "Living room · seating, lighting and household objects",
+                "de": "Wohnzimmer · Sitzmöbel, Beleuchtung und Wohngegenstände"
+              }
+            ],
+            [
+              "bedroom-1-after.png",
+              {
+                "fa": "اتاق‌خواب‌ها · خواب، نگهداری و مطالعه",
+                "en": "Bedrooms · sleep, storage and study",
+                "de": "Schlafzimmer · Schlafen, Aufbewahren und Lernen"
+              }
+            ],
+            [
+              "bathroom-after.png",
+              {
+                "fa": "حمام · بهداشت، شست‌وشو و نظافت",
+                "en": "Bathroom · hygiene, washing and cleaning",
+                "de": "Bad · Hygiene, Wäsche und Reinigung"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": {
+            "fa": "محتوای آموزشی به ۵۳ شیء قابل حمل و ۷۹ هدف ثابت متصل است. اشیای قابل حمل، ظروف و ابزار و خوراکی‌ها را در بر می‌گیرند؛ هدف‌های ثابت شامل مبلمان و تجهیزات اتاق‌ها هستند. اجزایی مانند دستگیره، در، پایه و صفحه نیز در صورت داشتن برچسب، نام مستقل دارند. باغِ بیرون پنجره به فضای خانه عمق بصری می‌دهد.",
+            "en": "Learning content is linked to 53 portable objects and 79 fixed targets. Portable objects include tableware, tools and food; fixed targets include room furnishings and fixtures. Labelled parts such as handles, doors, legs and tabletops also have their own names. The garden outside the window adds visual depth.",
+            "de": "Die Lerninhalte sind mit 53 tragbaren Objekten und 79 festen Zielen verknüpft. Tragbare Objekte umfassen Geschirr, Werkzeuge und Lebensmittel; feste Ziele umfassen Möbel und Ausstattung. Beschriftete Teile wie Griffe, Türen, Beine und Tischplatten haben eigene Namen. Der Garten vor dem Fenster ergänzt die räumliche Tiefe."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "fa": "مکانیک‌ها و کنترل‌ها",
+        "en": "Mechanics & controls",
+        "de": "Mechaniken & Steuerung"
+      },
+      "kicker": {
+        "fa": "دیدن، شناختن، عمل‌کردن",
+        "en": "Observe, identify, act",
+        "de": "Sehen, erkennen, handeln"
+      },
+      "blocks": [
+        {
+          "type": "p",
+          "text": {
+            "fa": "علامت مرکز صفحه برای هدف‌گیری است. دکمهٔ تعامل بر اساس شیء روبه‌رو، برداشتن یا استفاده را پیشنهاد می‌دهد. بازیکن در هر لحظه یک وسیله حمل می‌کند؛ گرفتن وسیله و حرکت دست به‌صورت خودکار انجام می‌شوند.",
+            "en": "The centre mark supports aiming. The interaction button offers pickup or use according to the focused object. Players carry one object at a time; grip and hand movement are automatic.",
+            "de": "Die Markierung in der Bildschirmmitte dient dem Zielen. Die Interaktionstaste bietet je nach anvisiertem Objekt Aufheben oder Benutzen an. Es kann jeweils ein Objekt getragen werden; Griff und Handbewegung erfolgen automatisch."
+          }
+        },
+        {
+          "type": "table",
+          "headers": {
+            "fa": [
+              "عمل",
+              "گوشی",
+              "رایانه"
+            ],
+            "en": [
+              "Action",
+              "Mobile",
+              "Desktop"
+            ],
+            "de": [
+              "Aktion",
+              "Mobilgerät",
+              "Computer"
+            ]
+          },
+          "rows": [
+            {
+              "fa": [
+                "حرکت و نگاه",
+                "جوی‌استیک چپ؛ کشیدن سمت راست",
+                "WASD؛ حرکت ماوس"
+              ],
+              "en": [
+                "Move and look",
+                "Left joystick; drag on right",
+                "WASD; move mouse"
+              ],
+              "de": [
+                "Bewegen und schauen",
+                "Linker Joystick; rechts ziehen",
+                "WASD; Maus bewegen"
+              ]
+            },
+            {
+              "fa": [
+                "برداشتن / استفاده",
+                "AUFHEBEN / BENUTZEN",
+                "E"
+              ],
+              "en": [
+                "Pick up / use",
+                "AUFHEBEN / BENUTZEN",
+                "E"
+              ],
+              "de": [
+                "Aufheben / benutzen",
+                "AUFHEBEN / BENUTZEN",
+                "E"
+              ]
+            },
+            {
+              "fa": [
+                "شنیدن نام شیء",
+                "لمس شیء یا ANHÖREN",
+                "کلیک روی شیء یا F"
+              ],
+              "en": [
+                "Hear object name",
+                "Tap object or ANHÖREN",
+                "Click object or F"
+              ],
+              "de": [
+                "Objektname hören",
+                "Objekt antippen oder ANHÖREN",
+                "Objekt anklicken oder F"
+              ]
+            },
+            {
+              "fa": [
+                "نام جزء",
+                "DETAIL",
+                "Shift + F"
+              ],
+              "en": [
+                "Identify a part",
+                "DETAIL",
+                "Shift + F"
+              ],
+              "de": [
+                "Teil benennen",
+                "DETAIL",
+                "Shift + F"
+              ]
+            },
+            {
+              "fa": [
+                "گذاشتن / چرخاندن",
+                "ABLEGEN / DREHEN",
+                "G / R"
+              ],
+              "en": [
+                "Place / rotate",
+                "ABLEGEN / DREHEN",
+                "G / R"
+              ],
+              "de": [
+                "Ablegen / drehen",
+                "ABLEGEN / DREHEN",
+                "G / R"
+              ]
+            },
+            {
+              "fa": [
+                "نشستن / درازکشیدن",
+                "پایین بکشید و کمی نگه دارید؛ برای حالت بعد رها و تکرار کنید",
+                "C"
+              ],
+              "en": [
+                "Sit / lie down",
+                "Swipe down and hold briefly; release and repeat for the next posture",
+                "C"
+              ],
+              "de": [
+                "Sitzen / hinlegen",
+                "Abwärts wischen und kurz halten; loslassen und für nächste Haltung wiederholen",
+                "C"
+              ]
+            },
+            {
+              "fa": [
+                "بلندشدن",
+                "بالا کشیدن و نگه‌داشتن؛ یا AUFSTEHEN بالای جوی‌استیک",
+                "X برای یک حالت بالاتر"
+              ],
+              "en": [
+                "Get up",
+                "Swipe up and hold; or AUFSTEHEN above the joystick",
+                "X raises one posture"
+              ],
+              "de": [
+                "Aufstehen",
+                "Aufwärts wischen und halten; oder AUFSTEHEN über dem Joystick",
+                "X erhöht um eine Haltung"
+              ]
+            },
+            {
+              "fa": [
+                "نقشه / توقف",
+                "لمس نقشه / منو",
+                "کلیک نقشه / Esc"
+              ],
+              "en": [
+                "Map / pause",
+                "Tap map / menu",
+                "Click map / Esc"
+              ],
+              "de": [
+                "Karte / Pause",
+                "Karte antippen / Menü",
+                "Karte anklicken / Esc"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "h",
+          "text": {
+            "fa": "قواعد تعامل",
+            "en": "Interaction rules",
+            "de": "Interaktionsregeln"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fa": "برای تعامل باید به شیء نزدیک و روبه‌روی آن بود. درها و کشوها باز و بسته می‌شوند. گذاشتن روی سطح رو به بالا و در دسترس انجام می‌شود؛ چرخش هر بار ۴۵ درجه است. در حالت درازکش، بدن روی شکم و نگاه رو به جلو است. بلندشدن به فضای خالی بالای سر نیاز دارد. نام‌شنیدن یک دستگیره، عمل بازکردن درِ متعلق به آن را از بین نمی‌برد.",
+            "en": "Interaction requires being near and facing the object. Doors and drawers open and close. Objects are placed on reachable upward-facing surfaces and rotate in 45-degree steps. Lying is prone with a forward view. Rising requires headroom. Identifying a handle preserves the associated door-opening action.",
+            "de": "Interaktionen erfordern Nähe und Ausrichtung zum Objekt. Türen und Schubladen lassen sich öffnen und schließen. Ablage erfolgt auf erreichbaren, nach oben gerichteten Flächen; gedreht wird in 45-Grad-Schritten. Im Liegen liegt die Figur auf dem Bauch und blickt nach vorne. Aufstehen erfordert Kopffreiheit. Die Griffbenennung erhält die zugehörige Türaktion."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "fa": "ساختار مسیر آموزشی",
+        "en": "Curriculum structure",
+        "de": "Aufbau des Lernpfads"
+      },
+      "kicker": {
+        "fa": "۴۲۸ وظیفه در یک مسیر پیوسته",
+        "en": "428 tasks in one continuous journey",
+        "de": "428 Aufgaben in einem durchgehenden Lernpfad"
+      },
+      "blocks": [
+        {
+          "type": "lead",
+          "text": {
+            "fa": "مسیر آموزشی از آشنایی با اشیا به فهم جمله، رابطهٔ مکانی و مدیریت موقعیت‌های چندمرحله‌ای می‌رسد. نام‌گذاری A1.1 تا C1.2 برای دسته‌بندی داخلی محتوا به کار می‌رود.",
+            "en": "The course develops from object familiarity into sentence comprehension, spatial relations and multi-step situations. Labels from A1.1 to C1.2 organize the content internally.",
+            "de": "Der Lernpfad führt vom Kennenlernen der Gegenstände zum Satzverständnis, zu räumlichen Beziehungen und mehrschrittigen Situationen. Die Bezeichnungen A1.1 bis C1.2 dienen der internen Gliederung."
+          }
+        },
+        {
+          "type": "levels",
+          "focus": {
+            "fa": [
+              "اشیای قابل حمل و شروع شناخت تجهیزات",
+              "شناخت تجهیزات و مرور اولیه",
+              "بازیابی واژه از سرنخ کاربردی",
+              "حرف تعریف، مفعولی و نفی",
+              "جمع، جهت و مکان، مالکیت",
+              "موصولی و عمل‌های ترکیبی",
+              "ترتیب عمل و شرط‌های موقعیت",
+              "تصمیم‌های روشن و منابع خانه",
+              "خواندن و تحلیل پرونده‌های E و M",
+              "توافق، اطلاعات تازه و تحویل خانه"
+            ],
+            "en": [
+              "Portable objects and first fixtures",
+              "Fixed targets and initial review",
+              "Recall from functional clues",
+              "Articles, accusative and negation",
+              "Plural, spatial relations and possession",
+              "Relative forms and combined actions",
+              "Action order and situation conditions",
+              "Precise decisions and household resources",
+              "Reading and interpreting cases E and M",
+              "Agreements, updates and home handover"
+            ],
+            "de": [
+              "Tragbare Objekte und erste Ausstattung",
+              "Feste Ziele und erste Wiederholung",
+              "Wortabruf über Funktionshinweise",
+              "Artikel, Akkusativ und Verneinung",
+              "Plural, Raumbezüge und Besitz",
+              "Relativformen und kombinierte Handlungen",
+              "Handlungsfolge und situative Bedingungen",
+              "Präzise Entscheidungen und Ressourcen",
+              "Fälle E und M lesen und auswerten",
+              "Vereinbarungen, Aktualisierung und Übergabe"
+            ]
+          }
+        },
+        {
+          "type": "h",
+          "text": {
+            "fa": "منطق ترتیب",
+            "en": "Sequence logic",
+            "de": "Reihenfolge"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fa": "ابتدا ۵۳ شیء قابل حمل و سپس ۷۹ هدف ثابت معرفی می‌شوند. تمرین‌های بعدی، همان واژه‌ها و اشیا را در مرور، دستور زبان و موقعیت‌های تازه به کار می‌گیرند. نخستین وظیفه برداشتن قاشق است؛ پایان مسیر، جمع‌بندی یک موقعیت تحویل خانه است.",
+            "en": "The course first introduces 53 portable objects and then 79 fixed targets. Later tasks reuse these words and objects in reviews, grammar and new situations. The first task is picking up the spoon; the course concludes with an integrated home-handover situation.",
+            "de": "Zunächst werden 53 tragbare Objekte und anschließend 79 feste Ziele eingeführt. Danach werden dieselben Wörter und Gegenstände in Wiederholung, Grammatik und neuen Situationen aufgegriffen. Die erste Aufgabe ist das Aufheben des Löffels; der Abschluss ist eine integrierte Wohnungsübergabe."
+          }
+        },
+        {
+          "type": "call",
+          "text": {
+            "fa": "شماره‌های جدول، شمارهٔ قابل‌مشاهدهٔ وظایف برای بازیکن هستند.",
+            "en": "The table uses the task numbers displayed to the player.",
+            "de": "Die Tabelle verwendet die für Spielende sichtbaren Aufgabennummern."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "fa": "چهار قالب تمرین",
+        "en": "Four exercise formats",
+        "de": "Vier Übungsformate"
+      },
+      "kicker": {
+        "fa": "هدف و شرط تکمیل",
+        "en": "Objectives & completion",
+        "de": "Ziele & Abschlussbedingungen"
+      },
+      "blocks": [
+        {
+          "type": "lead",
+          "text": {
+            "fa": "هر وظیفه یک هدف مشخص دارد. در تمرین‌های ترکیبی، انجام عمل و انتخاب پاسخ درست با هم بررسی می‌شوند؛ صرف دیدن شیء یا پاسخ‌دادن بدون عمل کافی نیست.",
+            "en": "Each task has a clear objective. Combined exercises check both the required action and the correct answer; seeing the object or answering without acting is insufficient.",
+            "de": "Jede Aufgabe verfolgt ein klares Ziel. Kombinierte Übungen prüfen sowohl die Handlung als auch die richtige Antwort; das Objekt nur zu sehen oder ohne Handlung zu antworten reicht nicht aus."
+          }
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "n": "106",
+              "title": {
+                "fa": "برداشتن",
+                "en": "Pickup",
+                "de": "Aufheben"
+              },
+              "body": {
+                "fa": "وسیلهٔ خواسته‌شده پیدا و واقعاً برداشته می‌شود. این قالب، فهم دستور و تشخیص نام شیء را با عمل پیوند می‌دهد.",
+                "en": "Find and actually pick up the requested object. This format links instruction comprehension and object recognition to action.",
+                "de": "Den verlangten Gegenstand finden und tatsächlich aufheben. Dieses Format verbindet Anweisungsverständnis und Objekterkennung mit einer Handlung."
+              }
+            },
+            {
+              "n": "92",
+              "title": {
+                "fa": "شناسایی",
+                "en": "Identification",
+                "de": "Benennen"
+              },
+              "body": {
+                "fa": "هدف مشخص پیدا و نام آن از راه شناسایی شنیده یا دیده می‌شود. برای وسیلهٔ ثابت، برداشتن لازم نیست.",
+                "en": "Find the specific target and hear or see its name through identification. Fixed objects do not need to be picked up.",
+                "de": "Das konkrete Ziel finden und seinen Namen durch Benennung hören oder sehen. Feste Gegenstände müssen nicht aufgehoben werden."
+              }
+            },
+            {
+              "n": "90",
+              "title": {
+                "fa": "دستور زبان",
+                "en": "Grammar",
+                "de": "Grammatik"
+              },
+              "body": {
+                "fa": "پس از عمل خواسته‌شده، صورت زبانی مناسب از بین گزینه‌ها انتخاب می‌شود؛ مانند حرف تعریف، جمع یا رابطهٔ مکانی.",
+                "en": "After the required action, select the appropriate language form, such as an article, plural or spatial relation.",
+                "de": "Nach der geforderten Handlung die passende Sprachform auswählen, etwa Artikel, Plural oder räumlichen Bezug."
+              }
+            },
+            {
+              "n": "140",
+              "title": {
+                "fa": "موقعیت ترکیبی",
+                "en": "Integrated situation",
+                "de": "Kombinierte Situation"
+              },
+              "body": {
+                "fa": "چند عمل یا وضعیت مرتبط اجرا و پاسخ مناسب موقعیت انتخاب می‌شود؛ مانند آماده‌کردن میز یا تحویل خانه.",
+                "en": "Complete connected actions or states and choose the response that fits the situation, such as setting a table or handing over the home.",
+                "de": "Zusammenhängende Handlungen oder Zustände umsetzen und die passende Antwort auswählen, etwa beim Tischdecken oder bei der Wohnungsübergabe."
+              }
+            }
+          ]
+        },
+        {
+          "type": "h",
+          "text": {
+            "fa": "پذیرش پاسخ و بازخورد",
+            "en": "Answer acceptance & feedback",
+            "de": "Antwortprüfung & Rückmeldung"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fa": "عمل باید به هدف همان وظیفه مربوط باشد. در سناریوها، ترتیب اقدام، پایان حرکت وسیله، وضعیت نهایی یا پرهیز از یک عمل می‌تواند جزو شرط تکمیل باشد. پاسخ اشتباه یا تعامل نامرتبط، وظیفه را جلو نمی‌برد. پیام موفقیت نتیجه را بیان می‌کند؛ پیام خطا امکان اصلاح می‌دهد و پاسخ درست را لو نمی‌دهد.",
+            "en": "The action must concern the task’s actual target. Scenarios may require a particular order, settled movement, final states or avoiding an action. Wrong answers and unrelated interactions do not advance the course. Success feedback states the result; error feedback allows correction without disclosing the answer.",
+            "de": "Die Handlung muss zum tatsächlichen Aufgabenziel passen. Szenarien können eine Reihenfolge, abgeschlossene Bewegungen, Endzustände oder das Unterlassen einer Handlung verlangen. Falsche Antworten und unpassende Interaktionen führen nicht weiter. Erfolgsfeedback benennt das Ergebnis; Fehlerfeedback ermöglicht Korrektur ohne Lösungshinweis."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "fa": "نمونهٔ کامل یک تمرین",
+        "en": "A complete exercise example",
+        "de": "Ein vollständiges Übungsbeispiel"
+      },
+      "kicker": {
+        "fa": "از شنیدن دستور تا نتیجه",
+        "en": "From instruction to outcome",
+        "de": "Von der Anweisung zum Ergebnis"
+      },
+      "blocks": [
+        {
+          "type": "vocabulary"
+        },
+        {
+          "type": "flow",
+          "items": [
+            {
+              "fa": [
+                "۱",
+                "دستور",
+                "Nimm den Löffel. — قاشق را بردارید."
+              ],
+              "en": [
+                "1",
+                "Instruction",
+                "Nimm den Löffel. — Pick up the spoon."
+              ],
+              "de": [
+                "1",
+                "Anweisung",
+                "Nimm den Löffel."
+              ]
+            },
+            {
+              "fa": [
+                "۲",
+                "جست‌وجو",
+                "بازیکن به میز نزدیک می‌شود و قاشق را از وسایل اطراف تشخیص می‌دهد."
+              ],
+              "en": [
+                "2",
+                "Search",
+                "The player approaches the table and distinguishes the spoon from nearby objects."
+              ],
+              "de": [
+                "2",
+                "Suche",
+                "Die Spielfigur nähert sich dem Tisch und unterscheidet den Löffel von anderen Gegenständen."
+              ]
+            },
+            {
+              "fa": [
+                "۳",
+                "تعامل",
+                "با AUFHEBEN یا E، قاشق در دست قرار می‌گیرد."
+              ],
+              "en": [
+                "3",
+                "Interaction",
+                "AUFHEBEN or E places the spoon in the hand."
+              ],
+              "de": [
+                "3",
+                "Interaktion",
+                "Mit AUFHEBEN oder E wird der Löffel in die Hand genommen."
+              ]
+            },
+            {
+              "fa": [
+                "۴",
+                "بازخورد",
+                "Richtig! Du hast den Löffel genommen. — درستی عمل تأیید و وظیفهٔ بعد فعال می‌شود."
+              ],
+              "en": [
+                "4",
+                "Feedback",
+                "Richtig! Du hast den Löffel genommen. — The action is confirmed and the next task becomes active."
+              ],
+              "de": [
+                "4",
+                "Rückmeldung",
+                "Richtig! Du hast den Löffel genommen. — Die Handlung wird bestätigt, die nächste Aufgabe beginnt."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "h",
+          "text": {
+            "fa": "گسترش همان واژه در مسیر",
+            "en": "Reusing the word later",
+            "de": "Spätere Wiederaufnahme"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fa": "قاشق در ادامه فقط یک نام حفظ‌شده نیست. بازیکن آن را از روی کاربرد پیدا می‌کند، با «den Löffel» در جمله روبه‌رو می‌شود و آن را کنار چنگال در محدودهٔ مشخص می‌گذارد. تکرار واژه در عمل‌های متفاوت، میان نام شیء، حرف تعریف و ساخت جمله ارتباط برقرار می‌کند.",
+            "en": "Later, the spoon becomes more than a memorized noun. Players locate it from a functional clue, encounter “den Löffel” in a sentence and place it beside a fork in a marked zone. Reusing the word across actions connects the noun, its article and sentence structure.",
+            "de": "Später ist der Löffel mehr als ein auswendig gelerntes Nomen. Er wird anhand seiner Funktion gefunden, erscheint als „den Löffel“ im Satz und wird neben einer Gabel in einer markierten Zone abgelegt. Unterschiedliche Handlungen verbinden Wort, Artikel und Satzbau."
+          }
+        },
+        {
+          "type": "call",
+          "text": {
+            "fa": "واژهٔ هدف: der Löffel  ·  صورت جمله: den Löffel  ·  عمل: برداشتن",
+            "en": "Target noun: der Löffel  ·  Sentence form: den Löffel  ·  Action: pickup",
+            "de": "Zielwort: der Löffel  ·  Satzform: den Löffel  ·  Handlung: aufheben"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "fa": "دستور زبان در محیط",
+        "en": "Grammar in the environment",
+        "de": "Grammatik in der Umgebung"
+      },
+      "kicker": {
+        "fa": "از نام تا رابطه و جمله",
+        "en": "From nouns to relations and sentences",
+        "de": "Vom Nomen zu Beziehungen und Sätzen"
+      },
+      "blocks": [
+        {
+          "type": "lead",
+          "text": {
+            "fa": "تمرین دستور زبان از اشیای آشنا استفاده می‌کند. بازیکن ابتدا عمل مرتبط را انجام می‌دهد و سپس صورت مناسب را انتخاب می‌کند؛ به این ترتیب، پرسش زبانی از موقعیت جدا نمی‌شود.",
+            "en": "Grammar exercises use familiar objects. Players first perform the related action and then choose the appropriate form, keeping the language question connected to its situation.",
+            "de": "Grammatikübungen greifen vertraute Gegenstände auf. Zuerst wird die passende Handlung ausgeführt, danach die richtige Form gewählt. So bleibt die Sprachfrage mit der Situation verbunden."
+          }
+        },
+        {
+          "type": "table",
+          "headers": {
+            "fa": [
+              "موضوع",
+              "نمونهٔ موجود در بازی"
+            ],
+            "en": [
+              "Topic",
+              "In-game example"
+            ],
+            "de": [
+              "Thema",
+              "Beispiel aus dem Spiel"
+            ]
+          },
+          "rows": [
+            {
+              "fa": [
+                "حرف تعریف در صورت پایه",
+                "… Löffel → der"
+              ],
+              "en": [
+                "Basic article",
+                "… Löffel → der"
+              ],
+              "de": [
+                "Artikel in der Grundform",
+                "… Löffel → der"
+              ]
+            },
+            {
+              "fa": [
+                "حرف تعریف معین در مفعولی",
+                "Ich nehme … Messer. → das"
+              ],
+              "en": [
+                "Definite accusative article",
+                "Ich nehme … Messer. → das"
+              ],
+              "de": [
+                "Bestimmter Artikel im Akkusativ",
+                "Ich nehme … Messer. → das"
+              ]
+            },
+            {
+              "fa": [
+                "حرف تعریف نامعین",
+                "Ich brauche … Glas. → ein"
+              ],
+              "en": [
+                "Indefinite article",
+                "Ich brauche … Glas. → ein"
+              ],
+              "de": [
+                "Unbestimmter Artikel",
+                "Ich brauche … Glas. → ein"
+              ]
+            },
+            {
+              "fa": [
+                "نفی",
+                "Ich brauche … Apfel. → keinen"
+              ],
+              "en": [
+                "Negation",
+                "Ich brauche … Apfel. → keinen"
+              ],
+              "de": [
+                "Verneinung",
+                "Ich brauche … Apfel. → keinen"
+              ]
+            },
+            {
+              "fa": [
+                "جمع",
+                "das Ei → die Eier"
+              ],
+              "en": [
+                "Plural",
+                "das Ei → die Eier"
+              ],
+              "de": [
+                "Plural",
+                "das Ei → die Eier"
+              ]
+            },
+            {
+              "fa": [
+                "جهت و مکان",
+                "neben die Gabel / neben der Gabel"
+              ],
+              "en": [
+                "Direction and location",
+                "neben die Gabel / neben der Gabel"
+              ],
+              "de": [
+                "Richtung und Ort",
+                "neben die Gabel / neben der Gabel"
+              ]
+            },
+            {
+              "fa": [
+                "مالکیت",
+                "Ich nehme … Messer. → ihr"
+              ],
+              "en": [
+                "Possession",
+                "Ich nehme … Messer. → ihr"
+              ],
+              "de": [
+                "Besitz",
+                "Ich nehme … Messer. → ihr"
+              ]
+            },
+            {
+              "fa": [
+                "ضمیر موصولی",
+                "Das ist das Glas, … auf der Karte zu sehen ist. → das"
+              ],
+              "en": [
+                "Relative pronoun",
+                "Das ist das Glas, … auf der Karte zu sehen ist. → das"
+              ],
+              "de": [
+                "Relativpronomen",
+                "Das ist das Glas, … auf der Karte zu sehen ist. → das"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "h",
+          "text": {
+            "fa": "منطق تمرین مکانی",
+            "en": "Spatial exercise logic",
+            "de": "Logik räumlicher Übungen"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fa": "محدودهٔ علامت‌گذاری‌شده روی میز، محل عمل را روشن می‌کند. وقتی دستور گذاشتن قاشق کنار چنگال است، قرارگیری واقعی بررسی می‌شود؛ سپس پرسش میان جهت حرکت و محل قرارگیری تمایز می‌گذارد. بازیکن تفاوت «کجا بگذارم؟» و «کجاست؟» را هم در محیط و هم در جمله می‌بیند.",
+            "en": "A marked tabletop zone makes the action location clear. When asked to place a spoon beside a fork, the actual placement is checked; the language question then distinguishes movement towards a position from the resulting location. Players experience “where to?” and “where?” in both space and sentence.",
+            "de": "Eine markierte Tischzone verdeutlicht den Handlungsort. Beim Ablegen des Löffels neben einer Gabel wird die tatsächliche Position geprüft; die Sprachfrage unterscheidet anschließend Bewegungsrichtung und Ort. „Wohin?“ und „Wo?“ werden räumlich und sprachlich erfahrbar."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "fa": "موقعیت‌ها و پرونده‌های خواندنی",
+        "en": "Situations & reading cases",
+        "de": "Situationen & Lesefälle"
+      },
+      "kicker": {
+        "fa": "عمل، اطلاعات و تصمیم",
+        "en": "Action, information & decisions",
+        "de": "Handlung, Information & Entscheidung"
+      },
+      "blocks": [
+        {
+          "type": "lead",
+          "text": {
+            "fa": "در بخش‌های ترکیبی، بازیکن از انجام یک دستور منفرد به دنبال‌کردن چند شرط می‌رسد: میز را آماده کند، وسیله‌ای را در جای درست بگذارد، دستگاهی را تغییر وضعیت دهد یا پیش از تصمیم، اطلاعات تازه بخواهد.",
+            "en": "Integrated tasks move beyond a single instruction towards several conditions: prepare a table, place an object correctly, change a device state or request updated information before deciding.",
+            "de": "Kombinierte Aufgaben führen von einer einzelnen Anweisung zu mehreren Bedingungen: Tisch vorbereiten, Gegenstand richtig ablegen, Gerätezustand ändern oder vor einer Entscheidung aktuelle Informationen erfragen."
+          }
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "n": "E",
+              "title": {
+                "fa": "آسایش و منابع",
+                "en": "Comfort & resources",
+                "de": "Komfort & Ressourcen"
+              },
+              "body": {
+                "fa": "تفکیک استفادهٔ لازم از روشن‌ماندن بی‌دلیل؛ تصمیم دربارهٔ چراغ مطالعه، آب و هود بر اساس اطلاعات موجود.",
+                "en": "Distinguish necessary use from forgotten operation; decide about reading light, water and extractor hood from available information.",
+                "de": "Notwendige Nutzung von unnötigem Betrieb unterscheiden; anhand vorhandener Angaben über Leselicht, Wasser und Haube entscheiden."
+              }
+            },
+            {
+              "n": "M",
+              "title": {
+                "fa": "مشاهده و شکایت",
+                "en": "Observation & complaint",
+                "de": "Beobachtung & Beschwerde"
+              },
+              "body": {
+                "fa": "تفاوت میان مشاهده، برداشت شخصی و علت اثبات‌شده؛ انتخاب گزارشی روشن دربارهٔ درها، آب و تجهیزات.",
+                "en": "Separate observation, personal interpretation and established cause; select a clear report about doors, water and equipment.",
+                "de": "Beobachtung, persönliche Deutung und nachgewiesene Ursache trennen; einen klaren Bericht über Türen, Wasser und Ausstattung wählen."
+              }
+            },
+            {
+              "n": "W",
+              "title": {
+                "fa": "توافق هم‌خانه‌ها",
+                "en": "Shared-home agreement",
+                "de": "WG-Vereinbarung"
+              },
+              "body": {
+                "fa": "رعایت نیازهای متفاوت ساکنان، روشن‌کردن استثناها و بازگشت به وضعیت مورد توافق پس از پایان نیاز.",
+                "en": "Respect different residents’ needs, clarify exceptions and restore the agreed state when the need ends.",
+                "de": "Unterschiedliche Bedürfnisse berücksichtigen, Ausnahmen klären und nach Ende des Bedarfs den vereinbarten Zustand wiederherstellen."
+              }
+            },
+            {
+              "n": "H",
+              "title": {
+                "fa": "تحویل خانه",
+                "en": "Home handover",
+                "de": "Wohnungsübergabe"
+              },
+              "body": {
+                "fa": "ترکیب چند پیام، تشخیص اطلاعات جدیدتر و تنظیم وضعیت نهایی خانه مطابق آخرین تأیید.",
+                "en": "Combine messages, identify updated information and set the home’s final state according to the latest confirmation.",
+                "de": "Mehrere Nachrichten zusammenführen, aktuelle Angaben erkennen und den Endzustand gemäß letzter Bestätigung herstellen."
+              }
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": {
+            "fa": "چهار پرونده در مجموع ۱۶ صفحهٔ آلمانی دارند و قابل خواندن و شنیدن‌اند. در وظایف مرتبط، تأیید خواندن، انتخاب پرسش روشن‌کننده، اجرای عمل و انتخاب پاسخ مناسب به هم متصل می‌شوند. موقعیت‌ها با چیدمان آغاز مشخص عرضه می‌شوند تا هر تمرین هدف روشنی داشته باشد.",
+            "en": "The four cases contain 16 German pages in total and can be read and heard. Related tasks connect reading acknowledgement, clarification-question selection, action and an appropriate response. Each situation starts from a defined arrangement so that the objective stays clear.",
+            "de": "Die vier Fälle umfassen insgesamt 16 deutsche Seiten und können gelesen und angehört werden. Zugehörige Aufgaben verbinden Lesebestätigung, Auswahl einer Rückfrage, Handlung und passende Antwort. Jede Situation beginnt mit einer festgelegten Anordnung und einem klaren Ziel."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "fa": "رابط و راهنمای بازیکن",
+        "en": "Interface & player guidance",
+        "de": "Oberfläche & Spielerführung"
+      },
+      "kicker": {
+        "fa": "اطلاعات روشن، کنترل در دسترس",
+        "en": "Clear information, accessible controls",
+        "de": "Klare Information, erreichbare Steuerung"
+      },
+      "blocks": [
+        {
+          "type": "hud"
+        },
+        {
+          "type": "p",
+          "text": {
+            "fa": "کارت کوچک وظیفه در بالای راست، شماره و امکان تکرار دستور را نگه می‌دارد. دستور آلمانی و ترجمهٔ انتخابی در یک اعلان موقت نمایش داده می‌شوند. متن بلند قابل پیمایش است؛ نگه‌داشتن انگشت یا Alt و اشاره‌گر، فرصت خواندن پیام را حفظ می‌کند.",
+            "en": "The small task card at the top right shows the number and provides instruction replay. German and the selected translation appear together in a temporary notice. Long text scrolls; holding a finger or Alt with the pointer preserves reading time.",
+            "de": "Die kleine Aufgabenkarte rechts oben zeigt die Nummer und ermöglicht die Wiederholung der Anweisung. Deutsch und gewählte Übersetzung erscheinen gemeinsam in einer vorübergehenden Meldung. Lange Texte lassen sich scrollen; Fingerhalten oder Alt mit Zeiger erhält die Lesezeit."
+          }
+        },
+        {
+          "type": "table",
+          "headers": {
+            "fa": [
+              "ابزار",
+              "زمان نمایش"
+            ],
+            "en": [
+              "Tool",
+              "When it appears"
+            ],
+            "de": [
+              "Werkzeug",
+              "Wann es erscheint"
+            ]
+          },
+          "rows": [
+            {
+              "fa": [
+                "حرکت، نگاه و منو",
+                "از ابتدای بازی"
+              ],
+              "en": [
+                "Movement, look and menu",
+                "From the beginning"
+              ],
+              "de": [
+                "Bewegen, Schauen und Menü",
+                "Von Beginn an"
+              ]
+            },
+            {
+              "fa": [
+                "شنیدن نام",
+                "پس از تکمیل یک وظیفه؛ برای هدف قابل شناسایی"
+              ],
+              "en": [
+                "Name listening",
+                "After one completion, for an identifiable target"
+              ],
+              "de": [
+                "Namen anhören",
+                "Nach einer Erledigung, bei benennbarem Ziel"
+              ]
+            },
+            {
+              "fa": [
+                "نقشه",
+                "پس از تکمیل سه وظیفه"
+              ],
+              "en": [
+                "Map",
+                "After three completions"
+              ],
+              "de": [
+                "Karte",
+                "Nach drei Erledigungen"
+              ]
+            },
+            {
+              "fa": [
+                "جزئیات",
+                "پس از تکمیل پنج وظیفه؛ برای جزء نام‌دار"
+              ],
+              "en": [
+                "Details",
+                "After five completions, for a named part"
+              ],
+              "de": [
+                "Details",
+                "Nach fünf Erledigungen, bei benanntem Teil"
+              ]
+            },
+            {
+              "fa": [
+                "گذاشتن و چرخاندن",
+                "هنگام حمل وسیله و امکان انجام عمل"
+              ],
+              "en": [
+                "Place and rotate",
+                "When carrying and the action is available"
+              ],
+              "de": [
+                "Ablegen und Drehen",
+                "Beim Tragen und verfügbarer Aktion"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": {
+            "fa": "نقشهٔ کوچک با لمس یا کلیک بزرگ می‌شود. جای بازیکن، جهت نگاه، مسیر طلایی و فاصلهٔ هدف را نشان می‌دهد. در مرورها، راهنمای هدف با «Ziel zeigen» یا H آشکار می‌شود. منو، آموزش، تنظیمات صدا و زبان و ادامهٔ بازی را در یک مسیر روشن قرار می‌دهد.",
+            "en": "Tap or click the minimap to enlarge it. It shows player position, facing direction, a gold route and target distance. In reviews, “Ziel zeigen” or H reveals target guidance. The menu provides a clear route to tutorials, sound and language settings and resuming play.",
+            "de": "Die Minikarte lässt sich antippen oder anklicken und vergrößern. Sie zeigt Position, Blickrichtung, goldenen Weg und Zielentfernung. In Wiederholungen blendet „Ziel zeigen“ oder H die Zielhilfe ein. Das Menü führt zu Einführung, Ton- und Spracheinstellungen sowie zum Fortsetzen."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "fa": "صدا، زبان و خوانایی",
+        "en": "Audio, language & readability",
+        "de": "Ton, Sprache & Lesbarkeit"
+      },
+      "kicker": {
+        "fa": "چند مسیر برای فهم یک دستور",
+        "en": "Several ways to understand an instruction",
+        "de": "Mehrere Wege zum Anweisungsverständnis"
+      },
+      "blocks": [
+        {
+          "type": "lead",
+          "text": {
+            "fa": "زبان درس آلمانی است. زبان راهنما به بازیکن کمک می‌کند دستور و کنترل‌ها را بفهمد؛ این کمک از پاسخ‌دادن و انجام عمل جدا می‌ماند.",
+            "en": "The lesson language is German. The support language helps players understand instructions and controls; it remains separate from answering and acting.",
+            "de": "Die Unterrichtssprache ist Deutsch. Die Hilfssprache unterstützt das Verständnis von Anweisungen und Steuerung; sie bleibt von Antwort und Handlung getrennt."
+          }
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "n": "DE",
+              "title": {
+                "fa": "گویندگی آلمانی",
+                "en": "German narration",
+                "de": "Deutsche Sprachausgabe"
+              },
+              "body": {
+                "fa": "نام‌ها با حرف تعریف، دستورها و بازخوردهای آموزشی با صدای آلمانی پخش می‌شوند. فایل‌های صوتی همراه بازی‌اند و پخش به اینترنت نیاز ندارد.",
+                "en": "Names with articles, instructions and learning feedback use German narration. Audio files are bundled with the game and play without an internet connection.",
+                "de": "Namen mit Artikel, Anweisungen und Lernrückmeldungen werden deutsch gesprochen. Audiodateien sind enthalten und werden ohne Internetverbindung abgespielt."
+              }
+            },
+            {
+              "n": "4",
+              "title": {
+                "fa": "چهار زبان راهنما",
+                "en": "Four support languages",
+                "de": "Vier Hilfssprachen"
+              },
+              "body": {
+                "fa": "فارسی، انگلیسی، عربی و اوکراینی برای آموزش و ترجمهٔ دستورها انتخاب می‌شوند. زبان و نمایش ترجمه از تنظیمات قابل تغییرند.",
+                "en": "Persian, English, Arabic and Ukrainian support tutorials and instruction translations. Language and translation visibility can be changed in settings.",
+                "de": "Persisch, Englisch, Arabisch und Ukrainisch stehen für Einführung und Anweisungsübersetzung zur Wahl. Sprache und Übersetzungsanzeige sind einstellbar."
+              }
+            },
+            {
+              "n": "Aa",
+              "title": {
+                "fa": "متن و فرصت خواندن",
+                "en": "Text and reading time",
+                "de": "Text und Lesezeit"
+              },
+              "body": {
+                "fa": "حالت فقط متن، فقط صدا و هر دو قابل انتخاب است. متن‌های بلند پیمایش دارند؛ چیدمان فارسی و عربی راست‌به‌چپ است.",
+                "en": "Choose text only, voice only or both. Long text can be scrolled; Persian and Arabic use right-to-left layout.",
+                "de": "Nur Text, nur Stimme oder beides sind wählbar. Lange Texte lassen sich scrollen; Persisch und Arabisch werden rechts nach links gesetzt."
+              }
+            },
+            {
+              "n": "♪",
+              "title": {
+                "fa": "کنترل شنیداری",
+                "en": "Audio controls",
+                "de": "Tonsteuerung"
+              },
+              "body": {
+                "fa": "بلندی گوینده، تست صدا و گزینهٔ «صدا نمی‌شنوم» در دسترس‌اند. موسیقی از منو با برچسب خوانای «موسیقی: روشن / خاموش» جدا کنترل می‌شود و هنگام گفتار آرام‌تر است.",
+                "en": "Narration volume, a sound test and “I cannot hear” are available. Music is controlled separately in the menu with a readable Music on / off label and becomes quieter during speech.",
+                "de": "Sprechlautstärke, Tontest und „Ich höre nichts“ sind verfügbar. Musik wird im Menü über eine lesbare Ein-/Aus-Anzeige getrennt gesteuert und während des Sprechens abgesenkt."
+              }
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": {
+            "fa": "نمایش دوزبانه در آغاز فعال است. پس از هر ۵۰ وظیفهٔ تکمیل‌شده تا ۴۰۰، بازی دوباره دربارهٔ ادامه با ترجمه می‌پرسد؛ بازیکن در هر زمان می‌تواند از تنظیمات آن را تغییر دهد. ترجمهٔ راهنما پاسخ صحیح را نشان نمی‌دهد و به‌تنهایی پیشرفت ایجاد نمی‌کند.",
+            "en": "Bilingual display starts enabled. After each 50 completed tasks through 400, the game asks again about continuing with translation; players can change this in settings at any time. Help translations do not disclose the correct answer or create progress on their own.",
+            "de": "Die zweisprachige Anzeige ist anfangs aktiv. Nach jeweils 50 erledigten Aufgaben bis 400 fragt das Spiel erneut nach der Übersetzung; die Einstellung bleibt jederzeit änderbar. Hilfsübersetzungen verraten keine richtige Antwort und erzeugen allein keinen Fortschritt."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "fa": "هویت بصری و حس حضور",
+        "en": "Visual identity & presence",
+        "de": "Bildsprache & Präsenz"
+      },
+      "kicker": {
+        "fa": "خانه‌ای آرام، اشیایی خوانا",
+        "en": "A calm home, readable objects",
+        "de": "Eine ruhige Wohnung, erkennbare Objekte"
+      },
+      "blocks": [
+        {
+          "type": "image",
+          "file": "kitchen-final-tools-after.png",
+          "caption": {
+            "fa": "ابزار و سطوح آشپزخانه؛ تصویر واقعی از محیط بازی",
+            "en": "Kitchen tools and surfaces; an actual in-engine view",
+            "de": "Küchenwerkzeuge und Oberflächen; tatsächliche Ansicht aus dem Spiel"
+          }
+        },
+        {
+          "type": "h",
+          "text": {
+            "fa": "محیط و متریال",
+            "en": "Environment & materials",
+            "de": "Umgebung & Materialien"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fa": "ترکیب چوب، پارچه، فلز و کاشی، فضاهای خانه را از هم متمایز می‌کند. نور گرم و رنگ‌های ملایم، خانه را به محیطی آشنا تبدیل می‌کنند. شکل و اندازهٔ ظروف و ابزار باید از فاصلهٔ معمول بازی قابل تشخیص باشند؛ جزئیات محیط در خدمت شناخت اشیا و پیدا کردن مسیر قرار می‌گیرند. نشان خانه و حباب DE، آیکون مشترک خروجی‌های بازی و زبانهٔ وب است.",
+            "en": "Wood, fabric, metal and tile distinguish the rooms. Warm light and restrained colours create a familiar home. Tableware and tools should be identifiable at ordinary gameplay distances; environmental detail supports object recognition and navigation. The house/DE mark is shared by game exports and the web browser tab.",
+            "de": "Holz, Stoff, Metall und Fliesen unterscheiden die Räume. Warmes Licht und zurückhaltende Farben schaffen eine vertraute Wohnumgebung. Geschirr und Werkzeuge sollen aus üblicher Spielentfernung erkennbar sein; Details unterstützen Objekterkennung und Orientierung. Das Haus-/DE-Zeichen erscheint in Spieleausgaben und im Browser-Tab."
+          }
+        },
+        {
+          "type": "h",
+          "text": {
+            "fa": "شخصیت و حرکت",
+            "en": "Character & movement",
+            "de": "Figur & Bewegung"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fa": "دید اول‌شخص، بازیکن را در موقعیت انجام کار قرار می‌دهد. دست هنگام گرفتن وسیله دیده می‌شود؛ حرکت پاها با جهت حرکت هماهنگ است. نشستن و درازکشیدن، زاویهٔ مشاهدهٔ محیط را تغییر می‌دهند. آینهٔ حمام امکان دیدن شخصیت کامل را فراهم می‌کند.",
+            "en": "First-person view puts players in the role of carrying out the task. The hand is visible while holding an object; foot movement follows travel direction. Sitting and lying change the viewpoint. The bathroom mirror provides a view of the full character.",
+            "de": "Die Ich-Perspektive versetzt Spielende unmittelbar in die Handlung. Beim Tragen ist die Hand sichtbar; Beinbewegungen folgen der Bewegungsrichtung. Sitzen und Liegen verändern den Blickwinkel. Im Badezimmerspiegel ist die vollständige Figur sichtbar."
+          }
+        },
+        {
+          "type": "call",
+          "text": {
+            "fa": "پالت رابط: سرمه‌ای برای سطح‌های خواندن، سبز نعناعی برای تأکید و مسیر طلایی برای راهنمای نقشه.",
+            "en": "Interface palette: deep blue for reading surfaces, mint for emphasis and gold for map guidance.",
+            "de": "Oberflächenpalette: Dunkelblau für Leseflächen, Mint für Hervorhebungen und Gold für Kartenwege."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "fa": "پیشرفت، داده و ساختار فنی",
+        "en": "Progress, data & technical structure",
+        "de": "Fortschritt, Daten & technischer Aufbau"
+      },
+      "kicker": {
+        "fa": "تداوم تجربه و قواعد کیفیت",
+        "en": "Continuity & quality rules",
+        "de": "Kontinuität & Qualitätsregeln"
+      },
+      "blocks": [
+        {
+          "type": "h",
+          "text": {
+            "fa": "ذخیره و ادامه",
+            "en": "Saving & resuming",
+            "de": "Speichern & Fortsetzen"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fa": "پیشرفت وظایف و جای ذخیره‌شدهٔ اشیای قابل حمل روی همان دستگاه نگهداری می‌شوند. بازیکن از منو مسیر خود را ادامه می‌دهد. شروع دوباره به تأیید نیاز دارد. تنظیمات زبان، صدا و نمایش مستقل از پیشرفت درسی نگهداری می‌شوند. وضعیت درها و شیرها بخشی از ذخیرهٔ دائمی چیدمان نیست؛ سناریوها شرایط آغاز خود را اعمال می‌کنند.",
+            "en": "Task progress and saved portable-object positions are stored on the same device. Players resume from the menu; restarting requires confirmation. Language, audio and presentation preferences are stored independently of course progress. Door and tap states are not part of permanent layout saving; scenarios apply their own starting conditions.",
+            "de": "Aufgabenfortschritt und gespeicherte Positionen tragbarer Objekte werden auf dem jeweiligen Gerät gespeichert. Fortsetzen erfolgt über das Menü; ein Neustart erfordert Bestätigung. Sprach-, Ton- und Anzeigeeinstellungen sind vom Lernfortschritt getrennt. Tür- und Armaturzustände gehören nicht zur dauerhaften Anordnung; Szenarien setzen ihre eigenen Anfangsbedingungen."
+          }
+        },
+        {
+          "type": "h",
+          "text": {
+            "fa": "معماری محتوا",
+            "en": "Content architecture",
+            "de": "Inhaltsarchitektur"
+          }
+        },
+        {
+          "type": "table",
+          "headers": {
+            "fa": [
+              "لایه",
+              "نقش"
+            ],
+            "en": [
+              "Layer",
+              "Role"
+            ],
+            "de": [
+              "Ebene",
+              "Aufgabe"
+            ]
+          },
+          "rows": [
+            {
+              "fa": [
+                "موتور و رندر",
+                "Unity 6 با URP؛ صحنهٔ شروع سبک و بارگذاری ناهمگام خانه"
+              ],
+              "en": [
+                "Engine and rendering",
+                "Unity 6 with URP; a lightweight startup scene asynchronously loads the 3D home"
+              ],
+              "de": [
+                "Engine und Rendering",
+                "Unity 6 mit URP; eine leichte Startszene lädt die 3D-Wohnung asynchron"
+              ]
+            },
+            {
+              "fa": [
+                "کنترل و تعامل",
+                "حرکت، نگاه، حالت بدن، شناسایی، برداشتن و گذاشتن"
+              ],
+              "en": [
+                "Controls and interaction",
+                "Movement, look, posture, identification, pickup and placement"
+              ],
+              "de": [
+                "Steuerung und Interaktion",
+                "Bewegung, Blick, Haltung, Benennung, Aufheben und Ablage"
+              ]
+            },
+            {
+              "fa": [
+                "منطق پیشرفت",
+                "بررسی شرط هر وظیفه، فعال‌کردن تمرین بعد و نگهداری پیشرفت"
+              ],
+              "en": [
+                "Progression logic",
+                "Check task conditions, activate the next task and retain progress"
+              ],
+              "de": [
+                "Fortschrittslogik",
+                "Aufgabenbedingungen prüfen, nächste Aufgabe aktivieren und Fortschritt erhalten"
+              ]
+            },
+            {
+              "fa": [
+                "داده‌های آموزشی",
+                "دستورها، گزینه‌ها، هدف‌ها و سناریوها در کاتالوگ‌های JSON"
+              ],
+              "en": [
+                "Learning data",
+                "Instructions, choices, targets and scenarios in JSON catalogs"
+              ],
+              "de": [
+                "Lerndaten",
+                "Anweisungen, Antworten, Ziele und Szenarien in JSON-Katalogen"
+              ]
+            },
+            {
+              "fa": [
+                "زبان و صدا",
+                "ترجمه‌های همراه بازی و فایل‌های ضبط‌شدهٔ گویندگی آلمانی"
+              ],
+              "en": [
+                "Language and audio",
+                "Bundled translations and German narration files"
+              ],
+              "de": [
+                "Sprache und Ton",
+                "Enthaltene Übersetzungen und deutsche Sprachdateien"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "h",
+          "text": {
+            "fa": "معیار تجربهٔ درست",
+            "en": "Experience acceptance criteria",
+            "de": "Abnahmekriterien für das Spielerlebnis"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fa": "دستور، نام شیء، صدا و عمل باید به یک هدف اشاره کنند. تکمیل فقط با شرط همان وظیفه رخ می‌دهد. پاسخ نادرست، عمل نامرتبط و ابزار کمک باعث تکمیل نمی‌شوند. ادامهٔ بازی باید وظیفهٔ ذخیره‌شده را برگرداند. متن در اندازهٔ خوانا و کنترل‌ها در محدودهٔ امن صفحه قرار می‌گیرند.",
+            "en": "Instruction, object name, narration and action must refer to the same target. Completion requires the task’s own condition. Wrong answers, unrelated actions and help tools do not complete tasks. Resuming must restore the saved task. Text remains readable and controls stay within the screen’s safe area.",
+            "de": "Anweisung, Objektname, Sprachausgabe und Handlung müssen dasselbe Ziel betreffen. Abschluss setzt die jeweilige Aufgabenbedingung voraus. Falsche Antworten, unpassende Handlungen und Hilfen schließen nichts ab. Fortsetzen stellt die gespeicherte Aufgabe wieder her. Texte bleiben lesbar, Bedienelemente im sicheren Bildschirmbereich."
+          }
+        },
+        {
+          "type": "call",
+          "text": {
+            "fa": "خروجی تجربه: فهم دستور آلمانی، انتخاب عمل درست و انتقال همان واژگان به موقعیت‌های تازهٔ خانه.",
+            "en": "Experience outcome: understand German instructions, choose the right action and reuse the vocabulary in new household situations.",
+            "de": "Erlebnisresultat: Deutsche Anweisungen verstehen, passende Handlungen wählen und denselben Wortschatz auf neue Alltagssituationen übertragen."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -49,3 +49,37 @@ For every new or changed player-facing feature, update the English How to play g
 ## Hall mirror removal — 2026-11-23
 
 Hall_Mirror was explicitly removed by the user. Do not restore it when rebuilding F05–F08. Fixed order 48 remains vacant; all other orders stay unchanged. Earlier eighty-item completion statements describe build history: current population is 53 portable/79 fixed targets. CUR-102 and CUR-191 are retired (historical plan IDs only); current playable sequence has 428 tasks ending in CUR-430 at display number 428. Preserve ID-based saves and the bathroom mirror.
+
+
+## Canonical GDD deliverables — 2026-11-30
+
+Keep the latest design deliverables directly in Documentation with stable names:
+GDD.md (trilingual, readable Git source), GDD-fa.html / GDD-en.html / GDD-de.html,
+and GDD-fa.pdf / GDD-en.pdf / GDD-de.pdf. Update equivalent descriptions in
+Documentation/Presentation/content.json, then run
+`python3 Tools/Documentation/generate_gdd.py` to regenerate ALL formats, including
+PDFs. Run the same command with `--check` to verify freshness. Never report a
+GDD update complete with stale PDFs. Presentation/DeutschRoom-GDD-* entry points
+are compatibility symlinks to the canonical files, not separate editions.
+Keep technical implementation status and original requirement IDs/history in
+Documentation/GDD-Technical-2026-11-30.md; keep presentation prose focused on the
+game. Continue updating GameStages.md for relevant changes. The house/DE icon is shared across build targets. Keep its GUID and the
+DeutschRoomApplicationIcon pre/post-build callbacks intact: actual target slots
+are assigned before each build and WebGL gets its favicon afterwards. The
+DeutschRoomIconAssets helper derives adaptive/layered/wide/browser assets without
+changing the original. Store listing artwork and separately hosted custom web
+pages are managed outside the Unity build. Native platform appearance is not
+verified solely by compilation.
+
+
+## Startup loading — 2026-11-30
+
+Keep Assets/Scenes/Startup.unity first and SampleScene.unity afterwards in build
+scene lists. The test APK builder uses both; StartupBuildValidation rejects
+custom builds that omit that order. StartupLoadingScreen asynchronously shows
+Resources/Branding/DeutschRoom-loading and loads the home after the Unity splash,
+without an artificial timed hold. Keep gameplay input/IMGUI hidden until its
+cover is gone. Opening SampleScene directly in the Editor intentionally bypasses
+startup; use Startup to inspect the actual entry flow. Native/device appearance
+is not certified by managed or compile checks alone. Do not remove Unity splash
+branding as part of this feature.

@@ -1,0 +1,27 @@
+{
+  "date": "2026-11-30",
+  "pagesPerEdition": 16,
+  "inputs": {
+    "Tools/Documentation/generate_gdd.py": "68a00e29d5d533e8575a12a0d9ba55a6c72f4c5257c62991d9ce64c078c84592",
+    "Documentation/Presentation/content.json": "342d73e01e01920a6a756ad72f297dea977dbc45d44c6d0c320cbb8d7ca6bb9e",
+    "Assets/Resources/Lessons/IntroA11.json": "c98ffc16c396912253cd0aea1b835a04ae90fb14c0e61ab621a9ad14768fcf00",
+    "Assets/Art/Branding/DeutschRoom-icon.png": "e7072efb4fb51dbbf08f6689781631347a56b19bbb4bf3d84167c6e9ed3d39c7",
+    "Tools/Localization/Fonts/NotoNaskhArabic-Regular.ttf": "2f4b88e6ee50fa82c617e2d1d4ba18281cb1c6cd71c3af3ec64970c23995db4b",
+    "Tools/Localization/Fonts/NotoSans-Regular.ttf": "b85c38ecea8a7cfb39c24e395a4007474fa5a4fc864f6ee33309eb4948d232d5",
+    "Documentation/VisualReview/kitchen-after.png": "a6de52b664a92b3b824919b01c6928c2c53d36ae9ebe54bc20fbc63d6f9cd765",
+    "Documentation/VisualReview/living-room-after.png": "bfa8ddd3509dbf5f9093d495c4a74de3be87fda1a33d44a11320f20f8e434ffa",
+    "Documentation/VisualReview/bedroom-1-after.png": "6525eb3c57b1c6c26bcd3def7eabe3fcaee95d89589ff33e8b27499c01093214",
+    "Documentation/VisualReview/bathroom-after.png": "fd980da7df27c948eaab6076112a3bbcbc2abe0bf62a6b8c21c295533638f330",
+    "Documentation/VisualReview/kitchen-final-tools-after.png": "ca403f4496825df7cb56f47b1514fa0d577e81153addba6f445aaadd8fd1d24c",
+    "Documentation/VisualReview/clarity-Loeffel_Spoon-after.png": "77cc5612d75090ce9e46c43e9ea0a25e75afdbcec17f1cd2acc82af6dd230f09"
+  },
+  "outputs": {
+    "Documentation/GDD.md": "6bcb49e078f04089de796b952167bac71621b0108f8a2b68f9bdc116891e8920",
+    "Documentation/GDD-fa.html": "491687560fba0616b4b1ec48aeb368a3bdaef0c9d297533dd54a15edc968c5b1",
+    "Documentation/GDD-fa.pdf": "d833db1f30e110679a13937b15ff2419cc6c6290ed9cb122b4c6d1f2e3029eff",
+    "Documentation/GDD-en.html": "01d7a3b8d096b73efa493c89b6c962d255951b0f68b06c7cadbde1754c8030b3",
+    "Documentation/GDD-en.pdf": "d38a795b114be23b8fc5ec8c8f19322dfe9014c13c1dabbb5202a3842ed0377c",
+    "Documentation/GDD-de.html": "2fadea9646271d0c5a5f18555738d532cd4a153d1584b6275ea21073c828ef3b",
+    "Documentation/GDD-de.pdf": "665066f6266404733f3732f1a91c7988345a23b0f4a3917ee1ba02d596b61979"
+  }
+}

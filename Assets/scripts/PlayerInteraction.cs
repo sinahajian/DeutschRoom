@@ -351,6 +351,7 @@ public sealed class PlayerInteraction : MonoBehaviour
 
     private void OnGUI()
     {
+        if (StartupLoadingScreen.IsVisible) return;
         var experience = GetComponent<RoomExperience>();
         if (experience != null && (experience.MenuOpen || experience.ModalOpen)) return;
         if (playerCamera == null || (controls != null && controls.UsesTouch))

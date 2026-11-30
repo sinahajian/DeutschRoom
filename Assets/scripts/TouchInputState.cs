@@ -8,7 +8,8 @@ public enum PlayerAction
     Place = 2,
     Rotate = 4,
     LowerPosture = 8,
-    RaisePosture = 16
+    RaisePosture = 16,
+    StandUp = 32
 }
 
 public struct TouchControlLayout
@@ -21,6 +22,7 @@ public struct TouchControlLayout
     public Rect RotateButton;
     public Rect HearButton;
     public Rect PartButton;
+    public Rect StandUpButton;
 }
 
 // Each finger keeps its role until release, so a thumb cannot turn into a look gesture
@@ -49,6 +51,11 @@ public sealed class TouchInputState
     {
         if (moveFinger == finger || lookFinger == finger || !layout.SafeArea.Contains(position))
             return;
+        if (layout.StandUpButton.width > 0 && Vector2.Distance(position, layout.StandUpButton.center) <= layout.StandUpButton.width / 2f)
+        {
+            Actions |= PlayerAction.StandUp;
+            return;
+        }
         if (layout.InteractButton.Contains(position))
         {
             if (canInteract) Actions |= PlayerAction.Interact;

@@ -1,0 +1,164 @@
+using System;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+// A deliberately small first scene: render artwork before requesting the home.
+[DefaultExecutionOrder(-10000)]
+public sealed class StartupLoadingScreen : MonoBehaviour
+{
+    public const string StartupScenePath = "Assets/Scenes/Startup.unity";
+    public const string GameplayScenePath = "Assets/Scenes/SampleScene.unity";
+    public const string ArtworkResource = "Branding/DeutschRoom-loading";
+    private static StartupLoadingScreen instance;
+    public static bool IsVisible => instance != null;
+    private RectTransform safeRoot, titleRect, statusRect, trackRect;
+    private RawImage artwork;
+    private Image fill;
+    private Text status;
+    private Texture2D loadedArtwork;
+    private Vector2 lastSize;
+    private Rect lastSafeArea;
+    private bool failed;
+    private float progress;
+    private static readonly Color Navy = new Color(.035f, .10f, .16f);
+    private static readonly Color Mint = new Color(.60f, .89f, .79f);
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics() => instance = null;
+
+    private void Awake()
+    {
+        if (instance != null) { Destroy(gameObject); return; }
+        instance = this;
+        DontDestroyOnLoad(gameObject);
+        var cameraRoot = new GameObject("Loading camera");
+        cameraRoot.transform.SetParent(transform, false);
+        var camera = cameraRoot.AddComponent<Camera>();
+        camera.clearFlags = CameraClearFlags.SolidColor;
+        camera.backgroundColor = Navy;
+        camera.cullingMask = 0;
+        camera.depth = -100;
+        var canvasRoot = new GameObject("Loading canvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
+        canvasRoot.transform.SetParent(transform, false);
+        var canvas = canvasRoot.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 32767;
+        var scaler = canvasRoot.GetComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1280, 720);
+        scaler.matchWidthOrHeight = .5f;
+        var background = Rect("Background", canvasRoot.transform);
+        Stretch(background);
+        background.gameObject.AddComponent<Image>().color = Navy;
+        var artRect = Rect("Loading artwork", canvasRoot.transform);
+        Stretch(artRect);
+        artwork = artRect.gameObject.AddComponent<RawImage>();
+        artwork.color = Color.clear;
+        artwork.raycastTarget = false;
+        var fit = artRect.gameObject.AddComponent<AspectRatioFitter>();
+        fit.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+        fit.aspectRatio = 16f / 9f;
+        safeRoot = Rect("Safe area", canvasRoot.transform);
+        titleRect = Label("DeutschRoom", 56, Color.white).rectTransform;
+        status = Label("Wird geladen ...", 22, Mint);
+        statusRect = status.rectTransform;
+        trackRect = Rect("Progress track", safeRoot);
+        trackRect.gameObject.AddComponent<Image>().color = new Color(.15f, .28f, .34f);
+        var fillRect = Rect("Progress", trackRect);
+        fill = fillRect.gameObject.AddComponent<Image>();
+        fill.color = Mint;
+        fillRect.anchorMin = Vector2.zero; fillRect.anchorMax = new Vector2(0, 1);
+        fillRect.offsetMin = fillRect.offsetMax = Vector2.zero;
+        RefreshLayout();
+    }
+
+    private IEnumerator Start()
+    {
+        if (instance != this) yield break;
+        var request = Resources.LoadAsync<Texture2D>(ArtworkResource);
+        yield return request;
+        loadedArtwork = request.asset as Texture2D;
+        if (loadedArtwork != null)
+        {
+            artwork.texture = loadedArtwork;
+            artwork.color = Color.white;
+            artwork.GetComponent<AspectRatioFitter>().aspectRatio = loadedArtwork.width / (float)loadedArtwork.height;
+        }
+        else Debug.LogWarning("Loading artwork is missing; the readable loading panel remains available.");
+        while (!Application.isEditor && !SplashScreen.isFinished) yield return null;
+        // Give the actual loading UI a rendered frame before the expensive scene.
+        yield return null;
+        yield return null;
+        AsyncOperation load = null;
+        try
+        {
+            if (!Application.CanStreamedLevelBeLoaded(GameplayScenePath))
+                throw new InvalidOperationException("The home scene is absent from the build: " + GameplayScenePath);
+            load = SceneManager.LoadSceneAsync(GameplayScenePath, LoadSceneMode.Single);
+        }
+        catch (Exception error) { failed = true; Debug.LogException(error); }
+        if (load == null) { failed = true; status.text = "Laden fehlgeschlagen. Bitte neu starten."; yield break; }
+        while (!load.isDone)
+        {
+            SetProgress(StartupLoadingRules.Progress(load.progress, false));
+            yield return null;
+        }
+        // Start callbacks (including the paused entry menu) run before removal.
+        yield return null;
+        SetProgress(StartupLoadingRules.Progress(load.progress, true));
+        yield return null;
+        Destroy(gameObject);
+    }
+
+    private void Update() => RefreshLayout();
+    private void SetProgress(float value)
+    {
+        progress = Mathf.Max(progress, Mathf.Clamp01(value));
+        fill.rectTransform.anchorMax = new Vector2(progress, 1);
+        if (!failed) status.text = "Wird geladen ... " + Mathf.RoundToInt(progress * 100) + "%";
+    }
+    private void RefreshLayout()
+    {
+        Vector2 size = new Vector2(Mathf.Max(1, Screen.width), Mathf.Max(1, Screen.height));
+        Rect safe = Screen.safeArea;
+        if (safe.width <= 0 || safe.height <= 0) safe = new Rect(Vector2.zero, size);
+        if (size == lastSize && safe == lastSafeArea) return;
+        lastSize = size; lastSafeArea = safe;
+        safeRoot.anchorMin = new Vector2(safe.xMin / size.x, safe.yMin / size.y);
+        safeRoot.anchorMax = new Vector2(safe.xMax / size.x, safe.yMax / size.y);
+        safeRoot.offsetMin = safeRoot.offsetMax = Vector2.zero;
+        bool portrait = safe.width < safe.height;
+        Place(titleRect, portrait ? new Vector2(.5f, .83f) : new Vector2(.05f, .56f), portrait ? new Vector2(.5f, .5f) : new Vector2(0, .5f), new Vector2(500, 94));
+        Place(statusRect, portrait ? new Vector2(.5f, .24f) : new Vector2(.05f, .43f), portrait ? new Vector2(.5f, .5f) : new Vector2(0, .5f), new Vector2(500, 58));
+        Place(trackRect, portrait ? new Vector2(.5f, .17f) : new Vector2(.05f, .34f), portrait ? new Vector2(.5f, .5f) : new Vector2(0, .5f), new Vector2(430, 7));
+        titleRect.GetComponent<Text>().alignment = status.alignment = portrait ? TextAnchor.MiddleCenter : TextAnchor.MiddleLeft;
+    }
+    private Text Label(string text, int size, Color color)
+    {
+        var label = Rect(text, safeRoot).gameObject.AddComponent<Text>();
+        label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        label.fontSize = size; label.color = color; label.text = text;
+        label.raycastTarget = false; label.resizeTextForBestFit = true;
+        label.resizeTextMinSize = size == 56 ? 30 : 16;
+        label.resizeTextMaxSize = size;
+        return label;
+    }
+    private static RectTransform Rect(string name, Transform parent)
+    {
+        var rect = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
+        rect.SetParent(parent, false); return rect;
+    }
+    private static void Stretch(RectTransform rect)
+    { rect.anchorMin = Vector2.zero; rect.anchorMax = Vector2.one; rect.offsetMin = rect.offsetMax = Vector2.zero; }
+    private static void Place(RectTransform rect, Vector2 anchor, Vector2 pivot, Vector2 size)
+    { rect.anchorMin = rect.anchorMax = anchor; rect.pivot = pivot; rect.anchoredPosition = Vector2.zero; rect.sizeDelta = size; }
+    private void OnDestroy()
+    {
+        if (instance != this) return;
+        instance = null;
+        if (loadedArtwork != null) Resources.UnloadAsset(loadedArtwork);
+    }
+}

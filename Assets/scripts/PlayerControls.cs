@@ -27,10 +27,10 @@ public sealed class PlayerControls : MonoBehaviour
     private float namingPressedAt;
     private bool EligibleNameTap(Vector2 at, TouchControlLayout layout) =>
         !layout.InteractButton.Contains(at) && !layout.PlaceButton.Contains(at) && !layout.RotateButton.Contains(at) &&
-        !layout.HearButton.Contains(at) && !layout.PartButton.Contains(at) &&
+        !layout.HearButton.Contains(at) && !layout.PartButton.Contains(at) && !layout.StandUpButton.Contains(at) &&
         Vector2.Distance(at,layout.JoystickCenter)>layout.JoystickRadius*1.4f;
     public bool UsesTouch { get; private set; }
-    public bool GameplayActive => hasFocus && !suspended && !menuOpen &&
+    public bool GameplayActive => !StartupLoadingScreen.IsVisible && hasFocus && !suspended && !menuOpen &&
         (experience == null || !experience.MapExpanded && !experience.ModalOpen) &&
         (UsesTouch || Cursor.lockState == CursorLockMode.Locked);
     public Vector2 Movement { get; private set; }
@@ -40,6 +40,7 @@ public sealed class PlayerControls : MonoBehaviour
     public bool RotatePressed { get; private set; }
     public bool LowerPosturePressed { get; private set; }
     public bool RaisePosturePressed { get; private set; }
+    public bool StandUpPressed { get; private set; }
     public Vector2 JoystickValue => touches.Movement;
     public static Rect ModeButtonRect => new Rect(16, 16, 190, 44);
 
@@ -95,7 +96,7 @@ public sealed class PlayerControls : MonoBehaviour
     {
         touches.BeginFrame();
         Movement = LookDelta = Vector2.zero;
-        InteractPressed = PlacePressed = RotatePressed = LowerPosturePressed = RaisePosturePressed = false;
+        InteractPressed = PlacePressed = RotatePressed = LowerPosturePressed = RaisePosturePressed = StandUpPressed = false;
 
         if (Input.touchCount > 0 && !detectedTouch)
         {
@@ -106,7 +107,7 @@ public sealed class PlayerControls : MonoBehaviour
         if (!Application.isMobilePlatform && Input.GetKeyDown(KeyCode.M))
             SetMode(UsesTouch ? ControlMode.KeyboardAndMouse : ControlMode.Touch);
 
-        if (!hasFocus || suspended || menuOpen)
+        if (StartupLoadingScreen.IsVisible || !hasFocus || suspended || menuOpen)
         {
             ResetInput();
             return;
@@ -125,6 +126,7 @@ public sealed class PlayerControls : MonoBehaviour
             RotatePressed |= (actions & PlayerAction.Rotate) != 0;
             LowerPosturePressed |= (actions & PlayerAction.LowerPosture) != 0;
             RaisePosturePressed |= (actions & PlayerAction.RaisePosture) != 0;
+            StandUpPressed |= (actions & PlayerAction.StandUp) != 0;
         }
     }
 
@@ -252,7 +254,7 @@ public sealed class PlayerControls : MonoBehaviour
         namingFinger=-1;
         queuedActions = PlayerAction.None;
         Movement = LookDelta = Vector2.zero;
-        InteractPressed = PlacePressed = RotatePressed = LowerPosturePressed = RaisePosturePressed = false;
+        InteractPressed = PlacePressed = RotatePressed = LowerPosturePressed = RaisePosturePressed = StandUpPressed = false;
         mouseHeld = false;
     }
 
