@@ -42,6 +42,15 @@ public static class ScenarioLessonValidation
         {
             Check(++guard<30,"Scenario step loop did not finish.");
             var step=session.CurrentStep;int before=session.StepIndex;
+            int helpStep = session.StepIndex;
+            bool helpTarget = l.TryGetHelpTarget(out _, out Transform helpOwner);
+            Check(session.StepIndex == helpStep && l.Stage == index, "Help changed scenario progress.");
+            if (step.op == "read" || step.op == "dialogue" || step.op == "confirm" || step.op == "cue")
+                Check(!helpTarget, "Text-only scenario step leaked a physical target or answer.");
+            if (step.op == "state" || step.op == "flush" || step.op == "blocked")
+                Check(helpTarget && helpOwner == session.Devices.Get(step.key).transform, "Help selected the wrong scenario device.");
+            if (step.op == "pickup" || step.op == "offTable")
+                Check(helpTarget && helpOwner == Item(step.key).transform, "Help selected the wrong scenario item.");
             switch(step.op)
             {
                 case "read":

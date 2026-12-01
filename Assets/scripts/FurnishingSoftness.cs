@@ -1,11 +1,23 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 // One-time presentation pass for existing furnishings, including scenes built before this pass.
 // Roots, vocabulary components, anchors and interaction owners stay intact.
 public sealed class FurnishingSoftness : MonoBehaviour
 {
     private readonly List<Mesh> ownedMeshes = new List<Mesh>();
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void Register()
+    {
+        // AfterSceneLoad initialization runs only once, which may be Startup.
+        // Subscribe before that scene so the asynchronously loaded home is covered.
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private static void OnSceneLoaded(Scene scene, LoadSceneMode mode) => Install();
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Install()

@@ -14,8 +14,8 @@ Opening SampleScene directly intentionally skips the loader for development.
 The first scene contains only a loader root; its UI and clear camera are created
 at runtime. The illustration is requested asynchronously and fitted without
 stretching. Safe-area text/progress supports landscape and portrait. The loader
-waits for the native Unity splash to end before requesting the expensive home.
-Unity splash/logo settings remain unchanged.
+starts directly without waiting for the native Unity splash. Both the native
+splash and Unity logo are disabled in PlayerSettings and before every build.
 
 SceneManager.LoadSceneAsync drives progress; 5% is reserved for activation and
 home startup. There is no minimum seconds timer or simulated progress. The

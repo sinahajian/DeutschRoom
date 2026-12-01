@@ -19,6 +19,9 @@ public sealed class PlayerControls : MonoBehaviour
     private bool menuOpen;
     private RoomExperience experience;
     private bool mouseHeld;
+    private bool desktopNameHeld;
+    private Vector2 desktopNamePoint;
+    private float desktopNameTravel;
     private bool practicePointerUnlocked;
     private Rect touchSafeArea;
 
@@ -139,16 +142,33 @@ public sealed class PlayerControls : MonoBehaviour
         practicePointerUnlocked = practicePointer;
         if (Input.GetKeyDown(KeyCode.Escape))
         {
+            desktopNameHeld = false; interaction.CancelPointerIdentification();
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }
         else if (Input.GetMouseButtonDown(0))
         {
             Vector2 pointer = Cursor.lockState == CursorLockMode.Locked ? new Vector2(Screen.width / 2f, Screen.height / 2f) : (Vector2)Input.mousePosition;
-            if (experience.TryPointer(pointer)) return;
-            interaction.TryIdentifyAtScreen(pointer);
+            if (experience.TryPointer(pointer))
+            { desktopNameHeld = false; interaction.CancelPointerIdentification(); return; }
+            desktopNameHeld = true; desktopNamePoint = pointer;
+            namingPress = Input.mousePosition; namingPressedAt = Time.unscaledTime;
+            desktopNameTravel = 0;
             if (!practicePointer)
             { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }
+        }
+        if (desktopNameHeld)
+        {
+            desktopNameTravel = Cursor.lockState == CursorLockMode.Locked
+                ? desktopNameTravel + new Vector2(Input.GetAxis("Mouse X"), Input.GetAxis("Mouse Y")).magnitude * 10f
+                : Mathf.Max(desktopNameTravel, Vector2.Distance((Vector2)Input.mousePosition, namingPress));
+            if (Input.GetMouseButtonUp(0))
+            {
+                if (ObjectNameTapRules.Accepts(Time.unscaledTime - namingPressedAt, desktopNameTravel, true))
+                    interaction.TryIdentifyAtScreen(desktopNamePoint);
+                else interaction.CancelPointerIdentification();
+                desktopNameHeld = false;
+            }
         }
         if (!GameplayActive)
             return;
@@ -168,6 +188,7 @@ public sealed class PlayerControls : MonoBehaviour
         if (touchSafeArea != layout.SafeArea)
         {
             touches.Reset();
+            interaction.CancelPointerIdentification();
             namingFinger=-1;
             mouseHeld = false;
             touchSafeArea = layout.SafeArea;
@@ -180,14 +201,16 @@ public sealed class PlayerControls : MonoBehaviour
             switch (touch.phase)
             {
                 case TouchPhase.Began:
-                    if (experience.TryPointer(touch.position)) break;
+                    if (experience.TryPointer(touch.position)) { interaction.CancelPointerIdentification(); break; }
                     if (namingFinger<0 && EligibleNameTap(touch.position,layout))
                     { namingFinger=touch.fingerId;namingPress=touch.position;namingPressedAt=Time.unscaledTime; }
+                    else interaction.CancelPointerIdentification();
                     overlay.ShowPress(touch.position);
                     touches.Press(touch.fingerId, touch.position, layout, canInteract, isHolding);
                     break;
                 case TouchPhase.Moved:
-                    if (touch.fingerId==namingFinger && Vector2.Distance(touch.position,namingPress)>18) namingFinger=-1;
+                    if (touch.fingerId==namingFinger && Vector2.Distance(touch.position,namingPress)>18)
+                    { namingFinger=-1; interaction.CancelPointerIdentification(); }
                     touches.Drag(touch.fingerId, touch.position);
                     break;
                 case TouchPhase.Ended:
@@ -196,6 +219,7 @@ public sealed class PlayerControls : MonoBehaviour
                     {
                         if(ObjectNameTapRules.Accepts(Time.unscaledTime-namingPressedAt,Vector2.Distance(touch.position,namingPress),touch.phase==TouchPhase.Ended))
                             interaction.TryIdentifyAtScreen(touch.position);
+                        else interaction.CancelPointerIdentification();
                         namingFinger=-1;
                     }
                     touches.Release(touch.fingerId);
@@ -208,20 +232,23 @@ public sealed class PlayerControls : MonoBehaviour
             Vector2 position = Input.mousePosition;
             if (Input.GetMouseButtonDown(0))
             {
-                if (experience.TryPointer(position)) return;
+                if (experience.TryPointer(position)) { interaction.CancelPointerIdentification(); return; }
                 mouseHeld = true;
                 namingFinger=EligibleNameTap(position,layout)?-100:-1;namingPress=position;namingPressedAt=Time.unscaledTime;
+                if (namingFinger < 0 && namingFinger != -100) interaction.CancelPointerIdentification();
                 overlay.ShowPress(position);
                 touches.Press(-100, position, layout, canInteract, isHolding);
             }
             else if (mouseHeld && Input.GetMouseButton(0))
             {
-                if(namingFinger==-100 && Vector2.Distance(position,namingPress)>18)namingFinger=-1;
+                if(namingFinger==-100 && Vector2.Distance(position,namingPress)>18)
+                { namingFinger=-1; interaction.CancelPointerIdentification(); }
                 touches.Drag(-100, position);
             }
             if (Input.GetMouseButtonUp(0))
             {
                 if(namingFinger==-100 && ObjectNameTapRules.Accepts(Time.unscaledTime-namingPressedAt,Vector2.Distance(position,namingPress),true)) interaction.TryIdentifyAtScreen(position);
+                else if (namingFinger == -100) interaction.CancelPointerIdentification();
                 namingFinger=-1;
                 touches.Release(-100);
                 mouseHeld = false;
@@ -241,7 +268,7 @@ public sealed class PlayerControls : MonoBehaviour
 
     private void ApplyCursor()
     {
-        bool modal = experience != null && experience.ModalOpen;
+        bool modal = experience != null && (experience.ModalOpen || experience.MapExpanded);
         Cursor.lockState = UsesTouch || menuOpen || modal ? CursorLockMode.None : CursorLockMode.Locked;
         Cursor.visible = true;
         if (!UsesTouch && !menuOpen && !modal)
@@ -251,7 +278,8 @@ public sealed class PlayerControls : MonoBehaviour
     public void ResetInput()
     {
         touches.Reset();
-        namingFinger=-1;
+        namingFinger=-1; desktopNameHeld = false;
+        if (interaction != null) interaction.CancelPointerIdentification();
         queuedActions = PlayerAction.None;
         Movement = LookDelta = Vector2.zero;
         InteractPressed = PlacePressed = RotatePressed = LowerPosturePressed = RaisePosturePressed = StandUpPressed = false;
@@ -289,8 +317,27 @@ public sealed class PlayerControls : MonoBehaviour
     }
 }
 
-// A tap names an object; a look gesture, hold or cancellation must not name it.
+// Each half of a double-tap must be a short release, not a look gesture or hold.
 public static class ObjectNameTapRules
 {
     public static bool Accepts(float elapsed,float travel,bool released) => released && elapsed>=0 && elapsed<.5f && travel>=0 && travel<=18;
+}
+
+
+// Pair by resolved action owner, not a collider or screen coordinate. Parts of
+// the same object count together, but a different object starts a new pair.
+public sealed class ObjectNameDoubleTap
+{
+    private object target;
+    private float tappedAt;
+    public bool Tap(object owner, float now)
+    {
+        if (owner == null || float.IsNaN(now) || float.IsInfinity(now)) { Reset(); return false; }
+        float elapsed = now - tappedAt;
+        if (ReferenceEquals(target, owner) && elapsed >= 0 && elapsed <= .45f)
+        { Reset(); return true; }
+        target = owner; tappedAt = now;
+        return false;
+    }
+    public void Reset() { target = null; tappedAt = 0; }
 }

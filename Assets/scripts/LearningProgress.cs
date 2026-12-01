@@ -175,6 +175,16 @@ public sealed class LearningProgress : MonoBehaviour
         return false;
     }
 
+    // Shares the map's target and review gate; never resolves a nearby substitute.
+    public bool TryGetHelpTarget(out Vector3 position, out Transform owner)
+    {
+        owner = null; position = default;
+        if (ControlsPracticeActive || !TryGetMapTarget(out position, out var kind)) return false;
+        if (IsScenarioTask) return scenarioSession.TryGetHelpTarget(out position, out owner);
+        if (kind != LessonMinimap.TargetKind.Table) owner = introTargets[data.stage].transform;
+        return true;
+    }
+
     private List<string> Guidance()
     {
         if (IsScenarioTask && scenarioSession != null)

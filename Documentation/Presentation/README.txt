@@ -29,6 +29,7 @@ Design facts:
   in the document identity and assigned to each actual build target; WebGL
   exports receive the matching browser favicon.
 
-Keep implementation status and original requirement IDs/history in
-Documentation/GDD-Technical-2026-11-30.md. Keep GameStages.md current without
-inventing tasks for document-only changes.
+Keep GDD and GameStages focused on how to play and actual stages. Update
+existing player instructions when controls or progression change; do not append
+technical/cosmetic changelogs, test logs or build/icon/splash reports. Preserve
+Documentation/GDD-Technical-2026-11-30.md as the historical ID registry.

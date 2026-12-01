@@ -271,21 +271,44 @@ public sealed class LessonScenarioSession : MonoBehaviour
         if(task.id=="CUR-322"&&player.HeldItem!=items["Contents_Milk"])return false;
         return true;
     }
-    public bool TryGetTarget(out Vector3 at)
+    public bool TryGetTarget(out Vector3 at) => TryGetHelpTarget(out at, out _);
+    public bool TryGetHelpTarget(out Vector3 at, out Transform owner)
     {
-        at=default;if(!Active)return false;
-        if(CurrentStep==null)
-        {var wrong=ExcludedInZone();if(wrong==null)return false;at=wrong.transform.position;return true;}
-        var s=CurrentStep;
-        if(s.op=="hall"){at=new Vector3(2.8f,0,-9.9f);return true;}
-        if(s.op=="state"||s.op=="flush"||s.op=="blocked"){at=devices.Point(s.key);return true;}
-        if(s.op=="clearance") {var door=(Openable)devices.Get(s.key);at=door.LessonControlPoint-door.transform.parent.forward*1.2f;return true;}
-        if(s.op=="allStates")
-        {for(int i=0;i<s.keys.Length;i++)if(devices.State(s.keys[i])!=s.states[i]||devices.Sequence(s.keys[i])==stepVersions[s.keys[i]]){at=devices.Point(s.keys[i]);return true;}}
-        if(s.op=="pickup"||s.op=="offTable"||s.op=="place")
-        {at=s.op=="place"&&player.HeldItem==items[s.key]?(s.zone=="table"?table.bounds.center:Zone(s.zone).center):items[s.key].transform.position;return true;}
-        if(s.op=="arrange")
-        {for(int i=0;i<s.keys.Length;i++)if(!Placed(s.keys[i],s.zones[i])){at=player.HeldItem==items[s.keys[i]]?Zone(s.zones[i]).center:items[s.keys[i]].transform.position;return true;}}
+        at = default; owner = null;
+        if (!Active) return false;
+        if (CurrentStep == null)
+        {
+            var wrong = ExcludedInZone(); if (wrong == null) return false;
+            owner = wrong.transform; at = owner.position; return true;
+        }
+        var s = CurrentStep;
+        if (s.op == "hall") { at = new Vector3(2.8f, 0, -9.9f); return true; }
+        if (s.op == "state" || s.op == "flush" || s.op == "blocked")
+        { owner = devices.Get(s.key).transform; at = devices.Point(s.key); return true; }
+        if (s.op == "clearance")
+        { var door = (Openable)devices.Get(s.key); at = door.LessonControlPoint - door.transform.parent.forward * 1.2f; return true; }
+        if (s.op == "allStates")
+        {
+            for (int i = 0; i < s.keys.Length; i++)
+                if (devices.State(s.keys[i]) != s.states[i] || devices.Sequence(s.keys[i]) == stepVersions[s.keys[i]])
+                { owner = devices.Get(s.keys[i]).transform; at = devices.Point(s.keys[i]); return true; }
+        }
+        if (s.op == "pickup" || s.op == "offTable" || s.op == "place")
+        {
+            if (s.op == "place" && player.HeldItem == items[s.key]) at = s.zone == "table" ? table.bounds.center : Zone(s.zone).center;
+            else { owner = items[s.key].transform; at = owner.position; }
+            return true;
+        }
+        if (s.op == "arrange")
+        {
+            for (int i = 0; i < s.keys.Length; i++)
+                if (!Placed(s.keys[i], s.zones[i]))
+                {
+                    if (player.HeldItem == items[s.keys[i]]) at = Zone(s.zones[i]).center;
+                    else { owner = items[s.keys[i]].transform; at = owner.position; }
+                    return true;
+                }
+        }
         return false;
     }
     public IEnumerable<(Vector3 point,string label)> Labels => labels;
