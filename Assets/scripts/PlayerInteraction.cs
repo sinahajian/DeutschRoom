@@ -58,6 +58,8 @@ public sealed class PlayerInteraction : MonoBehaviour
     private float placementYaw;
     private string message;
     private float messageUntil;
+    private readonly ObjectNameDoubleTap pointerNames = new ObjectNameDoubleTap();
+    public void CancelPointerIdentification() => pointerNames.Reset();
     public void HoldFeedback(float seconds) { if (Time.unscaledTime < messageUntil) messageUntil += Mathf.Max(0, seconds); }
     private GUIStyle promptStyle;
     public LearningProgress Learning { get; private set; }
@@ -242,13 +244,15 @@ public sealed class PlayerInteraction : MonoBehaviour
     public bool TryIdentifyAtScreen(Vector2 screenPosition)
     {
         if (placing || playerCamera == null || experience == null || experience.MenuOpen ||
-            experience.ModalOpen || experience.MapExpanded || Time.timeScale <= 0) return false;
+            experience.ModalOpen || experience.MapExpanded || Time.timeScale <= 0)
+        { pointerNames.Reset(); return false; }
         Camera camera = playerCamera.GetComponent<Camera>();
-        if (camera == null) return false;
+        if (camera == null) { pointerNames.Reset(); return false; }
         Physics.SyncTransforms();
         Ray ray = camera.ScreenPointToRay(screenPosition);
         if (!RaycastWorld(ray,interactionDistance,out RaycastHit hit))
         {
+            pointerNames.Reset();
             if (Practice == null && RaycastWorld(ray,interactionDistance * 2,out var farHit) &&
                 farHit.collider.GetComponentInParent<KitchenInteractable>() != null)
                 ShowMessage("Komm näher an den Gegenstand heran.");
@@ -256,7 +260,9 @@ public sealed class PlayerInteraction : MonoBehaviour
         }
         var part=hit.collider.GetComponentInParent<VocabularyPart>();
         var item=part != null && part.Owner != null ? part.Owner : hit.collider.GetComponentInParent<KitchenInteractable>();
-        if (item == null || Practice != null && !Practice.AllowsIdentification(item)) return false;
+        if (item == null || Practice != null && !Practice.AllowsIdentification(item))
+        { pointerNames.Reset(); return false; }
+        if (!pointerNames.Tap(item, Time.unscaledTime)) return false;
         Identify(item,true);
         return true;
     }
@@ -270,6 +276,7 @@ public sealed class PlayerInteraction : MonoBehaviour
     public void Identify(KitchenInteractable item) => Identify(item,false);
     private void Identify(KitchenInteractable item, bool fromPointer)
     {
+        if (!fromPointer) pointerNames.Reset();
         if (placing || item == null) return;
         if (Practice != null && !Practice.AllowsIdentification(item)) return;
         identifiedName = item.DisplayName; nameUntil = Time.unscaledTime + 3.5f;
@@ -285,6 +292,7 @@ public sealed class PlayerInteraction : MonoBehaviour
 
     public void IdentifyPart(VocabularyPart part)
     {
+        pointerNames.Reset();
         if (placing || Practice != null) return;
         if (part == null) return;
         identifiedByPointer = false;

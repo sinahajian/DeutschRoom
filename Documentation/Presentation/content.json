@@ -4,7 +4,7 @@
     "en",
     "de"
   ],
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "pages": [
     {
       "title": {
@@ -251,9 +251,9 @@
         {
           "type": "lead",
           "text": {
-            "fa": "پس از نشان Unity، تصویر DeutschRoom و پیشرفت بارگذاری دیده می‌شود؛ با آماده‌شدن خانه، منو خودکار باز می‌شود. سپس زبان راهنما و کنترل‌ها معرفی می‌شوند؛ آموزش کنترل‌ها از مسیر درسی جداست.",
-            "en": "After the Unity logo, DeutschRoom artwork and loading progress appear; the menu opens automatically when the home is ready. Players then choose a support language and learn the controls, separately from course progression.",
-            "de": "Nach dem Unity-Logo erscheinen das DeutschRoom-Motiv und der Ladefortschritt; sobald die Wohnung bereit ist, öffnet sich das Menü automatisch. Danach folgen Hilfssprache und Steuerungseinführung, getrennt vom Lernfortschritt."
+            "fa": "بازی با تصویر DeutschRoom و پیشرفت بارگذاری آغاز می‌شود؛ با آماده‌شدن خانه، منو خودکار باز می‌شود. سپس زبان راهنما و کنترل‌ها معرفی می‌شوند؛ آموزش کنترل‌ها از مسیر درسی جداست.",
+            "en": "The game opens with DeutschRoom artwork and loading progress; the menu appears automatically when the home is ready. Players then choose a support language and learn the controls, separately from course progression.",
+            "de": "Das Spiel beginnt mit dem DeutschRoom-Motiv und dem Ladefortschritt; sobald die Wohnung bereit ist, öffnet sich das Menü automatisch. Danach folgen Hilfssprache und Steuerungseinführung, getrennt vom Lernfortschritt."
           }
         },
         {
@@ -516,18 +516,18 @@
             {
               "fa": [
                 "شنیدن نام شیء",
-                "لمس شیء یا ANHÖREN",
-                "کلیک روی شیء یا F"
+                "دوبار لمس همان شیء یا ANHÖREN",
+                "دوبار کلیک روی شیء یا F"
               ],
               "en": [
                 "Hear object name",
-                "Tap object or ANHÖREN",
-                "Click object or F"
+                "Double-tap object or ANHÖREN",
+                "Double-click object or F"
               ],
               "de": [
                 "Objektname hören",
-                "Objekt antippen oder ANHÖREN",
-                "Objekt anklicken oder F"
+                "Objekt doppelt antippen oder ANHÖREN",
+                "Objekt doppelt anklicken oder F"
               ]
             },
             {
@@ -633,7 +633,8 @@
             "de": "Interaktionen erfordern Nähe und Ausrichtung zum Objekt. Türen und Schubladen lassen sich öffnen und schließen. Ablage erfolgt auf erreichbaren, nach oben gerichteten Flächen; gedreht wird in 45-Grad-Schritten. Im Liegen liegt die Figur auf dem Bauch und blickt nach vorne. Aufstehen erfordert Kopffreiheit. Die Griffbenennung erhält die zugehörige Türaktion."
           }
         }
-      ]
+      ],
+      "layout": "controls"
     },
     {
       "title": {
@@ -720,7 +721,8 @@
             "de": "Die Tabelle verwendet die für Spielende sichtbaren Aufgabennummern."
           }
         }
-      ]
+      ],
+      "layout": "curriculum"
     },
     {
       "title": {
@@ -1302,9 +1304,120 @@
         {
           "type": "p",
           "text": {
-            "fa": "نقشهٔ کوچک با لمس یا کلیک بزرگ می‌شود. جای بازیکن، جهت نگاه، مسیر طلایی و فاصلهٔ هدف را نشان می‌دهد. در مرورها، راهنمای هدف با «Ziel zeigen» یا H آشکار می‌شود. منو، آموزش، تنظیمات صدا و زبان و ادامهٔ بازی را در یک مسیر روشن قرار می‌دهد.",
-            "en": "Tap or click the minimap to enlarge it. It shows player position, facing direction, a gold route and target distance. In reviews, “Ziel zeigen” or H reveals target guidance. The menu provides a clear route to tutorials, sound and language settings and resuming play.",
-            "de": "Die Minikarte lässt sich antippen oder anklicken und vergrößern. Sie zeigt Position, Blickrichtung, goldenen Weg und Zielentfernung. In Wiederholungen blendet „Ziel zeigen“ oder H die Zielhilfe ein. Das Menü führt zu Einführung, Ton- und Spracheinstellungen sowie zum Fortsetzen."
+            "fa": "نقشهٔ کوچک با لمس یا کلیک بزرگ می‌شود. جای بازیکن، جهت نگاه، مسیر طلایی و فاصلهٔ هدف را نشان می‌دهد. در مرورها، راهنمای هدف با «Ziel zeigen» یا H آشکار می‌شود. منو، آموزش، تنظیمات صدا و زبان و ادامهٔ بازی را در یک مسیر روشن قرار می‌دهد. پیام نزدیک‌شدن با لمس بیرون آن بسته می‌شود.",
+            "en": "Tap or click the minimap to enlarge it. It shows player position, facing direction, a gold route and target distance. In reviews, “Ziel zeigen” or H reveals target guidance. The menu provides a clear route to tutorials, sound and language settings and resuming play. Tap outside a move-closer message to dismiss it.",
+            "de": "Die Minikarte lässt sich antippen oder anklicken und vergrößern. Sie zeigt Position, Blickrichtung, goldenen Weg und Zielentfernung. In Wiederholungen blendet „Ziel zeigen“ oder H die Zielhilfe ein. Das Menü führt zu Einführung, Ton- und Spracheinstellungen sowie zum Fortsetzen. Eine Näherkommen-Meldung lässt sich durch Antippen außerhalb schließen."
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "fa": "راهنمای پیدا کردن هدف",
+        "en": "Finding the target",
+        "de": "Das Ziel finden"
+      },
+      "kicker": {
+        "fa": "راهنمای اختیاری نقشه",
+        "en": "Optional map help",
+        "de": "Optionale Kartenhilfe"
+      },
+      "blocks": [
+        {
+          "type": "lead",
+          "text": {
+            "fa": "اگر پیدا کردن وسیله سخت شد، راهنمای نقشه نمونهٔ خواسته‌شده را آبی می‌کند؛ حتی وقتی پشت درِ کابینت یا دیوار باشد. بازیکن همچنان خودش مسیر را طی می‌کند و کار درس را انجام می‌دهد.",
+            "en": "If finding an object is difficult, map help highlights the requested instance in blue, even behind a cupboard door or wall. Players still navigate and perform the lesson action themselves.",
+            "de": "Wenn ein Gegenstand schwer zu finden ist, markiert die Kartenhilfe das verlangte Exemplar blau, auch hinter einer Schranktür oder Wand. Weg und Aufgabenhandlung werden weiterhin selbst ausgeführt."
+          }
+        },
+        {
+          "type": "flow",
+          "items": [
+            {
+              "fa": [
+                "۱",
+                "بازکردن نقشه",
+                "روی نقشه بزنید؛ در رایانه برای کلیک روی نقشه Alt را نگه دارید."
+              ],
+              "en": [
+                "1",
+                "Open the map",
+                "Tap the map; on desktop hold Alt to click it."
+              ],
+              "de": [
+                "1",
+                "Karte öffnen",
+                "Karte antippen; am Computer Alt halten und anklicken."
+              ]
+            },
+            {
+              "fa": [
+                "۲",
+                "انتخاب راهنما",
+                "دکمهٔ «راهنما» را بزنید. نقشه بسته می‌شود و هدف با رنگ آبی مشخص می‌شود."
+              ],
+              "en": [
+                "2",
+                "Choose Help",
+                "Select Help. The map closes and the target is highlighted in blue."
+              ],
+              "de": [
+                "2",
+                "Hilfe wählen",
+                "Help wählen. Die Karte schließt sich und das Ziel wird blau markiert."
+              ]
+            },
+            {
+              "fa": [
+                "۳",
+                "دنبال‌کردن نشان آبی",
+                "اتاق، فاصله و جهت هدف را ببینید. اگر درِ بسته در مسیر باشد، در نیز آبی می‌شود و راهنما بازکردن آن را توضیح می‌دهد."
+              ],
+              "en": [
+                "3",
+                "Follow the blue mark",
+                "Use the room, distance and direction. When a closed door blocks access, it is also marked blue and the guide explains opening it."
+              ],
+              "de": [
+                "3",
+                "Blauer Markierung folgen",
+                "Raum, Entfernung und Richtung beachten. Eine versperrende geschlossene Tür wird ebenfalls blau markiert und die Hilfe erklärt das Öffnen."
+              ]
+            },
+            {
+              "fa": [
+                "۴",
+                "انجام دستور",
+                "به هدف نزدیک شوید و همان عمل خواسته‌شده در درس را انجام دهید. برای خاموش‌کردن راهنما، نقشه را باز و «خاموش‌کردن راهنما» را بزنید."
+              ],
+              "en": [
+                "4",
+                "Carry out the instruction",
+                "Approach the target and perform the lesson action. Open the map and choose Hide help to turn guidance off."
+              ],
+              "de": [
+                "4",
+                "Anweisung ausführen",
+                "Zum Ziel gehen und die geforderte Handlung ausführen. Zum Abschalten die Karte öffnen und Hide help wählen."
+              ]
+            }
+          ]
+        },
+        {
+          "type": "call",
+          "text": {
+            "fa": "در مرورها هدف فقط با درخواست کمک آشکار می‌شود. راهنمای آبی با وظیفهٔ بعد خاموش می‌شود؛ پاسخ سؤال را نشان نمی‌دهد و کاری را خودکار انجام نمی‌دهد.",
+            "en": "Review targets are revealed only on request. Blue guidance resets at the next task; it does not reveal question answers or perform actions automatically.",
+            "de": "Wiederholungsziele werden nur auf Wunsch sichtbar. Die blaue Hilfe endet bei der nächsten Aufgabe; sie verrät keine Antworten und führt keine Handlungen automatisch aus."
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fa": "در تمرین گذاشتن، نشان آبی محل بعدی را مشخص می‌کند. در بخش‌های خواندن یا پاسخ‌دادن که هدف فیزیکی ندارند، راهنما به دستور همان بخش ارجاع می‌دهد.",
+            "en": "For placement, a blue marker shows the next destination. Reading or answer steps without a physical target refer players back to that step’s instruction.",
+            "de": "Bei Ablageaufgaben zeigt eine blaue Markierung den nächsten Zielort. Lese- oder Antwortschritte ohne räumliches Ziel verweisen auf die jeweilige Anweisung."
           }
         }
       ]
@@ -1608,7 +1721,8 @@
             "de": "Erlebnisresultat: Deutsche Anweisungen verstehen, passende Handlungen wählen und denselben Wortschatz auf neue Alltagssituationen übertragen."
           }
         }
-      ]
+      ],
+      "layout": "technical"
     }
   ]
 }

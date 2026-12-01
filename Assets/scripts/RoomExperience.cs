@@ -74,6 +74,8 @@ public sealed partial class RoomExperience : MonoBehaviour
         if (presentation == null) presentation = gameObject.AddComponent<LessonPresentation>();
         minimap = GetComponent<LessonMinimap>();
         if (minimap == null) minimap = gameObject.AddComponent<LessonMinimap>();
+        mapHelp = GetComponent<MapTargetHelp>();
+        if (mapHelp == null) mapHelp = gameObject.AddComponent<MapTargetHelp>();
         music = GetComponent<BackgroundMusic>();
         if (music == null) music = gameObject.AddComponent<BackgroundMusic>();
     }
@@ -156,7 +158,7 @@ public sealed partial class RoomExperience : MonoBehaviour
 
     public void ShowStageTransition()
     {
-        player.ClearFeedback();
+        player.ClearFeedback(); mapHelpUnavailable = false;
         checkpointPending = true;
         transitionStage = player.Learning.Stage;
         transitionComplete = player.Learning.IsComplete;
@@ -202,7 +204,7 @@ public sealed partial class RoomExperience : MonoBehaviour
     public Rect PlacementResetRect => new Rect(TaskRect.x,TaskRect.yMax+50,TaskRect.width,34);
     public Rect ReviewHintRect => new Rect(TaskRect.x,TaskRect.yMax+8,TaskRect.width,34);
     public Rect MinimapRect => mapExpanded
-        ? new Rect(18, 86, UIArea.width - 36, Mathf.Max(120, UIArea.height - 180))
+        ? new Rect(18, 138, UIArea.width - 36, Mathf.Max(120, UIArea.height - 220))
         : LessonMinimap.Layout(UIArea.width);
     private Vector2 ToUI(Vector2 screen)
     {
@@ -214,7 +216,15 @@ public sealed partial class RoomExperience : MonoBehaviour
     {
         Vector2 ui = ToUI(position);
         if (languageChoiceOpen || languageCheckpointOpen) return true;
-        if (!MenuOpen && !TutorialOpen && !ModalOpen && FeedbackVisible && feedbackRect.Contains(ui)) return true;
+        if (!MenuOpen && !TutorialOpen && !ModalOpen && FeedbackVisible)
+        {
+            if (feedbackRect.Contains(ui)) return true;
+            if (player.FeedbackText == "Komm näher an den Gegenstand heran.")
+            {
+                player.ClearFeedback(); feedbackHeld = false; textScrollFinger = -1;
+                return true; // Dismiss only; do not activate the object/button behind it.
+            }
+        }
         if(TaskNoticeVisible)
         {
             if(!taskNoticeRect.Contains(ui) || NoticeCloseRect.Contains(ui))
@@ -273,8 +283,14 @@ public sealed partial class RoomExperience : MonoBehaviour
         { player.Learning.ResetPlacementPractice(); return true; }
         if (!mapExpanded && player.Learning.IsReviewTask && !player.Learning.ReviewHintRequested && ReviewHintRect.Contains(ui))
         { player.Learning.RevealReviewTarget(); return true; }
-        if (ShowMapTools && MinimapRect.Contains(ui)) { mapExpanded = !mapExpanded; quickMenuOpen = false; controls.ResetInput(); return true; }
-        if (mapExpanded) { mapExpanded = false; return true; }
+        if (mapExpanded && !TutorialOpen && !ModalOpen)
+        {
+            if (MapHelpButtonRect.Contains(ui)) { ToggleMapHelp(); return true; }
+            if (MapCloseButtonRect.Contains(ui)) { mapExpanded = false; controls.RefreshContext(); return true; }
+        }
+        if (ShowWorldHelpBanner && MapHelpBannerRect.Contains(ui)) return true;
+        if (ShowMapTools && MinimapRect.Contains(ui)) { mapExpanded = !mapExpanded; quickMenuOpen = false; controls.RefreshContext(); return true; }
+        if (mapExpanded) { mapExpanded = false; controls.RefreshContext(); return true; }
         if (controls.UsesTouch && mobile != null)
         {
             TouchControlLayout buttons = mobile.Layout;
@@ -494,15 +510,15 @@ public sealed partial class RoomExperience : MonoBehaviour
             bool touch = controls.UsesTouch;
             switch (tutorialPage)
             {
-                case 0: return "New here? Choose How to play in the menu. We'll show you around, one step at a time. You can leave the guide and come back later. This reference is paused; use Next, Back or Skip. Your first tasks keep the screen simple: the name-listening button appears after one completed task, the map after three, and the part-name button after five. Move, look, pick up, place and the menu remain available from the start. Rotate appears when you carry an object. Tutorials show their own controls. Keyboard shortcuts remain available. Open DeutschRoom using the house icon with the DE speech bubble; in a browser, the same icon appears on the tab. After the Unity logo, the illustrated loading screen prepares the home and opens the menu automatically; no tap or key is needed.";
+                case 0: return "New here? Choose How to play in the menu. We'll show you around, one step at a time. You can leave the guide and come back later. This reference is paused; use Next, Back or Skip. Your first tasks keep the screen simple: the name-listening button appears after one completed task, the map after three, and the part-name button after five. Move, look, pick up, place and the menu remain available from the start. Rotate appears when you carry an object. Tutorials show their own controls. Keyboard shortcuts remain available. Open DeutschRoom using the house icon with the DE speech bubble; in a browser, the same icon appears on the tab. The game starts with the illustrated DeutschRoom loading screen, which prepares the home and opens the menu automatically; no tap or key is needed.";
                 case 1: return "Look around by dragging the right side of the screen or moving the mouse. The mark in the middle helps you point at things. You can look around next to walls normally; the camera keeps nearby walls visible automatically, with no extra touch gesture or key. Look down to see your character’s feet, hands and the outside of the body. Your view stays outside the torso automatically. Look in the bathroom mirror to see the whole character. Your character’s steps follow your movement, including moving backwards and sideways. No extra buttons are needed.";
                 case 2: return "To sit, swipe down and hold briefly. Let go and repeat to lie down; swipe up and hold to get up. While sitting or lying, tap the small AUFSTEHEN icon above the movement joystick to stand directly. Lying is face down with a forward view. On a keyboard, use C to sit or lie down and X to get up one posture at a time. Move away from low furniture if you cannot stand.";
                 case 3: return "Look at a nearby object and tap AUFHEBEN to pick it up, or press E. The same button opens and closes doors and drawers. You can carry one thing at a time. Your hand holds the object automatically; cutlery is held by its handle.";
-                case 4: return "Curious about something nearby? Tap it to see its German name. On a computer, aim at it and click; hold Alt if you prefer to move the pointer. You can also use Anh\u00f6ren or F. Looking up a name does not pick up or open the object.";
+                case 4: return "Double-tap a nearby object to see its German name and hear it when sound is on. On a computer, double-click it; hold Alt to move the pointer. You can also aim at a nearby object and tap ANHÖREN or press F. A single tap does not name an object. Tap or click outside a move-closer message to dismiss it. Naming does not pick up or open the object.";
                 case 5: return "Want to know the name of a part, such as a handle? Look at it and tap DETAIL, or press Shift + F. The button appears when that part has its own name.";
                 case 6: return "To put something down, look at a nearby tabletop or shelf and tap ABLEGEN, or press G. Wait for your hand to let go before doing the next thing. ABLEGEN stays available while carrying. If an action fails, a readable message explains why; bilingual mode shows your selected translation below German without giving the answer. Long messages scroll: drag inside the panel on touch, or hold Alt and use the mouse wheel on desktop. Hold a finger on a message, or hold Alt and point at it, to keep it visible while reading.";
                 case 7: return "While holding something, tap DREHEN or press R to turn it. Try turning it before you put it down.";
-                case 8: return "Lost your way? Tap the map to make it bigger. It shows your position and facing direction. A gold route and distance guide you towards the current target; there is no yellow target dot. Tap again to return to the game.";
+                case 8: return "Open the map and choose Help to highlight the current target in blue, even behind walls or cupboard doors. On a computer, hold Alt to click the map; the pointer stays free while the map is open. Help closes the map so you can follow the blue object. The guide shows its room and distance and points out a closed door when needed. Open the map again and choose Hide help to turn it off. Help resets at the next task and never completes an action or gives a question answer.";
                 case 9: return "The task appears briefly in the centre. Read the large German instruction, then your translation underneath. Hold a finger on the notice to take more time; drag to read longer text. On a computer, hold Alt and point at the notice to keep it open; use the mouse wheel to scroll. Tap or click the visible X in the top-right corner, or anywhere outside the notice, to close it immediately. That press only dismisses the notice. Tap the small task card with the replay icon to show it again and repeat German; on desktop use Alt and click. Settings changes language or translation; every 50 completed tasks you can choose again. Help never gives answers or completes tasks.";
                 case 10: return "The task appears briefly in the centre. Read the large German instruction, then your translation underneath. Hold a finger on the notice to take more time; drag to read longer text. On a computer, hold Alt and point at the notice to keep it open; use the mouse wheel to scroll. Tap or click the visible X in the top-right corner, or anywhere outside the notice, to close it immediately. That press only dismisses the notice. Tap the small task card with the replay icon to show it again and repeat German; on desktop use Alt and click. Settings changes language or translation; every 50 completed tasks you can choose again. Help never gives answers or completes tasks.";
                 case 11: return touch ? "During reviews, Ziel zeigen reveals the target on the map. The next review hides the hint again." : "During reviews, the target is hidden at first. Ziel zeigen (H on keyboard) reveals its current position on the map. The next review hides the hint again.";
@@ -901,7 +917,9 @@ public sealed partial class RoomExperience : MonoBehaviour
         {
             if (mapExpanded) Fill(new Rect(0, 80, area.width, area.height - 80), new Color(.025f, .065f, .09f, .97f));
             minimap.Draw(MinimapRect);
+            if (mapExpanded) DrawMapHelpControls();
         }
+        DrawWorldHelpBanner();
         if(!MenuOpen && !TutorialOpen && !mapExpanded && !ModalOpen) DrawTransition();
         if (tutorialOpen)
         {

@@ -1,14 +1,30 @@
 # DeutschRoom — مراحل بازی / Game stages / Spielstufen
 
-آخرین به‌روزرسانی / Last updated / Zuletzt aktualisiert: **2026-11-30 — Europe/Berlin**
+آخرین به‌روزرسانی / Last updated / Zuletzt aktualisiert: **2026-12-01 — Europe/Berlin**
 
 ## پیش از مرحلهٔ ۰ / Before stage 0 / Vor Stufe 0
 
-پس از نشان Unity، تصویر بارگذاری DeutschRoom تا آماده‌شدن خانه نمایش داده می‌شود و منو خودکار باز می‌شود؛ این صفحه وظیفهٔ درسی نیست و ورودی نمی‌خواهد.
+بازی مستقیماً با تصویر بارگذاری DeutschRoom آغاز می‌شود؛ پس از آماده‌شدن خانه، منو خودکار باز می‌شود. این صفحه وظیفهٔ درسی نیست و ورودی نمی‌خواهد.
 
-After the Unity logo, the DeutschRoom loading artwork remains until the home is ready, then opens the menu automatically. This is not a lesson task and requires no input.
+The game opens directly with the DeutschRoom loading artwork until the home is ready, then opens the menu automatically. This is not a lesson task and requires no input.
 
-Nach dem Unity-Logo bleibt das DeutschRoom-Ladebild bis zur Bereitschaft der Wohnung sichtbar; danach öffnet sich das Menü automatisch. Dies ist keine Lernaufgabe und erfordert keine Eingabe.
+Das Spiel beginnt direkt mit dem DeutschRoom-Ladebild; sobald die Wohnung bereit ist, öffnet sich das Menü automatisch. Dies ist keine Lernaufgabe und erfordert keine Eingabe.
+
+## شناسایی اشیا / Naming objects / Gegenstände benennen
+
+برای دیدن و شنیدن نام، روی همان شیء نزدیک دو بار سریع بزنید یا دوبار کلیک کنید؛ یا به آن اشاره کنید و ANHÖREN / F را بزنید. یک لمس نام را فعال نمی‌کند. پیام «نزدیک‌تر شوید» با لمس بیرون آن بسته می‌شود. در آخرین بخش آموزش کنترل‌ها نیز دوبار لمس/کلیک روی شیء نزدیک را تمرین می‌کنید.
+
+To see and hear a name, quickly double-tap or double-click the same nearby object, or aim at it and use ANHÖREN / F. A single tap does not name it. Tap outside the move-closer message to dismiss it. The last controls-practice step also rehearses double-tapping/clicking a nearby object.
+
+Um einen Namen zu sehen und zu hören, denselben nahen Gegenstand zweimal kurz antippen oder doppelt anklicken; alternativ anvisieren und ANHÖREN / F verwenden. Einmaliges Antippen benennt ihn nicht. Die Näherkommen-Meldung durch Antippen außerhalb schließen. Der letzte Einführungsschritt übt ebenfalls das doppelte Antippen/Anklicken eines nahen Gegenstands.
+
+## راهنمای نقشه / Map help / Kartenhilfe
+
+نقشه را باز کنید و «راهنما» را بزنید: هدف همین وظیفه حتی پشت در و دیوار آبی می‌شود. اتاق، فاصله و جهت را دنبال کنید؛ برای جست‌وجوی معمول، درِ بستهٔ مسیر هم آبی می‌شود و راهنما می‌گوید آن را باز کنید. راهنما عمل درس را انجام نمی‌دهد و پاسخ سؤال را نشان نمی‌دهد. در مرورها فقط با درخواست کمک هدف آشکار می‌شود؛ با وظیفهٔ بعد راهنما خاموش می‌شود. برای خاموش‌کردن دستی، نقشه را باز و «خاموش‌کردن راهنما» را بزنید.
+
+Open the map and choose Help: the current task’s exact target turns blue even behind walls and doors. Follow the room, distance and direction; during ordinary object searches, a closed door blocking access is also marked blue with an opening hint. Guidance does not perform the lesson action or reveal question answers. Review targets appear only on request; guidance resets at the next task. Open the map and choose Hide help to switch it off manually.
+
+Karte öffnen und Help wählen: Das genaue Ziel der aktuellen Aufgabe erscheint auch hinter Wänden und Türen blau. Raum, Entfernung und Richtung folgen; bei normalen Suchaufgaben wird eine versperrende geschlossene Tür ebenfalls blau markiert und mit Öffnungshinweis versehen. Die Hilfe führt keine Lernhandlung aus und verrät keine Antwort. Wiederholungsziele erscheinen nur auf Wunsch; bei der nächsten Aufgabe endet die Hilfe. Zum manuellen Abschalten die Karte öffnen und Hide help wählen.
 
 ## نسخهٔ ارائهٔ طراحی / Design presentation / Entwurfspräsentation
 
@@ -814,7 +830,7 @@ Die synchronisierten Entwurfsformate liegen in diesem Ordner: GDD.md für Git, G
 | فارسی | English | Deutsch |
 |---|---|---|
 | منوی ورود، شروع/ادامه/شروع دوباره، انتخاب کنترل، موسیقی و تنظیم متن/صدا/هر دو | Opening menu, start/continue/restart, controls, music and text/voice/both selection | Startmenü, Start/Fortsetzen/Neustart, Steuerung, Musik und Auswahl Text/Stimme/beides |
-| آموزش عملی هفت‌گامی: حرکت، مسیر دقیق کنار میز، هدف‌گیری، نام، برداشتن، چرخش و گذاشتن قاشق؛ هر گام با عمل واقعی کامل و Skip/Escape همیشه فعال است؛ مرور از How to play (hands-on)، مرجع از Controls reference (English)؛ درس ذخیره‌شده و وضعیت اولیه پس از خروج حفظ می‌شوند | Seven hands-on steps: walking, precise route beside the table, aiming, naming, picking up, rotating and placing the spoon; real actions complete each step and Skip/Escape is always available; replay via How to play (hands-on), reference via Controls reference (English); exit preserves the saved lesson and restores prior state | Sieben interaktive Schritte: Gehen, genauer Weg neben den Tisch, Zielen, Benennen, Aufheben, Drehen und Ablegen des Löffels; echte Handlungen erfüllen die Schritte, Skip/Escape jederzeit verfügbar; Wiederholung über How to play (hands-on), Referenz über Controls reference (English); Beenden erhält die gespeicherte Aufgabe und stellt den vorherigen Zustand wieder her |
+| آموزش عملی هشت‌گامی: حرکت، نزدیک‌شدن به میز، هدف‌گیری قاشق، نام‌شنیدن با ANHÖREN/F، برداشتن، چرخاندن، گذاشتن و دوبار لمس/کلیک روی شیء نزدیک؛ هر گام با عمل خودش کامل می‌شود و Skip/Escape در دسترس است؛ آموزش از منو تکرار می‌شود و خروج، درس ذخیره‌شده و وضعیت قبلی را حفظ می‌کند | Eight hands-on steps: move, approach the table, aim at the spoon, name it with ANHÖREN/F, pick up, rotate, place and double-tap/click a nearby object; each step requires its own action and Skip/Escape remains available; replay from the menu, with the saved lesson and prior state preserved on exit | Acht praktische Schritte: Bewegen, zum Tisch gehen, Löffel anvisieren, mit ANHÖREN/F benennen, aufheben, drehen, ablegen und einen nahen Gegenstand doppelt antippen/anklicken; jeder Schritt verlangt seine Handlung, Skip/Escape bleibt verfügbar; Wiederholung über das Menü, gespeicherte Aufgabe und vorheriger Zustand bleiben beim Beenden erhalten |
 | امکان تست صدا و دریافت متن جایگزین هنگام بی‌صدایی؛ کلید Silent آیفون نیازمند بررسی دستی است | Sound test and text fallback when inaudible; the iPhone Silent switch requires manual checking | Klangtest und Ersatztext bei fehlendem Ton; der iPhone-Stummschalter muss manuell geprüft werden |
 | نشانگر سبز تمرین فقط در آموزش عملی دیده می‌شود؛ تمرین هیچ CUR را کامل نمی‌کند؛ پس از پایان/رد، هدف ۱ یا همان درس ذخیره‌شده ادامه می‌یابد | Green practice markers appear only during hands-on onboarding; rehearsal completes no CUR task; finishing/skipping resumes objective 1 or the same saved lesson | Grüne Übungsmarkierungen nur im interaktiven Einstieg; die Probe erfüllt keine CUR-Aufgabe; Abschluss/Überspringen setzt Ziel 1 oder dieselbe gespeicherte Aufgabe fort |
 
@@ -1485,3 +1501,14 @@ Die synchronisierten Entwurfsformate liegen in diesem Ordner: GDD.md für Git, G
 **Deutsch — umgesetzt, native/Geräteansicht ausstehend:** Nach dem Unity-Startbild lädt die leichte erste Szene Startup.unity das erzeugte Haus-/DE-Motiv asynchron aus Resources und bereitet SampleScene.unity mit LoadSceneAsync vor. Seitenverhältnis und sicherer Bildschirmbereich bleiben in Quer-/Hochformat erhalten; Spielname, deutscher Status und tatsächlicher Fortschritt werden als UI statt als Bildbestandteil gezeichnet. Die Abdeckung bleibt und Eingabe/HUD sind gesperrt, bis das Laden beendet und die Wohnung einen Frame gelaufen ist; danach öffnet sich das Menü automatisch. Keine künstliche Zeitverzögerung oder erforderliche Berührung/Taste. Das Motiv wird danach freigegeben; fehlendes Bild führt zur lesbaren Ersatzanzeige, ein Ladefehler zur Neustartmeldung. Unity-Zeichen bleibt. Build Settings und Test-APK-Bau nutzen Start-/Wohnungsreihenfolge; eine Build-Prüfung lehnt unvollständige eigene Szenenlisten ab. Direkter Editor-Start in SampleScene umgeht die Anzeige. Englische Hilfe/Übersetzungen und alle GDD-Formate aktualisiert. Keine neue Stufe/Vokabel; 428 Aufgaben, 53 tragbare/79 feste Ziele, Löffel zuerst, Ende CUR-430 und Speicherstände erhalten.
 
 **بررسی / Validation / Prüfung — 2026-11-30:** کامپایل Runtime و Editor بدون خطا؛ بررسی واقعی GUID/ترتیب بیلد/منبع تصویر، آزمون مدیریت‌شدهٔ پیشرفت و ترتیب صحنه‌ها و بررسی ترجمه/۴۲۸ وظیفه موفق بود. هر سه PDF با ۱۶ صفحه و بدون هم‌پوشانی تولید شدند. نمایش و زمان‌بندی واقعی Unity/دستگاه هنوز تأیید نشده‌اند. / Runtime and Editor compiled without errors; actual GUID/build/resource wiring, managed progress/scene-order checks and translation/428-task validation passed. All three PDFs exported as 16 pages without overlaps. Native Unity/device appearance and timing remain unverified. / Runtime und Editor ohne Fehler kompiliert; tatsächliche GUID-/Build-/Ressourcenverknüpfungen, verwaltete Fortschritts-/Szenenprüfungen und Übersetzungs-/428-Aufgabenprüfung bestanden. Alle drei PDFs mit 16 Seiten ohne Überlappungen erzeugt. Native Unity-/Geräteansicht und Zeitabläufe noch ungeprüft.
+
+
+## شروع مستقیم با DeutschRoom / Direct DeutschRoom startup / Direkter DeutschRoom-Start — 2026-11-30
+
+**فارسی — تنظیم و کد اعمال‌شده، تست بیلد باقی است:** بنا به درخواست تازهٔ کاربر، Splash بومی و نشان Unity هر دو غیرفعال شدند؛ نگهبان پیش از بیلد همین تنظیم را برای خروجی انتخابی اعمال می‌کند. صحنهٔ Startup دیگر منتظر SplashScreen.isFinished نمی‌ماند و تصویر بارگذاری خود بازی را آماده می‌کند. ترتیب Startup/خانه، پیشرفت واقعی، ورود خودکار منو، راهنمای انگلیسی و ترجمه‌هایش حفظ/به‌روز شدند. متن معرفی GDD و هر سه HTML/PDF مطابق شروع مستقیم اصلاح شدند. سابقهٔ حفظ نشان Unity در مدخل قبلی تاریخی است و این درخواست جای آن را می‌گیرد. بدون مرحله، واژه یا تغییر ذخیره‌ها؛ ۴۲۸ وظیفه، ۵۳ قابل حمل/۷۹ ثابت، قاشق اول و پایان CUR-430 حفظ‌اند. نمایش روی دستگاه هنوز تأیید نشده است.
+
+**English — settings/code applied, build verification pending:** At the user's new request, both native splash and Unity logo are disabled; the pre-build guard enforces these settings for the selected export. Startup no longer waits for SplashScreen.isFinished and prepares the game's own loading artwork directly. Startup/home order, real progress and automatic menu entry remain; English guide/translations and the GDD introduction in Markdown/all HTML/PDF editions are updated. The preceding retained-Unity-logo entry is historical and superseded by this request. No new stage, vocabulary or save changes; 428 tasks, 53 portable/79 fixed targets, spoon first and CUR-430 ending retained. Device appearance remains unverified.
+
+**Deutsch — Einstellungen/Code umgesetzt, Build-Prüfung ausstehend:** Auf neuen Nutzerwunsch sind natives Startbild und Unity-Logo deaktiviert; die Vor-Build-Prüfung setzt dies für die gewählte Ausgabe durch. Startup wartet nicht mehr auf SplashScreen.isFinished und bereitet unmittelbar das eigene Ladebild vor. Start-/Wohnungsreihenfolge, tatsächlicher Fortschritt und automatischer Menüeintritt bleiben; englische Hilfe/Übersetzungen und GDD-Einstieg in Markdown/allen HTML-/PDF-Ausgaben sind aktualisiert. Der vorherige Eintrag zum beibehaltenen Unity-Logo ist historisch und durch diesen Wunsch ersetzt. Keine neue Stufe, Vokabel oder Speicheränderung; 428 Aufgaben, 53 tragbare/79 feste Ziele, Löffel zuerst und Ende CUR-430 bleiben. Geräteansicht noch ungeprüft.
+
+**بررسی / Validation / Prüfung — 2026-11-30:** کامپایل Runtime/Editor بدون خطا و بررسی تنظیم Splash، اتصال شروع، ترجمه و ۴۲۸ وظیفه موفق بود؛ تست دستگاه انجام نشده است. / Runtime/Editor compilation and splash/startup, translation and 428-task checks passed; no device test performed. / Runtime-/Editor-Kompilierung sowie Splash-/Start-, Übersetzungs- und 428-Aufgabenprüfung bestanden; kein Gerätetest durchgeführt.

@@ -83,10 +83,10 @@
     {
       "id": "CTRL-EXPLORE",
       "title": "Try another object",
-      "instruction": "Tippe einen Gegenstand in deiner Nähe an, um seinen deutschen Namen zu sehen.",
-      "englishInstruction": "You can find out what nearby things are called whenever you like.",
-      "touchHelp": "Tap a nearby object to see its German name. Try it now!",
-      "keyboardHelp": "Point at a nearby object and click to see its German name. Hold Alt if you want to move the pointer."
+      "instruction": "Tippe zweimal auf denselben Gegenstand in deiner Nähe, um seinen deutschen Namen zu sehen.",
+      "englishInstruction": "Double-tap a nearby object to see its German name.",
+      "touchHelp": "Tap the same nearby object twice, quickly, to see its German name. Try it now!",
+      "keyboardHelp": "Point at a nearby object and double-click to see its German name. Hold Alt if you want to move the pointer."
     }
   ],
   "tasks": [

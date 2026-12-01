@@ -54,6 +54,19 @@ public static class IntroLessonValidation
             Check(targets[0].name == "Loeffel_Spoon" && catalog.tasks[0].instruction == "Nimm den Löffel.", "Intro lost spoon-first explicit pickup instruction.");
             Check(!learning.TryGetMapTarget(out _, out _), "Preview has a stale intro map target.");
             learning.StartLessons();
+            var targetHelp = player.GetComponent<MapTargetHelp>();
+            Check(targetHelp != null, "Map help component is missing.");
+            Check(learning.TryGetHelpTarget(out _, out Transform helpOwner) && helpOwner == targets[0].transform,
+                "Map help selected a nearby substitute instead of the exact spoon target.");
+            int helpStage = learning.Stage;
+            uint helpCarry = ((PickupItem)targets[0]).CarrySequence;
+            int helpColliders = targets[0].GetComponentsInChildren<Collider>().Length;
+            Check(targetHelp.Show() && targetHelp.Active && targetHelp.HasTarget, "Explicit map help did not activate.");
+            Check(learning.Stage == helpStage && ((PickupItem)targets[0]).CarrySequence == helpCarry &&
+                targets[0].GetComponentsInChildren<Collider>().Length == helpColliders,
+                "Help advanced the lesson, picked up an item or added interaction colliders.");
+            targetHelp.Clear();
+            Check(!targetHelp.Active && !targetHelp.HasTarget, "Map help did not clear.");
             presentation.SetVoiceVolume(1);
             presentation.ReportNoSound(false);
             presentation.SendMessage("OnDeviceMute", false);
@@ -95,13 +108,16 @@ public static class IntroLessonValidation
                     "Intro prompt or stable task ID differs from catalog.");
                 if (catalog.tasks[i].IsReview)
                 {
-                    Check(!learning.ReviewHintRequested && !learning.TryGetMapTarget(out _, out _), "Review revealed its target before help was requested.");
+                    Check(!learning.ReviewHintRequested && !learning.TryGetMapTarget(out _, out _) && !learning.TryGetHelpTarget(out _, out _),
+                        "Review revealed its target before help was requested.");
                     float scale = (float)typeof(RoomExperience).GetProperty("UIScale", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(room);
                     Rect safe = RoomExperience.SafeScreenArea;
                     Vector2 hint = room.ReviewHintRect.center;
                     Check(room.TryPointer(new Vector2(safe.xMin + hint.x * scale, safe.yMax - hint.y * scale)) &&
                         learning.ReviewHintRequested, "Review hint touch did not reveal the target.");
                     Check(player.Voice.LastRequest.Contains(GermanLessonSpeech.ReviewHint), "Hint has no spoken confirmation.");
+                    Check(learning.TryGetHelpTarget(out _, out Transform reviewedOwner) && reviewedOwner == target.transform,
+                        "Review help is not tied to the exact reviewed instance.");
                 }
                 Check(learning.TryGetMapTarget(out Vector3 at, out _) && at == target.transform.position,
                     "Intro map points at the wrong actual object.");
@@ -338,6 +354,11 @@ public static class IntroLessonValidation
             }
             Check(!room.TutorialOpen && !room.MenuOpen && Time.timeScale > 0 && player.Learning.Stage == stage,
                 "Finishing the tour did not resume the same task.");
+            var heldBeforeHint = player.HeldItem;
+            player.ShowMessage("Komm näher an den Gegenstand heran.");
+            Check(room.TryPointer(new Vector2(-100, -100)), "Outside distance-hint dismissal was not consumed.");
+            Check(string.IsNullOrEmpty(player.FeedbackText) && player.Learning.Stage == stage && player.HeldItem == heldBeforeHint,
+                "Distance hint stayed visible or dismissal triggered an underlying action.");
             room.SetMenu(true);
             room.OpenControlsReference();
             Check(room.TutorialOpen && room.TutorialStep == 0, "Menu replay failed for a seen tour.");
@@ -408,7 +429,9 @@ public static class IntroLessonValidation
             Check(!practice.Complete,"The name button bypassed the direct-click lesson.");
             Camera namingCamera=player.GetComponentInChildren<Camera>();
             Vector3 namingPoint=spoon.BoundsAt(spoon.transform.position,spoon.transform.rotation).center;
-            Check(player.TryIdentifyAtScreen(namingCamera.WorldToScreenPoint(namingPoint)),"Direct name click failed.");tick();
+            Check(!player.TryIdentifyAtScreen(namingCamera.WorldToScreenPoint(namingPoint)),"A single click named an object.");tick();
+            Check(!practice.Complete,"A single click completed direct naming practice.");
+            Check(player.TryIdentifyAtScreen(namingCamera.WorldToScreenPoint(namingPoint)),"Double-click name failed.");tick();
             Check(practice.Complete && player.Learning.Stage==stage && player.HeldItem==null,"Direct name click changed pickup/progression or failed to finish.");
             room.CloseTutorial();
             Check(!room.HandsOnActive && !player.Learning.ControlsPracticeActive &&

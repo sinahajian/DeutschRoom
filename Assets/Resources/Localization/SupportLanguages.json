@@ -38,6 +38,27 @@
       "uk": "Після необхідної дії торкніться однієї з трьох відповідей. Ви можете повторити помилку; цей посібник не дає відповідей."
     },
     {
+      "source": "Aim at a horizontal surface to put the object down.",
+      "en": "Aim at a horizontal surface to put the object down.",
+      "fa": "برای گذاشتن شیء به یک سطح افقی نگاه کن.",
+      "ar": "وجّه نظرك إلى سطح أفقي لوضع الشيء.",
+      "uk": "Щоб покласти предмет, наведіть погляд на горизонтальну поверхню."
+    },
+    {
+      "source": "Aim at a nearby object, then try again.",
+      "en": "Aim at a nearby object, then try again.",
+      "fa": "به یک شیء نزدیک نگاه کن، سپس دوباره تلاش کن.",
+      "ar": "وجّه نظرك إلى شيء قريب ثم حاول مرة أخرى.",
+      "uk": "Наведіть погляд на предмет поблизу та спробуйте знову."
+    },
+    {
+      "source": "Aim at a nearby surface to put the object down.",
+      "en": "Aim at a nearby surface to put the object down.",
+      "fa": "برای گذاشتن شیء به یک سطح نزدیک نگاه کن.",
+      "ar": "وجّه نظرك إلى سطح قريب لوضع الشيء.",
+      "uk": "Щоб покласти предмет, наведіть погляд на поверхню поблизу."
+    },
+    {
       "source": "Aim first, then press E to pick up or use.",
       "en": "Aim first, then press E to pick up or use.",
       "fa": "ابتدا نشانه گیری کنید، سپس E را فشار دهید تا بردارید یا استفاده کنید.",
@@ -78,6 +99,20 @@
       "fa": "قبلی",
       "ar": "السابق",
       "uk": "Назад"
+    },
+    {
+      "source": "Bathroom",
+      "en": "Bathroom",
+      "fa": "حمام",
+      "ar": "الحمّام",
+      "uk": "Ванна кімната"
+    },
+    {
+      "source": "Bedroom",
+      "en": "Bedroom",
+      "fa": "اتاق‌خواب",
+      "ar": "غرفة النوم",
+      "uk": "Спальня"
     },
     {
       "source": "Both",
@@ -185,6 +220,13 @@
       "uk": "Закрийте холодильник і позначену шафу та поясніть, чому будь-яке замовлення дозволено. Виберіть мову відповіді з трьох варіантів."
     },
     {
+      "source": "Close map",
+      "en": "Close map",
+      "fa": "بستن نقشه",
+      "ar": "إغلاق الخريطة",
+      "uk": "Закрити карту"
+    },
+    {
       "source": "Close the cupboard door blocking the guest and politely request a clear route. Select the language response; free production is not assessed.",
       "en": "Close the cupboard door blocking the guest and politely request a clear route. Select the language response; free production is not assessed.",
       "fa": "درب کمد را که جلوی مهمان را گرفته است ببندید و مودبانه درخواست یک مسیر مشخص کنید. پاسخ زبان را انتخاب کنید. تولید رایگان ارزیابی نمی شود.",
@@ -283,13 +325,6 @@
       "uk": "Виправте обидві помилки в реченні картки та покладіть вилку на стіл. Виберіть мову відповіді з трьох варіантів."
     },
     {
-      "source": "Curious about something nearby? Tap it to see its German name. On a computer, aim at it and click; hold Alt if you prefer to move the pointer. You can also use Anhören or F. Looking up a name does not pick up or open the object.",
-      "en": "Curious about something nearby? Tap it to see its German name. On a computer, aim at it and click; hold Alt if you prefer to move the pointer. You can also use Anhören or F. Looking up a name does not pick up or open the object.",
-      "fa": "می‌خواهید نام وسیله‌ای نزدیک را بدانید؟ روی آن بزنید تا نام آلمانی‌اش را ببینید. در رایانه به آن اشاره و کلیک کنید؛ برای جابه‌جاکردن نشانگر، Alt را نگه دارید. می‌توانید از Anhören یا F هم استفاده کنید. دیدن نام، وسیله را برنمی‌دارد و باز نمی‌کند.",
-      "ar": "هل تريد معرفة اسم شيء قريب؟ اضغط عليه لرؤية اسمه الألماني. على الكمبيوتر أشر إليه وانقر؛ ويمكنك الضغط مطولًا على Alt لتحريك المؤشر. يمكنك أيضًا استخدام Anhören أو F. معرفة الاسم لا تلتقط الشيء ولا تفتحه.",
-      "uk": "Цікавить назва речі поруч? Торкніться її, щоб побачити німецьку назву. На комп’ютері наведіться й клацніть; утримуйте Alt, якщо хочете пересувати вказівник. Можна також скористатися Anhören або F. Перегляд назви не піднімає й не відкриває предмет."
-    },
-    {
       "source": "DETAIL names the part you are aiming at.",
       "en": "DETAIL names the part you are aiming at.",
       "fa": "DETAIL قسمتی را که هدف آن هستید نام می‌برد.",
@@ -323,6 +358,20 @@
       "fa": "ابتدا کار را انجام دهید. سپس روی یک پاسخ ضربه بزنید.",
       "ar": "قم بالمهمة أولاً. ثم اضغط على إجابة.",
       "uk": "Спочатку виконайте завдання. Потім торкніться відповіді."
+    },
+    {
+      "source": "Double-tap a nearby object to see its German name and hear it when sound is on. On a computer, double-click it; hold Alt to move the pointer. You can also aim at a nearby object and tap ANHÖREN or press F. A single tap does not name an object. Tap or click outside a move-closer message to dismiss it. Naming does not pick up or open the object.",
+      "en": "Double-tap a nearby object to see its German name and hear it when sound is on. On a computer, double-click it; hold Alt to move the pointer. You can also aim at a nearby object and tap ANHÖREN or press F. A single tap does not name an object. Tap or click outside a move-closer message to dismiss it. Naming does not pick up or open the object.",
+      "fa": "روی همان شیء نزدیک دو بار سریع بزنید تا نام آلمانی‌اش را ببینید و در صورت فعال‌بودن صدا بشنوید. در رایانه دوبار کلیک کنید؛ برای جابه‌جایی نشانگر Alt را نگه دارید. همچنین می‌توانید به شیء نزدیک اشاره کنید و ANHÖREN را بزنید یا F را فشار دهید. یک لمس نام را فعال نمی‌کند. برای بستن پیام نزدیک‌شدن، بیرون پیام بزنید یا کلیک کنید. نام‌گویی شیء را برنمی‌دارد و باز نمی‌کند.",
+      "ar": "اضغط مرتين بسرعة على الشيء القريب نفسه لرؤية اسمه الألماني وسماعه عند تشغيل الصوت. على الكمبيوتر انقر مرتين؛ واضغط Alt لتحريك المؤشر. يمكنك أيضًا توجيه النظر إلى شيء قريب ثم الضغط على ANHÖREN أو F. ضغطة واحدة لا تنطق الاسم. لإغلاق رسالة الاقتراب اضغط خارجها. تسمية الشيء لا تلتقطه ولا تفتحه.",
+      "uk": "Двічі швидко торкніться того самого предмета поруч, щоб побачити його німецьку назву та почути її, якщо звук увімкнено. На комп’ютері клацніть двічі; утримуйте Alt для переміщення вказівника. Також можна навестися на предмет поруч і натиснути ANHÖREN або F. Один дотик не називає предмет. Щоб закрити повідомлення про наближення, торкніться або клацніть поза ним. Називання не піднімає і не відкриває предмет."
+    },
+    {
+      "source": "Double-tap a nearby object to see its German name.",
+      "en": "Double-tap a nearby object to see its German name.",
+      "fa": "روی یک شیء نزدیک دو بار سریع بزنید تا نام آلمانی‌اش را ببینید.",
+      "ar": "اضغط مرتين على شيء قريب لرؤية اسمه الألماني.",
+      "uk": "Двічі торкніться предмета поруч, щоб побачити його німецьку назву."
     },
     {
       "source": "Drag the right side of the screen until the spoon is under the centre mark.",
@@ -570,6 +619,13 @@
       "uk": "Промивання відрізняється від відкриття зливного сифона; промийте та поясніть різницю. Виберіть мову відповіді; вільне виробництво не оцінюється."
     },
     {
+      "source": "Follow the blue object and do what the task asks.",
+      "en": "Follow the blue object and do what the task asks.",
+      "fa": "به شیء آبی نزدیک شوید و کار خواسته‌شده را انجام دهید.",
+      "ar": "اقترب من الشيء الأزرق ونفّذ ما تطلبه المهمة.",
+      "uk": "Підійдіть до синього предмета й виконайте завдання."
+    },
+    {
       "source": "Follow the green line to the table.",
       "en": "Follow the green line to the table.",
       "fa": "خط سبز را تا میز دنبال کنید.",
@@ -612,6 +668,20 @@
       "uk": "Трохи поверніть"
     },
     {
+      "source": "Go to the blue marker and follow the task instruction.",
+      "en": "Go to the blue marker and follow the task instruction.",
+      "fa": "به نشان آبی بروید و دستور تمرین را انجام دهید.",
+      "ar": "اذهب إلى العلامة الزرقاء واتبع تعليمات المهمة.",
+      "uk": "Підійдіть до синьої позначки й виконайте інструкцію завдання."
+    },
+    {
+      "source": "Hallway",
+      "en": "Hallway",
+      "fa": "راهرو",
+      "ar": "الممر",
+      "uk": "Коридор"
+    },
+    {
       "source": "Hear a part's name",
       "en": "Hear a part's name",
       "fa": "نام یک قطعه را بشنوید",
@@ -624,6 +694,27 @@
       "fa": "نام یک شی را بشنوید",
       "ar": "سماع اسم كائن",
       "uk": "Почуйте назву предмета"
+    },
+    {
+      "source": "Help",
+      "en": "Help",
+      "fa": "راهنما",
+      "ar": "مساعدة",
+      "uk": "Допомога"
+    },
+    {
+      "source": "Help highlights the target in blue, even behind walls and doors.",
+      "en": "Help highlights the target in blue, even behind walls and doors.",
+      "fa": "راهنما هدف را حتی از پشت دیوار و در به رنگ آبی نشان می‌دهد.",
+      "ar": "تُظهر المساعدة الهدف باللون الأزرق حتى خلف الجدران والأبواب.",
+      "uk": "Допомога підсвічує ціль синім навіть за стінами й дверима."
+    },
+    {
+      "source": "Hide help",
+      "en": "Hide help",
+      "fa": "خاموش‌کردن راهنما",
+      "ar": "إخفاء المساعدة",
+      "uk": "Приховати допомогу"
     },
     {
       "source": "Hold and scroll to read · X or outside to close",
@@ -1235,6 +1326,13 @@
       "uk": "Показувати німецький текст із перекладом вашою мовою і в наступних 50 завданнях?"
     },
     {
+      "source": "Kitchen",
+      "en": "Kitchen",
+      "fa": "آشپزخانه",
+      "ar": "المطبخ",
+      "uk": "Кухня"
+    },
+    {
       "source": "LATER TASKS",
       "en": "LATER TASKS",
       "fa": "مراحل بعدی",
@@ -1282,6 +1380,13 @@
       "fa": "بیایید نام آلمانی قاشق را یاد بگیریم.",
       "ar": "لنتعرف على اسم الملعقة بالألمانية.",
       "uk": "Дізнаймося, як ложка називається німецькою."
+    },
+    {
+      "source": "Living room",
+      "en": "Living room",
+      "fa": "پذیرایی",
+      "ar": "غرفة المعيشة",
+      "uk": "Вітальня"
     },
     {
       "source": "Look and aim",
@@ -1368,13 +1473,6 @@
       "uk": "Подивіться: рухайте мишею. Цільтеся центральною міткою."
     },
     {
-      "source": "Lost your way? Tap the map to make it bigger. It shows your position and facing direction. A gold route and distance guide you towards the current target; there is no yellow target dot. Tap again to return to the game.",
-      "en": "Lost your way? Tap the map to make it bigger. It shows your position and facing direction. A gold route and distance guide you towards the current target; there is no yellow target dot. Tap again to return to the game.",
-      "fa": "راه را گم کرده‌اید؟ برای بزرگ‌شدن نقشه روی آن بزنید. نقشه جای شما و جهت نگاهتان را نشان می‌دهد. مسیر طلایی و فاصله شما را به هدف فعلی راهنمایی می‌کنند؛ نقطهٔ زرد هدف نمایش داده نمی‌شود. برای برگشت به بازی دوباره بزنید.",
-      "ar": "هل ضللت الطريق؟ اضغط الخريطة لتكبيرها. تعرض موقعك واتجاه نظرك. يرشدك مسار ذهبي والمسافة إلى الهدف الحالي؛ لا توجد نقطة هدف صفراء. اضغط مجددًا للعودة إلى اللعبة.",
-      "uk": "Заблукали? Торкніться карти, щоб збільшити її. Вона показує ваше місце та напрямок погляду. Золотий маршрут і відстань ведуть до поточної цілі; жовтої точки цілі немає. Торкніться знову, щоб повернутися до гри."
-    },
-    {
       "source": "MENU & SOUND",
       "en": "MENU & SOUND",
       "fa": "منو و صدا",
@@ -1401,6 +1499,13 @@
       "fa": "حرکت کنید",
       "ar": "تحرك",
       "uk": "Рухайся"
+    },
+    {
+      "source": "Move closer to the object, then try again.",
+      "en": "Move closer to the object, then try again.",
+      "fa": "به شیء نزدیک‌تر شو، سپس دوباره تلاش کن.",
+      "ar": "اقترب من الشيء ثم حاول مرة أخرى.",
+      "uk": "Підійдіть ближче до предмета та спробуйте знову."
     },
     {
       "source": "Move the knife from the marked edge to safe table center and justify using two criteria. Select the language response; free production is not assessed.",
@@ -1445,13 +1550,6 @@
       "uk": "Musik змінює лише фонову музику."
     },
     {
-      "source": "Open Menu and tap or click Music on / Music off to toggle background music separately from the spoken German instructions. The label uses your selected support language, and your choice is saved.",
-      "en": "Open Menu and tap or click Music on / Music off to toggle background music separately from the spoken German instructions. The label uses your selected support language, and your choice is saved.",
-      "fa": "منو را باز کنید و برای روشن یا خاموش‌کردن موسیقی پس‌زمینه، روی «موسیقی: روشن» یا «موسیقی: خاموش» بزنید یا کلیک کنید. این کنترل از صدای دستورهای آلمانی جداست. برچسب به زبان راهنمای انتخابی نمایش داده می‌شود و انتخاب شما ذخیره می‌شود.",
-      "ar": "افتح القائمة واضغط أو انقر على الموسيقى: تشغيل / الموسيقى: إيقاف لتبديل موسيقى الخلفية بشكل مستقل عن التعليمات الألمانية المنطوقة. تظهر التسمية بلغة المساعدة المختارة ويُحفظ اختيارك.",
-      "uk": "Відкрийте меню й торкніться або клацніть «Музика: увімкнено / вимкнено», щоб перемикати фонову музику окремо від німецьких голосових інструкцій. Напис відображається вибраною мовою допомоги, а ваш вибір зберігається."
-    },
-    {
       "source": "Neu anordnen resets the practice, not your progress.",
       "en": "Neu anordnen resets the practice, not your progress.",
       "fa": "Neu anordnen تمرین را بازنشانی می‌کند، نه پیشرفت شما را.",
@@ -1459,11 +1557,11 @@
       "uk": "Neu anordnen скидає практику, а не ваш прогрес."
     },
     {
-      "source": "New here? Choose How to play in the menu. We'll show you around, one step at a time. You can leave the guide and come back later. This reference is paused; use Next, Back or Skip. Your first tasks keep the screen simple: the name-listening button appears after one completed task, the map after three, and the part-name button after five. Move, look, pick up, place and the menu remain available from the start. Rotate appears when you carry an object. Tutorials show their own controls. Keyboard shortcuts remain available. Open DeutschRoom using the house icon with the DE speech bubble; in a browser, the same icon appears on the tab. After the Unity logo, the illustrated loading screen prepares the home and opens the menu automatically; no tap or key is needed.",
-      "en": "New here? Choose How to play in the menu. We'll show you around, one step at a time. You can leave the guide and come back later. This reference is paused; use Next, Back or Skip. Your first tasks keep the screen simple: the name-listening button appears after one completed task, the map after three, and the part-name button after five. Move, look, pick up, place and the menu remain available from the start. Rotate appears when you carry an object. Tutorials show their own controls. Keyboard shortcuts remain available. Open DeutschRoom using the house icon with the DE speech bubble; in a browser, the same icon appears on the tab. After the Unity logo, the illustrated loading screen prepares the home and opens the menu automatically; no tap or key is needed.",
-      "fa": "تازه شروع کرده‌اید؟ از منو آموزش بازی را باز کنید تا قدم‌به‌قدم با بازی آشنا شوید. هر وقت خواستید می‌توانید خارج شوید و بعداً برگردید. در این راهنما بازی متوقف است؛ از بعدی، قبلی یا رد کردن استفاده کنید. در وظایف اول صفحه ساده‌تر است: دکمهٔ شنیدن نام پس از تکمیل یک وظیفه، نقشه پس از سه وظیفه و دکمهٔ نام اجزا پس از پنج وظیفه ظاهر می‌شود. حرکت، نگاه، برداشتن، گذاشتن و منو از ابتدا در دسترس‌اند. هنگام حمل شیء، چرخاندن ظاهر می‌شود. آموزش کنترل‌های خودش را نشان می‌دهد. میان‌برهای صفحه‌کلید در دسترس می‌مانند. DeutschRoom را با نشان خانه و حباب گفت‌وگوی DE باز کنید؛ در مرورگر نیز همین نشان روی زبانه دیده می‌شود. پس از نشان Unity، صفحهٔ بارگذاری تصویری خانه را آماده می‌کند و منو خودکار باز می‌شود؛ به لمس یا کلید نیاز نیست.",
-      "ar": "هل بدأت للتو؟ اختر كيفية اللعب من القائمة لنرشدك خطوة بخطوة. يمكنك المغادرة والعودة لاحقًا. اللعبة متوقفة في هذا الدليل؛ استخدم التالي أو السابق أو تخطي. تبقى الشاشة بسيطة في المهام الأولى: يظهر زر سماع الاسم بعد إكمال مهمة واحدة، والخريطة بعد ثلاث، وزر أسماء الأجزاء بعد خمس. الحركة والنظر والالتقاط والوضع والقائمة متاحة منذ البداية. يظهر التدوير عند حمل شيء. يعرض التدريب أدواته الخاصة. تبقى اختصارات لوحة المفاتيح متاحة. افتح DeutschRoom باستخدام رمز المنزل وفقاعة المحادثة DE؛ وفي المتصفح يظهر الرمز نفسه على علامة التبويب. بعد شعار Unity تجهز شاشة التحميل المصورة المنزل وتفتح القائمة تلقائيًا؛ لا حاجة إلى اللمس أو ضغط مفتاح.",
-      "uk": "Вперше тут? Виберіть Як грати в меню, і ми допоможемо крок за кроком. Можна вийти й повернутися пізніше. У цьому довіднику гра на паузі; користуйтеся Далі, Назад або Пропустити. Перші завдання мають простіший екран: кнопка прослуховування назви з’являється після одного виконаного завдання, карта після трьох, а кнопка назв частин після п’яти. Рух, огляд, підняття, розміщення та меню доступні від початку. Обертання з’являється під час перенесення предмета. Навчання показує власні елементи керування. Клавіатурні скорочення залишаються доступними. Відкривайте DeutschRoom через значок будинку з мовною бульбашкою DE; у браузері той самий значок з’являється на вкладці. Після логотипа Unity ілюстрований екран завантаження готує будинок і автоматично відкриває меню; натискати нічого не потрібно."
+      "source": "New here? Choose How to play in the menu. We'll show you around, one step at a time. You can leave the guide and come back later. This reference is paused; use Next, Back or Skip. Your first tasks keep the screen simple: the name-listening button appears after one completed task, the map after three, and the part-name button after five. Move, look, pick up, place and the menu remain available from the start. Rotate appears when you carry an object. Tutorials show their own controls. Keyboard shortcuts remain available. Open DeutschRoom using the house icon with the DE speech bubble; in a browser, the same icon appears on the tab. The game starts with the illustrated DeutschRoom loading screen, which prepares the home and opens the menu automatically; no tap or key is needed.",
+      "en": "New here? Choose How to play in the menu. We'll show you around, one step at a time. You can leave the guide and come back later. This reference is paused; use Next, Back or Skip. Your first tasks keep the screen simple: the name-listening button appears after one completed task, the map after three, and the part-name button after five. Move, look, pick up, place and the menu remain available from the start. Rotate appears when you carry an object. Tutorials show their own controls. Keyboard shortcuts remain available. Open DeutschRoom using the house icon with the DE speech bubble; in a browser, the same icon appears on the tab. The game starts with the illustrated DeutschRoom loading screen, which prepares the home and opens the menu automatically; no tap or key is needed.",
+      "fa": "تازه شروع کرده‌اید؟ از منو آموزش بازی را باز کنید تا قدم‌به‌قدم با بازی آشنا شوید. هر وقت خواستید می‌توانید خارج شوید و بعداً برگردید. در این راهنما بازی متوقف است؛ از بعدی، قبلی یا رد کردن استفاده کنید. در وظایف اول صفحه ساده‌تر است: دکمهٔ شنیدن نام پس از تکمیل یک وظیفه، نقشه پس از سه وظیفه و دکمهٔ نام اجزا پس از پنج وظیفه ظاهر می‌شود. حرکت، نگاه، برداشتن، گذاشتن و منو از ابتدا در دسترس‌اند. هنگام حمل شیء، چرخاندن ظاهر می‌شود. آموزش کنترل‌های خودش را نشان می‌دهد. میان‌برهای صفحه‌کلید در دسترس می‌مانند. DeutschRoom را با نشان خانه و حباب گفت‌وگوی DE باز کنید؛ در مرورگر نیز همین نشان روی زبانه دیده می‌شود. بازی با صفحهٔ بارگذاری تصویری DeutschRoom آغاز می‌شود؛ خانه آماده و منو خودکار باز می‌شود و به لمس یا کلید نیاز نیست.",
+      "ar": "هل بدأت للتو؟ اختر كيفية اللعب من القائمة لنرشدك خطوة بخطوة. يمكنك المغادرة والعودة لاحقًا. اللعبة متوقفة في هذا الدليل؛ استخدم التالي أو السابق أو تخطي. تبقى الشاشة بسيطة في المهام الأولى: يظهر زر سماع الاسم بعد إكمال مهمة واحدة، والخريطة بعد ثلاث، وزر أسماء الأجزاء بعد خمس. الحركة والنظر والالتقاط والوضع والقائمة متاحة منذ البداية. يظهر التدوير عند حمل شيء. يعرض التدريب أدواته الخاصة. تبقى اختصارات لوحة المفاتيح متاحة. افتح DeutschRoom باستخدام رمز المنزل وفقاعة المحادثة DE؛ وفي المتصفح يظهر الرمز نفسه على علامة التبويب. تبدأ اللعبة بشاشة تحميل DeutschRoom المصورة التي تجهز المنزل وتفتح القائمة تلقائيًا؛ لا حاجة إلى اللمس أو ضغط مفتاح.",
+      "uk": "Вперше тут? Виберіть Як грати в меню, і ми допоможемо крок за кроком. Можна вийти й повернутися пізніше. У цьому довіднику гра на паузі; користуйтеся Далі, Назад або Пропустити. Перші завдання мають простіший екран: кнопка прослуховування назви з’являється після одного виконаного завдання, карта після трьох, а кнопка назв частин після п’яти. Рух, огляд, підняття, розміщення та меню доступні від початку. Обертання з’являється під час перенесення предмета. Навчання показує власні елементи керування. Клавіатурні скорочення залишаються доступними. Відкривайте DeutschRoom через значок будинку з мовною бульбашкою DE; у браузері той самий значок з’являється на вкладці. Гра починається з ілюстрованого екрана завантаження DeutschRoom, який готує будинок і автоматично відкриває меню; натискати нічого не потрібно."
     },
     {
       "source": "Next",
@@ -1478,6 +1576,13 @@
       "fa": "آفرین! حالا می‌توانید در اتاق بگردید و درس را شروع کنید.",
       "ar": "أحسنت! يمكنك الآن استكشاف الغرفة وبدء الدرس.",
       "uk": "Чудово! Тепер можна досліджувати кімнату й починати урок."
+    },
+    {
+      "source": "Object placed.",
+      "en": "Object placed.",
+      "fa": "شیء گذاشته شد.",
+      "ar": "تم وضع الشيء.",
+      "uk": "Предмет покладено."
     },
     {
       "source": "One person sleeps, another reads; turn living lights off and second-bedroom desk lamp on; explain the compromise. Select the language response; free production is not assessed.",
@@ -1501,11 +1606,25 @@
       "uk": "Відкрийте Fall lesen / hören. Прочитайте потрібні сторінки, натисніть Anhören, щоб прослухати, Weiter або Zurück, щоб змінити сторінки, і Zur Aufgabe, щоб повернутися. Довгі сторінки прокручуються рухом пальця всередині тексту або колесом миші з утриманням Alt на комп’ютері."
     },
     {
+      "source": "Open Menu and tap or click Music on / Music off to toggle background music separately from the spoken German instructions. The label uses your selected support language, and your choice is saved.",
+      "en": "Open Menu and tap or click Music on / Music off to toggle background music separately from the spoken German instructions. The label uses your selected support language, and your choice is saved.",
+      "fa": "منو را باز کنید و برای روشن یا خاموش‌کردن موسیقی پس‌زمینه، روی «موسیقی: روشن» یا «موسیقی: خاموش» بزنید یا کلیک کنید. این کنترل از صدای دستورهای آلمانی جداست. برچسب به زبان راهنمای انتخابی نمایش داده می‌شود و انتخاب شما ذخیره می‌شود.",
+      "ar": "افتح القائمة واضغط أو انقر على الموسيقى: تشغيل / الموسيقى: إيقاف لتبديل موسيقى الخلفية بشكل مستقل عن التعليمات الألمانية المنطوقة. تظهر التسمية بلغة المساعدة المختارة ويُحفظ اختيارك.",
+      "uk": "Відкрийте меню й торкніться або клацніть «Музика: увімкнено / вимкнено», щоб перемикати фонову музику окремо від німецьких голосових інструкцій. Напис відображається вибраною мовою допомоги, а ваш вибір зберігається."
+    },
+    {
       "source": "Open and close the detergent drawer without opening the drum door; describe both parts. Select the language response from three choices.",
       "en": "Open and close the detergent drawer without opening the drum door; describe both parts. Select the language response from three choices.",
       "fa": "کشوی مواد شوینده را بدون باز کردن درب درام باز و بسته کنید. هر دو قسمت را شرح دهید پاسخ زبان را از سه گزینه انتخاب کنید.",
       "ar": "فتح وإغلاق درج المنظف دون فتح باب الحلة؛ وصف كلا الجزأين. اختر استجابة اللغة من بين ثلاثة اختيارات.",
       "uk": "Відкрийте та закрийте шухляду для пральних засобів, не відкриваючи дверцята барабана; опишіть обидві частини. Виберіть мову відповіді з трьох варіантів."
+    },
+    {
+      "source": "Open the blue door first, then find the blue object.",
+      "en": "Open the blue door first, then find the blue object.",
+      "fa": "ابتدا درِ آبی را باز کنید؛ سپس شیء آبی را پیدا کنید.",
+      "ar": "افتح الباب الأزرق أولًا ثم ابحث عن الشيء الأزرق.",
+      "uk": "Спочатку відкрийте сині дверцята, потім знайдіть синій предмет."
     },
     {
       "source": "Open the cutlery drawer and describe two items inside. Select the language response from three choices.",
@@ -1534,6 +1653,13 @@
       "fa": "یخچال را باز کنید، شیر را بردارید و ببندید. مرحله آخر را توجیه کنید پاسخ زبان را از سه گزینه انتخاب کنید.",
       "ar": "افتحي الثلاجة وخذي الحليب وأغلقيها؛ تبرير الخطوة الأخيرة. اختر استجابة اللغة من بين ثلاثة اختيارات.",
       "uk": "Відкрийте холодильник, візьміть молоко і закрийте його; обґрунтуйте останній крок. Виберіть мову відповіді з трьох варіантів."
+    },
+    {
+      "source": "Open the map and choose Help to highlight the current target in blue, even behind walls or cupboard doors. On a computer, hold Alt to click the map; the pointer stays free while the map is open. Help closes the map so you can follow the blue object. The guide shows its room and distance and points out a closed door when needed. Open the map again and choose Hide help to turn it off. Help resets at the next task and never completes an action or gives a question answer.",
+      "en": "Open the map and choose Help to highlight the current target in blue, even behind walls or cupboard doors. On a computer, hold Alt to click the map; the pointer stays free while the map is open. Help closes the map so you can follow the blue object. The guide shows its room and distance and points out a closed door when needed. Open the map again and choose Hide help to turn it off. Help resets at the next task and never completes an action or gives a question answer.",
+      "fa": "نقشه را باز کنید و «راهنما» را بزنید تا هدف فعلی حتی از پشت دیوار یا درِ کابینت آبی شود. در رایانه، برای کلیک روی نقشه Alt را نگه دارید؛ هنگام بازبودن نقشه نشانگر آزاد می‌ماند. راهنما نقشه را می‌بندد تا شیء آبی را دنبال کنید. اتاق، فاصله و درِ بستهٔ لازم را نشان می‌دهد. برای خاموش‌کردن، نقشه را دوباره باز و «خاموش‌کردن راهنما» را بزنید. راهنما در وظیفهٔ بعد خاموش می‌شود؛ عملی را انجام نمی‌دهد و پاسخ سؤال را نمی‌گوید.",
+      "ar": "افتح الخريطة واختر المساعدة لإظهار الهدف الحالي بالأزرق حتى خلف الجدران أو أبواب الخزائن. على الكمبيوتر اضغط Alt للنقر على الخريطة؛ يبقى المؤشر حرًا أثناء فتحها. تغلق المساعدة الخريطة لتتبع الشيء الأزرق وتعرض الغرفة والمسافة والباب المغلق عند الحاجة. افتح الخريطة مجددًا واختر إخفاء المساعدة لإيقافها. تتوقف في المهمة التالية ولا تنفّذ أي عمل أو تكشف إجابة السؤال.",
+      "uk": "Відкрийте карту й оберіть Допомога, щоб підсвітити поточну ціль синім навіть за стінами чи дверцятами шафи. На комп’ютері утримуйте Alt, щоб клацнути карту; поки вона відкрита, вказівник вільний. Допомога закриває карту, щоб ви могли йти до синього предмета, показує кімнату, відстань і за потреби зачинені дверцята. Знову відкрийте карту й оберіть Приховати допомогу, щоб вимкнути. Вона скидається з наступним завданням, не виконує дій і не розкриває відповіді."
     },
     {
       "source": "Open the marked cupboard door and explain how to close it again. Select the language response from three choices.",
@@ -2747,11 +2873,11 @@
       "uk": "Поставте склянку в зону ДАС і поясніть незмінений знахідний артикль. Виберіть мову відповіді з трьох варіантів."
     },
     {
-      "source": "Point at a nearby object and click to see its German name. Hold Alt if you want to move the pointer.",
-      "en": "Point at a nearby object and click to see its German name. Hold Alt if you want to move the pointer.",
-      "fa": "به یکی از وسایل نزدیک اشاره و روی آن کلیک کنید تا نام آلمانی‌اش را ببینید. برای جابه‌جاکردن نشانگر، Alt را نگه دارید.",
-      "ar": "أشر إلى شيء قريب وانقره لتظهر تسميته الألمانية. اضغط مطولًا Alt إذا أردت تحريك المؤشر.",
-      "uk": "Наведіть вказівник на предмет поруч і клацніть, щоб побачити його німецьку назву. Утримуйте Alt, якщо хочете пересувати вказівник."
+      "source": "Point at a nearby object and double-click to see its German name. Hold Alt if you want to move the pointer.",
+      "en": "Point at a nearby object and double-click to see its German name. Hold Alt if you want to move the pointer.",
+      "fa": "به یک شیء نزدیک اشاره کنید و دوبار کلیک کنید تا نام آلمانی‌اش را ببینید. برای جابه‌جایی نشانگر Alt را نگه دارید.",
+      "ar": "أشر إلى شيء قريب وانقر مرتين لرؤية اسمه الألماني. اضغط Alt إذا أردت تحريك المؤشر.",
+      "uk": "Наведіть вказівник на предмет поруч і двічі клацніть, щоб побачити його німецьку назву. Утримуйте Alt для переміщення вказівника."
     },
     {
       "source": "Prepare bowl and spoon for the soup card and justify using weil. Select the language response from three choices.",
@@ -2794,6 +2920,13 @@
       "fa": "صفحه نگهداشته شده را پایین بیاورید سپس در علامت گذاری شده را باز کنید. قانون را تفسیر کنید پاسخ زبان را انتخاب کنید. تولید رایگان ارزیابی نمی شود.",
       "ar": "أنزل اللوحة الممسكة ثم افتح الباب المحدد؛ إعادة صياغة القاعدة. حدد استجابة اللغة. لا يتم تقييم الإنتاج المجاني.",
       "uk": "Покладіть триману пластину, а потім відкрийте позначені двері; перефразуйте правило. Виберіть мову відповіді; вільне виробництво не оцінюється."
+    },
+    {
+      "source": "Put down the object you are carrying before picking up another one.",
+      "en": "Put down the object you are carrying before picking up another one.",
+      "fa": "پیش از برداشتن شیء دیگر، چیزی را که در دست داری بگذار.",
+      "ar": "ضع الشيء الذي تحمله قبل التقاط شيء آخر.",
+      "uk": "Покладіть предмет, який тримаєте, перш ніж брати інший."
     },
     {
       "source": "Put it back",
@@ -3727,13 +3860,6 @@
       "uk": "Натисніть Пауза, щоб відкрити головне меню. Світ зупиняється; Почати / Продовжити відновлюється."
     },
     {
-      "source": "Tap a nearby object to see its German name. Try it now!",
-      "en": "Tap a nearby object to see its German name. Try it now!",
-      "fa": "روی یکی از وسایل نزدیکتان بزنید تا نام آلمانی‌اش را ببینید. حالا امتحان کنید!",
-      "ar": "اضغط على شيء قريب لتظهر تسميته الألمانية. جرّب الآن!",
-      "uk": "Торкніться предмета поруч, щоб побачити його німецьку назву. Спробуйте зараз!"
-    },
-    {
       "source": "Tap or click Menu to open the quick controls for Pause and Musik.",
       "en": "Tap or click Menu to open the quick controls for Pause and Musik.",
       "fa": "روی منو ضربه بزنید یا روی Menu کلیک کنید تا کنترل‌های سریع مکث و موسیقی باز شود.",
@@ -3746,6 +3872,13 @@
       "fa": "روی نقشه ضربه بزنید تا بزرگ یا بسته شود.",
       "ar": "اضغط على الخريطة لتكبيرها أو إغلاقها.",
       "uk": "Торкніться карти, щоб збільшити або закрити її."
+    },
+    {
+      "source": "Tap the same nearby object twice, quickly, to see its German name. Try it now!",
+      "en": "Tap the same nearby object twice, quickly, to see its German name. Try it now!",
+      "fa": "روی همان شیء نزدیک دو بار سریع بزنید تا نام آلمانی‌اش را ببینید. حالا امتحان کنید!",
+      "ar": "اضغط مرتين بسرعة على الشيء القريب نفسه لرؤية اسمه الألماني. جرّب الآن!",
+      "uk": "Двічі швидко торкніться того самого предмета поруч, щоб побачити його німецьку назву. Спробуйте зараз!"
     },
     {
       "source": "Tap the small task-number card to repeat the temporary bilingual instruction. On desktop, hold Alt and click it.",
@@ -3774,6 +3907,13 @@
       "fa": "فقط متن",
       "ar": "النص فقط",
       "uk": "Лише текст"
+    },
+    {
+      "source": "That is not the requested object yet. Try again.",
+      "en": "That is not the requested object yet. Try again.",
+      "fa": "این هنوز شیء خواسته‌شده نیست. دوباره تلاش کن.",
+      "ar": "هذا ليس الشيء المطلوب بعد. حاول مرة أخرى.",
+      "uk": "Це ще не потрібний предмет. Спробуйте ще раз."
     },
     {
       "source": "The card corrects plate to bowl; prepare only the bowl and explain the correction. Select the language response; free production is not assessed.",
@@ -3818,11 +3958,46 @@
       "uk": "Прохання тихе; порівняйте витяжку та світло як перешкоди та вимкніть працюючу витяжку. Виберіть мову відповіді; вільне виробництво не оцінюється."
     },
     {
+      "source": "The supporting surface moved or became unavailable. Try placing the object again.",
+      "en": "The supporting surface moved or became unavailable. Try placing the object again.",
+      "fa": "سطح زیر شیء جابه‌جا شد یا دیگر در دسترس نیست. دوباره برای گذاشتن شیء تلاش کن.",
+      "ar": "تحرك سطح الإسناد أو لم يعد متاحاً. حاول وضع الشيء مرة أخرى.",
+      "uk": "Опорна поверхня змістилася або стала недоступною. Спробуйте покласти предмет знову."
+    },
+    {
       "source": "The task appears briefly in the centre. Read the large German instruction, then your translation underneath. Hold a finger on the notice to take more time; drag to read longer text. On a computer, hold Alt and point at the notice to keep it open; use the mouse wheel to scroll. Tap or click the visible X in the top-right corner, or anywhere outside the notice, to close it immediately. That press only dismisses the notice. Tap the small task card with the replay icon to show it again and repeat German; on desktop use Alt and click. Settings changes language or translation; every 50 completed tasks you can choose again. Help never gives answers or completes tasks.",
       "en": "The task appears briefly in the centre. Read the large German instruction, then your translation underneath. Hold a finger on the notice to take more time; drag to read longer text. On a computer, hold Alt and point at the notice to keep it open; use the mouse wheel to scroll. Tap or click the visible X in the top-right corner, or anywhere outside the notice, to close it immediately. That press only dismisses the notice. Tap the small task card with the replay icon to show it again and repeat German; on desktop use Alt and click. Settings changes language or translation; every 50 completed tasks you can choose again. Help never gives answers or completes tasks.",
       "fa": "دستور مرحله موقتاً وسط صفحه ظاهر می‌شود. متن آلمانی درشت‌تر است و ترجمه زیر آن قرار دارد. برای فرصت بیشتر، انگشتتان را روی اعلان نگه دارید؛ متن بلند را با کشیدن بخوانید. در رایانه Alt را نگه دارید و نشانگر را روی اعلان ببرید تا باز بماند؛ با چرخ ماوس پیمایش کنید. × آن را می‌بندد. برای نمایش دوباره و تکرار آلمانی، کارت کوچک دارای آیکن تکرار را لمس کنید؛ در رایانه Alt را نگه دارید و کلیک کنید. زبان و ترجمه از تنظیمات تغییر می‌کنند و پس از هر ۵۰ مرحله دوباره انتخاب می‌کنید. راهنما پاسخ نمی‌دهد و مرحله را تکمیل نمی‌کند. برای بستن فوری اعلان، روی X در گوشهٔ بالا راست یا هر جای بیرون کادر بزنید یا کلیک کنید. این لمس یا کلیک فقط اعلان را می‌بندد.",
       "ar": "تظهر المهمة مؤقتًا وسط الشاشة. اقرأ التعليمات الألمانية الكبيرة ثم الترجمة تحتها. أبقِ إصبعك على الرسالة لوقت أطول واسحب لقراءة النص الطويل. على الكمبيوتر اضغط مطولًا Alt وضع المؤشر على الرسالة لتبقى مفتوحة، ومرّر بعجلة الفأرة. × يغلقها. اضغط بطاقة المهمة الصغيرة ذات رمز التكرار لإظهارها وتكرار الألمانية؛ على الكمبيوتر استخدم Alt وانقر. غيّر اللغة والترجمة من الإعدادات؛ وبعد كل 50 مهمة يمكنك الاختيار مجددًا. المساعدة لا تعطي الإجابات ولا تكمل المهام. لإغلاق الإشعار فوراً، اضغط أو انقر على X أعلى اليمين أو في أي مكان خارج الإطار. هذه الضغطة تغلق الإشعار فقط.",
       "uk": "Завдання ненадовго з’являється в центрі. Прочитайте велику німецьку інструкцію, а потім переклад під нею. Утримуйте палець на повідомленні, щоб мати більше часу; перетягуйте, щоб читати довгий текст. На комп’ютері утримуйте Alt і наведіть вказівник на повідомлення, щоб воно залишалося відкритим; гортайте коліщатком. × закриває його. Торкніться маленької картки з піктограмою повторення, щоб знову побачити інструкцію й почути німецьку; на комп’ютері утримуйте Alt і клацніть. Мову й переклад змінюйте в налаштуваннях; після кожних 50 завдань можна вибрати знову. Підказка не дає відповідей і не завершує завдання. Щоб одразу закрити повідомлення, торкніться або клацніть X угорі праворуч чи будь-де поза рамкою. Ця дія лише закриває повідомлення."
+    },
+    {
+      "source": "There is no physical target in this step. Follow the task instruction.",
+      "en": "There is no physical target in this step. Follow the task instruction.",
+      "fa": "این بخش هدف فیزیکی ندارد؛ دستور تمرین را دنبال کنید.",
+      "ar": "لا يوجد هدف مادي في هذه الخطوة. اتبع تعليمات المهمة.",
+      "uk": "На цьому кроці немає фізичної цілі. Дотримуйтеся інструкції завдання."
+    },
+    {
+      "source": "This action is not available in the current task. Read the task again.",
+      "en": "This action is not available in the current task. Read the task again.",
+      "fa": "این عمل در وظیفهٔ جاری در دسترس نیست. دستور را دوباره بخوان.",
+      "ar": "هذا الإجراء غير متاح في المهمة الحالية. اقرأ المهمة مرة أخرى.",
+      "uk": "Ця дія недоступна в поточному завданні. Прочитайте завдання ще раз."
+    },
+    {
+      "source": "This object stays on the table as a reference for this exercise.",
+      "en": "This object stays on the table as a reference for this exercise.",
+      "fa": "این شیء به‌عنوان مرجع این تمرین روی میز می‌ماند.",
+      "ar": "يبقى هذا الشيء على الطاولة كمرجع لهذا التمرين.",
+      "uk": "Цей предмет залишається на столі як орієнтир для цієї вправи."
+    },
+    {
+      "source": "This surface is not available for this exercise. Read the task again.",
+      "en": "This surface is not available for this exercise. Read the task again.",
+      "fa": "این سطح برای این تمرین قابل استفاده نیست. دستور را دوباره بخوان.",
+      "ar": "هذا السطح غير متاح لهذا التمرين. اقرأ المهمة مرة أخرى.",
+      "uk": "Ця поверхня недоступна для цієї вправи. Прочитайте завдання ще раз."
     },
     {
       "source": "To put something down, look at a nearby tabletop or shelf and tap ABLEGEN, or press G. Wait for your hand to let go before doing the next thing. ABLEGEN stays available while carrying. If an action fails, a readable message explains why; bilingual mode shows your selected translation below German without giving the answer. Long messages scroll: drag inside the panel on touch, or hold Alt and use the mouse wheel on desktop. Hold a finger on a message, or hold Alt and point at it, to keep it visible while reading.",
@@ -3993,6 +4168,27 @@
       "uk": "Лише голос"
     },
     {
+      "source": "Wait for the blue door to finish moving.",
+      "en": "Wait for the blue door to finish moving.",
+      "fa": "صبر کنید حرکت درِ آبی تمام شود.",
+      "ar": "انتظر حتى ينتهي تحرّك الباب الأزرق.",
+      "uk": "Зачекайте, поки сині дверцята закінчать рухатися."
+    },
+    {
+      "source": "Wait for the movement to finish, then try again.",
+      "en": "Wait for the movement to finish, then try again.",
+      "fa": "صبر کن حرکت تمام شود، سپس دوباره تلاش کن.",
+      "ar": "انتظر حتى تنتهي الحركة ثم حاول مرة أخرى.",
+      "uk": "Зачекайте завершення руху та спробуйте знову."
+    },
+    {
+      "source": "Walk around the wall and follow the blue object.",
+      "en": "Walk around the wall and follow the blue object.",
+      "fa": "از مسیر اتاق‌ها دور دیوار بروید و شیء آبی را دنبال کنید.",
+      "ar": "اسلك طريق الغرف حول الجدار واتجه نحو الشيء الأزرق.",
+      "uk": "Обійдіть стіну через кімнати й рухайтеся до синього предмета."
+    },
+    {
       "source": "Walk: drag the joystick.",
       "en": "Walk: drag the joystick.",
       "fa": "راه رفتن: جوی استیک را بکشید.",
@@ -4056,11 +4252,11 @@
       "uk": "Тримаючи предмет, торкніться DREHEN або натисніть R, щоб повернути його. Спробуйте повернути його, перш ніж покласти."
     },
     {
-      "source": "You can find out what nearby things are called whenever you like.",
-      "en": "You can find out what nearby things are called whenever you like.",
-      "fa": "هر وقت خواستید، می‌توانید نام آلمانی وسایل نزدیکتان را ببینید.",
-      "ar": "يمكنك معرفة أسماء الأشياء القريبة بالألمانية متى أردت.",
-      "uk": "Ви можете будь-коли дізнатися німецькі назви речей поруч."
+      "source": "You can put down the object you are carrying now.",
+      "en": "You can put down the object you are carrying now.",
+      "fa": "اکنون می‌توانی شیء در دستت را بگذاری.",
+      "ar": "يمكنك الآن وضع الشيء الذي تحمله.",
+      "uk": "Тепер можна покласти предмет, який ви тримаєте."
     },
     {
       "source": "You're ready!",
@@ -4096,97 +4292,6 @@
       "fa": "زبان راهنمای شما",
       "ar": "لغة المساعدة",
       "uk": "Мова підказок"
-    },
-    {
-      "source": "That is not the requested object yet. Try again.",
-      "en": "That is not the requested object yet. Try again.",
-      "fa": "این هنوز شیء خواسته‌شده نیست. دوباره تلاش کن.",
-      "ar": "هذا ليس الشيء المطلوب بعد. حاول مرة أخرى.",
-      "uk": "Це ще не потрібний предмет. Спробуйте ще раз."
-    },
-    {
-      "source": "Put down the object you are carrying before picking up another one.",
-      "en": "Put down the object you are carrying before picking up another one.",
-      "fa": "پیش از برداشتن شیء دیگر، چیزی را که در دست داری بگذار.",
-      "ar": "ضع الشيء الذي تحمله قبل التقاط شيء آخر.",
-      "uk": "Покладіть предмет, який тримаєте, перш ніж брати інший."
-    },
-    {
-      "source": "You can put down the object you are carrying now.",
-      "en": "You can put down the object you are carrying now.",
-      "fa": "اکنون می‌توانی شیء در دستت را بگذاری.",
-      "ar": "يمكنك الآن وضع الشيء الذي تحمله.",
-      "uk": "Тепер можна покласти предмет, який ви тримаєте."
-    },
-    {
-      "source": "Move closer to the object, then try again.",
-      "en": "Move closer to the object, then try again.",
-      "fa": "به شیء نزدیک‌تر شو، سپس دوباره تلاش کن.",
-      "ar": "اقترب من الشيء ثم حاول مرة أخرى.",
-      "uk": "Підійдіть ближче до предмета та спробуйте знову."
-    },
-    {
-      "source": "Aim at a nearby object, then try again.",
-      "en": "Aim at a nearby object, then try again.",
-      "fa": "به یک شیء نزدیک نگاه کن، سپس دوباره تلاش کن.",
-      "ar": "وجّه نظرك إلى شيء قريب ثم حاول مرة أخرى.",
-      "uk": "Наведіть погляд на предмет поблизу та спробуйте знову."
-    },
-    {
-      "source": "Aim at a nearby surface to put the object down.",
-      "en": "Aim at a nearby surface to put the object down.",
-      "fa": "برای گذاشتن شیء به یک سطح نزدیک نگاه کن.",
-      "ar": "وجّه نظرك إلى سطح قريب لوضع الشيء.",
-      "uk": "Щоб покласти предмет, наведіть погляд на поверхню поблизу."
-    },
-    {
-      "source": "Aim at a horizontal surface to put the object down.",
-      "en": "Aim at a horizontal surface to put the object down.",
-      "fa": "برای گذاشتن شیء به یک سطح افقی نگاه کن.",
-      "ar": "وجّه نظرك إلى سطح أفقي لوضع الشيء.",
-      "uk": "Щоб покласти предмет, наведіть погляд на горизонтальну поверхню."
-    },
-    {
-      "source": "Wait for the movement to finish, then try again.",
-      "en": "Wait for the movement to finish, then try again.",
-      "fa": "صبر کن حرکت تمام شود، سپس دوباره تلاش کن.",
-      "ar": "انتظر حتى تنتهي الحركة ثم حاول مرة أخرى.",
-      "uk": "Зачекайте завершення руху та спробуйте знову."
-    },
-    {
-      "source": "This surface is not available for this exercise. Read the task again.",
-      "en": "This surface is not available for this exercise. Read the task again.",
-      "fa": "این سطح برای این تمرین قابل استفاده نیست. دستور را دوباره بخوان.",
-      "ar": "هذا السطح غير متاح لهذا التمرين. اقرأ المهمة مرة أخرى.",
-      "uk": "Ця поверхня недоступна для цієї вправи. Прочитайте завдання ще раз."
-    },
-    {
-      "source": "The supporting surface moved or became unavailable. Try placing the object again.",
-      "en": "The supporting surface moved or became unavailable. Try placing the object again.",
-      "fa": "سطح زیر شیء جابه‌جا شد یا دیگر در دسترس نیست. دوباره برای گذاشتن شیء تلاش کن.",
-      "ar": "تحرك سطح الإسناد أو لم يعد متاحاً. حاول وضع الشيء مرة أخرى.",
-      "uk": "Опорна поверхня змістилася або стала недоступною. Спробуйте покласти предмет знову."
-    },
-    {
-      "source": "This object stays on the table as a reference for this exercise.",
-      "en": "This object stays on the table as a reference for this exercise.",
-      "fa": "این شیء به‌عنوان مرجع این تمرین روی میز می‌ماند.",
-      "ar": "يبقى هذا الشيء على الطاولة كمرجع لهذا التمرين.",
-      "uk": "Цей предмет залишається на столі як орієнтир для цієї вправи."
-    },
-    {
-      "source": "This action is not available in the current task. Read the task again.",
-      "en": "This action is not available in the current task. Read the task again.",
-      "fa": "این عمل در وظیفهٔ جاری در دسترس نیست. دستور را دوباره بخوان.",
-      "ar": "هذا الإجراء غير متاح في المهمة الحالية. اقرأ المهمة مرة أخرى.",
-      "uk": "Ця дія недоступна в поточному завданні. Прочитайте завдання ще раз."
-    },
-    {
-      "source": "Object placed.",
-      "en": "Object placed.",
-      "fa": "شیء گذاشته شد.",
-      "ar": "تم وضع الشيء.",
-      "uk": "Предмет покладено."
     }
   ]
 }

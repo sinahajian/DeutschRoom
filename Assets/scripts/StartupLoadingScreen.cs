@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -88,7 +87,6 @@ public sealed class StartupLoadingScreen : MonoBehaviour
             artwork.GetComponent<AspectRatioFitter>().aspectRatio = loadedArtwork.width / (float)loadedArtwork.height;
         }
         else Debug.LogWarning("Loading artwork is missing; the readable loading panel remains available.");
-        while (!Application.isEditor && !SplashScreen.isFinished) yield return null;
         // Give the actual loading UI a rendered frame before the expensive scene.
         yield return null;
         yield return null;

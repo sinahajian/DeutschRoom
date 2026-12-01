@@ -2,22 +2,27 @@
 
 ## Keep the user's design documents current
 
-The user explicitly requires ongoing documentation updates as the game changes.
+The user wants GDD and GameStages to describe how to play and the actual stages.
+Update existing player instructions when controls or progression change. Do not
+append technical changelogs, dated implementation reports, test logs, build/icon/
+splash-setting reports or removed-feature lists to these documents. Purely
+technical/cosmetic changes do not require new GDD/GameStages text. Preserve
+existing historical files and tracking IDs without adding routine change reports.
 
 Before changing game design, content, scenes, controls, UI, audio or progression, read:
 
-- `Documentation/GDD.md` — living requirements and implementation status in Persian, English and German.
+- `Documentation/GDD.md` — game description, controls and play flow in Persian, English and German.
 - `Documentation/GameStages.md` — the player-facing sequence from stage 0, objectives and completion rules.
 - `Documentation/tools.txt` when objects, rooms or architecture are affected.
 
-For every relevant user-requested game change, update both design documents in the same task:
+When a user-requested change affects how to play or the stage sequence, update the affected instructions in the same task:
 
 1. Update the affected GDD requirements in all three languages. Distinguish implemented, requested future work, unverified behavior and current limitations. Do not label a plan as implemented.
 2. Update affected stage entries, shared rules, numbering or ending in GameStages.md. Append actual new objectives when implemented; do not invent playable stages for UI/audio-only changes or merely planned content.
 3. Preserve existing document tracking IDs and change history. These IDs are documentation identifiers, not a claim that runtime task assets exist.
 4. Verify actual progression against `Assets/scripts/LearningProgress.cs`, `PickupItem.LessonOrder` and the pickup GameObject names in `Assets/Scenes/SampleScene.unity`. Preserve the spoon-first swap. Do not assume that documentation section numbers in tools.txt equal gameplay stage numbers.
 5. When new objects, room elements or architecture are added, register their German name including article, Persian translation and English translation in tools.txt. Keep internal construction numbers/directions out of player-visible vocabulary.
-6. Record the change and update the document date using the user's local date. Keep Persian, English and German descriptions equivalent. For changes unrelated to the game, do not fabricate a design change.
+6. Update the document date using the user's local date when its player-facing content changes. Keep Persian, English and German descriptions equivalent. Describe current play, not the development change; do not fabricate stages or changelog entries.
 
 The three-language requirement applies to these documents. It does not by itself authorize translating the game's UI or altering gameplay to match a draft. For documentation-only work, verify links, counts and consistency; a Unity run is not required.
 
@@ -61,9 +66,9 @@ Documentation/Presentation/content.json, then run
 PDFs. Run the same command with `--check` to verify freshness. Never report a
 GDD update complete with stale PDFs. Presentation/DeutschRoom-GDD-* entry points
 are compatibility symlinks to the canonical files, not separate editions.
-Keep technical implementation status and original requirement IDs/history in
-Documentation/GDD-Technical-2026-11-30.md; keep presentation prose focused on the
-game. Continue updating GameStages.md for relevant changes. The house/DE icon is shared across build targets. Keep its GUID and the
+Preserve the original requirement IDs/history in
+Documentation/GDD-Technical-2026-11-30.md as an archive; do not append routine
+technical reports. Keep presentation prose focused on how to play and stages. Continue updating GameStages.md for relevant changes. The house/DE icon is shared across build targets. Keep its GUID and the
 DeutschRoomApplicationIcon pre/post-build callbacks intact: actual target slots
 are assigned before each build and WebGL gets its favicon afterwards. The
 DeutschRoomIconAssets helper derives adaptive/layered/wide/browser assets without
@@ -77,9 +82,42 @@ verified solely by compilation.
 Keep Assets/Scenes/Startup.unity first and SampleScene.unity afterwards in build
 scene lists. The test APK builder uses both; StartupBuildValidation rejects
 custom builds that omit that order. StartupLoadingScreen asynchronously shows
-Resources/Branding/DeutschRoom-loading and loads the home after the Unity splash,
+Resources/Branding/DeutschRoom-loading and loads the home directly,
 without an artificial timed hold. Keep gameplay input/IMGUI hidden until its
 cover is gone. Opening SampleScene directly in the Editor intentionally bypasses
 startup; use Startup to inspect the actual entry flow. Native/device appearance
-is not certified by managed or compile checks alone. Do not remove Unity splash
-branding as part of this feature.
+is not certified by managed or compile checks alone. Per the updated user request,
+keep the native Unity splash and Unity logo disabled; StartupBuildValidation
+enforces both settings before builds. Do not restore the Unity splash or add a
+wait for SplashScreen.isFinished.
+
+
+## Object naming and distance hint
+
+Single pointer taps/clicks do not name objects. Two short taps/clicks on the same
+resolved nearby owner name it; aiming and ANHÖREN/F remain available. Dragging,
+holding, cancellation, UI use and switching objects must not form a name pair.
+A fresh outside press dismisses the move-closer feedback without activating
+anything behind it. Keep the final controls-practice instructions consistent.
+
+
+## Scene installation lifecycle
+
+The first scene is Startup, not the home. Runtime installers for existing scene
+objects must subscribe to SceneManager.sceneLoaded before initial scene loading,
+with unsubscribe-before-subscribe and an idempotent per-object component check.
+RuntimeInitializeOnLoadMethod(AfterSceneLoad) alone runs only for initial startup
+and misses SampleScene loaded asynchronously. Preserve per-scene mirror and
+furnishing installation when changing the entry flow.
+
+
+## Optional map target help
+
+Map Help is opt-in and resolves the exact current LearningProgress/scenario target.
+Keep review hints concealed until requested. Blue proxies have no colliders or
+learning/interaction components; original renderers/materials remain authoritative.
+Never reveal grammar choices, advance a lesson, identify an object or operate a
+device from help. Clear help on TaskChanged and hide overlays in menus, modal UI,
+startup and reflection cameras. Protected scenarios must not receive extra door-
+opening instructions. Keep map Help/Hide help/Close map and guidance text translated
+through SupportLanguages, including the RTL rendering boundary.

@@ -10,7 +10,7 @@
 | HTML · نمایش رنگی / Read | [GDD-fa.html](GDD-fa.html) | [GDD-en.html](GDD-en.html) | [GDD-de.html](GDD-de.html) |
 | Markdown · Git | [فارسی](#فارسی) | [English](#english) | [Deutsch](#deutsch) |
 
-2026-11-30 — Europe/Berlin
+2026-12-01 — Europe/Berlin
 
 ## فارسی
 
@@ -58,7 +58,7 @@ DeutschRoom یک بازی آموزشی سه‌بعدی اول‌شخص است ک
 
 ### 3. مسیر تجربهٔ بازیکن
 
-پس از نشان Unity، تصویر DeutschRoom و پیشرفت بارگذاری دیده می‌شود؛ با آماده‌شدن خانه، منو خودکار باز می‌شود. سپس زبان راهنما و کنترل‌ها معرفی می‌شوند؛ آموزش کنترل‌ها از مسیر درسی جداست.
+بازی با تصویر DeutschRoom و پیشرفت بارگذاری آغاز می‌شود؛ با آماده‌شدن خانه، منو خودکار باز می‌شود. سپس زبان راهنما و کنترل‌ها معرفی می‌شوند؛ آموزش کنترل‌ها از مسیر درسی جداست.
 
 1. **انتخاب زبان** — فارسی، انگلیسی، عربی یا اوکراینی برای راهنما و ترجمه
 2. **آموزش عملی** — حرکت، نزدیک‌شدن به میز، یافتن و نام‌شنیدن قاشق، برداشتن، چرخاندن و گذاشتن
@@ -94,7 +94,7 @@ DeutschRoom یک بازی آموزشی سه‌بعدی اول‌شخص است ک
 | --- | --- | --- |
 | حرکت و نگاه | جوی‌استیک چپ؛ کشیدن سمت راست | WASD؛ حرکت ماوس |
 | برداشتن / استفاده | AUFHEBEN / BENUTZEN | E |
-| شنیدن نام شیء | لمس شیء یا ANHÖREN | کلیک روی شیء یا F |
+| شنیدن نام شیء | دوبار لمس همان شیء یا ANHÖREN | دوبار کلیک روی شیء یا F |
 | نام جزء | DETAIL | Shift + F |
 | گذاشتن / چرخاندن | ABLEGEN / DREHEN | G / R |
 | نشستن / درازکشیدن | پایین بکشید و کمی نگه دارید؛ برای حالت بعد رها و تکرار کنید | C |
@@ -222,9 +222,22 @@ DeutschRoom یک بازی آموزشی سه‌بعدی اول‌شخص است ک
 | جزئیات | پس از تکمیل پنج وظیفه؛ برای جزء نام‌دار |
 | گذاشتن و چرخاندن | هنگام حمل وسیله و امکان انجام عمل |
 
-نقشهٔ کوچک با لمس یا کلیک بزرگ می‌شود. جای بازیکن، جهت نگاه، مسیر طلایی و فاصلهٔ هدف را نشان می‌دهد. در مرورها، راهنمای هدف با «Ziel zeigen» یا H آشکار می‌شود. منو، آموزش، تنظیمات صدا و زبان و ادامهٔ بازی را در یک مسیر روشن قرار می‌دهد.
+نقشهٔ کوچک با لمس یا کلیک بزرگ می‌شود. جای بازیکن، جهت نگاه، مسیر طلایی و فاصلهٔ هدف را نشان می‌دهد. در مرورها، راهنمای هدف با «Ziel zeigen» یا H آشکار می‌شود. منو، آموزش، تنظیمات صدا و زبان و ادامهٔ بازی را در یک مسیر روشن قرار می‌دهد. پیام نزدیک‌شدن با لمس بیرون آن بسته می‌شود.
 
-### 12. صدا، زبان و خوانایی
+### 12. راهنمای پیدا کردن هدف
+
+اگر پیدا کردن وسیله سخت شد، راهنمای نقشه نمونهٔ خواسته‌شده را آبی می‌کند؛ حتی وقتی پشت درِ کابینت یا دیوار باشد. بازیکن همچنان خودش مسیر را طی می‌کند و کار درس را انجام می‌دهد.
+
+1. **بازکردن نقشه** — روی نقشه بزنید؛ در رایانه برای کلیک روی نقشه Alt را نگه دارید.
+2. **انتخاب راهنما** — دکمهٔ «راهنما» را بزنید. نقشه بسته می‌شود و هدف با رنگ آبی مشخص می‌شود.
+3. **دنبال‌کردن نشان آبی** — اتاق، فاصله و جهت هدف را ببینید. اگر درِ بسته در مسیر باشد، در نیز آبی می‌شود و راهنما بازکردن آن را توضیح می‌دهد.
+4. **انجام دستور** — به هدف نزدیک شوید و همان عمل خواسته‌شده در درس را انجام دهید. برای خاموش‌کردن راهنما، نقشه را باز و «خاموش‌کردن راهنما» را بزنید.
+
+> در مرورها هدف فقط با درخواست کمک آشکار می‌شود. راهنمای آبی با وظیفهٔ بعد خاموش می‌شود؛ پاسخ سؤال را نشان نمی‌دهد و کاری را خودکار انجام نمی‌دهد.
+
+در تمرین گذاشتن، نشان آبی محل بعدی را مشخص می‌کند. در بخش‌های خواندن یا پاسخ‌دادن که هدف فیزیکی ندارند، راهنما به دستور همان بخش ارجاع می‌دهد.
+
+### 13. صدا، زبان و خوانایی
 
 زبان درس آلمانی است. زبان راهنما به بازیکن کمک می‌کند دستور و کنترل‌ها را بفهمد؛ این کمک از پاسخ‌دادن و انجام عمل جدا می‌ماند.
 
@@ -246,7 +259,7 @@ DeutschRoom یک بازی آموزشی سه‌بعدی اول‌شخص است ک
 
 نمایش دوزبانه در آغاز فعال است. پس از هر ۵۰ وظیفهٔ تکمیل‌شده تا ۴۰۰، بازی دوباره دربارهٔ ادامه با ترجمه می‌پرسد؛ بازیکن در هر زمان می‌تواند از تنظیمات آن را تغییر دهد. ترجمهٔ راهنما پاسخ صحیح را نشان نمی‌دهد و به‌تنهایی پیشرفت ایجاد نمی‌کند.
 
-### 13. هویت بصری و حس حضور
+### 14. هویت بصری و حس حضور
 
 ![ابزار و سطوح آشپزخانه؛ تصویر واقعی از محیط بازی](VisualReview/kitchen-final-tools-after.png)
 
@@ -260,7 +273,7 @@ DeutschRoom یک بازی آموزشی سه‌بعدی اول‌شخص است ک
 
 > پالت رابط: سرمه‌ای برای سطح‌های خواندن، سبز نعناعی برای تأکید و مسیر طلایی برای راهنمای نقشه.
 
-### 14. پیشرفت، داده و ساختار فنی
+### 15. پیشرفت، داده و ساختار فنی
 
 #### ذخیره و ادامه
 
@@ -330,7 +343,7 @@ Progress is visible through task numbers, clear feedback and a growing scope of 
 
 ### 3. The player journey
 
-After the Unity logo, DeutschRoom artwork and loading progress appear; the menu opens automatically when the home is ready. Players then choose a support language and learn the controls, separately from course progression.
+The game opens with DeutschRoom artwork and loading progress; the menu appears automatically when the home is ready. Players then choose a support language and learn the controls, separately from course progression.
 
 1. **Choose a language** — Persian, English, Arabic or Ukrainian for help and translation
 2. **Hands-on introduction** — Move, approach the table, find and identify the spoon, pick it up, rotate and place it
@@ -366,7 +379,7 @@ The centre mark supports aiming. The interaction button offers pickup or use acc
 | --- | --- | --- |
 | Move and look | Left joystick; drag on right | WASD; move mouse |
 | Pick up / use | AUFHEBEN / BENUTZEN | E |
-| Hear object name | Tap object or ANHÖREN | Click object or F |
+| Hear object name | Double-tap object or ANHÖREN | Double-click object or F |
 | Identify a part | DETAIL | Shift + F |
 | Place / rotate | ABLEGEN / DREHEN | G / R |
 | Sit / lie down | Swipe down and hold briefly; release and repeat for the next posture | C |
@@ -494,9 +507,22 @@ The small task card at the top right shows the number and provides instruction r
 | Details | After five completions, for a named part |
 | Place and rotate | When carrying and the action is available |
 
-Tap or click the minimap to enlarge it. It shows player position, facing direction, a gold route and target distance. In reviews, “Ziel zeigen” or H reveals target guidance. The menu provides a clear route to tutorials, sound and language settings and resuming play.
+Tap or click the minimap to enlarge it. It shows player position, facing direction, a gold route and target distance. In reviews, “Ziel zeigen” or H reveals target guidance. The menu provides a clear route to tutorials, sound and language settings and resuming play. Tap outside a move-closer message to dismiss it.
 
-### 12. Audio, language & readability
+### 12. Finding the target
+
+If finding an object is difficult, map help highlights the requested instance in blue, even behind a cupboard door or wall. Players still navigate and perform the lesson action themselves.
+
+1. **Open the map** — Tap the map; on desktop hold Alt to click it.
+2. **Choose Help** — Select Help. The map closes and the target is highlighted in blue.
+3. **Follow the blue mark** — Use the room, distance and direction. When a closed door blocks access, it is also marked blue and the guide explains opening it.
+4. **Carry out the instruction** — Approach the target and perform the lesson action. Open the map and choose Hide help to turn guidance off.
+
+> Review targets are revealed only on request. Blue guidance resets at the next task; it does not reveal question answers or perform actions automatically.
+
+For placement, a blue marker shows the next destination. Reading or answer steps without a physical target refer players back to that step’s instruction.
+
+### 13. Audio, language & readability
 
 The lesson language is German. The support language helps players understand instructions and controls; it remains separate from answering and acting.
 
@@ -518,7 +544,7 @@ Narration volume, a sound test and “I cannot hear” are available. Music is c
 
 Bilingual display starts enabled. After each 50 completed tasks through 400, the game asks again about continuing with translation; players can change this in settings at any time. Help translations do not disclose the correct answer or create progress on their own.
 
-### 13. Visual identity & presence
+### 14. Visual identity & presence
 
 ![Kitchen tools and surfaces; an actual in-engine view](VisualReview/kitchen-final-tools-after.png)
 
@@ -532,7 +558,7 @@ First-person view puts players in the role of carrying out the task. The hand is
 
 > Interface palette: deep blue for reading surfaces, mint for emphasis and gold for map guidance.
 
-### 14. Progress, data & technical structure
+### 15. Progress, data & technical structure
 
 #### Saving & resuming
 
@@ -602,7 +628,7 @@ Aufgabennummern, klare Rückmeldungen und wachsende Verantwortung machen den For
 
 ### 3. Der Weg der Spielenden
 
-Nach dem Unity-Logo erscheinen das DeutschRoom-Motiv und der Ladefortschritt; sobald die Wohnung bereit ist, öffnet sich das Menü automatisch. Danach folgen Hilfssprache und Steuerungseinführung, getrennt vom Lernfortschritt.
+Das Spiel beginnt mit dem DeutschRoom-Motiv und dem Ladefortschritt; sobald die Wohnung bereit ist, öffnet sich das Menü automatisch. Danach folgen Hilfssprache und Steuerungseinführung, getrennt vom Lernfortschritt.
 
 1. **Sprache wählen** — Persisch, Englisch, Arabisch oder Ukrainisch für Hilfe und Übersetzung
 2. **Praktische Einführung** — Bewegen, zum Tisch gehen, Löffel finden und benennen, aufheben, drehen und ablegen
@@ -638,7 +664,7 @@ Die Markierung in der Bildschirmmitte dient dem Zielen. Die Interaktionstaste bi
 | --- | --- | --- |
 | Bewegen und schauen | Linker Joystick; rechts ziehen | WASD; Maus bewegen |
 | Aufheben / benutzen | AUFHEBEN / BENUTZEN | E |
-| Objektname hören | Objekt antippen oder ANHÖREN | Objekt anklicken oder F |
+| Objektname hören | Objekt doppelt antippen oder ANHÖREN | Objekt doppelt anklicken oder F |
 | Teil benennen | DETAIL | Shift + F |
 | Ablegen / drehen | ABLEGEN / DREHEN | G / R |
 | Sitzen / hinlegen | Abwärts wischen und kurz halten; loslassen und für nächste Haltung wiederholen | C |
@@ -766,9 +792,22 @@ Die kleine Aufgabenkarte rechts oben zeigt die Nummer und ermöglicht die Wieder
 | Details | Nach fünf Erledigungen, bei benanntem Teil |
 | Ablegen und Drehen | Beim Tragen und verfügbarer Aktion |
 
-Die Minikarte lässt sich antippen oder anklicken und vergrößern. Sie zeigt Position, Blickrichtung, goldenen Weg und Zielentfernung. In Wiederholungen blendet „Ziel zeigen“ oder H die Zielhilfe ein. Das Menü führt zu Einführung, Ton- und Spracheinstellungen sowie zum Fortsetzen.
+Die Minikarte lässt sich antippen oder anklicken und vergrößern. Sie zeigt Position, Blickrichtung, goldenen Weg und Zielentfernung. In Wiederholungen blendet „Ziel zeigen“ oder H die Zielhilfe ein. Das Menü führt zu Einführung, Ton- und Spracheinstellungen sowie zum Fortsetzen. Eine Näherkommen-Meldung lässt sich durch Antippen außerhalb schließen.
 
-### 12. Ton, Sprache & Lesbarkeit
+### 12. Das Ziel finden
+
+Wenn ein Gegenstand schwer zu finden ist, markiert die Kartenhilfe das verlangte Exemplar blau, auch hinter einer Schranktür oder Wand. Weg und Aufgabenhandlung werden weiterhin selbst ausgeführt.
+
+1. **Karte öffnen** — Karte antippen; am Computer Alt halten und anklicken.
+2. **Hilfe wählen** — Help wählen. Die Karte schließt sich und das Ziel wird blau markiert.
+3. **Blauer Markierung folgen** — Raum, Entfernung und Richtung beachten. Eine versperrende geschlossene Tür wird ebenfalls blau markiert und die Hilfe erklärt das Öffnen.
+4. **Anweisung ausführen** — Zum Ziel gehen und die geforderte Handlung ausführen. Zum Abschalten die Karte öffnen und Hide help wählen.
+
+> Wiederholungsziele werden nur auf Wunsch sichtbar. Die blaue Hilfe endet bei der nächsten Aufgabe; sie verrät keine Antworten und führt keine Handlungen automatisch aus.
+
+Bei Ablageaufgaben zeigt eine blaue Markierung den nächsten Zielort. Lese- oder Antwortschritte ohne räumliches Ziel verweisen auf die jeweilige Anweisung.
+
+### 13. Ton, Sprache & Lesbarkeit
 
 Die Unterrichtssprache ist Deutsch. Die Hilfssprache unterstützt das Verständnis von Anweisungen und Steuerung; sie bleibt von Antwort und Handlung getrennt.
 
@@ -790,7 +829,7 @@ Sprechlautstärke, Tontest und „Ich höre nichts“ sind verfügbar. Musik wir
 
 Die zweisprachige Anzeige ist anfangs aktiv. Nach jeweils 50 erledigten Aufgaben bis 400 fragt das Spiel erneut nach der Übersetzung; die Einstellung bleibt jederzeit änderbar. Hilfsübersetzungen verraten keine richtige Antwort und erzeugen allein keinen Fortschritt.
 
-### 13. Bildsprache & Präsenz
+### 14. Bildsprache & Präsenz
 
 ![Küchenwerkzeuge und Oberflächen; tatsächliche Ansicht aus dem Spiel](VisualReview/kitchen-final-tools-after.png)
 
@@ -804,7 +843,7 @@ Die Ich-Perspektive versetzt Spielende unmittelbar in die Handlung. Beim Tragen 
 
 > Oberflächenpalette: Dunkelblau für Leseflächen, Mint für Hervorhebungen und Gold für Kartenwege.
 
-### 14. Fortschritt, Daten & technischer Aufbau
+### 15. Fortschritt, Daten & technischer Aufbau
 
 #### Speichern & Fortsetzen
 
@@ -830,4 +869,4 @@ Anweisung, Objektname, Sprachausgabe und Handlung müssen dasselbe Ziel betreffe
 
 <!-- Maintenance source: Presentation/content.json; renderer: ../Tools/Documentation/generate_gdd.py. -->
 
-[Technical registry](GDD-Technical-2026-11-30.md) · [Game stages](GameStages.md)
+[Game stages](GameStages.md)

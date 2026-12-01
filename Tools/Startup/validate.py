@@ -19,12 +19,24 @@ assert 'enableMipMap: 0' in meta and 'maxTextureSize: 2048' in meta
 source=read('Assets/scripts/StartupLoadingScreen.cs')
 assert 'LoadSceneAsync(GameplayScenePath, LoadSceneMode.Single)' in source
 assert 'Resources.LoadAsync<Texture2D>(ArtworkResource)' in source
-assert 'SplashScreen.isFinished' in source and 'Resources.UnloadAsset(loadedArtwork)' in source
+assert 'SplashScreen.isFinished' not in source and 'Resources.UnloadAsset(loadedArtwork)' in source
 assert 'WaitForSeconds' not in source and 'Thread.Sleep' not in source
 for file in ['PlayerControls','PlayerInteraction','MobileControlsUI','RoomExperience']:
  assert 'StartupLoadingScreen.IsVisible' in read('Assets/scripts/'+file+'.cs'),file
 builder=read('Assets/Editor/DeutschRoomTestBuild.cs')
 assert 'StartupLoadingScreen.StartupScenePath, StartupLoadingScreen.GameplayScenePath' in builder
 assert 'StartupLoadingRules.ValidSceneOrder(context.BuildPlayerOptions.scenes' in read('Assets/Editor/StartupBuildValidation.cs')
-assert 'm_ShowUnitySplashScreen: 1' in read('ProjectSettings/ProjectSettings.asset')
-print('PASS: actual boot scene/script GUID, first-scene build order, bounded loading texture, native async path, input/HUD cover, test APK scenes and Unity splash retained.')
+assert 'm_ShowUnitySplashScreen: 0' in read('ProjectSettings/ProjectSettings.asset')
+assert 'm_ShowUnitySplashLogo: 0' in read('ProjectSettings/ProjectSettings.asset')
+guard=read('Assets/Editor/StartupBuildValidation.cs')
+assert 'PlayerSettings.SplashScreen.show = false' in guard
+assert 'PlayerSettings.SplashScreen.showUnityLogo = false' in guard
+# Global scene passes must follow scenes loaded after the lightweight boot scene.
+for name in ['HouseMirror', 'FurnishingSoftness', 'PantryFoodVisuals']:
+ installer=read('Assets/scripts/'+name+'.cs')
+ assert 'RuntimeInitializeLoadType.BeforeSceneLoad' in installer, name
+ assert 'SceneManager.sceneLoaded -= OnSceneLoaded;' in installer, name
+ assert 'SceneManager.sceneLoaded += OnSceneLoaded;' in installer, name
+ assert re.search(r'OnSceneLoaded\(Scene scene, LoadSceneMode mode\)\s*=>\s*Install\(\)',installer), name
+print('PASS: mirror, furnishing and pantry installers follow async home loads with idempotent scene-event registration.')
+print('PASS: actual boot scene/script GUID, first-scene build order, bounded loading texture, native async path, input/HUD cover, test APK scenes and native Unity splash/logo disabled.')

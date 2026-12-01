@@ -22,6 +22,10 @@ sources.update(['Repeat instruction', 'Take your time', 'Hold to read · X or ou
 feedback=(root/'Assets/scripts/GermanLessonSpeech.cs').read_text()
 feedback=feedback[feedback.index('public static string FeedbackEnglish'):feedback.index('public static string Stage')]
 sources.update(json.loads('"'+literal+'"') for literal in re.findall(r'=> "((?:[^"\\]|\\.)*)"',feedback))
+# Map help uses the same translated UI boundary and explicit authored keys.
+map_help=(root/'Assets/scripts/MapTargetHelp.cs').read_text()
+keys=map_help[map_help.index('public static readonly string[] TextKeys'):map_help.index('};')]
+sources.update(json.loads('"'+literal+'"') for literal in re.findall(r'"((?:[^"\\]|\\.)*)"',keys))
 def collect_sources():
  return sorted(sources)
 
