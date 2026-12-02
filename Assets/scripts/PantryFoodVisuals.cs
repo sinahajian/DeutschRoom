@@ -22,12 +22,12 @@ public sealed class PantryFoodVisuals : MonoBehaviour
         foreach (string id in new[] { "Contents_Rice", "Contents_Pasta", "Contents_Coffee" })
         {
             GameObject item = GameObject.Find(id);
-            if (item != null && item.GetComponent<PantryFoodVisuals>() == null)
+            if (item != null && item.transform.Find("Pantry food visual") == null && item.GetComponent<PantryFoodVisuals>() == null)
                 item.AddComponent<PantryFoodVisuals>().Build(id);
         }
     }
 
-    private void Build(string id)
+    public void Build(string id)
     {
         foreach (Renderer renderer in GetComponentsInChildren<Renderer>()) renderer.enabled = false;
         Transform visual = new GameObject("Pantry food visual").transform;
@@ -40,11 +40,11 @@ public sealed class PantryFoodVisuals : MonoBehaviour
         var grooves = new Geometry();
         // Local deterministic sampling never changes Unity's gameplay random state.
         var random = new System.Random(rice ? 71 : pasta ? 83 : 97);
-        int count = rice ? 190 : pasta ? 42 : 90;
+        int count = rice ? 1300 : pasta ? 110 : 240;
         for (int i = 0; i < count; i++)
         {
             float angle = (float)random.NextDouble() * Mathf.PI * 2;
-            float radius = Mathf.Sqrt((float)random.NextDouble()) * (pasta ? .044f : .050f);
+            float radius = Mathf.Sqrt((rice && i % 4 != 0 ? .62f : 0f) + (rice && i % 4 != 0 ? .38f : 1f) * (float)random.NextDouble()) * (pasta ? .044f : .050f);
             Vector3 center = new Vector3(Mathf.Cos(angle)*radius, .016f + (float)random.NextDouble()*.142f, Mathf.Sin(angle)*radius);
             Quaternion rotation = Quaternion.Euler((float)random.NextDouble()*180, (float)random.NextDouble()*360, (float)random.NextDouble()*180);
             if (pasta)
@@ -96,7 +96,8 @@ public sealed class PantryFoodVisuals : MonoBehaviour
         mesh.SetVertices(geometry.vertices); mesh.SetTriangles(geometry.triangles,0);
         mesh.RecalculateNormals(); mesh.RecalculateBounds();
         // These meshes have no colliders and are never edited after generation.
-        mesh.UploadMeshData(true); owned.Add(mesh);
+        if (Application.isPlaying) mesh.UploadMeshData(true);
+        owned.Add(mesh);
         var part = new GameObject(label,typeof(MeshFilter),typeof(MeshRenderer));
         part.transform.SetParent(root,false);
         part.GetComponent<MeshFilter>().sharedMesh = mesh;
@@ -106,7 +107,7 @@ public sealed class PantryFoodVisuals : MonoBehaviour
 
     private void OnDestroy()
     {
-        foreach (Object asset in owned) if (asset != null) Destroy(asset);
+        foreach (Object asset in owned) if (asset != null && Application.isPlaying) Destroy(asset);
     }
 
     private sealed class Geometry
@@ -116,7 +117,7 @@ public sealed class PantryFoodVisuals : MonoBehaviour
 
         public void Ellipsoid(Vector3 center, Quaternion rotation, Vector3 radii)
         {
-            const int sides = 10, rows = 6;
+            const int sides = 8, rows = 4;
             int start = vertices.Count;
             for (int row = 0; row <= rows; row++)
             {

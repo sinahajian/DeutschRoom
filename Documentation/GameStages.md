@@ -1,6 +1,6 @@
 # DeutschRoom — مراحل بازی / Game stages / Spielstufen
 
-آخرین به‌روزرسانی / Last updated / Zuletzt aktualisiert: **2026-12-01 — Europe/Berlin**
+آخرین به‌روزرسانی / Last updated / Zuletzt aktualisiert: **2026-12-02 — Europe/Berlin**
 
 ## پیش از مرحلهٔ ۰ / Before stage 0 / Vor Stufe 0
 
@@ -17,6 +17,14 @@ Das Spiel beginnt direkt mit dem DeutschRoom-Ladebild; sobald die Wohnung bereit
 To see and hear a name, quickly double-tap or double-click the same nearby object, or aim at it and use ANHÖREN / F. A single tap does not name it. Tap outside the move-closer message to dismiss it. The last controls-practice step also rehearses double-tapping/clicking a nearby object.
 
 Um einen Namen zu sehen und zu hören, denselben nahen Gegenstand zweimal kurz antippen oder doppelt anklicken; alternativ anvisieren und ANHÖREN / F verwenden. Einmaliges Antippen benennt ihn nicht. Die Näherkommen-Meldung durch Antippen außerhalb schließen. Der letzte Einführungsschritt übt ebenfalls das doppelte Antippen/Anklicken eines nahen Gegenstands.
+
+## منوی کوچک / Quick menu / Schnellmenü
+
+با لمس یا کلیک Menu، گزینه‌های Pause و موسیقی باز می‌شوند. لمس یا کلیک هر جای بیرون این گزینه‌ها، منوی کوچک را می‌بندد؛ همان فشار عمل دیگری انجام نمی‌دهد. روی رایانه برای استفاده از اشاره‌گر ماوس Alt را نگه دارید.
+
+Tap or click Menu to open Pause and music controls. Tap or click anywhere outside these options to close the quick menu; the same press performs no other action. On a computer, hold Alt to use the mouse pointer.
+
+Menu antippen oder anklicken, um Pause und Musiksteuerung zu öffnen. Antippen oder Anklicken außerhalb dieser Optionen schließt das Schnellmenü; derselbe Druck führt keine weitere Aktion aus. Am Computer Alt für den Mauszeiger gedrückt halten.
 
 ## راهنمای نقشه / Map help / Kartenhilfe
 

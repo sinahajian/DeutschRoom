@@ -3839,11 +3839,11 @@
       "uk": "Торкніться Меню для швидкого керування."
     },
     {
-      "source": "Tap Menu to open Pause and Musik.",
-      "en": "Tap Menu to open Pause and Musik.",
-      "fa": "روی منو ضربه بزنید تا Pause و Musik باز شود.",
-      "ar": "اضغط على القائمة لفتح Pause وMusik.",
-      "uk": "Натисніть Меню, щоб відкрити Пауза та Музика."
+      "source": "Tap Menu to open Pause and Musik. Tap anywhere outside these options to close the quick menu; that tap only closes it.",
+      "en": "Tap Menu to open Pause and Musik. Tap anywhere outside these options to close the quick menu; that tap only closes it.",
+      "fa": "روی منو ضربه بزنید تا Pause و Musik باز شود. برای بستن منوی کوچک، بیرون این گزینه‌ها لمس یا کلیک کنید؛ این فشار فقط منو را می‌بندد.",
+      "ar": "اضغط على القائمة لفتح Pause وMusik. لإغلاق القائمة الصغيرة، المس أو انقر خارج هذه الخيارات؛ هذه الضغطة تغلق القائمة فقط.",
+      "uk": "Натисніть Меню, щоб відкрити Пауза та Музика. Щоб закрити швидке меню, торкніться або клацніть поза цими пунктами; це натискання лише закриває меню."
     },
     {
       "source": "Tap Pause to open the main menu.",
@@ -3860,11 +3860,11 @@
       "uk": "Натисніть Пауза, щоб відкрити головне меню. Світ зупиняється; Почати / Продовжити відновлюється."
     },
     {
-      "source": "Tap or click Menu to open the quick controls for Pause and Musik.",
-      "en": "Tap or click Menu to open the quick controls for Pause and Musik.",
-      "fa": "روی منو ضربه بزنید یا روی Menu کلیک کنید تا کنترل‌های سریع مکث و موسیقی باز شود.",
-      "ar": "اضغط أو انقر على القائمة لفتح عناصر التحكم السريعة للإيقاف المؤقت والموسيقى.",
-      "uk": "Торкніться або клацніть «Меню», щоб відкрити елементи швидкого керування «Пауза» та «Музика»."
+      "source": "Tap or click Menu to open the quick controls for Pause and Musik. Hold Alt to use the mouse pointer. Tap or click anywhere outside these options to close the quick menu; that press only closes it.",
+      "en": "Tap or click Menu to open the quick controls for Pause and Musik. Hold Alt to use the mouse pointer. Tap or click anywhere outside these options to close the quick menu; that press only closes it.",
+      "fa": "روی منو ضربه بزنید یا روی Menu کلیک کنید تا کنترل‌های سریع مکث و موسیقی باز شود. برای بستن منوی کوچک، بیرون این گزینه‌ها لمس یا کلیک کنید؛ این فشار فقط منو را می‌بندد. برای استفاده از اشاره‌گر ماوس، Alt را نگه دارید.",
+      "ar": "اضغط أو انقر على القائمة لفتح عناصر التحكم السريعة للإيقاف المؤقت والموسيقى. لإغلاق القائمة الصغيرة، المس أو انقر خارج هذه الخيارات؛ هذه الضغطة تغلق القائمة فقط. اضغط باستمرار على Alt لاستخدام مؤشر الفأرة.",
+      "uk": "Торкніться або клацніть «Меню», щоб відкрити елементи швидкого керування «Пауза» та «Музика». Щоб закрити швидке меню, торкніться або клацніть поза цими пунктами; це натискання лише закриває меню. Утримуйте Alt, щоб користуватися вказівником миші."
     },
     {
       "source": "Tap the map to enlarge or close it.",
