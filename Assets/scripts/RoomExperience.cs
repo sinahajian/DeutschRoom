@@ -216,6 +216,14 @@ public sealed partial class RoomExperience : MonoBehaviour
     {
         Vector2 ui = ToUI(position);
         if (languageChoiceOpen || languageCheckpointOpen) return true;
+        if (quickMenuOpen && !MenuOpen && !TutorialOpen && !ModalOpen)
+        {
+            // The open popover owns this press, including clicks on controls behind it.
+            if (PauseRect.Contains(ui)) { quickMenuOpen = false; SetMenu(true); }
+            else if (MusicRect.Contains(ui)) music.Toggle();
+            else quickMenuOpen = false;
+            return true;
+        }
         if (!MenuOpen && !TutorialOpen && !ModalOpen && FeedbackVisible)
         {
             if (feedbackRect.Contains(ui)) return true;
@@ -274,8 +282,6 @@ public sealed partial class RoomExperience : MonoBehaviour
             return true;
         }
         if (QuickMenuRect.Contains(ui)) { mapExpanded = false; quickMenuOpen = !quickMenuOpen; return true; }
-        if (quickMenuOpen && PauseRect.Contains(ui)) { quickMenuOpen = false; SetMenu(true); return true; }
-        if (quickMenuOpen && MusicRect.Contains(ui)) { music.Toggle(); return true; }
         if (!mapExpanded && player.Learning.ScenarioNeedsConfirmation && ScenarioConfirmRect.Contains(ui))
         { player.Learning.ConfirmScenario(); return true; }
         if (!mapExpanded && !FeedbackVisible && player.Learning.IsScenarioTask && ScenarioStatusRect.Contains(ui)) return true;
@@ -527,7 +533,7 @@ public sealed partial class RoomExperience : MonoBehaviour
                 case 14: return touch ? "When a scenario asks for confirmation, tap its Bestätigen button after doing the requested action." : "When a scenario asks for confirmation, its button appears here. Tap it or press T. Only confirm after performing the requested action.";
                 case 15: return touch ? "Open Fall lesen / hören. Read the required pages, tap Anhören to listen, Weiter or Zurück to change pages and Zur Aufgabe to return. Scroll long pages by dragging inside the text on touch, or by holding Alt and using the mouse wheel on desktop." : "Some later tasks offer Fall lesen / hören. Open the case, read each required page, use Anhören to listen, and use Weiter or Zurück to change pages. Return with Zur Aufgabe. Arrow keys also change pages. Scroll long pages by dragging inside the text on touch, or by holding Alt and using the mouse wheel on desktop.";
                 case 16: return touch ? "After the required action, tap one of the three answers. You can retry a mistake; this guide does not reveal answers." : "After the required action, a question may appear with three choices. Tap or click an answer, or press 1, 2 or 3. A mistake lets you try again; this tour does not reveal answers.";
-                case 17: return touch ? "Tap Menu to open Pause and Musik." : "Tap or click Menu to open the quick controls for Pause and Musik.";
+                case 17: return touch ? "Tap Menu to open Pause and Musik. Tap anywhere outside these options to close the quick menu; that tap only closes it." : "Tap or click Menu to open the quick controls for Pause and Musik. Hold Alt to use the mouse pointer. Tap or click anywhere outside these options to close the quick menu; that press only closes it.";
                 case 18: return touch ? "Tap Pause to open the main menu. The world pauses; Start / Continue resumes." : "Choose Pause to open the main menu. On a keyboard, Escape also pauses. Pausing freezes movement and world animation; Start / Continue resumes.";
                 case 19: return "Open Menu and tap or click Music on / Music off to toggle background music separately from the spoken German instructions. The label uses your selected support language, and your choice is saved.";
                 case 20: return "Settings changes your support language, bilingual display, text/voice mode and sound tests. Translation starts enabled; every 50 completed tasks you can choose again. Wrong-object feedback also shows your selected translation below German when bilingual display is enabled; it does not reveal the correct object. Instructions appear briefly in the centre with translation below German, then fade together. Tap the small task-number card to repeat; on desktop hold Alt and click it. Progress saves locally. Start / Continue resumes; restarting asks for confirmation. How to play and Controls reference replay training in your selected language.";

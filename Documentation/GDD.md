@@ -10,7 +10,7 @@
 | HTML · نمایش رنگی / Read | [GDD-fa.html](GDD-fa.html) | [GDD-en.html](GDD-en.html) | [GDD-de.html](GDD-de.html) |
 | Markdown · Git | [فارسی](#فارسی) | [English](#english) | [Deutsch](#deutsch) |
 
-2026-12-01 — Europe/Berlin
+2026-12-02 — Europe/Berlin
 
 ## فارسی
 
@@ -222,7 +222,7 @@ DeutschRoom یک بازی آموزشی سه‌بعدی اول‌شخص است ک
 | جزئیات | پس از تکمیل پنج وظیفه؛ برای جزء نام‌دار |
 | گذاشتن و چرخاندن | هنگام حمل وسیله و امکان انجام عمل |
 
-نقشهٔ کوچک با لمس یا کلیک بزرگ می‌شود. جای بازیکن، جهت نگاه، مسیر طلایی و فاصلهٔ هدف را نشان می‌دهد. در مرورها، راهنمای هدف با «Ziel zeigen» یا H آشکار می‌شود. منو، آموزش، تنظیمات صدا و زبان و ادامهٔ بازی را در یک مسیر روشن قرار می‌دهد. پیام نزدیک‌شدن با لمس بیرون آن بسته می‌شود.
+نقشه را برای دیدن جای بازیکن، جهت نگاه، مسیر طلایی و فاصله بزرگ کنید. در مرورها «Ziel zeigen» یا H راهنما را آشکار می‌کند. Menu گزینه‌های Pause و موسیقی را باز می‌کند؛ لمس یا کلیک بیرون گزینه‌ها فقط آن را می‌بندد. Pause به آموزش، تنظیمات و ادامهٔ بازی می‌رسد. پیام نزدیک‌شدن با لمس بیرون بسته می‌شود.
 
 ### 12. راهنمای پیدا کردن هدف
 
@@ -507,7 +507,7 @@ The small task card at the top right shows the number and provides instruction r
 | Details | After five completions, for a named part |
 | Place and rotate | When carrying and the action is available |
 
-Tap or click the minimap to enlarge it. It shows player position, facing direction, a gold route and target distance. In reviews, “Ziel zeigen” or H reveals target guidance. The menu provides a clear route to tutorials, sound and language settings and resuming play. Tap outside a move-closer message to dismiss it.
+Enlarge the minimap for position, facing, gold route and distance. In reviews, “Ziel zeigen” or H reveals guidance. Menu opens Pause and music controls; tapping or clicking outside those options only closes it. Pause opens tutorials, settings and resuming play. Tap outside a move-closer message to dismiss it.
 
 ### 12. Finding the target
 
@@ -792,7 +792,7 @@ Die kleine Aufgabenkarte rechts oben zeigt die Nummer und ermöglicht die Wieder
 | Details | Nach fünf Erledigungen, bei benanntem Teil |
 | Ablegen und Drehen | Beim Tragen und verfügbarer Aktion |
 
-Die Minikarte lässt sich antippen oder anklicken und vergrößern. Sie zeigt Position, Blickrichtung, goldenen Weg und Zielentfernung. In Wiederholungen blendet „Ziel zeigen“ oder H die Zielhilfe ein. Das Menü führt zu Einführung, Ton- und Spracheinstellungen sowie zum Fortsetzen. Eine Näherkommen-Meldung lässt sich durch Antippen außerhalb schließen.
+Minikarte für Position, Blickrichtung, goldenen Weg und Entfernung vergrößern. In Wiederholungen zeigt „Ziel zeigen“ oder H die Hilfe. Menu öffnet Pause und Musiksteuerung; Antippen oder Anklicken außerhalb dieser Optionen schließt nur das Schnellmenü. Pause führt zu Einführung, Einstellungen und Fortsetzen. Die Näherkommen-Meldung durch Antippen außerhalb schließen.
 
 ### 12. Das Ziel finden
 
