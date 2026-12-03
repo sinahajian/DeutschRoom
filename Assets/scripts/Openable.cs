@@ -8,7 +8,10 @@ public sealed class Openable : KitchenInteractable
     [SerializeField] private Vector3 slideOffset = new Vector3(0f, 0f, -0.28f);
     [SerializeField, Min(0.1f)] private float animationDuration = 0.55f;
     [SerializeField] private AudioSource openingAudio;
-    private bool pendingOpeningAudio, audioPaused;
+    [SerializeField] private AudioClip closingClip;
+    private AudioClip openClip;
+    private int pendingAudio;
+    private bool audioPaused;
 
     private Vector3 closedPosition;
     private Quaternion closedRotation;
@@ -35,7 +38,7 @@ public sealed class Openable : KitchenInteractable
     public uint InteractionSequence { get; private set; }
     public void SetLessonState(bool open)
     {
-        pendingOpeningAudio = false;
+        pendingAudio = 0;
         if (openingAudio != null) openingAudio.Stop();
         operatorPlayer = null; IsOpen = open; progress = open ? 1 : 0;
         ApplyPose(); Physics.SyncTransforms();
@@ -45,6 +48,7 @@ public sealed class Openable : KitchenInteractable
 
     private void Awake()
     {
+        openClip = openingAudio != null ? openingAudio.clip : null;
         closedPosition = transform.localPosition;
         closedRotation = transform.localRotation;
         movingColliders = GetComponentsInChildren<Collider>();
@@ -64,8 +68,8 @@ public sealed class Openable : KitchenInteractable
         }
         operatorPlayer = player;
         IsOpen = !IsOpen;
-        pendingOpeningAudio = IsOpen;
-        if (!IsOpen && openingAudio != null) openingAudio.Stop();
+        pendingAudio = IsOpen ? 1 : -1;
+        if (openingAudio != null) openingAudio.Stop();
     }
 
     private void Update()
@@ -86,6 +90,7 @@ public sealed class Openable : KitchenInteractable
         if (operatorPlayer != null && operatorPlayer.OverlapsPlayer(movingColliders))
         {
             if (openingAudio != null) openingAudio.Stop();
+            pendingAudio = 0;
             BlockedByPlayerSequence = unchecked(BlockedByPlayerSequence + 1);
             progress = previous;
             ApplyPose();
@@ -93,12 +98,22 @@ public sealed class Openable : KitchenInteractable
             operatorPlayer.ShowMessage("Geh einen Schritt zurück, damit die Tür Platz hat.");
         }
         Physics.SyncTransforms();
-        if (pendingOpeningAudio && progress > previous && IsOpen)
+        if (pendingAudio == 1 && progress > previous && IsOpen)
         {
-            pendingOpeningAudio = false;
-            if (openingAudio != null) openingAudio.Play();
+            pendingAudio = 0;
+            PlaySound(openClip);
         }
-        else if (!IsOpen) pendingOpeningAudio = false;
+        else if (pendingAudio == -1 && !IsOpen && ((sliding && progress < previous) || Mathf.Approximately(progress,0)))
+        {
+            pendingAudio = 0;
+            PlaySound(closingClip);
+        }
+    }
+
+    private void PlaySound(AudioClip clip)
+    {
+        if(openingAudio==null || clip==null)return;
+        openingAudio.clip=clip;openingAudio.Play();
     }
 
     private void ApplyPose()
@@ -111,7 +126,7 @@ public sealed class Openable : KitchenInteractable
 
     private void OnDisable()
     {
-        pendingOpeningAudio = false;
+        pendingAudio = 0;
         if (openingAudio != null) openingAudio.Stop();
     }
 }

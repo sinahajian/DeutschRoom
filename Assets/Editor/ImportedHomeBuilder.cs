@@ -121,22 +121,30 @@ public static class ImportedHomeBuilder
         Anchor(toilet,toilet.transform.InverseTransformPoint(visual.transform.Find("ToiletSeat").GetComponent<Renderer>().bounds.center));
         Anchor(cistern,cistern.transform.InverseTransformPoint(tankCover.GetComponent<Renderer>().bounds.center));
     }
-    static void SetupWater(GameObject owner,Vector3 center,float width,float depth,float empty,float full)
+    static Mesh KitchenWaterSurface()
+    {
+        const string path=AssetsRoot+"/Meshes/SinkSurfaceRect.asset";
+        var mesh=AssetDatabase.LoadAssetAtPath<Mesh>(path);if(mesh!=null)return mesh;
+        var vertices=new System.Collections.Generic.List<Vector3>{Vector3.zero};
+        var uv=new System.Collections.Generic.List<Vector2>{new Vector2(.5f,.5f)};
+        var triangles=new System.Collections.Generic.List<int>();const float radius=.14f;
+        for(int corner=0;corner<4;corner++)for(int step=0;step<=8;step++)
+        {
+            float angle=(corner*90+step*90f/8)*Mathf.Deg2Rad;
+            var centre=new Vector2(corner==0||corner==3?.5f-radius:-.5f+radius,corner<2?.5f-radius:-.5f+radius);
+            var point=centre+new Vector2(Mathf.Cos(angle),Mathf.Sin(angle))*radius;
+            vertices.Add(new Vector3(point.x,0,point.y));uv.Add(point+Vector2.one*.5f);
+        }
+        for(int n=1;n<vertices.Count;n++)triangles.AddRange(new[]{0,n==vertices.Count-1?1:n+1,n});
+        mesh=new Mesh{name="Rounded kitchen water surface"};mesh.SetVertices(vertices);mesh.SetUVs(0,uv);mesh.SetTriangles(triangles,0);mesh.RecalculateNormals();mesh.RecalculateBounds();AssetDatabase.CreateAsset(mesh,path);return mesh;
+    }
+    static void SetupWater(GameObject owner,Vector3 center,float width,float depth,float empty,float full,bool tapered,Vector3 drain)
     {
         var previous=owner.GetComponent<SinkWaterEffect>();if(previous!=null)UnityEngine.Object.DestroyImmediate(previous);
         var old=owner.transform.Find("SinkWaterVisuals");if(old!=null)UnityEngine.Object.DestroyImmediate(old.gameObject);
-        var root=new GameObject("SinkWaterVisuals").transform;root.SetParent(owner.transform,false);root.position=new Vector3(center.x,empty,center.z);
+        var root=new GameObject("SinkWaterVisuals").transform;root.SetParent(owner.transform,false);root.position=new Vector3(center.x,empty,center.z);root.rotation=Quaternion.identity;
         var surface=new GameObject("WaterSurface",typeof(MeshFilter),typeof(MeshRenderer)).transform;surface.SetParent(root,false);
-        surface.GetComponent<MeshFilter>().sharedMesh=Asset<Mesh>("Meshes/SinkSurface.asset");surface.GetComponent<Renderer>().sharedMaterial=Asset<Material>("Materials/SinkWater.mat");surface.localScale=new Vector3(width,1,depth);
-        var fx=new GameObject("SurfaceEffects").transform;fx.SetParent(root,false);
-        var agitation=Instantiate("SinkAgitation.prefab",fx);var drain=Instantiate("SinkDrain.prefab",fx);
-        foreach(var particle in fx.GetComponentsInChildren<ParticleSystem>(true)) {
-            var main=particle.main;main.gravityModifier=0;main.useUnscaledTime=false;
-            var velocity=particle.velocityOverLifetime;velocity.enabled=false;
-            var force=particle.forceOverLifetime;force.enabled=false;
-            var noise=particle.noise;noise.enabled=false;
-            var inherit=particle.inheritVelocity;inherit.enabled=false;
-        }
+        surface.GetComponent<MeshFilter>().sharedMesh=tapered?Asset<Mesh>("Meshes/SinkSurface.asset"):KitchenWaterSurface();surface.GetComponent<Renderer>().sharedMaterial=Asset<Material>("Materials/SinkWater.mat");surface.localScale=new Vector3(width,1,depth);
         var effect=owner.AddComponent<SinkWaterEffect>();var data=new SerializedObject(effect);
         var sound=root.gameObject.AddComponent<AudioSource>();
         sound.clip=AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/SinkTap.mp3");
@@ -144,10 +152,9 @@ public static class ImportedHomeBuilder
         sound.rolloffMode=AudioRolloffMode.Logarithmic;sound.minDistance=.65f;sound.maxDistance=7;
         sound.dopplerLevel=0;
         data.FindProperty("runningSound").objectReferenceValue=sound;
-        data.FindProperty("surface").objectReferenceValue=surface;data.FindProperty("effectsRoot").objectReferenceValue=fx;
+        data.FindProperty("surface").objectReferenceValue=surface;
+        data.FindProperty("taperedBowl").boolValue=tapered;data.FindProperty("drainPosition").vector3Value=root.InverseTransformPoint(drain);
         data.FindProperty("emptyHeight").floatValue=0;data.FindProperty("fullHeight").floatValue=full-empty;
-        var array=data.FindProperty("agitation");var ps=agitation.GetComponentsInChildren<ParticleSystem>(true);array.arraySize=ps.Length;for(int i=0;i<ps.Length;i++)array.GetArrayElementAtIndex(i).objectReferenceValue=ps[i];
-        array=data.FindProperty("draining");ps=drain.GetComponentsInChildren<ParticleSystem>(true);array.arraySize=ps.Length;for(int i=0;i<ps.Length;i++)array.GetArrayElementAtIndex(i).objectReferenceValue=ps[i];
         data.ApplyModifiedPropertiesWithoutUndo();
     }
     public static void ApplyWater()
@@ -161,10 +168,13 @@ public static class ImportedHomeBuilder
             settings.quality=.35f;settings.sampleRateSetting=AudioSampleRateSetting.OverrideSampleRate;settings.sampleRateOverride=24000;
             settings.preloadAudioData=false;importer.defaultSampleSettings=settings;importer.forceToMono=true;importer.SaveAndReimport();
         }
+        var waterMaterial=Asset<Material>("Materials/SinkWater.mat");
+        waterMaterial.shader=Shader.Find("DeutschRoom/Basin Water");waterMaterial.SetColor("_Tint",new Color(.24f,.48f,.56f,.16f));EditorUtility.SetDirty(waterMaterial);
         var faucet=UnityEngine.Object.FindAnyObjectByType<Faucet>();var bottom=Required("Spuele_BasinBottom").GetComponent<Renderer>().bounds;
         var rim=Required("Spuele_Rim").GetComponent<Renderer>().bounds;
-        SetupWater(faucet.gameObject,bottom.center,bottom.size.x*.85f,bottom.size.z*.85f,bottom.max.y+.012f,rim.max.y-.028f);
-        SetupWater(Required("Bath_BasinTap"),new Vector3(6.15f,.85f,-11.52f),.54f,.30f,.85f,.94f);
+        var kitchenDrain=Required("Spuele_Drain").GetComponent<Renderer>().bounds;
+        SetupWater(faucet.gameObject,bottom.center,bottom.size.x*.97f,bottom.size.z*.97f,Mathf.Max(bottom.max.y,kitchenDrain.max.y)+.002f,rim.max.y-.035f,false,kitchenDrain.center);
+        SetupWater(Required("Bath_BasinTap"),new Vector3(6.15f,.849f,-11.52f),.76f,.49f,.849f,.94f,true,Required("BasinDrain").GetComponent<Renderer>().bounds.center);
     }
     public static void ApplySelection()
     {

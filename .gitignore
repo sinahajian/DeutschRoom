@@ -119,3 +119,15 @@ InitTestScene*.unity*
 # Python tool caches
 __pycache__/
 *.pyc
+
+# Finder metadata and Apple build products
+.DS_Store
+._*
+*.ipa
+*.xcarchive/
+*.dSYM/
+
+# Hand-authored tool projects are source; their build output is generated.
+!Tools/**/*.csproj
+/Tools/**/bin/
+/Tools/**/obj/

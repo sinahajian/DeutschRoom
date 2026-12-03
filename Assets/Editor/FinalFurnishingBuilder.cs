@@ -24,6 +24,7 @@ public static class FinalFurnishingBuilder
         blue=Mat("BlueAppliance",new Color(.16f,.28f,.33f),.55f);paper=Mat("KitchenPaper",new Color(.92f,.90f,.82f),.12f,true);
         root=new GameObject("FinalFurnishings").transform;catalog=new Catalog();
         BinBag();Fittings();Kitchen();
+        RoomSoundBuilder.Switches();
         File.WriteAllText("Documentation/FinalFurnishingContent.json",JsonUtility.ToJson(catalog,true)+"\n");Inventory();
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene());AssetDatabase.SaveAssets();
         Debug.Log("FINAL_FURNISHING_BUILD_PASS: last ten planned targets at orders 70-79; all eighty planned instances built.");
