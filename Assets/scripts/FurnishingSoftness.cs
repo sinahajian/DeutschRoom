@@ -42,7 +42,8 @@ public sealed class FurnishingSoftness : MonoBehaviour
             Mesh mesh = null;
             switch (filter.name)
             {
-                case "FoldedThrow": mesh = ThrowMesh(); break;
+                // The saved throw is fitted to the actual imported sofa by its builder.
+                case "FoldedThrow": continue;
                 case "SeatCushion": case "PaddedBack": case "PaddedArm":
                 case "BenchPad": case "MattressBody":
                 case "SoftCushion": case "PillowBody":
@@ -99,10 +100,11 @@ public sealed class FurnishingSoftness : MonoBehaviour
 
     public static Mesh ThrowMesh()
     {
-        // Coordinates relative to Living_Throw: over the back, onto the seat, down the front.
-        var path = new[] { new Vector2(.47f,.52f), new Vector2(.51f,.36f),
-            new Vector2(.32f,.23f), new Vector2(.015f,.16f), new Vector2(.005f,-.10f),
-            new Vector2(-.025f,-.30f), new Vector2(-.15f,-.38f), new Vector2(-.28f,-.39f) };
+        // A broad throw follows the outside of the backrest, seat and front edge.
+        var path = new[] { new Vector2(.49f,.34f), new Vector2(.49f,.20f),
+            new Vector2(.40f,.145f), new Vector2(.18f,.13f), new Vector2(.035f,.09f),
+            new Vector2(.035f,-.20f), new Vector2(.025f,-.405f),
+            new Vector2(-.04f,-.48f), new Vector2(-.25f,-.49f) };
         const int nx = 32, ny = 84;
         var vertices = new List<Vector3>(); var uv = new List<Vector2>(); var indices = new List<int>();
         for (int j = 0; j <= ny; j++) for (int i = 0; i <= nx; i++)
@@ -113,7 +115,7 @@ public sealed class FurnishingSoftness : MonoBehaviour
             Vector2 p=.5f*((2*b)+(-a+c)*f+(2*a-5*b+4*c-d)*f*f+(-a+3*b-3*c+d)*f*f*f);
             float fold = Mathf.Sin(u*Mathf.PI*8 + v*.8f)*.009f + Mathf.Sin(u*Mathf.PI*17-v*2)*.003f;
             float edge = Mathf.Pow(Mathf.Abs(u-.5f)*2, 6);
-            vertices.Add(new Vector3((u-.5f)*.60f + .018f*Mathf.Sin(v*4), p.x+fold-edge*.007f, p.y+fold*.35f));
+            vertices.Add(new Vector3((u-.5f)*.85f + .012f*Mathf.Sin(v*4), p.x+fold-edge*.007f, p.y+fold*.35f));
             uv.Add(new Vector2(u*1.8f,v*4));
         }
         Grid(indices,0,nx,ny,true,false);

@@ -74,18 +74,20 @@ public sealed class PlayerInteraction : MonoBehaviour
 
     public PickupItem HeldItem { get; private set; }
     public KitchenInteractable FocusedObject => focused;
-    public KitchenInteractable IdentificationTarget => focusedPart != null && focusedPart.Owner != null ? focusedPart.Owner : focused;
+    private GardenVocabulary outdoorTarget;
+    public KitchenInteractable IdentificationTarget => outdoorTarget != null ? outdoorTarget : focusedPart != null && focusedPart.Owner != null ? focusedPart.Owner : focused;
     public bool CanIdentify => !placing && (IdentificationTarget != null || focusedPart != null) &&
         (Practice == null || Practice.AllowsIdentification(IdentificationTarget));
-    public bool CanIdentifyPart => !placing && Practice == null && focusedPart != null && IdentificationTarget != null &&
+    public bool CanIdentifyPart => outdoorTarget == null && !placing && Practice == null && focusedPart != null && IdentificationTarget != null &&
         !string.IsNullOrEmpty(focusedPart.DisplayName) && focusedPart.DisplayName != IdentificationTarget.DisplayName;
     public bool CanUseFocused => CanInteract && !(focused is VocabularyObject);
     public bool CanInteract => !placing && focused != null &&
         (Practice == null || Practice.AllowsPickup(focused)) &&
         (!(focused is PickupItem pickup) || (HeldItem == null && !pickup.IsHeld)) &&
         (!(focused is Openable door) || !door.IsMoving);
-    public bool CanPlaceHeld => !placing && HeldItem != null && hasHit && focusHit.collider != null && focusHit.normal.y >= .25f &&
-        (Practice == null || Practice.AllowsPlacement(focusHit.collider.transform));
+    public bool CanPlaceHeld => !placing && HeldItem != null && hasHit &&
+        PlacementSurfaceResolver.TryResolve(focusHit, playerCamera.position, interactionDistance, out var surface) &&
+        (Practice == null || Practice.AllowsPlacement(surface.collider.transform));
     public string FeedbackText => Time.unscaledTime < messageUntil ? message : "";
 
     private void Awake()
@@ -111,7 +113,7 @@ public sealed class PlayerInteraction : MonoBehaviour
     {
         if (controls == null || !controls.GameplayActive)
         {
-            focused = null; focusedPart = null;
+            focused = null; focusedPart = null; outdoorTarget = null;
             return;
         }
 
@@ -119,6 +121,7 @@ public sealed class PlayerInteraction : MonoBehaviour
         hasHit = RaycastWorld(new Ray(playerCamera.position, playerCamera.forward), interactionDistance, out focusHit);
         focusedPart = hasHit ? focusHit.collider.GetComponentInParent<VocabularyPart>() : null;
         focused = hasHit ? focusHit.collider.GetComponentInParent<KitchenInteractable>() : null;
+        outdoorTarget = hasHit ? OutdoorTarget(new Ray(playerCamera.position, playerCamera.forward), focusHit) : null;
         if (!controls.UsesTouch && GameInput.GetKeyDown(Key.F) && (focused != null || focusedPart != null))
         {
             if (GameInput.GetKey(Key.LeftShift) || GameInput.GetKey(Key.RightShift)) IdentifyFocusedPart();
@@ -201,7 +204,9 @@ public sealed class PlayerInteraction : MonoBehaviour
     {
         if (placing || HeldItem == null) return false;
         if (surface.collider == null) { ShowMessage("Schau auf eine Oberfläche in deiner Nähe."); return false; }
-        if (surface.normal.y < .25f) { ShowMessage("Wähle eine waagerechte Oberfläche zum Ablegen."); return false; }
+        if (!PlacementSurfaceResolver.TryResolve(surface, playerCamera.position, interactionDistance, out var resolved))
+        { ShowMessage("Wähle eine waagerechte Oberfläche zum Ablegen."); return false; }
+        surface = resolved;
         if (Practice != null && !Practice.AllowsPlacement(surface.collider.transform))
         { ShowMessage("Diese Fläche ist für diese Übung nicht geeignet. Lies die Aufgabe noch einmal."); return false; }
         Quaternion rotation = HeldItem.PlacementRotation(placementYaw);
@@ -260,7 +265,8 @@ public sealed class PlayerInteraction : MonoBehaviour
             return false;
         }
         var part=hit.collider.GetComponentInParent<VocabularyPart>();
-        var item=part != null && part.Owner != null ? part.Owner : hit.collider.GetComponentInParent<KitchenInteractable>();
+        KitchenInteractable item=OutdoorTarget(ray,hit);
+        if(item==null)item=part != null && part.Owner != null ? part.Owner : hit.collider.GetComponentInParent<KitchenInteractable>();
         if (item == null || Practice != null && !Practice.AllowsIdentification(item))
         { pointerNames.Reset(); return false; }
         if (!pointerNames.Tap(item, Time.unscaledTime)) return false;
@@ -283,7 +289,7 @@ public sealed class PlayerInteraction : MonoBehaviour
         identifiedName = item.DisplayName; nameUntil = Time.unscaledTime + 3.5f;
         identifiedByPointer = fromPointer;
         if (Practice != null) Practice.Named(item,fromPointer);
-        if (!Learning.Identified(item)) Voice.SpeakIdentification(item.DisplayName);
+        if (item is GardenVocabulary || !Learning.Identified(item)) Voice.SpeakIdentification(item.DisplayName);
     }
 
     public void IdentifyFocusedPart()
@@ -324,7 +330,14 @@ public sealed class PlayerInteraction : MonoBehaviour
         messageUntil = Time.unscaledTime + (text == "Abgelegt." ? 3 : 9);
     }
 
-    private bool RaycastWorld(Ray ray, float distance, out RaycastHit closest)
+    private GardenVocabulary OutdoorTarget(Ray ray, RaycastHit first)
+    {
+        if (!GardenNaming.IsWindowPane(first.collider) || first.distance > interactionDistance) return null;
+        float limit = RaycastWorld(ray, 80, out var obstruction, true) ? obstruction.distance : 80;
+        return GardenNaming.TryFind(ray, limit, out var target) ? target : null;
+    }
+
+    private bool RaycastWorld(Ray ray, float distance, out RaycastHit closest, bool skipWindowPanes = false)
     {
         closest = default;
         float nearest = float.PositiveInfinity;
@@ -336,6 +349,7 @@ public sealed class PlayerInteraction : MonoBehaviour
         for (int i = 0; i < count; i++)
         {
             RaycastHit hit = hits[i];
+            if (skipWindowPanes && GardenNaming.IsWindowPane(hit.collider)) continue;
             if (hit.collider.transform.IsChildOf(transform) ||
                 (HeldItem != null && hit.collider.transform.IsChildOf(HeldItem.transform)))
                 continue;

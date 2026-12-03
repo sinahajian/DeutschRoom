@@ -31,6 +31,7 @@ public static class LivingHallFurnishingBuilder
         root=new GameObject("LivingHallFurnishings").transform;catalog=new Catalog();
         Seating();TablesAndTV();Textiles();Lighting();PlantAndPicture();Hall();
         File.WriteAllText("Documentation/LivingHallContent.json",JsonUtility.ToJson(catalog,true)+"\n");Inventory();
+        ClockTVBuilder.Replace("Living_TV", "Assets/Models/TV/TV Black.prefab", 1.55f, true);
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene());AssetDatabase.SaveAssets();
         Debug.Log("LIVING_HALL_BUILD_PASS: twenty F05-F08 targets at orders 30-49 and two working shoe-cabinet doors.");
     }
@@ -114,8 +115,8 @@ public static class LivingHallFurnishingBuilder
     {
         var t=Item("Living_Cushion","das Sofakissen","کوسن مبل","sofa cushion",36,new Vector3(-2.5f,.67f,-5.77f));
         var pillow=Oval(t,"SoftCushion",Vector3.zero,new Vector3(.40f,.39f,.17f),accent);pillow.localRotation=Quaternion.Euler(-15,0,-12);
-        t=Item("Living_Throw","die Wohndecke","پتوی مبل","throw blanket",37,new Vector3(-.94f,.55f,-5.88f));
-        Drapery(t,"FoldedThrow",.56f,.77f,false,linen);
+        t=Item("Living_Throw","die Wohndecke","پتوی مبل","throw blanket",37,new Vector3(-1.35f,.55f,-5.68f));
+        ShowerThrowBuilder.ApplyThrow();
         t=Item("Living_Rug","der Teppich","فرش","rug",38,new Vector3(-1.7f,.007f,-7.75f));
         Box(t,"RugBase",Vector3.zero,new Vector3(3.15f,.014f,2.55f),rug);
         foreach(float x in new[]{-1.48f,1.48f})Box(t,"RugBorder",new Vector3(x,.008f,0),new Vector3(.04f,.002f,2.4f),linen);

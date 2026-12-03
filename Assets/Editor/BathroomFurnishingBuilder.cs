@@ -27,6 +27,7 @@ public static class BathroomFurnishingBuilder
         root = new GameObject("BathroomFurnishings").transform; catalog = new Catalog();
         Toilet(); Vanity(); Shower(); AnnotateExisting();
         ImportedHomeBuilder.ApplyWater();
+        ShowerThrowBuilder.ApplyShower();
         File.WriteAllText("Documentation/BathroomContent.json", JsonUtility.ToJson(catalog, true) + "\n");
         UpdateInventory();
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene()); EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene()); AssetDatabase.SaveAssets();

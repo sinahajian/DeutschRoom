@@ -3,7 +3,7 @@
   "rate": "-8%",
   "sample_rate": 24000,
   "generator": "edge-tts 7.3.1",
-  "clips": 1035,
+  "clips": 1043,
   "course": "intro-a1-1",
   "installed_voice": "de-DE-TanjaNeural",
   "resource_folder": "VoiceIntroA11",
