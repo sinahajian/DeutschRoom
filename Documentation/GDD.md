@@ -261,13 +261,15 @@ DeutschRoom یک بازی آموزشی سه‌بعدی اول‌شخص است ک
 
 نمایش دوزبانه در آغاز فعال است. پس از هر ۵۰ وظیفهٔ تکمیل‌شده تا ۴۰۰، بازی دوباره دربارهٔ ادامه با ترجمه می‌پرسد؛ بازیکن در هر زمان می‌تواند از تنظیمات آن را تغییر دهد. ترجمهٔ راهنما پاسخ صحیح را نشان نمی‌دهد و به‌تنهایی پیشرفت ایجاد نمی‌کند.
 
+هر قدم هنگام راه‌رفتن یا دویدن یک صدای کوتاه دارد؛ ایستادن، گیرکردن به مانع، توقف بازی، نشستن و درازکشیدن صدا را قطع می‌کند. درهای اتاق، یخچال و کشوها افکت بازوبسته‌شدن دارند؛ درِ مایکروویو و لباس‌شویی از صداهای مشترک استفاده می‌کنند. کلید چراغ با عمل بازیکن کلیک می‌کند و هود فقط هنگام روشن‌بودن صدا دارد. این افکت‌ها با توقف بازی متوقف می‌شوند و وظیفه‌ای را کامل نمی‌کنند.
+
 ### 14. هویت بصری و حس حضور
 
 ![ابزار و سطوح آشپزخانه؛ تصویر واقعی از محیط بازی](VisualReview/kitchen-final-tools-after.png)
 
 #### محیط و متریال
 
-ترکیب چوب، پارچه، فلز و کاشی، فضاهای خانه را از هم متمایز می‌کند. نور گرم و رنگ‌های ملایم، خانه را به محیطی آشنا تبدیل می‌کنند. شکل و اندازهٔ ظروف و ابزار باید از فاصلهٔ معمول بازی قابل تشخیص باشند؛ جزئیات محیط در خدمت شناخت اشیا و پیدا کردن مسیر قرار می‌گیرند. نشان خانه و حباب DE، آیکون مشترک خروجی‌های بازی و زبانهٔ وب است.
+چوب، پارچه، فلز، کاشی، نور گرم و رنگ‌های ملایم، فضاها را متمایز می‌کنند؛ ظروف و ابزار از فاصلهٔ معمول بازی قابل تشخیص‌اند. جزئیات به شناخت اشیا و مسیریابی کمک می‌کنند. نشان خانه/DE آیکون مشترک بازی و مرورگر است. چهار تابلو در پذیرایی، اتاق‌خواب‌ها و راهرو هستند؛ باغ شاهزاده و فردوسی قابل نام‌شنیدن و بدون وظیفه‌اند.
 
 #### شخصیت و حرکت
 
@@ -548,13 +550,15 @@ Narration volume, a sound test and “I cannot hear” are available. Music is c
 
 Bilingual display starts enabled. After each 50 completed tasks through 400, the game asks again about continuing with translation; players can change this in settings at any time. Help translations do not disclose the correct answer or create progress on their own.
 
+Each walking or running footfall plays one short sound; stationary, blocked, paused, sitting or lying movement is silent. Room doors, the fridge and drawers have opening/closing effects; microwave and washer doors share their sounds. Light switches click on manual use and the hood hums only while on. These effects pause with the game and never complete tasks.
+
 ### 14. Visual identity & presence
 
 ![Kitchen tools and surfaces; an actual in-engine view](VisualReview/kitchen-final-tools-after.png)
 
 #### Environment & materials
 
-Wood, fabric, metal and tile distinguish the rooms. Warm light and restrained colours create a familiar home. Tableware and tools should be identifiable at ordinary gameplay distances; environmental detail supports object recognition and navigation. The house/DE mark is shared by game exports and the web browser tab.
+Wood, fabric, metal, tile, warm light and restrained colours distinguish the rooms. Tools remain recognizable at ordinary distances; detail supports recognition and navigation. The house/DE icon is shared by game exports and browser tabs. Four photographs decorate the living room, bedrooms and hallway; the Shazdeh Garden and Ferdowsi pictures can be named without adding tasks.
 
 #### Character & movement
 
@@ -835,13 +839,15 @@ Sprechlautstärke, Tontest und „Ich höre nichts“ sind verfügbar. Musik wir
 
 Die zweisprachige Anzeige ist anfangs aktiv. Nach jeweils 50 erledigten Aufgaben bis 400 fragt das Spiel erneut nach der Übersetzung; die Einstellung bleibt jederzeit änderbar. Hilfsübersetzungen verraten keine richtige Antwort und erzeugen allein keinen Fortschritt.
 
+Jeder Schritt beim Gehen oder Laufen erzeugt einen kurzen Ton; im Stillstand, bei Blockierung, Pause, Sitzen oder Liegen bleibt er aus. Zimmertüren, Kühlschrank und Schubladen haben Öffnungs-/Schließgeräusche; Mikrowellen- und Waschmaschinentür teilen ihre Töne. Lichtschalter klicken bei manueller Bedienung, die Dunstabzugshaube summt nur eingeschaltet. Diese Effekte pausieren mit dem Spiel und erfüllen keine Aufgaben.
+
 ### 14. Bildsprache & Präsenz
 
 ![Küchenwerkzeuge und Oberflächen; tatsächliche Ansicht aus dem Spiel](VisualReview/kitchen-final-tools-after.png)
 
 #### Umgebung & Materialien
 
-Holz, Stoff, Metall und Fliesen unterscheiden die Räume. Warmes Licht und zurückhaltende Farben schaffen eine vertraute Wohnumgebung. Geschirr und Werkzeuge sollen aus üblicher Spielentfernung erkennbar sein; Details unterstützen Objekterkennung und Orientierung. Das Haus-/DE-Zeichen erscheint in Spieleausgaben und im Browser-Tab.
+Holz, Stoff, Metall, Fliesen, warmes Licht und dezente Farben unterscheiden die Räume. Werkzeuge bleiben aus üblicher Spielentfernung erkennbar; Details unterstützen Erkennung und Orientierung. Das Haus-/DE-Symbol ist für Spieleausgaben und Browser-Tabs gemeinsam. Vier Fotos schmücken Wohnzimmer, Schlafzimmer und Flur; die Bilder von Schazdeh-Garten und Ferdowsi sind benennbar, ohne Aufgaben hinzuzufügen.
 
 #### Figur & Bewegung
 

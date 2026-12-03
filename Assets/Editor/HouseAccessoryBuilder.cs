@@ -161,7 +161,7 @@ public static class HouseAccessoryBuilder
         // Perforations on the visible drum back are named with their drum owner.
         Part(drum,"die Waschtrommel","دیگ لباس‌شویی","washing drum");
         var hinge=new GameObject("WasherDoorHinge").transform;hinge.SetParent(t,false);hinge.localPosition=new Vector3(-.245f,.42f,-.33f);
-        var open=hinge.gameObject.AddComponent<Openable>();Name(open,"die Waschmaschine");var s=new SerializedObject(open);s.FindProperty("openAngle").floatValue=-105;s.ApplyModifiedPropertiesWithoutUndo();
+        var open=hinge.gameObject.AddComponent<Openable>();Name(open,"die Waschmaschine");var s=new SerializedObject(open);s.FindProperty("openAngle").floatValue=105;s.ApplyModifiedPropertiesWithoutUndo();
         Part(Ring(hinge,"WasherDoorRim",new Vector3(.245f,0,0),.225f,.025f,white),"die Waschmaschinentür","در ماشین لباس‌شویی","washing-machine door");
         var glass=AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/VisualPolish/Glass.mat");Oval(hinge,"DoorWindow",new Vector3(.245f,0,0),new Vector3(.405f,.405f,.022f),glass);
         Part(Box(hinge,"WasherHandle",new Vector3(.43f,0,-.045f),new Vector3(.035f,.12f,.045f),dark),"der Türgriff","دستگیره در","door handle");

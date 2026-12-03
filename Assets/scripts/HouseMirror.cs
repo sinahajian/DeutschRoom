@@ -12,6 +12,7 @@ public sealed class HouseMirror : MonoBehaviour
     private Camera reflection;
     private RenderTexture texture;
     private static bool rendering;
+    private double nextMobileRefresh;
     private static readonly System.Collections.Generic.List<HouseMirror> mirrors = new System.Collections.Generic.List<HouseMirror>();
     private readonly Plane[] frustumPlanes = new Plane[6];
     private bool[] hidden = System.Array.Empty<bool>();
@@ -76,12 +77,18 @@ public sealed class HouseMirror : MonoBehaviour
     {
         if (source != Camera.main) return;
         if (rendering || source == null || reflection == null || !surface.enabled) return;
+        if (StartupLoadingScreen.IsVisible || Time.timeScale <= 0) return;
         Vector3 normal = -transform.forward;
         Vector3 point = transform.position + normal * (transform.lossyScale.z * .5f);
         GeometryUtility.CalculateFrustumPlanes(source, frustumPlanes);
         if (Vector3.Dot(normal, source.transform.position - point) <= .02f ||
             Vector3.Distance(source.transform.position, point) > 7f ||
             !GeometryUtility.TestPlanesAABB(frustumPlanes, surface.bounds)) return;
+        if (Application.isMobilePlatform)
+        {
+            if (Time.unscaledTimeAsDouble < nextMobileRefresh) return;
+            nextMobileRefresh = Time.unscaledTimeAsDouble + 1.0 / 30;
+        }
 
         reflection.CopyFrom(source);
         reflection.enabled = false;

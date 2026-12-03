@@ -83,6 +83,7 @@ public static class InteractionValidation
                 player.Learning.PersistenceEnabled = false;
                 ImportedWaterValidation.Run(player);
                 FootstepAudioValidation.Run(player);
+                EnvironmentAudioValidation.Run(player);
                 IntroLessonValidation.Run(player);
                 controls = player.GetComponent<PlayerControls>();
                 Check(controls != null, "Shared desktop/touch controls missing.");

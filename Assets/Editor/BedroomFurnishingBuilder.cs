@@ -31,7 +31,7 @@ public static class BedroomFurnishingBuilder
         Nightstand("Bedroom2",new Vector3(6.95f,0,-9.3f),24);
         Desk();OfficeChair();
         Lamp("Bedroom2_DeskLamp","die Schreibtischlampe","چراغ مطالعه","desk lamp","Bedroom2",27,new Vector3(5.55f,.81f,-5.5f),true);
-        Bookcase();Book();PersonalDetailsBuilder.BedroomPicture();
+        Bookcase();Book();PersonalDetailsBuilder.BedroomPicture();RoomSoundBuilder.Switches();
         File.WriteAllText("Documentation/BedroomContent.json",JsonUtility.ToJson(catalog,true)+"\n");UpdateInventory();
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene());AssetDatabase.SaveAssets();
         Debug.Log("BEDROOM_BUILD_PASS: 20 fixed learning instances F01-F04, beds/bedding, storage, working doors/drawers and study furniture.");

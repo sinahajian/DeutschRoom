@@ -30,15 +30,23 @@ public static class ImportedWaterValidation
             if(sharedSound==null)sharedSound=sound.clip;else Check(sharedSound==sound.clip,"Sinks must share one recording.");
             Check(visual!=null&&visual.GetComponentsInChildren<Collider>(true).Length==0,"Water visuals must not block taps or object identification.");
             int particles=visual.GetComponentsInChildren<ParticleSystem>(true).Length;
-            Check(particles>0&&visual.GetComponentsInChildren<ParticleSystem>(true).All(p=>p.main.maxParticles<=12),"Water particle budgets missing.");
+            Check(particles==0,"Drain must not emit upward splash particles.");
+            var mesh=((Transform)surface.GetValue(water)).GetComponent<MeshFilter>().sharedMesh;
+            Check(mesh.vertexCount<100,"Basin surface is unnecessarily dense.");
+            Check(((Transform)surface.GetValue(water)).GetComponent<Renderer>().sharedMaterial.shader.name=="DeutschRoom/Basin Water","Clear water shader missing.");
             water.SetRunning(true);advance.Invoke(water,new object[]{0f});
             float before=(float)level.GetValue(water);advance.Invoke(water,new object[]{0f});
             Check((float)level.GetValue(water)==before,"Paused water simulation advanced.");
             advance.Invoke(water,new object[]{6f});
             Check(Mathf.Approximately((float)level.GetValue(water),1f)&&((Transform)surface.GetValue(water)).gameObject.activeSelf,"Running tap did not fill its basin.");
-            water.SetRunning(false);advance.Invoke(water,new object[]{1.5f});
-            Check(Mathf.Approximately((float)level.GetValue(water),.5f),"Closing the tap did not drain gradually.");
+            var waterSurface=(Transform)surface.GetValue(water);Vector3 filledScale=waterSurface.localScale;
+            water.SetRunning(false);advance.Invoke(water,new object[]{0f});
+            Check(waterSurface.localScale==filledScale,"Closing the tap jumped the surface shape.");
             advance.Invoke(water,new object[]{1.5f});
+            Check(Mathf.Approximately((float)level.GetValue(water),.5f),"Closing the tap did not drain gradually.");
+            Check(waterSurface.localScale.x<=filledScale.x&&waterSurface.localScale.z<=filledScale.z,"Drain expanded outside the bowl.");
+            advance.Invoke(water,new object[]{1.4f});Check(waterSurface.localScale.x<filledScale.x,"Final water film did not recede toward drain.");
+            advance.Invoke(water,new object[]{.1f});
             Check(!water.enabled&&!((Transform)surface.GetValue(water)).gameObject.activeSelf,"Empty basin kept its per-frame simulation or water surface active.");
             Check(visual.GetComponentsInChildren<ParticleSystem>(true).Length==particles,"Water simulation spawned extra emitters.");
         }

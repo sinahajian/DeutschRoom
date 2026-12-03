@@ -96,6 +96,61 @@ public static class PersonalDetailsBuilder
         panel.GetComponent<Renderer>().sharedMaterial = material;
     }
 
+    public static void AdditionalPictures()
+    {
+        var root = GameObject.Find("PersonalPictures");
+        if (root == null) root = new GameObject("PersonalPictures");
+        Picture(root.transform, "Bedroom1_ShazdehPicture", "ShazdehGarden", new Vector3(-2.9f, 2f, -15.86f), 180);
+        Picture(root.transform, "Hall_FerdowsiPicture", "Ferdowsi", new Vector3(3.67f, 1.95f, -6.55f), 90);
+    }
+
+    static void Picture(Transform root, string name, string image, Vector3 position, float yaw)
+    {
+        var old = root.Find(name);
+        if (old != null) UnityEngine.Object.DestroyImmediate(old.gameObject);
+        var picture = new GameObject(name).transform;
+        picture.SetParent(root, false);
+        picture.SetPositionAndRotation(position, Quaternion.Euler(0, yaw, 0));
+        var label = picture.gameObject.AddComponent<VocabularyObject>();
+        var data = new SerializedObject(label);
+        data.FindProperty("displayName").stringValue = "das Bild";
+        data.ApplyModifiedPropertiesWithoutUndo();
+        var material = Print(image, image + ".jpg");
+        var importer = (TextureImporter)AssetImporter.GetAtPath(Root + image + ".jpg");
+        importer.GetSourceTextureWidthAndHeight(out int width, out int height);
+        float photoHeight = .7f, photoWidth = photoHeight * width / height;
+        var frameMaterial = AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/VisualPolish/Oak.mat");
+        Box(picture, "Backing", Vector3.zero, new Vector3(photoWidth + .08f, photoHeight + .08f, .025f), frameMaterial);
+        foreach (float side in new[] { -1f, 1f })
+        {
+            Box(picture, "Frame", new Vector3(side * (photoWidth / 2 + .02f), 0, -.02f), new Vector3(.04f, photoHeight + .08f, .04f), frameMaterial);
+            Box(picture, "Frame", new Vector3(0, side * (photoHeight / 2 + .02f), -.02f), new Vector3(photoWidth, .04f, .04f), frameMaterial);
+        }
+        var print = GameObject.CreatePrimitive(PrimitiveType.Quad);
+        print.name = "Photograph";
+        print.transform.SetParent(picture, false);
+        print.transform.localPosition = new Vector3(0, 0, -.025f);
+        print.transform.localScale = new Vector3(photoWidth, photoHeight, 1);
+        UnityEngine.Object.DestroyImmediate(print.GetComponent<Collider>());
+        print.GetComponent<Renderer>().sharedMaterial = material;
+        var collider = picture.gameObject.AddComponent<BoxCollider>();
+        collider.center = new Vector3(0, 0, -.02f);
+        collider.size = new Vector3(photoWidth + .08f, photoHeight + .08f, .045f);
+        collider.excludeLayers = ~0;
+        collider.layerOverridePriority = 1;
+    }
+
+    static void Box(Transform root, string name, Vector3 position, Vector3 size, Material material)
+    {
+        var box = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        box.name = name;
+        box.transform.SetParent(root, false);
+        box.transform.localPosition = position;
+        box.transform.localScale = size;
+        box.GetComponent<Renderer>().sharedMaterial = material;
+        UnityEngine.Object.DestroyImmediate(box.GetComponent<Collider>());
+    }
+
     [MenuItem("Tools/DeutschRoom/Apply Personal Details")]
     public static void Apply()
     {
@@ -104,6 +159,7 @@ public static class PersonalDetailsBuilder
         Book(book.transform);
         BedroomPicture();
         LivingPicture();
+        AdditionalPictures();
         EditorSceneManager.MarkSceneDirty(book.scene);
         AssetDatabase.SaveAssets();
     }

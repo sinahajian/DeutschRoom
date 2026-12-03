@@ -18,6 +18,12 @@ To see and hear a name, quickly double-tap or double-click the same nearby objec
 
 Um einen Namen zu sehen und zu hören, denselben nahen Gegenstand zweimal kurz antippen oder doppelt anklicken; alternativ anvisieren und ANHÖREN / F verwenden. Einmaliges Antippen benennt ihn nicht. Die Näherkommen-Meldung durch Antippen außerhalb schließen. Der letzte Einführungsschritt übt ebenfalls das doppelte Antippen/Anklicken eines nahen Gegenstands.
 
+چهار قاب عکس در پذیرایی، دو اتاق‌خواب و راهرو هستند. تابلوهای باغ شاهزاده در اتاق‌خواب و فردوسی در راهرو با روش معمول نام‌شنیدن قابل شناسایی‌اند و وظیفهٔ تازه‌ای اضافه نمی‌کنند.
+
+Four framed photographs decorate the living room, both bedrooms and hallway. The Shazdeh Garden picture in the bedroom and Ferdowsi picture in the hallway can be named with the usual controls; they add no lesson tasks.
+
+Vier gerahmte Fotos schmücken Wohnzimmer, beide Schlafzimmer und Flur. Das Schazdeh-Garten-Bild im Schlafzimmer und das Ferdowsi-Bild im Flur lassen sich wie andere Gegenstände benennen; sie fügen keine Lernaufgaben hinzu.
+
 ## شیر آب و فلاش / Taps and flushing / Armaturen und Spülung
 
 شیر آشپزخانه یا روشویی را با BENUTZEN یا E باز و بسته کنید. با بازبودن شیر، آب با صدای جریان در نزدیکی سینک بالا می‌رود؛ بستن شیر صدا را قطع و آب را تخلیه می‌کند. توقف بازی صدا را متوقف می‌کند. کنترل مخزن توالت را با همان دکمه بزنید و تا پایان فلاش صبر کنید؛ درپوش جداگانه باز و بسته می‌شود. پیشروی به دستور وظیفه وابسته است. درهای اتاق و مایکروویو با شروع بازشدن صدا دارند.
@@ -41,6 +47,14 @@ Menu antippen oder anklicken, um Pause und Musiksteuerung zu öffnen. Antippen o
 Open the map and choose Help: the current task’s exact target turns blue even behind walls and doors. Follow the room, distance and direction; during ordinary object searches, a closed door blocking access is also marked blue with an opening hint. Guidance does not perform the lesson action or reveal question answers. Review targets appear only on request; guidance resets at the next task. Open the map and choose Hide help to switch it off manually.
 
 Karte öffnen und Help wählen: Das genaue Ziel der aktuellen Aufgabe erscheint auch hinter Wänden und Türen blau. Raum, Entfernung und Richtung folgen; bei normalen Suchaufgaben wird eine versperrende geschlossene Tür ebenfalls blau markiert und mit Öffnungshinweis versehen. Die Hilfe führt keine Lernhandlung aus und verrät keine Antwort. Wiederholungsziele erscheinen nur auf Wunsch; bei der nächsten Aufgabe endet die Hilfe. Zum manuellen Abschalten die Karte öffnen und Hide help wählen.
+
+## افکت‌های محیطی / Environmental effects / Umgebungsgeräusche
+
+هر قدم هنگام راه‌رفتن یا دویدن یک صدای کوتاه دارد؛ ایستادن، گیرکردن به مانع، توقف بازی، نشستن و درازکشیدن صدا را قطع می‌کند. درهای اتاق، یخچال و کشوها افکت بازوبسته‌شدن دارند؛ درِ مایکروویو و لباس‌شویی از صداهای مشترک استفاده می‌کنند. کلید چراغ با عمل بازیکن کلیک می‌کند و هود فقط هنگام روشن‌بودن صدا دارد. این افکت‌ها با توقف بازی متوقف می‌شوند و وظیفه‌ای را کامل نمی‌کنند.
+
+Each walking or running footfall plays one short sound; stationary, blocked, paused, sitting or lying movement is silent. Room doors, the fridge and drawers have opening/closing effects; microwave and washer doors share their sounds. Light switches click on manual use and the hood hums only while on. These effects pause with the game and never complete tasks.
+
+Jeder Schritt beim Gehen oder Laufen erzeugt einen kurzen Ton; im Stillstand, bei Blockierung, Pause, Sitzen oder Liegen bleibt er aus. Zimmertüren, Kühlschrank und Schubladen haben Öffnungs-/Schließgeräusche; Mikrowellen- und Waschmaschinentür teilen ihre Töne. Lichtschalter klicken bei manueller Bedienung, die Dunstabzugshaube summt nur eingeschaltet. Diese Effekte pausieren mit dem Spiel und erfüllen keine Aufgaben.
 
 ## مرحلهٔ ۰ / Stage 0 / Stufe 0
 

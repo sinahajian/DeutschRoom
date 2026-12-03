@@ -8,6 +8,7 @@ public sealed class LessonDevice : KitchenInteractable
     private bool configured;
     private Light lamp;
     private SinkWaterEffect basin;
+    private DeviceSound sound;
     private EZPZGames.FunctionalBathroom.ToiletController flushAnimation;
     private GameObject effect;
     private Material effectMaterial;
@@ -25,6 +26,7 @@ public sealed class LessonDevice : KitchenInteractable
         configured = true;
         mode = type; lamp = light; SetDisplayName(name);
         basin = GetComponentInParent<SinkWaterEffect>();
+        sound = GetComponentInParent<DeviceSound>();
         openPosition = transform.localPosition; openRotation = transform.localRotation;
         SetLessonState(type == DeviceMode.Lid || (light != null && light.enabled));
     }
@@ -58,12 +60,13 @@ public sealed class LessonDevice : KitchenInteractable
             if (flushAnimation != null) flushAnimation.Flush();
             else { remaining = 1.6f; if (effect != null) effect.SetActive(true); }
         }
-        else { IsOn = !IsOn; if (basin != null) basin.SetRunning(IsOn); if (lamp != null) lamp.enabled = IsOn; if (effect != null) effect.SetActive(IsOn); }
+        else { IsOn = !IsOn; if(sound!=null)sound.SetState(IsOn,true); if (basin != null) basin.SetRunning(IsOn); if (lamp != null) lamp.enabled = IsOn; if (effect != null) effect.SetActive(IsOn); }
     }
     public void SetLessonState(bool value)
     {
         if (flushAnimation != null) flushAnimation.CancelFlush();
         remaining = 0; IsOn = mode != DeviceMode.Flush && value;
+        if (sound != null) sound.SetState(IsOn,false);
         if (basin != null) basin.SetRunning(IsOn);
         if (lamp != null) lamp.enabled = IsOn;
         if (effect != null) effect.SetActive(IsOn);
