@@ -7,6 +7,8 @@ public sealed class Openable : KitchenInteractable
     [SerializeField] private float openAngle = 100f;
     [SerializeField] private Vector3 slideOffset = new Vector3(0f, 0f, -0.28f);
     [SerializeField, Min(0.1f)] private float animationDuration = 0.55f;
+    [SerializeField] private AudioSource openingAudio;
+    private bool pendingOpeningAudio, audioPaused;
 
     private Vector3 closedPosition;
     private Quaternion closedRotation;
@@ -33,6 +35,8 @@ public sealed class Openable : KitchenInteractable
     public uint InteractionSequence { get; private set; }
     public void SetLessonState(bool open)
     {
+        pendingOpeningAudio = false;
+        if (openingAudio != null) openingAudio.Stop();
         operatorPlayer = null; IsOpen = open; progress = open ? 1 : 0;
         ApplyPose(); Physics.SyncTransforms();
     }
@@ -60,10 +64,17 @@ public sealed class Openable : KitchenInteractable
         }
         operatorPlayer = player;
         IsOpen = !IsOpen;
+        pendingOpeningAudio = IsOpen;
+        if (!IsOpen && openingAudio != null) openingAudio.Stop();
     }
 
     private void Update()
     {
+        if (openingAudio != null)
+        {
+            if (Time.timeScale == 0 && !audioPaused) { openingAudio.Pause(); audioPaused = true; }
+            else if (Time.timeScale > 0 && audioPaused) { openingAudio.UnPause(); audioPaused = false; }
+        }
         if (!IsMoving)
             return;
 
@@ -74,6 +85,7 @@ public sealed class Openable : KitchenInteractable
         // Check each thin door part, rather than a large enclosing box around the swing.
         if (operatorPlayer != null && operatorPlayer.OverlapsPlayer(movingColliders))
         {
+            if (openingAudio != null) openingAudio.Stop();
             BlockedByPlayerSequence = unchecked(BlockedByPlayerSequence + 1);
             progress = previous;
             ApplyPose();
@@ -81,6 +93,12 @@ public sealed class Openable : KitchenInteractable
             operatorPlayer.ShowMessage("Geh einen Schritt zurück, damit die Tür Platz hat.");
         }
         Physics.SyncTransforms();
+        if (pendingOpeningAudio && progress > previous && IsOpen)
+        {
+            pendingOpeningAudio = false;
+            if (openingAudio != null) openingAudio.Play();
+        }
+        else if (!IsOpen) pendingOpeningAudio = false;
     }
 
     private void ApplyPose()
@@ -89,5 +107,11 @@ public sealed class Openable : KitchenInteractable
         transform.localPosition = closedPosition + (sliding ? slideOffset * eased : Vector3.zero);
         transform.localRotation = closedRotation *
             (sliding ? Quaternion.identity : Quaternion.AngleAxis(openAngle * eased, rotationAxis.normalized));
+    }
+
+    private void OnDisable()
+    {
+        pendingOpeningAudio = false;
+        if (openingAudio != null) openingAudio.Stop();
     }
 }

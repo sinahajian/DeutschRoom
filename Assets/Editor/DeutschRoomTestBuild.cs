@@ -29,7 +29,7 @@ public static class DeutschRoomTestBuild
             Directory.CreateDirectory(Path.GetDirectoryName(output));
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
                 scenes = new[] { StartupLoadingScreen.StartupScenePath, StartupLoadingScreen.GameplayScenePath },
-                locationPathName = output, target = BuildTarget.Android, options = BuildOptions.None
+                locationPathName = output, target = BuildTarget.Android, options = BuildOptions.CompressWithLz4HC
             });
             if (report.summary.result != BuildResult.Succeeded)
                 throw new InvalidOperationException("Android test build failed: " + report.summary.result);

@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-03",
+  "unit": "MiB (1048576 bytes)",
+  "androidApkBeforeBytes": 103760738,
+  "androidApkAfterBytes": 69651994,
+  "androidReductionPercent": 32.87249556763947,
+  "iosUnsignedIpaBytes": 74990753,
+  "iosUnsignedAppBytes": 150988036,
+  "iosPackedAssetsBytes": 54245460,
+  "sinkSourceOriginalBytes": 3038583,
+  "sinkSourceLoopBytes": 59132,
+  "tasks": 428,
+  "portableTargets": 53,
+  "fixedTargets": 79,
+  "activeVoiceClips": 1035,
+  "removedImportsStillPacked": 0,
+  "physicalDevicePerformanceMeasured": false,
+  "superseded": true,
+  "supersededReason": "Speech mobile compression removed at user request; current build size not remeasured."
+}

@@ -74,7 +74,7 @@ public static class FoodAndApartmentRefresh
         Imported("Living_CoffeeTable",Kit+"Furniture/Living Room/Table_Coffee_01.prefab");
         RestoreAuthored("Hall_Bench"); // The taller kit bench does not fit the existing shallow seat/part labels.
         foreach(string name in new[]{"Stuhl_Chair_Front_Left","Stuhl_Chair_Front_Right","Stuhl_Chair_Back_Left","Stuhl_Chair_Back_Right"})
-            Imported(name,Kit+"Furniture/Living Room/Chair_Apt_01.prefab");
+            ImportedHomeBuilder.ApplyChair(GameObject.Find(name),"DiningChair");
         RefreshPantry();
         AssetDatabase.SaveAssets();
         if(before != Snapshot()) throw new InvalidOperationException("Interaction identities changed");
@@ -91,7 +91,7 @@ public static class FoodAndApartmentRefresh
         white=Mat("PorcelainWhite",new Color(.97f,.96f,.9f));
         blue=Mat("DairyBlue",new Color(.025f,.23f,.58f));
         green=Mat("LeafGreen",new Color(.13f,.36f,.04f));
-        foreach(var text in UnityEngine.Object.FindObjectsByType<TextMesh>(FindObjectsSortMode.None))
+        foreach(var text in UnityEngine.Object.FindObjectsByType<TextMesh>())
         {
             if(!text.name.StartsWith("Packaging "))continue;
             root=text.transform.parent;
@@ -102,7 +102,7 @@ public static class FoodAndApartmentRefresh
             root.GetComponentsInChildren<TextMesh>().Last().color=color;
         }
         foreach(string name in new[]{"Stuhl_Chair_Front_Left","Stuhl_Chair_Front_Right","Stuhl_Chair_Back_Left","Stuhl_Chair_Back_Right"})
-            Imported(name,Kit+"Furniture/Living Room/Chair_Apt_01.prefab");
+            ImportedHomeBuilder.ApplyChair(GameObject.Find(name),"DiningChair");
         RefreshPantry();
         if(before!=Snapshot())throw new Exception("Interaction identities changed");
         AssetDatabase.SaveAssets();
@@ -152,7 +152,7 @@ public static class FoodAndApartmentRefresh
         }
     }
 
-    static string Snapshot() => string.Join("|",UnityEngine.Object.FindObjectsByType<KitchenInteractable>(FindObjectsSortMode.None).Select(x=>x.name+":"+x.GetType().Name+":"+EditorJsonUtility.ToJson(x)+":"+x.transform.position+":"+x.transform.rotation).OrderBy(x=>x));
+    static string Snapshot() => string.Join("|",UnityEngine.Object.FindObjectsByType<KitchenInteractable>().Select(x=>x.name+":"+x.GetType().Name+":"+EditorJsonUtility.ToJson(x)+":"+x.transform.position+":"+x.transform.rotation).OrderBy(x=>x));
     static void RestoreAuthored(string name)
     {
         var item=GameObject.Find(name);
@@ -301,8 +301,8 @@ public static class FoodAndApartmentRefresh
     }
     public static void Validate()
     {
-        if(UnityEngine.Object.FindObjectsByType<PickupItem>(FindObjectsSortMode.None).Length!=53||UnityEngine.Object.FindObjectsByType<FixedLearningTarget>(FindObjectsSortMode.None).Length!=79)throw new Exception("Population changed");
-        foreach(var visual in UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsSortMode.None).Where(t=>t.name==Visual))
+        if(UnityEngine.Object.FindObjectsByType<PickupItem>().Length!=53||UnityEngine.Object.FindObjectsByType<FixedLearningTarget>().Length!=79)throw new Exception("Population changed");
+        foreach(var visual in UnityEngine.Object.FindObjectsByType<Transform>().Where(t=>t.name==Visual))
         {
             if(visual.GetComponentsInChildren<Collider>(true).Length!=0 || visual.GetComponentsInChildren<KitchenInteractable>(true).Length!=0)
                 throw new Exception("Imported visual owns interaction: "+visual.parent.name);

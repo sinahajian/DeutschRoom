@@ -25,7 +25,6 @@ public sealed class LearningProgress : MonoBehaviour
     }
     private SaveData data = new SaveData();
     private PickupItem[] items;
-    private PickupItem[] allItems;
     private IntroLessonCatalog introCatalog;
     private KitchenInteractable[] introTargets;
     private PickupItem introHeldAtActivation;
@@ -88,7 +87,6 @@ public sealed class LearningProgress : MonoBehaviour
     public bool IsReviewTask => IsIntroCourse && !IsPreview && !IsComplete && introCatalog.tasks[data.stage].IsReview;
     public bool ReviewHintRequested => reviewHintRequested;
     public string CurrentTaskId => IsIntroCourse && !IsComplete ? introCatalog.tasks[data.stage].id : "";
-    private FixedLearningTarget[] fixedTargets;
     private Collider table;
     private PlayerInteraction player;
     private PlayerControls controls;
@@ -108,11 +106,10 @@ public sealed class LearningProgress : MonoBehaviour
         // Start with the spoon, then introduce the other available words.
         int spoon = Array.FindIndex(items, item => item.DisplayName == "der Löffel");
         if (spoon > 0) { PickupItem first = items[0]; items[0] = items[spoon]; items[spoon] = first; }
-        fixedTargets = FindObjectsByType<FixedLearningTarget>();
+        var fixedTargets = FindObjectsByType<FixedLearningTarget>();
         Array.Sort(fixedTargets, (a, b) => a.Order.CompareTo(b.Order));
-        allItems = items;
         introCatalog = IntroLessonCatalog.Load();
-        introTargets = introCatalog.Resolve(allItems, fixedTargets);
+        introTargets = introCatalog.Resolve(items, fixedTargets);
         GameObject tabletop = GameObject.Find("TableTop");
         if (tabletop != null) table = tabletop.GetComponent<Collider>();
         try
@@ -126,7 +123,7 @@ public sealed class LearningProgress : MonoBehaviour
         if (data.poses == null) data.poses = new List<ItemPose>();
         foreach (ItemPose pose in data.poses)
         {
-            PickupItem item = Array.Find(allItems, candidate => Id(candidate) == pose.id);
+            PickupItem item = Array.Find(items, candidate => Id(candidate) == pose.id);
             if (item == null) continue;
             Transform anchor = pose.parentLocal && !string.IsNullOrEmpty(pose.parentPath) ? GameObject.Find(pose.parentPath)?.transform : null;
             if (anchor != null)
@@ -306,14 +303,14 @@ public sealed class LearningProgress : MonoBehaviour
         if (IsPlacementTask)
         {
             if (placementScenario == null) placementScenario = gameObject.AddComponent<LessonPlacementScenario>();
-            placementScenario.Prepare(GrammarTask, allItems, table, player);
+            placementScenario.Prepare(GrammarTask, items, table, player);
             grammarPlacementAtActivation = ((PickupItem)introTargets[data.stage]).PlacementSequence;
         }
         else if (placementScenario != null) placementScenario.Finish(player);
         if (IsScenarioTask)
         {
             if (scenarioSession == null) scenarioSession = gameObject.AddComponent<LessonScenarioSession>();
-            scenarioSession.Prepare(GrammarTask, allItems, table, player, this);
+            scenarioSession.Prepare(GrammarTask, items, table, player, this);
         }
         else if (scenarioSession != null) scenarioSession.Finish();
         introHeldAtActivation = player != null ? player.HeldItem : null;
@@ -366,7 +363,7 @@ public sealed class LearningProgress : MonoBehaviour
     {
         if (ControlsPracticeActive) return;
         data.poses.Clear();
-        foreach (PickupItem item in allItems)
+        foreach (PickupItem item in items)
         {
             LessonPlacementScenario.OriginalPose original = null;
             bool temporary = placementScenario != null && placementScenario.TryGetOriginal(item, out original);

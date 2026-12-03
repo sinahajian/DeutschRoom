@@ -56,8 +56,8 @@ public static class HomePresentationValidation
             settings.ReportNoSound(false);
             settings.SendMessage("OnDeviceMute", false);
             settings.SetMode(LessonPresentation.OutputMode.Text);
-            player.Voice.Speak("Richtig!");
-            Check(settings.ShowText && !settings.PlayVoice && player.Voice.CurrentCaption == "Richtig!" && !player.Voice.GetComponent<AudioSource>().isPlaying,
+            player.Voice.Speak("Nimm den Löffel.");
+            Check(settings.ShowText && !settings.PlayVoice && player.Voice.CurrentCaption == "Nimm den Löffel." && !player.Voice.GetComponent<AudioSource>().isPlaying,
                 "Text-only mode did not show caption or silence narration.");
             settings.SetMode(LessonPresentation.OutputMode.Voice);
             Check(!settings.ShowText && settings.PlayVoice, "Voice-only mode has wrong output flags.");
@@ -73,9 +73,7 @@ public static class HomePresentationValidation
             settings.ReportNoSound(false);
             settings.SetVoiceVolume(0);
             Check(settings.ShowAudioWarning && settings.ShowText && !settings.PlayVoice, "App voice-volume zero left the learner without feedback.");
-            for (int stage = 1; stage <= player.Learning.TotalStages; stage++)
-                Check(Resources.Load<AudioClip>("VoiceIntroA11/" + GermanVoice.Key(GermanLessonSpeech.Stage(stage))) != null, "Missing new stage voice: " + stage);
-            Debug.Log("HOME_PRESENTATION_VALIDATION_PASS: empty connected rooms, standing doorway clearance; text/voice/both, system mute and recovery, manual no-sound fallback, app volume and all stage announcements.");
+            Debug.Log("HOME_PRESENTATION_VALIDATION_PASS: empty connected rooms, standing doorway clearance; text/voice/both, system mute and recovery, manual no-sound fallback, app volume.");
         }
         finally
         {

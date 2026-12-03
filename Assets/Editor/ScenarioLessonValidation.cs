@@ -8,7 +8,10 @@ using UnityEngine;
 public static class ScenarioLessonValidation
 {
     private static void Check(bool valid,string text){if(!valid)throw new InvalidOperationException(text);}
-    private static void Tick(LessonScenarioSession s)=>s.SendMessage("Update");
+    // Component.SendMessage also invokes Update on every other component on the
+    // player (including UI/checkpoints). Advance only the scenario under test.
+    private static readonly MethodInfo UpdateScenario = typeof(LessonScenarioSession).GetMethod("Update",BindingFlags.Instance|BindingFlags.NonPublic);
+    private static void Tick(LessonScenarioSession session)=>UpdateScenario.Invoke(session,null);
     private static PickupItem Item(string name)=>UnityEngine.Object.FindObjectsByType<PickupItem>(FindObjectsInactive.Include).Single(i=>i.name==name);
     private static void Place(PlayerInteraction p,PickupItem i,Vector3 at,Collider surface)
     {
@@ -18,6 +21,8 @@ public static class ScenarioLessonValidation
     }
     public static void RunTask(PlayerInteraction player,RoomExperience room,IntroLessonCatalog.Task task,int index)
     {
+        room.SetMenu(false);
+        Check(Time.timeScale>0&&!room.MenuOpen,"Scenario fixture must resume the world before advancing steps.");
         var l=player.Learning;var session=l.ScenarioSession;
         Check(session!=null&&session.Active&&l.Stage==index,"Missing active scenario.");
         l.SubmitGrammarAnswer(task.id,task.answerIndex);Check(l.Stage==index,"Answer bypassed physical scenario.");
@@ -100,7 +105,13 @@ public static class ScenarioLessonValidation
                     session.Devices.Get(step.key).Interact(player);Tick(session);
                     Check(session.StepIndex==before,"Unfinished flush cycle accepted.");
                     var flush=(LessonDevice)session.Devices.Get(step.key);
-                    typeof(LessonDevice).GetField("remaining",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(flush,.00001f);
+                    var animation=(EZPZGames.FunctionalBathroom.ToiletController)typeof(LessonDevice).GetField("flushAnimation",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(flush);
+                    if(animation!=null) {
+                        var animator=animation.GetComponent<Animator>();
+                        // Advance the actual clip/event deterministically, without claiming wall-clock playback.
+                        for(int frame=0;frame<320&&animation.IsFlushing;frame++)animator.Update(.05f);
+                        Check(!animation.IsFlushing,"Imported flush animation did not emit its completion event.");
+                    } else typeof(LessonDevice).GetField("remaining",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(flush,.00001f);
                     flush.SendMessage("Update");Tick(session);break;
                 case "pickup":Check(player.TryPickUp(Item(step.key)),"Cannot pick scenario target.");Tick(session);break;
                 case "place":
@@ -128,7 +139,7 @@ public static class ScenarioLessonValidation
                     cc.enabled=false;player.transform.position=new Vector3(1,previous.y,-9.9f);Tick(session);
                     player.transform.position=new Vector3(2.8f,previous.y,-9.9f);Tick(session);player.transform.position=previous;cc.enabled=enabled;break;
             }
-            Check(session.StepIndex==before+1&&!session.Failed,"Scenario action did not complete exactly one step: "+task.id+" / "+step.op);
+            Check(session.StepIndex==before+1&&!session.Failed,"Scenario action failed: "+task.id+" / "+step.op+" before="+before+" after="+session.StepIndex+" failed="+session.Failed+" timeScale="+Time.timeScale+" practice="+l.ControlsPracticeActive+" case="+session.CaseReaderOpen+" menu="+room.MenuOpen);
         }
         foreach(string excluded in task.excludedItems??Array.Empty<string>())
         {

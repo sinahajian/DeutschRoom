@@ -32,6 +32,8 @@ public sealed class FurnishingSoftness : MonoBehaviour
         var padding = new Dictionary<Vector3, Mesh>();
         foreach (var filter in FindObjectsByType<MeshFilter>())
         {
+            var renderer = filter.GetComponent<Renderer>();
+            if (renderer == null || !renderer.enabled) continue;
             bool textileRoot = false;
             for (var parent = filter.transform.parent; parent != null; parent = parent.parent)
                 if (parent.name == "LivingHallFurnishings" || parent.name == "BedroomFurnishings")

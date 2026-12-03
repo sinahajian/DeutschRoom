@@ -1,0 +1,76 @@
+{
+  "updated": "2026-12-03",
+  "targets": {
+    "portable": 53,
+    "fixed": 79,
+    "tasks": 428
+  },
+  "assetsRoot": "Assets/Art/ImportedHome",
+  "replacements": [
+    {
+      "target": "Bath_Toilet",
+      "prefab": "Toilet.prefab",
+      "source": "Functional Low Poly Toilet (Animated Flush + Water)",
+      "actions": [
+        "flush",
+        "lid"
+      ]
+    },
+    {
+      "target": "Bedroom1_Bed",
+      "meshParts": [
+        "Frame",
+        "Mattress",
+        "Pillow",
+        "Duvet",
+        "Sheet"
+      ],
+      "source": "Low Poly Bedroom Asset Pack"
+    },
+    {
+      "target": "Bedroom2_Bed",
+      "meshParts": [
+        "Frame",
+        "Mattress",
+        "Pillow",
+        "Duvet"
+      ],
+      "source": "Low Poly Bedroom Asset Pack"
+    },
+    {
+      "target": "Bedroom2_OfficeChair",
+      "prefab": "OfficeChair.prefab",
+      "source": "Furniture Mega Pack - Free"
+    },
+    {
+      "target": "Living_Armchair",
+      "prefab": "Armchair.prefab",
+      "source": "Furniture Mega Pack - Free"
+    },
+    {
+      "targets": [
+        "Stuhl_Chair_Front_Left",
+        "Stuhl_Chair_Front_Right",
+        "Stuhl_Chair_Back_Left",
+        "Stuhl_Chair_Back_Right"
+      ],
+      "prefab": "DiningChair.prefab",
+      "source": "Furniture Mega Pack - Free"
+    }
+  ],
+  "water": {
+    "source": "Stylized Water Effect Pack",
+    "owners": [
+      "WaterTank",
+      "Bath_BasinTap"
+    ],
+    "fillSeconds": 6,
+    "drainSeconds": 3,
+    "prefabs": [
+      "SinkAgitation.prefab",
+      "SinkDrain.prefab"
+    ],
+    "maxParticlesPerEmitter": 12,
+    "extraLearningTargets": 0
+  }
+}

@@ -6,6 +6,7 @@ public sealed class Faucet : KitchenInteractable
     [SerializeField] private GameObject splash;
     [SerializeField] private Transform lever;
 
+    private SinkWaterEffect basin;
     private Quaternion closedLeverRotation;
     private Vector3 streamScale;
 
@@ -16,6 +17,7 @@ public sealed class Faucet : KitchenInteractable
 
     private void Awake()
     {
+        basin = GetComponentInChildren<SinkWaterEffect>(true);
         if (lever != null)
             closedLeverRotation = lever.localRotation;
         if (waterStream != null)
@@ -34,6 +36,7 @@ public sealed class Faucet : KitchenInteractable
     private void SetRunning(bool value)
     {
         IsRunning = value;
+        if (basin != null) basin.SetRunning(value);
         if (waterStream != null)
             waterStream.SetActive(value);
         if (splash != null)

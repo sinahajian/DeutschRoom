@@ -27,6 +27,7 @@ public sealed class MapTargetHelp : MonoBehaviour
     private readonly List<Renderer> originals = new List<Renderer>();
     private readonly Stack<bool> visibility = new Stack<bool>();
     private readonly List<Collider> floors = new List<Collider>();
+    private readonly RaycastHit[] obstructionHits = new RaycastHit[32];
     private Transform highlighted;
     private Openable highlightedDoor;
     private GameObject marker;
@@ -117,9 +118,17 @@ public sealed class MapTargetHelp : MonoBehaviour
         if (view != null && owner != null)
         {
             Vector3 delta = TargetPoint - view.transform.position;
-            foreach (var hit in Physics.RaycastAll(view.transform.position, delta.normalized, delta.magnitude,
-                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+            int count = Physics.RaycastNonAlloc(view.transform.position, delta.normalized, obstructionHits, delta.magnitude,
+                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            // Fall back only if the reusable buffer may have omitted a nearer door.
+            var hits = count == obstructionHits.Length
+                ? Physics.RaycastAll(view.transform.position, delta.normalized, delta.magnitude,
+                    Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)
+                : obstructionHits;
+            if (hits != obstructionHits) count = hits.Length;
+            for (int i = 0; i < count; i++)
             {
+                var hit = hits[i];
                 if (hit.transform.IsChildOf(player.transform) || hit.transform.IsChildOf(owner)) continue;
                 wall = true;
                 // Do not suggest extra device operations inside protected scenarios.

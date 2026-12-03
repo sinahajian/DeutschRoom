@@ -26,6 +26,7 @@ public static class BathroomFurnishingBuilder
         if (dark == null) { dark = new Material(Shader.Find("Universal Render Pipeline/Lit")); dark.SetColor("_BaseColor", new Color(.04f, .06f, .06f)); AssetDatabase.CreateAsset(dark, MeshPath + "/Dark.mat"); }
         root = new GameObject("BathroomFurnishings").transform; catalog = new Catalog();
         Toilet(); Vanity(); Shower(); AnnotateExisting();
+        ImportedHomeBuilder.ApplyWater();
         File.WriteAllText("Documentation/BathroomContent.json", JsonUtility.ToJson(catalog, true) + "\n");
         UpdateInventory();
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene()); EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene()); AssetDatabase.SaveAssets();
@@ -55,19 +56,14 @@ public static class BathroomFurnishingBuilder
     private static void Toilet()
     {
         Transform toilet = Fixture("Bath_Toilet", "die Toilette", "توالت؛ کاسه و نشیمن", "toilet fixture", 0, new Vector3(4.95f, 0, -15.2f));
-        Lathe(toilet, "ToiletPedestal", new[] { V(0,0), V(.8f,0), V(.7f,.6f), V(1,1), V(0,1) }, new Vector3(.16f,.32f,.23f), new Vector3(0,0,0), ceramic);
-        Transform bowl = Lathe(toilet, "ToiletBowl", new[] { V(0,0),V(.55f,0),V(.82f,.35f),V(1,.9f),V(1,1),V(.86f,1),V(.7f,.5f),V(.4f,.28f),V(0,.25f) }, new Vector3(.24f,.20f,.33f), new Vector3(0,.28f,0), ceramic);
-        Part(bowl.gameObject, "die Toilettenschüssel", "کاسه توالت", "toilet bowl");
-        Transform seat = Ring(toilet, "ToiletSeat", new Vector3(.25f,.018f,.34f), new Vector3(0,.49f,0), ceramic);
-        Part(seat.gameObject, "der Toilettensitz", "نشیمن توالت", "toilet seat");
-        Transform lid = Primitive(toilet, "ToiletLid", PrimitiveType.Sphere, new Vector3(0,.69f,-.29f), new Vector3(.48f,.48f,.035f), ceramic);
-        Part(lid.gameObject, "der Toilettendeckel", "درپوش توالت", "toilet lid");
         Transform cistern = Fixture("Bath_Cistern", "der Spülkasten", "فلاش‌تانک", "toilet cistern", 1, new Vector3(4.95f,.52f,-15.66f));
-        Box(cistern,"CisternBody",new Vector3(0,.22f,0),new Vector3(.49f,.44f,.23f),ceramic);
-        Box(cistern,"CisternLid",new Vector3(0,.45f,0),new Vector3(.51f,.035f,.25f),ceramic);
-        Transform flush = Primitive(cistern,"FlushButton",PrimitiveType.Cylinder,new Vector3(0,.478f,0),new Vector3(.085f,.009f,.06f),steel);
-        Part(flush.gameObject,"die Spültaste","دکمه فلاش","flush button");
+        ImportedHomeBuilder.ApplyToilet(toilet.gameObject,cistern.gameObject);
+        Part(toilet.Find("ImportedToilet/ToiletBase").gameObject,"die Toilettenschüssel","کاسه توالت","toilet bowl");
+        Part(toilet.Find("ImportedToilet/ToiletSeat").gameObject,"der Toilettensitz","نشیمن توالت","toilet seat");
+        Part(toilet.Find("ToiletLid/ToiletSeatCover").gameObject,"der Toilettendeckel","درپوش توالت","toilet lid");
+        Part(cistern.Find("FlushButton").gameObject,"der Spülhebel","اهرم فلاش","flush lever");
     }
+
     private static void Vanity()
     {
         Transform cabinet = Fixture("Bath_Vanity", "der Waschbeckenunterschrank", "کابینت زیر روشویی", "vanity cabinet", 9, new Vector3(6.15f,0,-11.48f));
@@ -129,6 +125,7 @@ public static class BathroomFurnishingBuilder
         Whole("Dunstabzug_Hood","die Dunstabzugshaube","هود آشپزخانه","range hood");
         Whole("Herd_OvenBody","der Gasherd","اجاق گاز","gas stove"); Whole("Herd_Hob","das Kochfeld","صفحه اجاق","cooktop");
         Whole("Fenster_Window","das Fenster","پنجره","window"); Whole("Vorhaenge_Curtains","der Vorhang","پرده","curtain");
+        CurtainSelectionBuilder.Apply();
         Whole("CeilingLamp_Diffuser","die Deckenleuchte","چراغ سقفی","ceiling light");
         Whole("Plane","der Boden","کف","floor"); Whole("Floor","der Boden","کف","floor"); Whole("Ceiling","die Decke","سقف","ceiling");
         foreach (Collider collider in UnityEngine.Object.FindObjectsByType<Collider>())

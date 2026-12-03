@@ -4,7 +4,7 @@
     "en",
     "de"
   ],
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "pages": [
     {
       "title": {
@@ -198,9 +198,9 @@
                 "de": "Rückmeldung mit Korrekturmöglichkeit"
               },
               "body": {
-                "fa": "موفقیت، عمل انجام‌شده را روشن بیان می‌کند. خطا توضیحی قابل‌فهم دارد و فرصت اصلاح باقی می‌ماند؛ پاسخ اشتباه پیشرفت را پاک نمی‌کند.",
-                "en": "Success names the completed action. Errors provide understandable explanations and allow correction; a wrong answer does not erase progress.",
-                "de": "Erfolg benennt die ausgeführte Handlung. Fehler werden verständlich erklärt und können korrigiert werden; eine falsche Antwort löscht keinen Fortschritt."
+                "fa": "با انجام عمل درست، شمارهٔ وظیفه جلو می‌رود و دستور بعدی نمایش داده می‌شود. خطا توضیحی قابل‌فهم دارد و فرصت اصلاح باقی می‌ماند؛ پاسخ اشتباه پیشرفت را پاک نمی‌کند.",
+                "en": "A completed action advances the task number and shows the next instruction. Errors provide understandable explanations and allow correction; a wrong answer does not erase progress.",
+                "de": "Nach der richtigen Handlung steigt die Aufgabennummer und die nächste Anweisung erscheint. Fehler werden verständlich erklärt und können korrigiert werden; eine falsche Antwort löscht keinen Fortschritt."
               }
             },
             {
@@ -632,6 +632,14 @@
             "en": "Interaction requires being near and facing the object. Doors and drawers open and close. Objects are placed on reachable upward-facing surfaces and rotate in 45-degree steps. Lying is prone with a forward view. Rising requires headroom. Identifying a handle preserves the associated door-opening action.",
             "de": "Interaktionen erfordern Nähe und Ausrichtung zum Objekt. Türen und Schubladen lassen sich öffnen und schließen. Ablage erfolgt auf erreichbaren, nach oben gerichteten Flächen; gedreht wird in 45-Grad-Schritten. Im Liegen liegt die Figur auf dem Bauch und blickt nach vorne. Aufstehen erfordert Kopffreiheit. Die Griffbenennung erhält die zugehörige Türaktion."
           }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fa": "شیر آشپزخانه یا روشویی را با BENUTZEN یا E باز و بسته کنید. با بازبودن شیر، آب با صدای جریان در نزدیکی سینک بالا می‌رود؛ بستن شیر صدا را قطع و آب را تخلیه می‌کند. توقف بازی صدا را متوقف می‌کند. کنترل مخزن توالت را با همان دکمه بزنید و تا پایان فلاش صبر کنید؛ درپوش جداگانه باز و بسته می‌شود. پیشروی به دستور وظیفه وابسته است. درهای اتاق و مایکروویو با شروع بازشدن صدا دارند.",
+            "en": "Use BENUTZEN or E on either sink tap to open or close it. Water rises with audible flow near the sink; closing the tap stops the sound and drains it. Pausing pauses the sound. Use the same button on the cistern to flush and wait until it finishes; the lid opens and closes separately. Progression requires the task’s action. Room and microwave doors make a sound when they start opening.",
+            "de": "Beide Beckenarmaturen lassen sich mit BENUTZEN oder E öffnen und schließen. Bei laufendem Wasser steigt der Wasserstand mit hörbarem Fließgeräusch in Beckennähe; Schließen stoppt den Ton und leert das Becken. Pausieren stoppt auch den Ton. Die Spülkastenbedienung mit derselben Taste betätigen und das Spülende abwarten; der Deckel öffnet und schließt separat. Fortschritt erfordert die verlangte Lernhandlung. Zimmer- und Mikrowellentüren erzeugen beim beginnenden Öffnen ein Geräusch."
+          }
         }
       ],
       "layout": "controls"
@@ -812,9 +820,9 @@
         {
           "type": "p",
           "text": {
-            "fa": "عمل باید به هدف همان وظیفه مربوط باشد. در سناریوها، ترتیب اقدام، پایان حرکت وسیله، وضعیت نهایی یا پرهیز از یک عمل می‌تواند جزو شرط تکمیل باشد. پاسخ اشتباه یا تعامل نامرتبط، وظیفه را جلو نمی‌برد. پیام موفقیت نتیجه را بیان می‌کند؛ پیام خطا امکان اصلاح می‌دهد و پاسخ درست را لو نمی‌دهد.",
-            "en": "The action must concern the task’s actual target. Scenarios may require a particular order, settled movement, final states or avoiding an action. Wrong answers and unrelated interactions do not advance the course. Success feedback states the result; error feedback allows correction without disclosing the answer.",
-            "de": "Die Handlung muss zum tatsächlichen Aufgabenziel passen. Szenarien können eine Reihenfolge, abgeschlossene Bewegungen, Endzustände oder das Unterlassen einer Handlung verlangen. Falsche Antworten und unpassende Interaktionen führen nicht weiter. Erfolgsfeedback benennt das Ergebnis; Fehlerfeedback ermöglicht Korrektur ohne Lösungshinweis."
+            "fa": "عمل باید به هدف همان وظیفه مربوط باشد. در سناریوها، ترتیب اقدام، پایان حرکت وسیله، وضعیت نهایی یا پرهیز از یک عمل می‌تواند جزو شرط تکمیل باشد. پاسخ اشتباه یا تعامل نامرتبط، وظیفه را جلو نمی‌برد. شمارهٔ تازهٔ وظیفه و دستور بعدی، تکمیل را نشان می‌دهند؛ پیام خطا امکان اصلاح می‌دهد و پاسخ درست را لو نمی‌دهد.",
+            "en": "The action must concern the task’s actual target. Scenarios may require a particular order, settled movement, final states or avoiding an action. Wrong answers and unrelated interactions do not advance the course. The updated task number and next instruction show completion; error feedback allows correction without disclosing the answer.",
+            "de": "Die Handlung muss zum tatsächlichen Aufgabenziel passen. Szenarien können eine Reihenfolge, abgeschlossene Bewegungen, Endzustände oder das Unterlassen einer Handlung verlangen. Falsche Antworten und unpassende Interaktionen führen nicht weiter. Die neue Aufgabennummer und nächste Anweisung zeigen den Abschluss; Fehlerfeedback ermöglicht Korrektur ohne Lösungshinweis."
           }
         }
       ]
@@ -892,17 +900,17 @@
               "fa": [
                 "۴",
                 "بازخورد",
-                "Richtig! Du hast den Löffel genommen. — درستی عمل تأیید و وظیفهٔ بعد فعال می‌شود."
+                "شمارهٔ وظیفه جلو می‌رود و دستور بعدی نمایش داده و قابل شنیدن می‌شود."
               ],
               "en": [
                 "4",
                 "Feedback",
-                "Richtig! Du hast den Löffel genommen. — The action is confirmed and the next task becomes active."
+                "The task number advances and the next instruction appears and can be heard."
               ],
               "de": [
                 "4",
                 "Rückmeldung",
-                "Richtig! Du hast den Löffel genommen. — Die Handlung wird bestätigt, die nächste Aufgabe beginnt."
+                "Die Aufgabennummer steigt; die nächste Anweisung erscheint und kann angehört werden."
               ]
             }
           ]

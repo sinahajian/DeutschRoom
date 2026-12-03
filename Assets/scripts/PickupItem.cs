@@ -46,7 +46,8 @@ public sealed class PickupItem : KitchenInteractable
 
         bool first = true;
         Bounds bounds = new Bounds(Vector3.zero, Vector3.zero);
-        foreach (MeshFilter mesh in GetComponentsInChildren<MeshFilter>())
+        var meshes = GetComponentsInChildren<MeshFilter>();
+        foreach (MeshFilter mesh in meshes)
         {
             if (mesh.sharedMesh == null)
                 continue;
@@ -68,7 +69,7 @@ public sealed class PickupItem : KitchenInteractable
         // Default to the right/near edge; utensils must be held by their handle.
         LocalGripPoint = bounds.center + new Vector3(bounds.extents.x*.80f,
             -Mathf.Min(.018f,bounds.extents.y*.3f),-Mathf.Min(.05f,bounds.extents.z*.3f));
-        foreach (var mesh in GetComponentsInChildren<MeshFilter>())
+        foreach (var mesh in meshes)
             if (mesh.sharedMesh != null && (mesh.name == "SpoonHandle" || mesh.name == "ForkHandle" || mesh.name == "KnifeHandle"))
             { LocalGripPoint = transform.InverseTransformPoint(mesh.transform.TransformPoint(mesh.sharedMesh.bounds.center)); break; }
     }

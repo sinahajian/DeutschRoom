@@ -104,7 +104,7 @@ public sealed partial class RoomExperience
     private void HandleHelpTextDrag()
     {
         noticeHeld=false; feedbackHeld=false;
-        if(Input.touchCount==0)textScrollFinger=-1;
+        if(GameInput.touchCount==0)textScrollFinger=-1;
         if (languageChoiceOpen || languageCheckpointOpen || mapExpanded) { textScrollFinger=-1; return; }
         Rect viewport=default;
         int target=0;
@@ -124,9 +124,9 @@ public sealed partial class RoomExperience
         }
         else if(MenuOpen && !resetConfirmation){viewport=menuTextViewport;target=4;}
         if (target==0) {textScrollFinger=-1;return;}
-        for (int i=0;i<Input.touchCount;i++)
+        for (int i=0;i<GameInput.touchCount;i++)
         {
-            Touch touch=Input.GetTouch(i);
+            GameInput.TouchSample touch = GameInput.GetTouch(i);
             if (touch.phase==TouchPhase.Began && textScrollFinger<0 && viewport.Contains(ToUI(touch.position)))
             {textScrollFinger=touch.fingerId;textScrollTarget=target;}
             if (touch.fingerId!=textScrollFinger) continue;

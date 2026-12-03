@@ -79,16 +79,18 @@ public static class InteractionValidation
         {
             if (stage == 0)
             {
-                player = UnityEngine.Object.FindFirstObjectByType<PlayerInteraction>();
+                player = UnityEngine.Object.FindAnyObjectByType<PlayerInteraction>();
                 player.Learning.PersistenceEnabled = false;
+                ImportedWaterValidation.Run(player);
+                FootstepAudioValidation.Run(player);
                 IntroLessonValidation.Run(player);
                 controls = player.GetComponent<PlayerControls>();
                 Check(controls != null, "Shared desktop/touch controls missing.");
                 player.GetComponent<RoomExperience>().SetMenu(false);
                 CheckPlayerBody();
                 TestTouchGestures();
-                doors = UnityEngine.Object.FindObjectsByType<Openable>(FindObjectsSortMode.None);
-                PickupItem[] items = UnityEngine.Object.FindObjectsByType<PickupItem>(FindObjectsSortMode.None);
+                doors = UnityEngine.Object.FindObjectsByType<Openable>();
+                PickupItem[] items = UnityEngine.Object.FindObjectsByType<PickupItem>();
                 Check(player != null && player.enabled, "Player interaction/camera binding missing.");
                 Check(doors.Length == 20 + HomeExpansionBuilder.AddedDoors + BathroomFurnishingBuilder.AddedDoors + BedroomFurnishingBuilder.AddedDoors + LivingHallFurnishingBuilder.AddedDoors + HouseAccessoryBuilder.AddedDoors, "Expected kitchen doors plus four room doors.");
                 Check(items.Length == 17 + KitchenContentBuilder.AddedPickups, "Unexpected portable object count.");
@@ -352,6 +354,10 @@ public static class InteractionValidation
         object oldFocus = focusedField.GetValue(player), oldPart = partField.GetValue(player);
         var ui = player.GetComponent<MobileControlsUI>();
         var room = player.GetComponent<RoomExperience>();
+        var profile=typeof(LearningProgress).GetField("data",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(player.Learning);
+        var stageField=profile.GetType().GetField("stage");int originalStage=(int)stageField.GetValue(profile);
+        // Hearing/detail controls unlock after the first/fifth completed task.
+        stageField.SetValue(profile,Mathf.Max(6,originalStage));
         try
         {
             foreach (VocabularyPart part in UnityEngine.Object.FindObjectsByType<VocabularyPart>())
@@ -373,7 +379,7 @@ public static class InteractionValidation
             Debug.Log("OBJECT_PART_CONTROLS_PASS: real part owners, primary names, detail-only speech, circle separation and touch routing.");
         }
         finally
-        { focusedField.SetValue(player, oldFocus); partField.SetValue(player, oldPart); ui.RefreshLayout(); }
+        { stageField.SetValue(profile,originalStage); focusedField.SetValue(player, oldFocus); partField.SetValue(player, oldPart); ui.RefreshLayout(); }
     }
 
     private static void TestExperience()
@@ -499,7 +505,7 @@ public static class InteractionValidation
 
     private static void TestFaucetAndPlayerCollision()
     {
-        Faucet faucet = UnityEngine.Object.FindFirstObjectByType<Faucet>();
+        Faucet faucet = UnityEngine.Object.FindAnyObjectByType<Faucet>();
         Check(faucet != null && faucet.WaterStream != null && !faucet.IsRunning && !faucet.WaterStream.activeSelf,
             "Faucet must start closed with a bound stream.");
         faucet.Interact(player);

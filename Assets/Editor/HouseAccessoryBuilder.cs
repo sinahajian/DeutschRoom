@@ -26,7 +26,7 @@ public static class HouseAccessoryBuilder
         soap=Mat("Soap",new Color(.87f,.70f,.45f),.48f);basket=Mat("BasketWillow",new Color(.54f,.38f,.23f),.18f);bristles=Mat("Bristles",new Color(.72f,.67f,.50f),.1f);
         mirror=AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/LivingHall/Mirror.mat");
         root=new GameObject("HouseAccessories").transform;catalog=new Catalog();
-        Hall();Bathroom();Laundry();Cleaning();
+        Hall();Bathroom();Laundry();Cleaning();RoomSoundBuilder.WasherDoor();
         File.WriteAllText("Documentation/HouseAccessoryContent.json",JsonUtility.ToJson(catalog,true)+"\n");Inventory();
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene());AssetDatabase.SaveAssets();
         Debug.Log("HOUSE_ACCESSORIES_BUILD_PASS: twenty new targets at orders 50-69; washer door and detergent drawer open.");

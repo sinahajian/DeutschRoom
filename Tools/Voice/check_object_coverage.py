@@ -21,8 +21,9 @@ def key(text):
 
 def object_names():
     names = set()
-    for pattern in ('*.unity', '*.prefab'):
-        for path in (ROOT / 'Assets').rglob(pattern):
+    # Imported galleries and spare vendor prefabs are not playable vocabulary.
+    for folder, pattern in (('Assets/Scenes', '*.unity'), ('Assets/Resources', '*.prefab')):
+        for path in (ROOT / folder).rglob(pattern):
             data = path.read_bytes()
             # Imported binary Unity assets have no searchable YAML fields.
             if not data.startswith(b'%YAML'):

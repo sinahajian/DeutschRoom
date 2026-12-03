@@ -1,0 +1,56 @@
+{
+  "configuration": "ARM64 Release, unsigned, no dSYM; inspection only; App Store signing/encryption/thinning can change size",
+  "packageBytes": 74990753,
+  "appBytes": 150988036,
+  "fileCount": 36,
+  "largestFiles": [
+    {
+      "path": "Frameworks/UnityFramework.framework/UnityFramework",
+      "bytes": 95477616
+    },
+    {
+      "path": "Data/resources.resource",
+      "bytes": 24915936
+    },
+    {
+      "path": "Data/data.unity3d",
+      "bytes": 16428569
+    },
+    {
+      "path": "Data/Managed/Metadata/global-metadata.dat",
+      "bytes": 8628784
+    },
+    {
+      "path": "Assets.car",
+      "bytes": 2546856
+    },
+    {
+      "path": "Data/Resources/unity default resources",
+      "bytes": 1700080
+    },
+    {
+      "path": "Data/sharedassets1.resource",
+      "bytes": 685504
+    },
+    {
+      "path": "Data/Managed/Resources/mscorlib.dll-resources.dat",
+      "bytes": 337563
+    },
+    {
+      "path": "DeutschRoomCleanupValidation",
+      "bytes": 66808
+    },
+    {
+      "path": "AppIcon76x76@2x~ipad.png",
+      "bytes": 59330
+    },
+    {
+      "path": "AppIcon60x60@2x.png",
+      "bytes": 39092
+    },
+    {
+      "path": "Data/Managed/mono/4.0/machine.config",
+      "bytes": 33598
+    }
+  ]
+}

@@ -35,7 +35,7 @@ public static class QuickMenuDismissValidation
         if(EditorApplication.timeSinceStartup<deadline)return;
         try
         {
-            var player=UnityEngine.Object.FindFirstObjectByType<PlayerInteraction>();
+            var player=UnityEngine.Object.FindAnyObjectByType<PlayerInteraction>();
             player.Learning.PersistenceEnabled=false;
             var room=player.GetComponent<RoomExperience>();
             room.CloseTutorial();

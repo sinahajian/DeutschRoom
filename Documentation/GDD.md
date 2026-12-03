@@ -10,7 +10,7 @@
 | HTML · نمایش رنگی / Read | [GDD-fa.html](GDD-fa.html) | [GDD-en.html](GDD-en.html) | [GDD-de.html](GDD-de.html) |
 | Markdown · Git | [فارسی](#فارسی) | [English](#english) | [Deutsch](#deutsch) |
 
-2026-12-02 — Europe/Berlin
+2026-12-03 — Europe/Berlin
 
 ## فارسی
 
@@ -46,7 +46,7 @@ DeutschRoom یک بازی آموزشی سه‌بعدی اول‌شخص است ک
 
 #### 03 · بازخورد قابل اصلاح
 
-موفقیت، عمل انجام‌شده را روشن بیان می‌کند. خطا توضیحی قابل‌فهم دارد و فرصت اصلاح باقی می‌ماند؛ پاسخ اشتباه پیشرفت را پاک نمی‌کند.
+با انجام عمل درست، شمارهٔ وظیفه جلو می‌رود و دستور بعدی نمایش داده می‌شود. خطا توضیحی قابل‌فهم دارد و فرصت اصلاح باقی می‌ماند؛ پاسخ اشتباه پیشرفت را پاک نمی‌کند.
 
 #### 04 · کمک به اندازهٔ نیاز
 
@@ -105,6 +105,8 @@ DeutschRoom یک بازی آموزشی سه‌بعدی اول‌شخص است ک
 
 برای تعامل باید به شیء نزدیک و روبه‌روی آن بود. درها و کشوها باز و بسته می‌شوند. گذاشتن روی سطح رو به بالا و در دسترس انجام می‌شود؛ چرخش هر بار ۴۵ درجه است. در حالت درازکش، بدن روی شکم و نگاه رو به جلو است. بلندشدن به فضای خالی بالای سر نیاز دارد. نام‌شنیدن یک دستگیره، عمل بازکردن درِ متعلق به آن را از بین نمی‌برد.
 
+شیر آشپزخانه یا روشویی را با BENUTZEN یا E باز و بسته کنید. با بازبودن شیر، آب با صدای جریان در نزدیکی سینک بالا می‌رود؛ بستن شیر صدا را قطع و آب را تخلیه می‌کند. توقف بازی صدا را متوقف می‌کند. کنترل مخزن توالت را با همان دکمه بزنید و تا پایان فلاش صبر کنید؛ درپوش جداگانه باز و بسته می‌شود. پیشروی به دستور وظیفه وابسته است. درهای اتاق و مایکروویو با شروع بازشدن صدا دارند.
+
 ### 6. ساختار مسیر آموزشی
 
 مسیر آموزشی از آشنایی با اشیا به فهم جمله، رابطهٔ مکانی و مدیریت موقعیت‌های چندمرحله‌ای می‌رسد. نام‌گذاری A1.1 تا C1.2 برای دسته‌بندی داخلی محتوا به کار می‌رود.
@@ -150,7 +152,7 @@ DeutschRoom یک بازی آموزشی سه‌بعدی اول‌شخص است ک
 
 #### پذیرش پاسخ و بازخورد
 
-عمل باید به هدف همان وظیفه مربوط باشد. در سناریوها، ترتیب اقدام، پایان حرکت وسیله، وضعیت نهایی یا پرهیز از یک عمل می‌تواند جزو شرط تکمیل باشد. پاسخ اشتباه یا تعامل نامرتبط، وظیفه را جلو نمی‌برد. پیام موفقیت نتیجه را بیان می‌کند؛ پیام خطا امکان اصلاح می‌دهد و پاسخ درست را لو نمی‌دهد.
+عمل باید به هدف همان وظیفه مربوط باشد. در سناریوها، ترتیب اقدام، پایان حرکت وسیله، وضعیت نهایی یا پرهیز از یک عمل می‌تواند جزو شرط تکمیل باشد. پاسخ اشتباه یا تعامل نامرتبط، وظیفه را جلو نمی‌برد. شمارهٔ تازهٔ وظیفه و دستور بعدی، تکمیل را نشان می‌دهند؛ پیام خطا امکان اصلاح می‌دهد و پاسخ درست را لو نمی‌دهد.
 
 ### 8. نمونهٔ کامل یک تمرین
 
@@ -159,7 +161,7 @@ DeutschRoom یک بازی آموزشی سه‌بعدی اول‌شخص است ک
 1. **دستور** — Nimm den Löffel. — قاشق را بردارید.
 2. **جست‌وجو** — بازیکن به میز نزدیک می‌شود و قاشق را از وسایل اطراف تشخیص می‌دهد.
 3. **تعامل** — با AUFHEBEN یا E، قاشق در دست قرار می‌گیرد.
-4. **بازخورد** — Richtig! Du hast den Löffel genommen. — درستی عمل تأیید و وظیفهٔ بعد فعال می‌شود.
+4. **بازخورد** — شمارهٔ وظیفه جلو می‌رود و دستور بعدی نمایش داده و قابل شنیدن می‌شود.
 
 #### گسترش همان واژه در مسیر
 
@@ -331,7 +333,7 @@ Picking up, placing, opening and changing states are practical responses to inst
 
 #### 03 · Feedback that supports retrying
 
-Success names the completed action. Errors provide understandable explanations and allow correction; a wrong answer does not erase progress.
+A completed action advances the task number and shows the next instruction. Errors provide understandable explanations and allow correction; a wrong answer does not erase progress.
 
 #### 04 · Help when needed
 
@@ -390,6 +392,8 @@ The centre mark supports aiming. The interaction button offers pickup or use acc
 
 Interaction requires being near and facing the object. Doors and drawers open and close. Objects are placed on reachable upward-facing surfaces and rotate in 45-degree steps. Lying is prone with a forward view. Rising requires headroom. Identifying a handle preserves the associated door-opening action.
 
+Use BENUTZEN or E on either sink tap to open or close it. Water rises with audible flow near the sink; closing the tap stops the sound and drains it. Pausing pauses the sound. Use the same button on the cistern to flush and wait until it finishes; the lid opens and closes separately. Progression requires the task’s action. Room and microwave doors make a sound when they start opening.
+
 ### 6. Curriculum structure
 
 The course develops from object familiarity into sentence comprehension, spatial relations and multi-step situations. Labels from A1.1 to C1.2 organize the content internally.
@@ -435,7 +439,7 @@ Complete connected actions or states and choose the response that fits the situa
 
 #### Answer acceptance & feedback
 
-The action must concern the task’s actual target. Scenarios may require a particular order, settled movement, final states or avoiding an action. Wrong answers and unrelated interactions do not advance the course. Success feedback states the result; error feedback allows correction without disclosing the answer.
+The action must concern the task’s actual target. Scenarios may require a particular order, settled movement, final states or avoiding an action. Wrong answers and unrelated interactions do not advance the course. The updated task number and next instruction show completion; error feedback allows correction without disclosing the answer.
 
 ### 8. A complete exercise example
 
@@ -444,7 +448,7 @@ The action must concern the task’s actual target. Scenarios may require a part
 1. **Instruction** — Nimm den Löffel. — Pick up the spoon.
 2. **Search** — The player approaches the table and distinguishes the spoon from nearby objects.
 3. **Interaction** — AUFHEBEN or E places the spoon in the hand.
-4. **Feedback** — Richtig! Du hast den Löffel genommen. — The action is confirmed and the next task becomes active.
+4. **Feedback** — The task number advances and the next instruction appears and can be heard.
 
 #### Reusing the word later
 
@@ -616,7 +620,7 @@ Aufheben, Ablegen, Öffnen und Zustandswechsel sind praktische Antworten auf Anw
 
 #### 03 · Rückmeldung mit Korrekturmöglichkeit
 
-Erfolg benennt die ausgeführte Handlung. Fehler werden verständlich erklärt und können korrigiert werden; eine falsche Antwort löscht keinen Fortschritt.
+Nach der richtigen Handlung steigt die Aufgabennummer und die nächste Anweisung erscheint. Fehler werden verständlich erklärt und können korrigiert werden; eine falsche Antwort löscht keinen Fortschritt.
 
 #### 04 · Hilfe nach Bedarf
 
@@ -675,6 +679,8 @@ Die Markierung in der Bildschirmmitte dient dem Zielen. Die Interaktionstaste bi
 
 Interaktionen erfordern Nähe und Ausrichtung zum Objekt. Türen und Schubladen lassen sich öffnen und schließen. Ablage erfolgt auf erreichbaren, nach oben gerichteten Flächen; gedreht wird in 45-Grad-Schritten. Im Liegen liegt die Figur auf dem Bauch und blickt nach vorne. Aufstehen erfordert Kopffreiheit. Die Griffbenennung erhält die zugehörige Türaktion.
 
+Beide Beckenarmaturen lassen sich mit BENUTZEN oder E öffnen und schließen. Bei laufendem Wasser steigt der Wasserstand mit hörbarem Fließgeräusch in Beckennähe; Schließen stoppt den Ton und leert das Becken. Pausieren stoppt auch den Ton. Die Spülkastenbedienung mit derselben Taste betätigen und das Spülende abwarten; der Deckel öffnet und schließt separat. Fortschritt erfordert die verlangte Lernhandlung. Zimmer- und Mikrowellentüren erzeugen beim beginnenden Öffnen ein Geräusch.
+
 ### 6. Aufbau des Lernpfads
 
 Der Lernpfad führt vom Kennenlernen der Gegenstände zum Satzverständnis, zu räumlichen Beziehungen und mehrschrittigen Situationen. Die Bezeichnungen A1.1 bis C1.2 dienen der internen Gliederung.
@@ -720,7 +726,7 @@ Zusammenhängende Handlungen oder Zustände umsetzen und die passende Antwort au
 
 #### Antwortprüfung & Rückmeldung
 
-Die Handlung muss zum tatsächlichen Aufgabenziel passen. Szenarien können eine Reihenfolge, abgeschlossene Bewegungen, Endzustände oder das Unterlassen einer Handlung verlangen. Falsche Antworten und unpassende Interaktionen führen nicht weiter. Erfolgsfeedback benennt das Ergebnis; Fehlerfeedback ermöglicht Korrektur ohne Lösungshinweis.
+Die Handlung muss zum tatsächlichen Aufgabenziel passen. Szenarien können eine Reihenfolge, abgeschlossene Bewegungen, Endzustände oder das Unterlassen einer Handlung verlangen. Falsche Antworten und unpassende Interaktionen führen nicht weiter. Die neue Aufgabennummer und nächste Anweisung zeigen den Abschluss; Fehlerfeedback ermöglicht Korrektur ohne Lösungshinweis.
 
 ### 8. Ein vollständiges Übungsbeispiel
 
@@ -729,7 +735,7 @@ Die Handlung muss zum tatsächlichen Aufgabenziel passen. Szenarien können eine
 1. **Anweisung** — Nimm den Löffel.
 2. **Suche** — Die Spielfigur nähert sich dem Tisch und unterscheidet den Löffel von anderen Gegenständen.
 3. **Interaktion** — Mit AUFHEBEN oder E wird der Löffel in die Hand genommen.
-4. **Rückmeldung** — Richtig! Du hast den Löffel genommen. — Die Handlung wird bestätigt, die nächste Aufgabe beginnt.
+4. **Rückmeldung** — Die Aufgabennummer steigt; die nächste Anweisung erscheint und kann angehört werden.
 
 #### Spätere Wiederaufnahme
 

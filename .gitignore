@@ -115,3 +115,7 @@ InitTestScene*.unity*
 
 # Hand-authored managed lesson checks (not Unity-generated project files).
 !Tools/Lessons/ManagedChecks/ManagedChecks.csproj
+
+# Python tool caches
+__pycache__/
+*.pyc

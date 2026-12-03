@@ -37,7 +37,7 @@ public static class FoodVisualValidation
     {
         try
         {
-            var player=UnityEngine.Object.FindFirstObjectByType<PlayerInteraction>();
+            var player=UnityEngine.Object.FindAnyObjectByType<PlayerInteraction>();
             if(player==null)
             {
                 Require(EditorApplication.timeSinceStartup<deadline,"Startup failed to load the home.");return;

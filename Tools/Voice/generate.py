@@ -20,6 +20,35 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def audio_meta(guid):
+    # Bare GUID-only WAV metadata is interpreted as obsolete AudioImporter v1 by
+    # Unity 6. Keep the existing playback/compression defaults explicit.
+    return f"""fileFormatVersion: 2
+guid: {guid}
+AudioImporter:
+  externalObjects: {{}}
+  serializedVersion: 8
+  defaultSettings:
+    serializedVersion: 2
+    loadType: 0
+    sampleRateSetting: 0
+    sampleRateOverride: 24000
+    compressionFormat: 1
+    quality: 1
+    conversionMode: 0
+    preloadAudioData: 0
+  platformSettingOverrides: {{}}
+  forceToMono: 0
+  normalize: 1
+  loadInBackground: 0
+  ambisonic: 0
+  3D: 1
+  userData:
+  assetBundleName:
+  assetBundleVariant:
+"""
+
+
 def validate(path):
     with wave.open(str(path), 'rb') as recording:
         if recording.getnchannels() != 1 or recording.getsampwidth() != 2 or recording.getframerate() != 24000:
@@ -67,6 +96,8 @@ async def main():
                     invalid.append(key)
         print(f'Voice audit: {len(manifest)} phrases, {len(manifest) - len(missing) - len(invalid)} valid, '
               f'{len(missing)} missing, {len(invalid)} invalid. No files changed.')
+        if missing or invalid:
+            raise SystemExit(1)
         return
     if args.manifest.resolve() != expected_manifest.resolve() or args.destination.resolve() != expected_destination.resolve():
         raise ValueError('Generation only supports the configured intro pack; other paths are audit-only.')
@@ -147,7 +178,7 @@ async def main():
             if not target.exists() or target.read_bytes() != wav.read_bytes():
                 shutil.copyfile(wav, target)
             meta = Path(str(target) + '.meta')
-            if not meta.exists(): meta.write_text('fileFormatVersion: 2\nguid: ' + uuid.uuid4().hex + '\n')
+            if not meta.exists(): meta.write_text(audio_meta(uuid.uuid4().hex))
         temporary_profile = profile_path.with_suffix('.json.tmp')
         temporary_profile.write_text(json.dumps(profile, ensure_ascii=False, indent=2) + '\n')
         temporary_profile.replace(profile_path)

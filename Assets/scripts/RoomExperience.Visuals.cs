@@ -1,3 +1,4 @@
+using UnityEngine.InputSystem;
 using UnityEngine;
 
 public sealed partial class RoomExperience
@@ -29,7 +30,7 @@ public sealed partial class RoomExperience
           !string.IsNullOrEmpty(player.Voice.CurrentCaption) && player.Voice.CurrentCaption != player.Learning.TaskSpeech &&
           transitionElapsed >= TaskNoticeDuration));
     private bool FeedbackPointerReading => FeedbackVisible && (feedbackHeld || (!controls.UsesTouch &&
-        (Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt)) && feedbackRect.Contains(ToUI(Input.mousePosition))));
+        (GameInput.GetKey(Key.LeftAlt) || GameInput.GetKey(Key.RightAlt)) && feedbackRect.Contains(ToUI(GameInput.mousePosition))));
 
     private static void UiLine(Vector2 start,Vector2 end,Color color,float thickness=2)
     {
@@ -158,5 +159,5 @@ public sealed partial class RoomExperience
         GUI.color=before;
     }
     private bool NoticePointerReading => TaskNoticeVisible && (noticeHeld || (!controls.UsesTouch &&
-        (Input.GetKey(KeyCode.LeftAlt)||Input.GetKey(KeyCode.RightAlt)) && taskNoticeRect.Contains(ToUI(Input.mousePosition))));
+        (GameInput.GetKey(Key.LeftAlt)||GameInput.GetKey(Key.RightAlt)) && taskNoticeRect.Contains(ToUI(GameInput.mousePosition))));
 }

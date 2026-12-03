@@ -6,8 +6,6 @@ public static class GermanLessonSpeech
     public const string IntroWelcome = "Willkommen! Starte den Lernpfad und entdecke die Gegenstände.";
     public const string ReviewHint = "Die Karte zeigt dir jetzt das gesuchte Ziel.";
     public const string ReleaseOptional = "Du kannst den getragenen Gegenstand jetzt ablegen.";
-    public const string IdentifyHelp = "Feste Gegenstände bleiben an ihrem Platz. Schau das Ziel an und tippe auf Anhören oder drücke F.";
-    public const string PickupHelp = "Gehe zum Gegenstand und schau ihn an. Tippe auf Aufheben oder drücke E.";
     public const string PickupHelpTouch = "Gehe zum Gegenstand und schau ihn an. Tippe auf Aufheben.";
     public const string PickupHelpKeyboard = "Gehe zum Gegenstand und schau ihn an. Drücke E zum Aufheben.";
     public const string IdentifyHelpTouch = "Feste Gegenstände bleiben an ihrem Platz. Schau das Ziel an und tippe auf Anhören.";
@@ -40,6 +38,5 @@ public static class GermanLessonSpeech
         "Abgelegt." => "Object placed.",
         _ => null
     };
-    public static string Stage(int number) => "Aufgabe " + number + ".";
     public static string Accusative(string name) => name.StartsWith("der ", System.StringComparison.Ordinal) ? "den " + name.Substring(4) : name;
 }

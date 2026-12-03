@@ -20,6 +20,8 @@ public sealed class ImportedPlayerBody : MonoBehaviour
     private PlayerControls controls;
     private PlayerInteraction interaction;
     private CharacterController controller;
+    private PlayerFootsteps footsteps;
+    private bool takingSteps;
     private float standingHeight,feet;
     private Vector3 previousPosition,basePosition;
     private bool mirrorVisible;
@@ -36,13 +38,14 @@ public sealed class ImportedPlayerBody : MonoBehaviour
     private struct BonePose { public Vector3 position;public Quaternion rotation; }
     private static readonly int[] States={Animator.StringToHash("Base Layer.Idle"),Animator.StringToHash("Base Layer.Walking"),Animator.StringToHash("Base Layer.Running")};
     private void OnEnable(){if(!ActiveBodies.Contains(this))ActiveBodies.Add(this);}
-    private void OnDisable(){ActiveBodies.Remove(this);RestoreBones();}
+    private void OnDisable(){ActiveBodies.Remove(this);RestoreBones();if(footsteps!=null)footsteps.Silence();}
     private Transform Bone(HumanBodyBones bone)=>CharacterAnimator.GetBoneTransform(bone);
 
     private void Awake()
     {
         movement=GetComponent<FirstPersonMovement>();controls=GetComponent<PlayerControls>();
         interaction=GetComponent<PlayerInteraction>();controller=GetComponent<CharacterController>();
+        footsteps=GetComponent<PlayerFootsteps>();
         standingHeight=controller.height;feet=controller.center.y-standingHeight*.5f;
         previousPosition=transform.position;
         GameObject prefab=Resources.Load<GameObject>(VisualResource);
@@ -177,7 +180,7 @@ public sealed class ImportedPlayerBody : MonoBehaviour
         Vector3 displacement=Vector3.ProjectOnPlane(transform.position-previousPosition,Vector3.up);
         float distance=displacement.magnitude;
         previousPosition=transform.position;
-        if(Time.deltaTime<=0)return;
+        if(Time.deltaTime<=0){takingSteps=false;return;}
         float speed=controls!=null && controls.GameplayActive?distance/Mathf.Max(.001f,Time.deltaTime):0;
         Vector3 direction=transform.InverseTransformDirection(displacement.normalized);
         if(speed>.08f)
@@ -186,12 +189,18 @@ public sealed class ImportedPlayerBody : MonoBehaviour
             CharacterAnimator.SetFloat(MoveZ,direction.z,.10f,Time.deltaTime);
         }
         int next=movement.Posture!=FirstPersonMovement.BodyPosture.Standing || speed<.08f?0:speed<2.5f?1:2;
+        takingSteps=next!=0 && controller.isGrounded && distance<=movement.moveSpeed*Time.deltaTime*1.5f+.01f;
         if(next!=state){CharacterAnimator.CrossFadeInFixedTime(States[next],.16f);state=next;}
         CharacterAnimator.speed=next==0?1:Mathf.Clamp(speed/(next==1?1.5f:4),.65f,1.35f);
     }
     private void LateUpdate()
     {
         if(CharacterAnimator==null || VisualRoot==null || hips==null)return;
+        if(footsteps!=null)
+        {
+            var gait=CharacterAnimator.IsInTransition(0)?CharacterAnimator.GetNextAnimatorStateInfo(0):CharacterAnimator.GetCurrentAnimatorStateInfo(0);
+            footsteps.Sample(gait.normalizedTime,gait.fullPathHash,takingSteps && controls.GameplayActive);
+        }
         float sit=Mathf.InverseLerp(standingHeight,Mathf.Max(controller.radius*2,1.05f),controller.height);
         float lie=Mathf.InverseLerp(Mathf.Max(controller.radius*2,1.05f),controller.radius*2+.02f,controller.height);
         if(lie>.001f)

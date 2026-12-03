@@ -3,7 +3,7 @@ import json,re
 from pathlib import Path
 root=Path(__file__).resolve().parents[2]
 manifest=json.loads((root/'Documentation/PlayerCharacter.json').read_text())
-for field in ('runtimePrefab','adapter','sourcePrefab','model','controller','material','sharedMotionHelper'):
+for field in ('runtimePrefab','adapter','model','controller','material','sharedMotionHelper'):
     assert (root/manifest[field]).exists(), (field,manifest[field])
 for old in manifest['removed']:
     assert not (root/old).exists() and not Path(str(root/old)+'.meta').exists(), old
@@ -17,6 +17,7 @@ for name in ('Head','Hips','RightHand','LeftHand','RightFoot','LeftFoot'):
 meta=Path(str(root/manifest['model'])+'.meta').read_text()
 assert 'isReadable: 1' in meta and 'animationType: 3' in meta
 assert manifest['modelGuid'] in prefab
+assert re.search(r'^guid: (\w+)',Path(str(root/manifest['controller'])+'.meta').read_text(),re.M)[1] in prefab, 'Runtime prefab loads an obsolete controller'
 controller=(root/manifest['controller']).read_text()
 for state in manifest['states']:assert f'  m_Name: {state}\n' in controller,state
 assert controller.count('    m_Motion:') == 16, 'Expected sixteen directional blend-tree children'

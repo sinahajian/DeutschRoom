@@ -1,3 +1,4 @@
+using UnityEngine.InputSystem;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -98,15 +99,15 @@ public sealed partial class RoomExperience : MonoBehaviour
         if (tutorialAutoPending) { tutorialAutoPending = false; OpenTutorial(); }
         if (HandsOnActive)
         {
-            if (Input.GetKeyDown(KeyCode.Escape)) CloseTutorial();
-            else if (HandsOn.Complete && Input.GetKeyDown(KeyCode.Return)) CloseTutorial();
+            if (GameInput.GetKeyDown(Key.Escape)) CloseTutorial();
+            else if (HandsOn.Complete && GameInput.GetKeyDown(Key.Enter)) CloseTutorial();
             return;
         }
         if (tutorialOpen)
         {
-            if (Input.GetKeyDown(KeyCode.Escape)) CloseTutorial();
-            else if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.RightArrow)) AdvanceTutorial();
-            else if (Input.GetKeyDown(KeyCode.LeftArrow)) { tutorialPage = Mathf.Max(0, tutorialPage - 1); tutorialScroll = Vector2.zero; }
+            if (GameInput.GetKeyDown(Key.Escape)) CloseTutorial();
+            else if (GameInput.GetKeyDown(Key.Enter) || GameInput.GetKeyDown(Key.RightArrow)) AdvanceTutorial();
+            else if (GameInput.GetKeyDown(Key.LeftArrow)) { tutorialPage = Mathf.Max(0, tutorialPage - 1); tutorialScroll = Vector2.zero; }
             return;
         }
         if (ModalOpen) { mapExpanded = false; quickMenuOpen = false; }
@@ -115,17 +116,17 @@ public sealed partial class RoomExperience : MonoBehaviour
             grammarWasOpen = ModalOpen;
             controls.RefreshContext();
         }
-        if (!MenuOpen && !ModalOpen && player.Learning.ScenarioNeedsConfirmation && Input.GetKeyDown(KeyCode.T)) player.Learning.ConfirmScenario();
+        if (!MenuOpen && !ModalOpen && player.Learning.ScenarioNeedsConfirmation && GameInput.GetKeyDown(Key.T)) player.Learning.ConfirmScenario();
         if (CaseReaderOpen)
         {
-            if (Input.GetKeyDown(KeyCode.RightArrow) || Input.GetKeyDown(KeyCode.PageDown) || Input.GetKeyDown(KeyCode.Return)) player.Learning.ScenarioSession.NextCasePage();
-            if (Input.GetKeyDown(KeyCode.LeftArrow) || Input.GetKeyDown(KeyCode.PageUp)) player.Learning.ScenarioSession.PreviousCasePage();
+            if (GameInput.GetKeyDown(Key.RightArrow) || GameInput.GetKeyDown(Key.PageDown) || GameInput.GetKeyDown(Key.Enter)) player.Learning.ScenarioSession.NextCasePage();
+            if (GameInput.GetKeyDown(Key.LeftArrow) || GameInput.GetKeyDown(Key.PageUp)) player.Learning.ScenarioSession.PreviousCasePage();
         }
         if (GrammarAnswerOpen || DialogueOpen)
             for (int i = 0; i < 3; i++)
-                if (Input.GetKeyDown((KeyCode)((int)KeyCode.Alpha1 + i)) || Input.GetKeyDown((KeyCode)((int)KeyCode.Keypad1 + i)))
+                if (GameInput.GetKeyDown((Key)((int)Key.Digit1 + i)) || GameInput.GetKeyDown((Key)((int)Key.Numpad1 + i)))
                 { if (DialogueOpen) player.Learning.ScenarioSession.SubmitDialogue(player.Learning.CurrentTaskId,i); else player.Learning.SubmitGrammarAnswer(player.Learning.GrammarTask.id, i); break; }
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (GameInput.GetKeyDown(Key.Escape))
         {
             if(resetConfirmation)resetConfirmation=false;
             else if (settingsOpen) settingsOpen = false;
@@ -375,7 +376,7 @@ public sealed partial class RoomExperience : MonoBehaviour
         string focusName="menu:"+caption;
         bool focus=GUI.GetNameOfFocusedControl()==focusName;
         bool hover=rect.Contains(Event.current.mousePosition);
-        bool press=hover && Input.GetMouseButton(0);
+        bool press=hover && GameInput.GetMouseButton(0);
         UiSurfaceBox(rect,hover||focus||primary);
         Color fill=primary?new Color(.085f,.27f,.24f):new Color(.08f,.12f,.17f);
         if(hover)fill=Color.Lerp(fill,UiAccent,press?.22f:.10f);
@@ -519,7 +520,7 @@ public sealed partial class RoomExperience : MonoBehaviour
                 case 0: return "New here? Choose How to play in the menu. We'll show you around, one step at a time. You can leave the guide and come back later. This reference is paused; use Next, Back or Skip. Your first tasks keep the screen simple: the name-listening button appears after one completed task, the map after three, and the part-name button after five. Move, look, pick up, place and the menu remain available from the start. Rotate appears when you carry an object. Tutorials show their own controls. Keyboard shortcuts remain available. Open DeutschRoom using the house icon with the DE speech bubble; in a browser, the same icon appears on the tab. The game starts with the illustrated DeutschRoom loading screen, which prepares the home and opens the menu automatically; no tap or key is needed.";
                 case 1: return "Look around by dragging the right side of the screen or moving the mouse. The mark in the middle helps you point at things. You can look around next to walls normally; the camera keeps nearby walls visible automatically, with no extra touch gesture or key. Look down to see your character’s feet, hands and the outside of the body. Your view stays outside the torso automatically. Look in the bathroom mirror to see the whole character. Your character’s steps follow your movement, including moving backwards and sideways. No extra buttons are needed.";
                 case 2: return "To sit, swipe down and hold briefly. Let go and repeat to lie down; swipe up and hold to get up. While sitting or lying, tap the small AUFSTEHEN icon above the movement joystick to stand directly. Lying is face down with a forward view. On a keyboard, use C to sit or lie down and X to get up one posture at a time. Move away from low furniture if you cannot stand.";
-                case 3: return "Look at a nearby object and tap AUFHEBEN to pick it up, or press E. The same button opens and closes doors and drawers. You can carry one thing at a time. Your hand holds the object automatically; cutlery is held by its handle.";
+                case 3: return "Look at a nearby object and tap AUFHEBEN to pick it up, or press E. The same button opens and closes doors and drawers. Room and microwave doors make a sound when they start opening. You can carry one thing at a time. Your hand holds the object automatically; cutlery is held by its handle. To turn a tap on or off, aim at its control and tap BENUTZEN or press E. Water gradually fills the sink while the tap runs and drains after you turn it off. Use BENUTZEN or E on the cistern control to flush; wait for its water and tank animation to finish before flushing again. Use the same control on the toilet lid to open or close it. You hear running water near either sink while its tap is on; it stops when the tap is closed or the game is paused.";
                 case 4: return "Double-tap a nearby object to see its German name and hear it when sound is on. On a computer, double-click it; hold Alt to move the pointer. You can also aim at a nearby object and tap ANHÖREN or press F. A single tap does not name an object. Tap or click outside a move-closer message to dismiss it. Naming does not pick up or open the object.";
                 case 5: return "Want to know the name of a part, such as a handle? Look at it and tap DETAIL, or press Shift + F. The button appears when that part has its own name.";
                 case 6: return "To put something down, look at a nearby tabletop or shelf and tap ABLEGEN, or press G. Wait for your hand to let go before doing the next thing. ABLEGEN stays available while carrying. If an action fails, a readable message explains why; bilingual mode shows your selected translation below German without giving the answer. Long messages scroll: drag inside the panel on touch, or hold Alt and use the mouse wheel on desktop. Hold a finger on a message, or hold Alt and point at it, to keep it visible while reading.";
