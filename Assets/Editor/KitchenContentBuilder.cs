@@ -38,6 +38,7 @@ public static class KitchenContentBuilder
         drawerRoot.SetParent(GameObject.Find("Schublade_Drawer").transform, false);
         rows.Clear();
         WallCupboards(); BaseCupboards(); Drawer(); UnderSink(); Fridge(); Furniture();
+        ImportedHomeBuilder.ApplyWater();
         if (UnityEngine.Object.FindObjectsByType<PickupItem>().Length != 17 + AddedPickups)
             throw new InvalidOperationException("Unexpected pickup count; update the authored content count.");
         string path = "Documentation/tools.txt";

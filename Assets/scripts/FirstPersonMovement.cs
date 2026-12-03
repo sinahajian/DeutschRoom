@@ -11,6 +11,8 @@ public class FirstPersonMovement : MonoBehaviour
 
     private CharacterController controller;
     private PlayerControls controls;
+    private RoomExperience experience;
+    private readonly Collider[] headroomHits = new Collider[32];
     private float verticalRotation = 0f;
     private float verticalVelocity = 0f;
     public enum BodyPosture { Standing, Sitting, Lying }
@@ -65,8 +67,18 @@ public class FirstPersonMovement : MonoBehaviour
         float radius = Mathf.Max(.05f, controller.radius - .025f);
         Vector3 bottom = transform.TransformPoint(new Vector3(standingCenter.x, feetOffset + radius + .03f, standingCenter.z));
         Vector3 top = transform.TransformPoint(new Vector3(standingCenter.x, feetOffset + height - radius, standingCenter.z));
-        foreach (Collider hit in Physics.OverlapCapsule(bottom, top, radius, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+        int count = Physics.OverlapCapsuleNonAlloc(bottom, top, radius, headroomHits, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+        // A full buffer can omit an obstruction; preserve correctness in dense rooms.
+        Collider[] hits = count == headroomHits.Length
+            ? Physics.OverlapCapsule(bottom, top, radius, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)
+            : headroomHits;
+        if (hits != headroomHits) count = hits.Length;
+        for (int i = 0; i < count; i++)
+        {
+            Collider hit = hits[i];
+            if ((hit.excludeLayers.value & (1 << gameObject.layer)) != 0) continue;
             if (!hit.transform.IsChildOf(transform)) return false;
+        }
         return true;
     }
 
@@ -89,6 +101,7 @@ public class FirstPersonMovement : MonoBehaviour
         InitialPosition = transform.position; InitialRotation = transform.rotation;
         controller = GetComponent<CharacterController>();
         controls = GetComponent<PlayerControls>();
+        experience = GetComponent<RoomExperience>();
         standingHeight = controller.height;
         standingCenter = controller.center;
         feetOffset = standingCenter.y - standingHeight / 2f;
@@ -102,7 +115,7 @@ public class FirstPersonMovement : MonoBehaviour
 
     void Update()
     {
-        if (GetComponent<RoomExperience>()?.MenuOpen == true) return;
+        if (experience != null && experience.MenuOpen) return;
         bool controlsActive = controls.GameplayActive;
         if (controlsActive && controls.LowerPosturePressed) ChangePosture(1);
         if (controlsActive && controls.RaisePosturePressed) ChangePosture(-1);

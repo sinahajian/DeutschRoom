@@ -3,12 +3,12 @@
   "rate": "-8%",
   "sample_rate": 24000,
   "generator": "edge-tts 7.3.1",
-  "clips": 1881,
+  "clips": 1035,
   "course": "intro-a1-1",
   "installed_voice": "de-DE-TanjaNeural",
   "resource_folder": "VoiceIntroA11",
   "status": "Installed",
-  "updated": "2026-11-23",
+  "updated": "2026-12-03",
   "previous_requested_voice": "Sonna (unavailable)",
   "selection": "User authorized another available German voice"
 }

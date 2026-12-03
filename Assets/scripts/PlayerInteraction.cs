@@ -1,3 +1,4 @@
+using UnityEngine.InputSystem;
 using UnityEngine;
 
 [RequireComponent(typeof(CharacterController))]
@@ -118,14 +119,14 @@ public sealed class PlayerInteraction : MonoBehaviour
         hasHit = RaycastWorld(new Ray(playerCamera.position, playerCamera.forward), interactionDistance, out focusHit);
         focusedPart = hasHit ? focusHit.collider.GetComponentInParent<VocabularyPart>() : null;
         focused = hasHit ? focusHit.collider.GetComponentInParent<KitchenInteractable>() : null;
-        if (!controls.UsesTouch && Input.GetKeyDown(KeyCode.F) && (focused != null || focusedPart != null))
+        if (!controls.UsesTouch && GameInput.GetKeyDown(Key.F) && (focused != null || focusedPart != null))
         {
-            if (Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift)) IdentifyFocusedPart();
+            if (GameInput.GetKey(Key.LeftShift) || GameInput.GetKey(Key.RightShift)) IdentifyFocusedPart();
             else IdentifyFocused();
         }
-        if (!controls.UsesTouch && Input.GetKeyDown(KeyCode.Return))
+        if (!controls.UsesTouch && GameInput.GetKeyDown(Key.Enter))
             Learning.StartLessons();
-        if (!controls.UsesTouch && Input.GetKeyDown(KeyCode.H))
+        if (!controls.UsesTouch && GameInput.GetKeyDown(Key.H))
             Learning.RevealReviewTarget();
         if (controls.InteractPressed)
         {

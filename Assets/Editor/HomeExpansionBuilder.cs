@@ -45,6 +45,7 @@ public static class HomeExpansionBuilder
         Door("LivingRoomDoor", 1.8f, -7.6f, -1);
         Door("BathroomDoor", 3.8f, -13.4f, 1);
         Door("Bedroom2Door", 3.8f, -8f, 1);
+        RoomSoundBuilder.Apply();
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
         EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene()); AssetDatabase.SaveAssets();
         const string section = "مرحله ۱۲ — ساختمان خانه، بدون وسایل";

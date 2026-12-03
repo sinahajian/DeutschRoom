@@ -80,7 +80,8 @@ public sealed class LessonDeviceRegistry
         var deskRoot=Required("Bedroom2_DeskLamp");
         r.devices.Add("desk",Add(deskRoot.transform.Find("LampBase").gameObject,LessonDevice.DeviceMode.Toggle,"die Schreibtischlampe",deskRoot.GetComponentInChildren<Light>()));
         var flush=Add(Required("BathroomFurnishings/Bath_Cistern/FlushButton"),LessonDevice.DeviceMode.Flush,"der Spülkasten");
-        if (flush.transform.Find("LessonDeviceEffect") == null) flush.AddFlow(new Vector3(4.95f,.48f,-15.25f),new Vector3(4.95f,.35f,-15.2f));
+        var flushAnimation = Required("Bath_Toilet").GetComponentInChildren<EZPZGames.FunctionalBathroom.ToiletController>();
+        flush.ConfigureFlush(flushAnimation);
         r.devices.Add("flush",flush);
         r.devices.Add("lid",Add(Required("BathroomFurnishings/Bath_Toilet/ToiletLid"),LessonDevice.DeviceMode.Lid,"die Toilette"));
         foreach (string key in r.Keys) if (r.Get(key)==null) throw new InvalidOperationException("Missing action owner " + key);

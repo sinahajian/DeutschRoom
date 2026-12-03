@@ -1,27 +1,27 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "pagesPerEdition": 17,
   "inputs": {
     "Tools/Documentation/generate_gdd.py": "4d7ff3d9ddba7f4299ae1e818ab59c1ba1194ca57524a6751ba6f7c1eafe5bbb",
-    "Documentation/Presentation/content.json": "0d498c10f5d64c11ba6b59e00171a760728d37da6c305ce34bc9b94d98b671c0",
-    "Assets/Resources/Lessons/IntroA11.json": "27ff05c314ddb1ac2caed4bb2804dbd853fe077747d29201f06aa331383cc1fe",
+    "Documentation/Presentation/content.json": "e88823a1c5ae3fa69af86bedd27a46fdbfbd55eca186a0207ecf80bb9a8566ca",
+    "Assets/Resources/Lessons/IntroA11.json": "eb3bbf3868a606f7000fd2ea7a0fc7d629e8f42f0df4be432fd89d80ecc47abd",
     "Assets/Art/Branding/DeutschRoom-icon.png": "e7072efb4fb51dbbf08f6689781631347a56b19bbb4bf3d84167c6e9ed3d39c7",
     "Tools/Localization/Fonts/NotoNaskhArabic-Regular.ttf": "2f4b88e6ee50fa82c617e2d1d4ba18281cb1c6cd71c3af3ec64970c23995db4b",
     "Tools/Localization/Fonts/NotoSans-Regular.ttf": "b85c38ecea8a7cfb39c24e395a4007474fa5a4fc864f6ee33309eb4948d232d5",
-    "Documentation/VisualReview/kitchen-after.png": "a6de52b664a92b3b824919b01c6928c2c53d36ae9ebe54bc20fbc63d6f9cd765",
-    "Documentation/VisualReview/living-room-after.png": "bfa8ddd3509dbf5f9093d495c4a74de3be87fda1a33d44a11320f20f8e434ffa",
-    "Documentation/VisualReview/bedroom-1-after.png": "6525eb3c57b1c6c26bcd3def7eabe3fcaee95d89589ff33e8b27499c01093214",
-    "Documentation/VisualReview/bathroom-after.png": "fd980da7df27c948eaab6076112a3bbcbc2abe0bf62a6b8c21c295533638f330",
+    "Documentation/VisualReview/kitchen-after.png": "9ad9f5b03478a1126dfd6c92c1777050594feda2901ab07b2935245aee729ca2",
+    "Documentation/VisualReview/living-room-after.png": "5819fe691a0a8afa8a21eb22d12356e4ffd84f9f38ce3178b0977c85a96c5e54",
+    "Documentation/VisualReview/bedroom-1-after.png": "4d74758d53cd276638a269be3ca567acb69cabbcdf5d23890b9a10b63da60221",
+    "Documentation/VisualReview/bathroom-after.png": "986d818bf489e8baaffa341a02dbefebb9908f6d7a6dc86b438571a9c967b594",
     "Documentation/VisualReview/kitchen-final-tools-after.png": "ca403f4496825df7cb56f47b1514fa0d577e81153addba6f445aaadd8fd1d24c",
     "Documentation/VisualReview/clarity-Loeffel_Spoon-after.png": "77cc5612d75090ce9e46c43e9ea0a25e75afdbcec17f1cd2acc82af6dd230f09"
   },
   "outputs": {
-    "Documentation/GDD.md": "ff421431071bdc9b8e44b60f6de05ce1bb9fd5dde4107d71821cf0955f9c3e93",
-    "Documentation/GDD-fa.html": "8745bcae95bd72c79c5ef9a40182706ba04866c788ab278e1b7ef0e43220c533",
-    "Documentation/GDD-fa.pdf": "7f9ac1c774936671e625dff34cad5d114819d7554ebd02b48da1c7ecd7ecc97f",
-    "Documentation/GDD-en.html": "0eb61ad3447619ddbcca1570a02da64f76ff695ba21f3fc75201a047336a6ce4",
-    "Documentation/GDD-en.pdf": "3b797666b87190e93f2e575ebb80ac2a895c1b00dfcee4c23f6a788f5b3e61a4",
-    "Documentation/GDD-de.html": "73f23ba632a8172239cc34f47bff4b107bd4a42b694e0a5889844dd002559e02",
-    "Documentation/GDD-de.pdf": "257f106c183ab71b257a55d9e8cced8a675a6efe0f49cba28edb0f88191cb63a"
+    "Documentation/GDD.md": "172a45d1299ec8a035062312996b12fdbd84d40b229c53486870d2eb0979e653",
+    "Documentation/GDD-fa.html": "580f335c12b007fe5593aa326ad7d25e28ba7c4ffaecca9b95f8f2377ce81c24",
+    "Documentation/GDD-fa.pdf": "ebab029de9b4eda56106004b03b402f6aadbc8105dac0dc9899bb4cfe71371ab",
+    "Documentation/GDD-en.html": "3e4bdcebc7de958168659de2a6c48f19ff1b48dc1fd7fabf4614168f41b035fa",
+    "Documentation/GDD-en.pdf": "99c7125c0216a14280b97e72989d48b0ba2a6b41739894a3b96802c2acd69bb5",
+    "Documentation/GDD-de.html": "0755193f6ef5dcbf6f69eaaa46530a4f9f69e1123db719b3feef5508c466e49d",
+    "Documentation/GDD-de.pdf": "7bed34729a25e92179b23f8b7bb580546f82e875c1212c5980e1accc376e26a0"
   }
 }

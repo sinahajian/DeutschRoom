@@ -5,22 +5,32 @@ public sealed class LessonDevice : KitchenInteractable
 {
     public enum DeviceMode { Toggle, Flush, Lid }
     private DeviceMode mode;
+    private bool configured;
     private Light lamp;
+    private SinkWaterEffect basin;
+    private EZPZGames.FunctionalBathroom.ToiletController flushAnimation;
     private GameObject effect;
     private Material effectMaterial;
     private Vector3 openPosition;
     private Quaternion openRotation;
     private float remaining, lidProgress;
     public bool IsOn { get; private set; }
-    public bool IsBusy => remaining > 0 || (mode == DeviceMode.Lid && !Mathf.Approximately(lidProgress, IsOn ? 1 : 0));
+    public bool IsBusy => (mode == DeviceMode.Flush && flushAnimation != null && IsOn) || remaining > 0 || (mode == DeviceMode.Lid && !Mathf.Approximately(lidProgress, IsOn ? 1 : 0));
     public uint InteractionSequence { get; private set; }
     public uint CompletedCycles { get; private set; }
 
     public void Configure(DeviceMode type, string name, Light light = null)
     {
+        if (configured) return;
+        configured = true;
         mode = type; lamp = light; SetDisplayName(name);
+        basin = GetComponentInParent<SinkWaterEffect>();
         openPosition = transform.localPosition; openRotation = transform.localRotation;
         SetLessonState(type == DeviceMode.Lid || (light != null && light.enabled));
+    }
+    public void ConfigureFlush(EZPZGames.FunctionalBathroom.ToiletController animation)
+    {
+        flushAnimation = animation;
     }
     public void AddFlow(Vector3 from, Vector3 to, bool hood = false)
     {
@@ -42,12 +52,19 @@ public sealed class LessonDevice : KitchenInteractable
     {
         if (IsBusy) return;
         InteractionSequence = unchecked(InteractionSequence + 1);
-        if (mode == DeviceMode.Flush) { remaining = 1.6f; IsOn = true; if (effect != null) effect.SetActive(true); }
-        else { IsOn = !IsOn; if (lamp != null) lamp.enabled = IsOn; if (effect != null) effect.SetActive(IsOn); }
+        if (mode == DeviceMode.Flush)
+        {
+            IsOn = true;
+            if (flushAnimation != null) flushAnimation.Flush();
+            else { remaining = 1.6f; if (effect != null) effect.SetActive(true); }
+        }
+        else { IsOn = !IsOn; if (basin != null) basin.SetRunning(IsOn); if (lamp != null) lamp.enabled = IsOn; if (effect != null) effect.SetActive(IsOn); }
     }
     public void SetLessonState(bool value)
     {
+        if (flushAnimation != null) flushAnimation.CancelFlush();
         remaining = 0; IsOn = mode != DeviceMode.Flush && value;
+        if (basin != null) basin.SetRunning(IsOn);
         if (lamp != null) lamp.enabled = IsOn;
         if (effect != null) effect.SetActive(IsOn);
         if (mode == DeviceMode.Lid) { lidProgress = IsOn ? 1 : 0; ApplyLid(); }
@@ -56,6 +73,12 @@ public sealed class LessonDevice : KitchenInteractable
     {
         if (mode == DeviceMode.Lid && IsBusy)
         { lidProgress = Mathf.MoveTowards(lidProgress, IsOn ? 1 : 0, Time.deltaTime / .3f); ApplyLid(); Physics.SyncTransforms(); }
+        if (mode == DeviceMode.Flush && flushAnimation != null)
+        {
+            if (IsOn && !flushAnimation.IsFlushing)
+            { IsOn = false; CompletedCycles = unchecked(CompletedCycles + 1); }
+            return;
+        }
         if (remaining <= 0) return;
         remaining -= Time.deltaTime;
         if (remaining <= 0)
@@ -63,8 +86,8 @@ public sealed class LessonDevice : KitchenInteractable
     }
     private void ApplyLid()
     {
-        transform.localPosition = Vector3.Lerp(new Vector3(0,.515f,0), openPosition, lidProgress);
-        transform.localRotation = Quaternion.Slerp(Quaternion.Euler(90,0,0), openRotation, lidProgress);
+        transform.localPosition = openPosition;
+        transform.localRotation = Quaternion.Slerp(openRotation * Quaternion.Euler(90,0,0), openRotation, lidProgress);
     }
     private void ClearFlow()
     {

@@ -18,8 +18,9 @@ public static class PlayerLocomotionBuilder
     {
         // Validate dependencies before replacing generated content.
         var walks = LoadClips("Walk"); var runs = LoadClips("Run");
-        var source = AssetDatabase.LoadAssetAtPath<AnimatorController>("Assets/StylizedCore/StylizedWoodMonsters/URP/AnimationGallery/Animations/Animations Controllers/AC_Player.controller");
-        var idle = source.layers[0].stateMachine.states.First(s => s.state.name == "Idle").state.motion;
+        var idle = AssetDatabase.LoadAllAssetsAtPath("Assets/StylizedCore/StylizedWoodMonsters/URP/AnimationGallery/Animations/AnimationsClips/Player/Idle.fbx")
+            .OfType<AnimationClip>().FirstOrDefault(clip => !clip.name.StartsWith("__preview__"));
+        if (idle == null) throw new InvalidOperationException("Missing original imported idle animation.");
         Directory.CreateDirectory(Path.GetDirectoryName(Output));
         var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(Output);
         if (controller == null) controller = AnimatorController.CreateAnimatorControllerAtPath(Output);

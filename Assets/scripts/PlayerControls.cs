@@ -1,3 +1,5 @@
+using TouchPhase = UnityEngine.TouchPhase;
+using UnityEngine.InputSystem;
 using UnityEngine;
 
 [DefaultExecutionOrder(-200)]
@@ -97,17 +99,19 @@ public sealed class PlayerControls : MonoBehaviour
 
     private void Update()
     {
+        // Keep axis decay current while menus/startup suspend gameplay polling.
+        _ = GameInput.Movement;
         touches.BeginFrame();
         Movement = LookDelta = Vector2.zero;
         InteractPressed = PlacePressed = RotatePressed = LowerPosturePressed = RaisePosturePressed = StandUpPressed = false;
 
-        if (Input.touchCount > 0 && !detectedTouch)
+        if (GameInput.touchCount > 0 && !detectedTouch)
         {
             detectedTouch = true;
             ApplyMode();
         }
         ApplyMode();
-        if (!Application.isMobilePlatform && Input.GetKeyDown(KeyCode.M))
+        if (!Application.isMobilePlatform && GameInput.GetKeyDown(Key.M))
             SetMode(UsesTouch ? ControlMode.KeyboardAndMouse : ControlMode.Touch);
 
         if (StartupLoadingScreen.IsVisible || !hasFocus || suspended || menuOpen)
@@ -135,24 +139,24 @@ public sealed class PlayerControls : MonoBehaviour
 
     private void ReadKeyboardAndMouse()
     {
-        bool practicePointer = Input.GetKey(KeyCode.LeftAlt) || Input.GetKey(KeyCode.RightAlt);
+        bool practicePointer = GameInput.GetKey(Key.LeftAlt) || GameInput.GetKey(Key.RightAlt);
         if (practicePointer)
         { Cursor.lockState = CursorLockMode.None; Cursor.visible = true; }
         else if (practicePointerUnlocked) ApplyCursor();
         practicePointerUnlocked = practicePointer;
-        if (Input.GetKeyDown(KeyCode.Escape))
+        if (GameInput.GetKeyDown(Key.Escape))
         {
             desktopNameHeld = false; interaction.CancelPointerIdentification();
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }
-        else if (Input.GetMouseButtonDown(0))
+        else if (GameInput.GetMouseButtonDown(0))
         {
-            Vector2 pointer = Cursor.lockState == CursorLockMode.Locked ? new Vector2(Screen.width / 2f, Screen.height / 2f) : (Vector2)Input.mousePosition;
+            Vector2 pointer = Cursor.lockState == CursorLockMode.Locked ? new Vector2(Screen.width / 2f, Screen.height / 2f) : (Vector2)GameInput.mousePosition;
             if (experience.TryPointer(pointer))
             { desktopNameHeld = false; interaction.CancelPointerIdentification(); return; }
             desktopNameHeld = true; desktopNamePoint = pointer;
-            namingPress = Input.mousePosition; namingPressedAt = Time.unscaledTime;
+            namingPress = GameInput.mousePosition; namingPressedAt = Time.unscaledTime;
             desktopNameTravel = 0;
             if (!practicePointer)
             { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }
@@ -160,9 +164,9 @@ public sealed class PlayerControls : MonoBehaviour
         if (desktopNameHeld)
         {
             desktopNameTravel = Cursor.lockState == CursorLockMode.Locked
-                ? desktopNameTravel + new Vector2(Input.GetAxis("Mouse X"), Input.GetAxis("Mouse Y")).magnitude * 10f
-                : Mathf.Max(desktopNameTravel, Vector2.Distance((Vector2)Input.mousePosition, namingPress));
-            if (Input.GetMouseButtonUp(0))
+                ? desktopNameTravel + GameInput.MouseDelta.magnitude * 10f
+                : Mathf.Max(desktopNameTravel, Vector2.Distance((Vector2)GameInput.mousePosition, namingPress));
+            if (GameInput.GetMouseButtonUp(0))
             {
                 if (ObjectNameTapRules.Accepts(Time.unscaledTime - namingPressedAt, desktopNameTravel, true))
                     interaction.TryIdentifyAtScreen(desktopNamePoint);
@@ -172,13 +176,13 @@ public sealed class PlayerControls : MonoBehaviour
         }
         if (!GameplayActive)
             return;
-        Movement = Vector2.ClampMagnitude(new Vector2(Input.GetAxis("Horizontal"), Input.GetAxis("Vertical")), 1f);
-        LookDelta = new Vector2(Input.GetAxis("Mouse X"), Input.GetAxis("Mouse Y"));
-        InteractPressed = Input.GetKeyDown(KeyCode.E);
-        PlacePressed = Input.GetKeyDown(KeyCode.G);
-        RotatePressed = Input.GetKeyDown(KeyCode.R);
-        LowerPosturePressed = Input.GetKeyDown(KeyCode.C);
-        RaisePosturePressed = Input.GetKeyDown(KeyCode.X);
+        Movement = Vector2.ClampMagnitude(GameInput.Movement, 1f);
+        LookDelta = GameInput.MouseDelta;
+        InteractPressed = GameInput.GetKeyDown(Key.E);
+        PlacePressed = GameInput.GetKeyDown(Key.G);
+        RotatePressed = GameInput.GetKeyDown(Key.R);
+        LowerPosturePressed = GameInput.GetKeyDown(Key.C);
+        RaisePosturePressed = GameInput.GetKeyDown(Key.X);
     }
 
     private void ReadTouch()
@@ -195,9 +199,9 @@ public sealed class PlayerControls : MonoBehaviour
         }
         bool canInteract = interaction != null && interaction.CanInteract;
         bool isHolding = interaction != null && interaction.HeldItem != null;
-        for (int i = 0; i < Input.touchCount; i++)
+        for (int i = 0; i < GameInput.touchCount; i++)
         {
-            Touch touch = Input.GetTouch(i);
+            GameInput.TouchSample touch = GameInput.GetTouch(i);
             switch (touch.phase)
             {
                 case TouchPhase.Began:
@@ -229,8 +233,8 @@ public sealed class PlayerControls : MonoBehaviour
         // Mouse preview in the editor/desktop build. Real touch never feeds this path.
         if (!Application.isMobilePlatform && !detectedTouch)
         {
-            Vector2 position = Input.mousePosition;
-            if (Input.GetMouseButtonDown(0))
+            Vector2 position = GameInput.mousePosition;
+            if (GameInput.GetMouseButtonDown(0))
             {
                 if (experience.TryPointer(position)) { interaction.CancelPointerIdentification(); return; }
                 mouseHeld = true;
@@ -239,13 +243,13 @@ public sealed class PlayerControls : MonoBehaviour
                 overlay.ShowPress(position);
                 touches.Press(-100, position, layout, canInteract, isHolding);
             }
-            else if (mouseHeld && Input.GetMouseButton(0))
+            else if (mouseHeld && GameInput.GetMouseButton(0))
             {
                 if(namingFinger==-100 && Vector2.Distance(position,namingPress)>18)
                 { namingFinger=-1; interaction.CancelPointerIdentification(); }
                 touches.Drag(-100, position);
             }
-            if (Input.GetMouseButtonUp(0))
+            if (GameInput.GetMouseButtonUp(0))
             {
                 if(namingFinger==-100 && ObjectNameTapRules.Accepts(Time.unscaledTime-namingPressedAt,Vector2.Distance(position,namingPress),true)) interaction.TryIdentifyAtScreen(position);
                 else if (namingFinger == -100) interaction.CancelPointerIdentification();

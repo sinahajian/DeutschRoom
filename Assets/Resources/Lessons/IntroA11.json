@@ -96,7 +96,6 @@
       "level": "A1.1",
       "targetName": "Loeffel_Spoon",
       "instruction": "Nimm den Löffel.",
-      "success": "Richtig! Du hast den Löffel genommen.",
       "englishInstruction": "Pick up the spoon."
     },
     {
@@ -105,7 +104,6 @@
       "level": "A1.1",
       "targetName": "Gabel_Fork",
       "instruction": "Nimm die Gabel.",
-      "success": "Richtig! Du hast die Gabel genommen.",
       "englishInstruction": "Pick up the fork."
     },
     {
@@ -114,7 +112,6 @@
       "level": "A1.1",
       "targetName": "Teller_Plate",
       "instruction": "Nimm den Teller.",
-      "success": "Richtig! Du hast den Teller genommen.",
       "englishInstruction": "Pick up the plate."
     },
     {
@@ -123,7 +120,6 @@
       "level": "A1.1",
       "targetName": "Glas_DrinkingGlass",
       "instruction": "Nimm das Glas.",
-      "success": "Richtig! Du hast das Glas genommen.",
       "englishInstruction": "Pick up the drinking glass."
     },
     {
@@ -132,7 +128,6 @@
       "level": "A1.1",
       "targetName": "Contents_Cup",
       "instruction": "Nimm die Tasse.",
-      "success": "Richtig! Du hast die Tasse genommen.",
       "englishInstruction": "Pick up the cup."
     },
     {
@@ -141,7 +136,6 @@
       "level": "A1.1",
       "targetName": "Messer_Knife",
       "instruction": "Nimm das Messer.",
-      "success": "Richtig! Du hast das Messer genommen.",
       "englishInstruction": "Pick up the knife."
     },
     {
@@ -150,7 +144,6 @@
       "level": "A1.1",
       "targetName": "Contents_Apple",
       "instruction": "Nimm den Apfel.",
-      "success": "Richtig! Du hast den Apfel genommen.",
       "englishInstruction": "Pick up the apple."
     },
     {
@@ -159,7 +152,6 @@
       "level": "A1.1",
       "targetName": "Contents_Tomato",
       "instruction": "Nimm die Tomate.",
-      "success": "Richtig! Du hast die Tomate genommen.",
       "englishInstruction": "Pick up the tomato."
     },
     {
@@ -168,7 +160,6 @@
       "level": "A1.1",
       "targetName": "Contents_Cucumber",
       "instruction": "Nimm die Gurke.",
-      "success": "Richtig! Du hast die Gurke genommen.",
       "englishInstruction": "Pick up the cucumber."
     },
     {
@@ -177,7 +168,6 @@
       "level": "A1.1",
       "targetName": "Contents_Egg",
       "instruction": "Nimm das Ei.",
-      "success": "Richtig! Du hast das Ei genommen.",
       "englishInstruction": "Pick up the egg."
     },
     {
@@ -186,7 +176,6 @@
       "level": "A1.1",
       "targetName": "Contents_Milk",
       "instruction": "Nimm die Milch.",
-      "success": "Richtig! Du hast die Milch genommen.",
       "englishInstruction": "Pick up the milk."
     },
     {
@@ -195,7 +184,6 @@
       "level": "A1.1",
       "targetName": "Contents_Cheese",
       "instruction": "Nimm den Käse.",
-      "success": "Richtig! Du hast den Käse genommen.",
       "englishInstruction": "Pick up the cheese."
     },
     {
@@ -204,7 +192,6 @@
       "level": "A1.1",
       "targetName": "Contents_Butter",
       "instruction": "Nimm die Butter.",
-      "success": "Richtig! Du hast die Butter genommen.",
       "englishInstruction": "Pick up the butter."
     },
     {
@@ -213,7 +200,6 @@
       "level": "A1.1",
       "targetName": "Contents_Yogurt",
       "instruction": "Nimm den Joghurt.",
-      "success": "Richtig! Du hast den Joghurt genommen.",
       "englishInstruction": "Pick up the yogurt."
     },
     {
@@ -222,7 +208,6 @@
       "level": "A1.1",
       "targetName": "Contents_Jam",
       "instruction": "Nimm die Marmelade.",
-      "success": "Richtig! Du hast die Marmelade genommen.",
       "englishInstruction": "Pick up the jam."
     },
     {
@@ -231,7 +216,6 @@
       "level": "A1.1",
       "targetName": "Contents_Juice",
       "instruction": "Nimm den Saft.",
-      "success": "Richtig! Du hast den Saft genommen.",
       "englishInstruction": "Pick up the juice."
     },
     {
@@ -240,7 +224,6 @@
       "level": "A1.1",
       "targetName": "Contents_Mug",
       "instruction": "Nimm den Becher.",
-      "success": "Richtig! Du hast den Becher genommen.",
       "englishInstruction": "Pick up the mug."
     },
     {
@@ -249,7 +232,6 @@
       "level": "A1.1",
       "targetName": "Contents_Saucer",
       "instruction": "Nimm die Untertasse.",
-      "success": "Richtig! Du hast die Untertasse genommen.",
       "englishInstruction": "Pick up the saucer."
     },
     {
@@ -258,7 +240,6 @@
       "level": "A1.1",
       "targetName": "Schuessel_Bowl",
       "instruction": "Nimm die Schüssel.",
-      "success": "Richtig! Du hast die Schüssel genommen.",
       "englishInstruction": "Pick up the bowl."
     },
     {
@@ -267,7 +248,6 @@
       "level": "A1.1",
       "targetName": "Salzstreuer_SaltShaker",
       "instruction": "Nimm den Salzstreuer.",
-      "success": "Richtig! Du hast den Salzstreuer genommen.",
       "englishInstruction": "Pick up the salt shaker."
     },
     {
@@ -276,7 +256,6 @@
       "level": "A1.1",
       "targetName": "Pfefferstreuer_PepperShaker",
       "instruction": "Nimm den Pfefferstreuer.",
-      "success": "Richtig! Du hast den Pfefferstreuer genommen.",
       "englishInstruction": "Pick up the pepper shaker."
     },
     {
@@ -285,7 +264,6 @@
       "level": "A1.1",
       "targetName": "Contents_Tea",
       "instruction": "Nimm den Tee.",
-      "success": "Richtig! Du hast den Tee genommen.",
       "englishInstruction": "Pick up the tea."
     },
     {
@@ -294,7 +272,6 @@
       "level": "A1.1",
       "targetName": "Contents_Coffee",
       "instruction": "Nimm den Kaffee.",
-      "success": "Richtig! Du hast den Kaffee genommen.",
       "englishInstruction": "Pick up the coffee."
     },
     {
@@ -303,7 +280,6 @@
       "level": "A1.1",
       "targetName": "Contents_Cereal",
       "instruction": "Nimm das Müsli.",
-      "success": "Richtig! Du hast das Müsli genommen.",
       "englishInstruction": "Pick up the muesli."
     },
     {
@@ -312,7 +288,6 @@
       "level": "A1.1",
       "targetName": "Contents_Rice",
       "instruction": "Nimm den Reis.",
-      "success": "Richtig! Du hast den Reis genommen.",
       "englishInstruction": "Pick up the rice."
     },
     {
@@ -321,7 +296,6 @@
       "level": "A1.1",
       "targetName": "Contents_Pasta",
       "instruction": "Nimm die Nudeln.",
-      "success": "Richtig! Du hast die Nudeln genommen.",
       "englishInstruction": "Pick up the pasta."
     },
     {
@@ -330,7 +304,6 @@
       "level": "A1.1",
       "targetName": "Contents_Flour",
       "instruction": "Nimm das Mehl.",
-      "success": "Richtig! Du hast das Mehl genommen.",
       "englishInstruction": "Pick up the flour."
     },
     {
@@ -339,7 +312,6 @@
       "level": "A1.1",
       "targetName": "Contents_SugarBowl",
       "instruction": "Nimm die Zuckerdose.",
-      "success": "Richtig! Du hast die Zuckerdose genommen.",
       "englishInstruction": "Pick up the sugar bowl."
     },
     {
@@ -348,7 +320,6 @@
       "level": "A1.1",
       "targetName": "Contents_StorageBox",
       "instruction": "Nimm die Vorratsdose.",
-      "success": "Richtig! Du hast die Vorratsdose genommen.",
       "englishInstruction": "Pick up the food storage container."
     },
     {
@@ -357,7 +328,6 @@
       "level": "A1.1",
       "targetName": "Schneidebrett_CuttingBoard",
       "instruction": "Nimm das Schneidebrett.",
-      "success": "Richtig! Du hast das Schneidebrett genommen.",
       "englishInstruction": "Pick up the cutting board."
     },
     {
@@ -366,7 +336,6 @@
       "level": "A1.1",
       "targetName": "Kochtopf_Pot",
       "instruction": "Nimm den Kochtopf.",
-      "success": "Richtig! Du hast den Kochtopf genommen.",
       "englishInstruction": "Pick up the cooking pot."
     },
     {
@@ -375,7 +344,6 @@
       "level": "A1.1",
       "targetName": "Bratpfanne_FryingPan",
       "instruction": "Nimm die Bratpfanne.",
-      "success": "Richtig! Du hast die Bratpfanne genommen.",
       "englishInstruction": "Pick up the frying pan."
     },
     {
@@ -384,7 +352,6 @@
       "level": "A1.1",
       "targetName": "Wasserkessel_Kettle",
       "instruction": "Nimm den Wasserkessel.",
-      "success": "Richtig! Du hast den Wasserkessel genommen.",
       "englishInstruction": "Pick up the kettle."
     },
     {
@@ -393,7 +360,6 @@
       "level": "A1.1",
       "targetName": "Contents_Teapot",
       "instruction": "Nimm die Teekanne.",
-      "success": "Richtig! Du hast die Teekanne genommen.",
       "englishInstruction": "Pick up the teapot."
     },
     {
@@ -402,7 +368,6 @@
       "level": "A1.1",
       "targetName": "Contents_MeasuringJug",
       "instruction": "Nimm den Messbecher.",
-      "success": "Richtig! Du hast den Messbecher genommen.",
       "englishInstruction": "Pick up the measuring jug."
     },
     {
@@ -411,7 +376,6 @@
       "level": "A1.1",
       "targetName": "Contents_Colander",
       "instruction": "Nimm das Sieb.",
-      "success": "Richtig! Du hast das Sieb genommen.",
       "englishInstruction": "Pick up the colander."
     },
     {
@@ -420,7 +384,6 @@
       "level": "A1.1",
       "targetName": "Contents_Grater",
       "instruction": "Nimm die Reibe.",
-      "success": "Richtig! Du hast die Reibe genommen.",
       "englishInstruction": "Pick up the grater."
     },
     {
@@ -429,7 +392,6 @@
       "level": "A1.1",
       "targetName": "Contents_Peeler",
       "instruction": "Nimm den Schäler.",
-      "success": "Richtig! Du hast den Schäler genommen.",
       "englishInstruction": "Pick up the peeler."
     },
     {
@@ -438,7 +400,6 @@
       "level": "A1.1",
       "targetName": "Contents_Spatula",
       "instruction": "Nimm den Pfannenwender.",
-      "success": "Richtig! Du hast den Pfannenwender genommen.",
       "englishInstruction": "Pick up the spatula."
     },
     {
@@ -447,7 +408,6 @@
       "level": "A1.1",
       "targetName": "Contents_CanOpener",
       "instruction": "Nimm den Dosenöffner.",
-      "success": "Richtig! Du hast den Dosenöffner genommen.",
       "englishInstruction": "Pick up the can opener."
     },
     {
@@ -456,7 +416,6 @@
       "level": "A1.1",
       "targetName": "Contents_RollingPin",
       "instruction": "Nimm das Nudelholz.",
-      "success": "Richtig! Du hast das Nudelholz genommen.",
       "englishInstruction": "Pick up the rolling pin."
     },
     {
@@ -465,7 +424,6 @@
       "level": "A1.1",
       "targetName": "Contents_BakingTin",
       "instruction": "Nimm die Backform.",
-      "success": "Richtig! Du hast die Backform genommen.",
       "englishInstruction": "Pick up the baking tin."
     },
     {
@@ -474,7 +432,6 @@
       "level": "A1.1",
       "targetName": "Contents_Casserole",
       "instruction": "Nimm die Auflaufform.",
-      "success": "Richtig! Du hast die Auflaufform genommen.",
       "englishInstruction": "Pick up the casserole dish."
     },
     {
@@ -483,7 +440,6 @@
       "level": "A1.1",
       "targetName": "Contents_IceCream",
       "instruction": "Nimm das Eis.",
-      "success": "Richtig! Du hast das Eis genommen.",
       "englishInstruction": "Pick up the ice cream."
     },
     {
@@ -492,7 +448,6 @@
       "level": "A1.1",
       "targetName": "Contents_WineGlass",
       "instruction": "Nimm das Weinglas.",
-      "success": "Richtig! Du hast das Weinglas genommen.",
       "englishInstruction": "Pick up the wine glass."
     },
     {
@@ -501,7 +456,6 @@
       "level": "A1.1",
       "targetName": "Geschirrtuch_Portable",
       "instruction": "Nimm das Geschirrtuch.",
-      "success": "Richtig! Du hast das Geschirrtuch genommen.",
       "englishInstruction": "Pick up the dish towel."
     },
     {
@@ -510,7 +464,6 @@
       "level": "A1.1",
       "targetName": "Spuelschwamm_Sponge",
       "instruction": "Nimm den Spülschwamm.",
-      "success": "Richtig! Du hast den Spülschwamm genommen.",
       "englishInstruction": "Pick up the dish sponge."
     },
     {
@@ -519,7 +472,6 @@
       "level": "A1.1",
       "targetName": "Spuelmittel_DishSoap",
       "instruction": "Nimm das Spülmittel.",
-      "success": "Richtig! Du hast das Spülmittel genommen.",
       "englishInstruction": "Pick up the dishwashing liquid."
     },
     {
@@ -528,7 +480,6 @@
       "level": "A1.1",
       "targetName": "Contents_DishBrush",
       "instruction": "Nimm die Spülbürste.",
-      "success": "Richtig! Du hast die Spülbürste genommen.",
       "englishInstruction": "Pick up the dish brush."
     },
     {
@@ -537,7 +488,6 @@
       "level": "A1.1",
       "targetName": "Abtropfgestell_DishRack",
       "instruction": "Nimm das Abtropfgestell.",
-      "success": "Richtig! Du hast das Abtropfgestell genommen.",
       "englishInstruction": "Pick up the dish drying rack."
     },
     {
@@ -546,7 +496,6 @@
       "level": "A1.1",
       "targetName": "Muelleimer_TrashBin",
       "instruction": "Nimm den Mülleimer.",
-      "success": "Richtig! Du hast den Mülleimer genommen.",
       "englishInstruction": "Pick up the trash bin."
     },
     {
@@ -555,7 +504,6 @@
       "level": "A1.1",
       "targetName": "Contents_Bucket",
       "instruction": "Nimm den Eimer.",
-      "success": "Richtig! Du hast den Eimer genommen.",
       "englishInstruction": "Pick up the bucket."
     },
     {
@@ -564,7 +512,6 @@
       "level": "A1.1",
       "targetName": "Contents_Cleaner",
       "instruction": "Nimm das Reinigungsmittel.",
-      "success": "Richtig! Du hast das Reinigungsmittel genommen.",
       "englishInstruction": "Pick up the cleaning product."
     },
     {
@@ -573,7 +520,6 @@
       "level": "A1.1",
       "targetName": "Bath_Toilet",
       "instruction": "Finde die Toilette und tippe auf Anhören.",
-      "success": "Richtig! Du hast die Toilette erkannt.",
       "englishInstruction": "Find and identify the toilet fixture; aim at it and tap “Anhören”."
     },
     {
@@ -582,7 +528,6 @@
       "level": "A1.1",
       "targetName": "Bath_Cistern",
       "instruction": "Finde den Spülkasten und tippe auf Anhören.",
-      "success": "Richtig! Du hast den Spülkasten erkannt.",
       "englishInstruction": "Find and identify the toilet cistern; aim at it and tap “Anhören”."
     },
     {
@@ -591,7 +536,6 @@
       "level": "A1.1",
       "targetName": "Bath_Washbasin",
       "instruction": "Finde das Waschbecken und tippe auf Anhören.",
-      "success": "Richtig! Du hast das Waschbecken erkannt.",
       "englishInstruction": "Find and identify the washbasin; aim at it and tap “Anhören”."
     },
     {
@@ -600,7 +544,6 @@
       "level": "A1.1",
       "targetName": "Bath_BasinTap",
       "instruction": "Finde die Armatur und tippe auf Anhören.",
-      "success": "Richtig! Du hast die Armatur erkannt.",
       "englishInstruction": "Find and identify the basin tap; aim at it and tap “Anhören”."
     },
     {
@@ -609,7 +552,6 @@
       "level": "A1.1",
       "targetName": "Bath_Shower",
       "instruction": "Finde die Dusche und tippe auf Anhören.",
-      "success": "Richtig! Du hast die Dusche erkannt.",
       "englishInstruction": "Find and identify the shower; aim at it and tap “Anhören”."
     },
     {
@@ -618,7 +560,6 @@
       "level": "A1.1",
       "targetName": "Bath_Enclosure",
       "instruction": "Finde die Duschkabine und tippe auf Anhören.",
-      "success": "Richtig! Du hast die Duschkabine erkannt.",
       "englishInstruction": "Find and identify the shower enclosure; aim at it and tap “Anhören”."
     },
     {
@@ -627,7 +568,6 @@
       "level": "A1.1",
       "targetName": "Bath_ShowerHead",
       "instruction": "Finde den Duschkopf und tippe auf Anhören.",
-      "success": "Richtig! Du hast den Duschkopf erkannt.",
       "englishInstruction": "Find and identify the shower head; aim at it and tap “Anhören”."
     },
     {
@@ -636,7 +576,6 @@
       "level": "A1.2",
       "targetName": "Bath_ShowerHose",
       "instruction": "Finde den Duschschlauch und tippe auf Anhören.",
-      "success": "Richtig! Du hast den Duschschlauch erkannt.",
       "englishInstruction": "Find and identify the shower hose; aim at it and tap “Anhören”."
     },
     {
@@ -645,7 +584,6 @@
       "level": "A1.2",
       "targetName": "Bath_FloorDrain",
       "instruction": "Finde den Bodenablauf und tippe auf Anhören.",
-      "success": "Richtig! Du hast den Bodenablauf erkannt.",
       "englishInstruction": "Find and identify the floor drain; aim at it and tap “Anhören”."
     },
     {
@@ -654,7 +592,6 @@
       "level": "A1.2",
       "targetName": "Bath_Vanity",
       "instruction": "Finde den Waschbeckenunterschrank und tippe auf Anhören.",
-      "success": "Richtig! Du hast den Waschbeckenunterschrank erkannt.",
       "englishInstruction": "Find and identify the vanity cabinet; aim at it and tap “Anhören”."
     },
     {
@@ -663,7 +600,6 @@
       "level": "A1.2",
       "targetName": "Bedroom1_Bed",
       "instruction": "Finde das Bett im ersten Schlafzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast das Bett erkannt.",
       "englishInstruction": "Identify the bed in bedroom 1; aim at it and tap “Anhören”."
     },
     {
@@ -672,7 +608,6 @@
       "level": "A1.2",
       "targetName": "Bedroom1_Mattress",
       "instruction": "Finde die Matratze im ersten Schlafzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast die Matratze erkannt.",
       "englishInstruction": "Identify the mattress in bedroom 1; aim at it and tap “Anhören”."
     },
     {
@@ -681,7 +616,6 @@
       "level": "A1.2",
       "targetName": "Bedroom1_Pillow",
       "instruction": "Finde das Kopfkissen im ersten Schlafzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast das Kopfkissen erkannt.",
       "englishInstruction": "Identify the pillow in bedroom 1; aim at it and tap “Anhören”."
     },
     {
@@ -690,7 +624,6 @@
       "level": "A1.2",
       "targetName": "Bedroom1_Duvet",
       "instruction": "Finde die Bettdecke im ersten Schlafzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast die Bettdecke erkannt.",
       "englishInstruction": "Identify the duvet in bedroom 1; aim at it and tap “Anhören”."
     },
     {
@@ -699,7 +632,6 @@
       "level": "A1.2",
       "targetName": "Bedroom1_Sheet",
       "instruction": "Finde das Bettlaken im ersten Schlafzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast das Bettlaken erkannt.",
       "englishInstruction": "Identify the bedsheet in bedroom 1; aim at it and tap “Anhören”."
     },
     {
@@ -708,7 +640,6 @@
       "level": "A1.2",
       "targetName": "Bedroom1_Wardrobe",
       "instruction": "Finde den Kleiderschrank im ersten Schlafzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Kleiderschrank erkannt.",
       "englishInstruction": "Identify the wardrobe in bedroom 1; aim at it and tap “Anhören”."
     },
     {
@@ -717,7 +648,6 @@
       "level": "A1.2",
       "targetName": "Bedroom1_Dresser",
       "instruction": "Finde die Kommode im ersten Schlafzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast die Kommode erkannt.",
       "englishInstruction": "Identify the chest of drawers in bedroom 1; aim at it and tap “Anhören”."
     },
     {
@@ -726,7 +656,6 @@
       "level": "A1.2",
       "targetName": "Bedroom1_Nightstand",
       "instruction": "Finde den Nachttisch im ersten Schlafzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Nachttisch erkannt.",
       "englishInstruction": "Identify the bedside table in bedroom 1; aim at it and tap “Anhören”."
     },
     {
@@ -735,7 +664,6 @@
       "level": "A1.2",
       "targetName": "Bedroom1_NightLamp",
       "instruction": "Finde die Nachttischlampe im ersten Schlafzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast die Nachttischlampe erkannt.",
       "englishInstruction": "Identify the bedside lamp in bedroom 1; aim at it and tap “Anhören”."
     },
     {
@@ -744,7 +672,6 @@
       "level": "A1.2",
       "targetName": "Bedroom1_Hanger",
       "instruction": "Finde den Kleiderbügel im ersten Schlafzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Kleiderbügel erkannt.",
       "englishInstruction": "Identify the clothes hanger in bedroom 1; aim at it and tap “Anhören”."
     },
     {
@@ -753,7 +680,6 @@
       "level": "A1.2",
       "targetName": "Bedroom2_Bed",
       "instruction": "Finde das Bett im zweiten Schlafzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast das Bett erkannt.",
       "englishInstruction": "Identify the bed in bedroom 2; aim at it and tap “Anhören”."
     },
     {
@@ -762,7 +688,6 @@
       "level": "A1.2",
       "targetName": "Bedroom2_Mattress",
       "instruction": "Finde die Matratze im zweiten Schlafzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast die Matratze erkannt.",
       "englishInstruction": "Identify the mattress in bedroom 2; aim at it and tap “Anhören”."
     },
     {
@@ -771,7 +696,6 @@
       "level": "A1.2",
       "targetName": "Bedroom2_Pillow",
       "instruction": "Finde das Kopfkissen im zweiten Schlafzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast das Kopfkissen erkannt.",
       "englishInstruction": "Identify the pillow in bedroom 2; aim at it and tap “Anhören”."
     },
     {
@@ -780,7 +704,6 @@
       "level": "A1.2",
       "targetName": "Bedroom2_Duvet",
       "instruction": "Finde die Bettdecke im zweiten Schlafzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast die Bettdecke erkannt.",
       "englishInstruction": "Identify the duvet in bedroom 2; aim at it and tap “Anhören”."
     },
     {
@@ -789,7 +712,6 @@
       "level": "A1.2",
       "targetName": "Bedroom2_Nightstand",
       "instruction": "Finde den Nachttisch im zweiten Schlafzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Nachttisch erkannt.",
       "englishInstruction": "Identify the bedside table in bedroom 2; aim at it and tap “Anhören”."
     },
     {
@@ -798,7 +720,6 @@
       "level": "A1.2",
       "targetName": "Bedroom2_Desk",
       "instruction": "Finde den Schreibtisch im zweiten Schlafzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Schreibtisch erkannt.",
       "englishInstruction": "Identify the desk in bedroom 2; aim at it and tap “Anhören”."
     },
     {
@@ -807,7 +728,6 @@
       "level": "A1.2",
       "targetName": "Bedroom2_OfficeChair",
       "instruction": "Finde den Bürostuhl im zweiten Schlafzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Bürostuhl erkannt.",
       "englishInstruction": "Identify the desk chair in bedroom 2; aim at it and tap “Anhören”."
     },
     {
@@ -816,7 +736,6 @@
       "level": "A1.2",
       "targetName": "Bedroom2_DeskLamp",
       "instruction": "Finde die Schreibtischlampe im zweiten Schlafzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast die Schreibtischlampe erkannt.",
       "englishInstruction": "Identify the desk lamp in bedroom 2; aim at it and tap “Anhören”."
     },
     {
@@ -825,7 +744,6 @@
       "level": "A1.2",
       "targetName": "Bedroom2_Bookcase",
       "instruction": "Finde das Bücherregal im zweiten Schlafzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast das Bücherregal erkannt.",
       "englishInstruction": "Identify the bookcase in bedroom 2; aim at it and tap “Anhören”."
     },
     {
@@ -834,7 +752,6 @@
       "level": "A1.2",
       "targetName": "Bedroom2_Book",
       "instruction": "Finde das Buch im zweiten Schlafzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast das Buch erkannt.",
       "englishInstruction": "Identify the book in bedroom 2; aim at it and tap “Anhören”."
     },
     {
@@ -843,7 +760,6 @@
       "level": "A1.2",
       "targetName": "Living_Sofa",
       "instruction": "Finde das Sofa im Wohnzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast das Sofa erkannt.",
       "englishInstruction": "Identify the sofa in the living room; aim at it and tap “Anhören”."
     },
     {
@@ -852,7 +768,6 @@
       "level": "A1.2",
       "targetName": "Living_Armchair",
       "instruction": "Finde den Sessel im Wohnzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Sessel erkannt.",
       "englishInstruction": "Identify the armchair in the living room; aim at it and tap “Anhören”."
     },
     {
@@ -861,7 +776,6 @@
       "level": "A1.2",
       "targetName": "Living_CoffeeTable",
       "instruction": "Finde den Couchtisch im Wohnzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Couchtisch erkannt.",
       "englishInstruction": "Identify the coffee table in the living room; aim at it and tap “Anhören”."
     },
     {
@@ -870,7 +784,6 @@
       "level": "A1.2",
       "targetName": "Living_TVStand",
       "instruction": "Finde den Fernsehtisch im Wohnzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Fernsehtisch erkannt.",
       "englishInstruction": "Identify the TV stand in the living room; aim at it and tap “Anhören”."
     },
     {
@@ -879,7 +792,6 @@
       "level": "A1.2",
       "targetName": "Living_TV",
       "instruction": "Finde den Fernseher im Wohnzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Fernseher erkannt.",
       "englishInstruction": "Identify the television in the living room; aim at it and tap “Anhören”."
     },
     {
@@ -888,7 +800,6 @@
       "level": "A1.2",
       "targetName": "Living_Remote",
       "instruction": "Finde die Fernbedienung im Wohnzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast die Fernbedienung erkannt.",
       "englishInstruction": "Identify the remote control in the living room; aim at it and tap “Anhören”."
     },
     {
@@ -897,7 +808,6 @@
       "level": "A1.2",
       "targetName": "Living_Cushion",
       "instruction": "Finde das Sofakissen im Wohnzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast das Sofakissen erkannt.",
       "englishInstruction": "Identify the sofa cushion in the living room; aim at it and tap “Anhören”."
     },
     {
@@ -906,7 +816,6 @@
       "level": "A1.2",
       "targetName": "Living_Throw",
       "instruction": "Finde die Wohndecke im Wohnzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast die Wohndecke erkannt.",
       "englishInstruction": "Identify the throw blanket in the living room; aim at it and tap “Anhören”."
     },
     {
@@ -915,7 +824,6 @@
       "level": "A1.2",
       "targetName": "Living_Rug",
       "instruction": "Finde den Teppich im Wohnzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Teppich erkannt.",
       "englishInstruction": "Identify the rug in the living room; aim at it and tap “Anhören”."
     },
     {
@@ -924,7 +832,6 @@
       "level": "A1.2",
       "targetName": "Living_Curtain",
       "instruction": "Finde den Vorhang im Wohnzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Vorhang erkannt.",
       "englishInstruction": "Identify the curtain in the living room; aim at it and tap “Anhören”."
     },
     {
@@ -933,7 +840,6 @@
       "level": "A1.2",
       "targetName": "Living_FloorLamp",
       "instruction": "Finde die Stehlampe im Wohnzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast die Stehlampe erkannt.",
       "englishInstruction": "Identify the floor lamp in the living room; aim at it and tap “Anhören”."
     },
     {
@@ -942,7 +848,6 @@
       "level": "A1.2",
       "targetName": "Living_CeilingLight",
       "instruction": "Finde die Deckenleuchte im Wohnzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast die Deckenleuchte erkannt.",
       "englishInstruction": "Identify the ceiling light in the living room; aim at it and tap “Anhören”."
     },
     {
@@ -951,7 +856,6 @@
       "level": "A1.2",
       "targetName": "Living_Plant",
       "instruction": "Finde die Zimmerpflanze im Wohnzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast die Zimmerpflanze erkannt.",
       "englishInstruction": "Identify the houseplant in the living room; aim at it and tap “Anhören”."
     },
     {
@@ -960,7 +864,6 @@
       "level": "A1.2",
       "targetName": "Living_Pot",
       "instruction": "Finde den Blumentopf im Wohnzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Blumentopf erkannt.",
       "englishInstruction": "Identify the plant pot in the living room; aim at it and tap “Anhören”."
     },
     {
@@ -969,7 +872,6 @@
       "level": "A1.2",
       "targetName": "Living_Picture",
       "instruction": "Finde das Bild im Wohnzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast das Bild erkannt.",
       "englishInstruction": "Identify the picture in the living room; aim at it and tap “Anhören”."
     },
     {
@@ -978,7 +880,6 @@
       "level": "A1.2",
       "targetName": "Hall_ShoeCabinet",
       "instruction": "Finde den Schuhschrank im Flur und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Schuhschrank erkannt.",
       "englishInstruction": "Identify the shoe cabinet in the hallway; aim at it and tap “Anhören”."
     },
     {
@@ -987,7 +888,6 @@
       "level": "A1.2",
       "targetName": "Hall_CoatRack",
       "instruction": "Finde die Garderobe im Flur und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast die Garderobe erkannt.",
       "englishInstruction": "Identify the coat rack in the hallway; aim at it and tap “Anhören”."
     },
     {
@@ -996,7 +896,6 @@
       "level": "A1.2",
       "targetName": "Hall_Mat",
       "instruction": "Finde die Fußmatte im Flur und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast die Fußmatte erkannt.",
       "englishInstruction": "Identify the doormat in the hallway; aim at it and tap “Anhören”."
     },
     {
@@ -1005,7 +904,6 @@
       "level": "A1.2",
       "targetName": "Hall_Bench",
       "instruction": "Finde die Sitzbank im Flur und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast die Sitzbank erkannt.",
       "englishInstruction": "Identify the entrance bench in the hallway; aim at it and tap “Anhören”."
     },
     {
@@ -1014,7 +912,6 @@
       "level": "A1.2",
       "targetName": "Hall_Key",
       "instruction": "Finde den Schlüssel im Flur und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Schlüssel erkannt.",
       "englishInstruction": "Identify the key in the hallway; aim at it and tap “Anhören”."
     },
     {
@@ -1023,7 +920,6 @@
       "level": "A1.2",
       "targetName": "Hall_KeyRack",
       "instruction": "Finde das Schlüsselbrett im Flur und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast das Schlüsselbrett erkannt.",
       "englishInstruction": "Identify the key rack in the hallway; aim at it and tap “Anhören”."
     },
     {
@@ -1032,7 +928,6 @@
       "level": "A1.2",
       "targetName": "Hall_Umbrella",
       "instruction": "Finde den Regenschirm im Flur und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Regenschirm erkannt.",
       "englishInstruction": "Identify the umbrella in the hallway; aim at it and tap “Anhören”."
     },
     {
@@ -1041,7 +936,6 @@
       "level": "A1.2",
       "targetName": "Hall_UmbrellaStand",
       "instruction": "Finde den Schirmständer im Flur und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Schirmständer erkannt.",
       "englishInstruction": "Identify the umbrella stand in the hallway; aim at it and tap “Anhören”."
     },
     {
@@ -1050,7 +944,6 @@
       "level": "A1.2",
       "targetName": "Hall_Clock",
       "instruction": "Finde die Wanduhr im Flur und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast die Wanduhr erkannt.",
       "englishInstruction": "Identify the wall clock in the hallway; aim at it and tap “Anhören”."
     },
     {
@@ -1059,7 +952,6 @@
       "level": "A1.2",
       "targetName": "Bath_Mirror",
       "instruction": "Finde den Spiegel im Bad und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Spiegel erkannt.",
       "englishInstruction": "Identify the mirror in the bathroom; aim at it and tap “Anhören”."
     },
     {
@@ -1068,7 +960,6 @@
       "level": "A1.2",
       "targetName": "Bath_Towel",
       "instruction": "Finde das Handtuch im Bad und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast das Handtuch erkannt.",
       "englishInstruction": "Identify the towel in the bathroom; aim at it and tap “Anhören”."
     },
     {
@@ -1077,7 +968,6 @@
       "level": "A1.2",
       "targetName": "Bath_TowelRail",
       "instruction": "Finde den Handtuchhalter im Bad und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Handtuchhalter erkannt.",
       "englishInstruction": "Identify the towel rail in the bathroom; aim at it and tap “Anhören”."
     },
     {
@@ -1086,7 +976,6 @@
       "level": "A1.2",
       "targetName": "Bath_Soap",
       "instruction": "Finde die Seife im Bad und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast die Seife erkannt.",
       "englishInstruction": "Identify the soap in the bathroom; aim at it and tap “Anhören”."
     },
     {
@@ -1095,7 +984,6 @@
       "level": "A1.2",
       "targetName": "Bath_ToiletBrush",
       "instruction": "Finde die Toilettenbürste im Bad und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast die Toilettenbürste erkannt.",
       "englishInstruction": "Identify the toilet brush in the bathroom; aim at it and tap “Anhören”."
     },
     {
@@ -1104,7 +992,6 @@
       "level": "A1.2",
       "targetName": "Bath_PaperHolder",
       "instruction": "Finde den Toilettenpapierhalter im Bad und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Toilettenpapierhalter erkannt.",
       "englishInstruction": "Identify the toilet roll holder in the bathroom; aim at it and tap “Anhören”."
     },
     {
@@ -1113,7 +1000,6 @@
       "level": "A1.2",
       "targetName": "Bath_Washer",
       "instruction": "Finde die Waschmaschine im Bad und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast die Waschmaschine erkannt.",
       "englishInstruction": "Identify the washing machine in the bathroom; aim at it and tap “Anhören”."
     },
     {
@@ -1122,7 +1008,6 @@
       "level": "A1.2",
       "targetName": "Bath_LaundryBasket",
       "instruction": "Finde den Wäschekorb im Bad und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Wäschekorb erkannt.",
       "englishInstruction": "Identify the laundry basket in the bathroom; aim at it and tap “Anhören”."
     },
     {
@@ -1131,7 +1016,6 @@
       "level": "A1.2",
       "targetName": "Bath_Detergent",
       "instruction": "Finde das Waschmittel im Bad und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast das Waschmittel erkannt.",
       "englishInstruction": "Identify the laundry detergent in the bathroom; aim at it and tap “Anhören”."
     },
     {
@@ -1140,7 +1024,6 @@
       "level": "A1.2",
       "targetName": "Bedroom2_DryingRack",
       "instruction": "Finde den Wäscheständer im zweiten Schlafzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Wäscheständer erkannt.",
       "englishInstruction": "Identify the drying rack in the bedroom 2; aim at it and tap “Anhören”."
     },
     {
@@ -1149,7 +1032,6 @@
       "level": "A1.2",
       "targetName": "Bedroom2_ClothesPeg",
       "instruction": "Finde die Wäscheklammer im zweiten Schlafzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast die Wäscheklammer erkannt.",
       "englishInstruction": "Identify the clothes peg in the bedroom 2; aim at it and tap “Anhören”."
     },
     {
@@ -1158,7 +1040,6 @@
       "level": "A1.2",
       "targetName": "Bath_Vacuum",
       "instruction": "Finde den Staubsauger im Bad und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Staubsauger erkannt.",
       "englishInstruction": "Identify the vacuum cleaner in the bathroom; aim at it and tap “Anhören”."
     },
     {
@@ -1167,7 +1048,6 @@
       "level": "A1.2",
       "targetName": "Bath_Broom",
       "instruction": "Finde den Besen im Bad und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Besen erkannt.",
       "englishInstruction": "Identify the broom in the bathroom; aim at it and tap “Anhören”."
     },
     {
@@ -1176,7 +1056,6 @@
       "level": "A1.2",
       "targetName": "Bath_Dustpan",
       "instruction": "Finde das Kehrblech im Bad und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast das Kehrblech erkannt.",
       "englishInstruction": "Identify the dustpan in the bathroom; aim at it and tap “Anhören”."
     },
     {
@@ -1185,7 +1064,6 @@
       "level": "A1.2",
       "targetName": "Bath_Mop",
       "instruction": "Finde den Wischmopp im Bad und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Wischmopp erkannt.",
       "englishInstruction": "Identify the mop in the bathroom; aim at it and tap “Anhören”."
     },
     {
@@ -1194,7 +1072,6 @@
       "level": "A1.2",
       "targetName": "Bath_BinBag",
       "instruction": "Finde die Mülltüte im Bad und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast die Mülltüte erkannt.",
       "englishInstruction": "Identify the bin bag in the bathroom; aim at it and tap “Anhören”."
     },
     {
@@ -1203,7 +1080,6 @@
       "level": "A1.2",
       "targetName": "Hall_LightSwitch",
       "instruction": "Finde den Lichtschalter im Flur und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Lichtschalter erkannt.",
       "englishInstruction": "Identify the light switch in the hallway; aim at it and tap “Anhören”."
     },
     {
@@ -1212,7 +1088,6 @@
       "level": "A1.2",
       "targetName": "Hall_PowerSocket",
       "instruction": "Finde die Steckdose im Flur und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast die Steckdose erkannt.",
       "englishInstruction": "Identify the power socket in the hallway; aim at it and tap “Anhören”."
     },
     {
@@ -1221,7 +1096,6 @@
       "level": "A1.2",
       "targetName": "Living_Radiator",
       "instruction": "Finde den Heizkörper im Wohnzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Heizkörper erkannt.",
       "englishInstruction": "Identify the radiator in the living room; aim at it and tap “Anhören”."
     },
     {
@@ -1230,7 +1104,6 @@
       "level": "A1.2",
       "targetName": "Living_Thermostat",
       "instruction": "Finde das Thermostat im Wohnzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast das Thermostat erkannt.",
       "englishInstruction": "Identify the thermostat in the living room; aim at it and tap “Anhören”."
     },
     {
@@ -1239,7 +1112,6 @@
       "level": "A1.2",
       "targetName": "Kitchen_Scissors",
       "instruction": "Finde die Küchenschere in der Küche und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast die Küchenschere erkannt.",
       "englishInstruction": "Identify the kitchen scissors in the kitchen; aim at it and tap “Anhören”."
     },
     {
@@ -1248,7 +1120,6 @@
       "level": "A1.2",
       "targetName": "Kitchen_PaperRoll",
       "instruction": "Finde die Küchenrolle in der Küche und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast die Küchenrolle erkannt.",
       "englishInstruction": "Identify the kitchen roll in the kitchen; aim at it and tap “Anhören”."
     },
     {
@@ -1257,7 +1128,6 @@
       "level": "A1.2",
       "targetName": "Kitchen_Toaster",
       "instruction": "Finde den Toaster in der Küche und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Toaster erkannt.",
       "englishInstruction": "Identify the toaster in the kitchen; aim at it and tap “Anhören”."
     },
     {
@@ -1266,7 +1136,6 @@
       "level": "A1.2",
       "targetName": "Kitchen_CoffeeMachine",
       "instruction": "Finde die Kaffeemaschine in der Küche und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast die Kaffeemaschine erkannt.",
       "englishInstruction": "Identify the coffee machine in the kitchen; aim at it and tap “Anhören”."
     },
     {
@@ -1275,7 +1144,6 @@
       "level": "A1.2",
       "targetName": "Kitchen_Scale",
       "instruction": "Finde die Küchenwaage in der Küche und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast die Küchenwaage erkannt.",
       "englishInstruction": "Identify the kitchen scale in the kitchen; aim at it and tap “Anhören”."
     },
     {
@@ -1284,7 +1152,6 @@
       "level": "A1.2",
       "targetName": "Loeffel_Spoon",
       "instruction": "Du möchtest Suppe essen. Nimm das passende Besteckteil.",
-      "success": "Richtig! Du hast den Löffel genommen.",
       "reviewOf": "CUR-001",
       "englishInstruction": "Pick up the appropriate utensil for soup."
     },
@@ -1294,7 +1161,6 @@
       "level": "A1.2",
       "targetName": "Gabel_Fork",
       "instruction": "Nimm das Besteckteil mit den Zinken.",
-      "success": "Richtig! Du hast die Gabel genommen.",
       "reviewOf": "CUR-002",
       "englishInstruction": "Pick up the piece of cutlery with tines."
     },
@@ -1304,7 +1170,6 @@
       "level": "A1.2",
       "targetName": "Messer_Knife",
       "instruction": "Nimm das Besteckteil mit der Klinge.",
-      "success": "Richtig! Du hast das Messer genommen.",
       "reviewOf": "CUR-006",
       "englishInstruction": "Pick up the piece of cutlery with a blade."
     },
@@ -1314,7 +1179,6 @@
       "level": "A1.2",
       "targetName": "Teller_Plate",
       "instruction": "Nimm das flache Geschirrstück für das Essen.",
-      "success": "Richtig! Du hast den Teller genommen.",
       "reviewOf": "CUR-003",
       "englishInstruction": "Pick up the flat dish used for food."
     },
@@ -1324,7 +1188,6 @@
       "level": "A1.2",
       "targetName": "Glas_DrinkingGlass",
       "instruction": "Nimm das Trinkglas für Wasser.",
-      "success": "Richtig! Du hast das Glas genommen.",
       "reviewOf": "CUR-004",
       "englishInstruction": "Pick up the drinking glass for water."
     },
@@ -1334,7 +1197,6 @@
       "level": "A1.2",
       "targetName": "Contents_Cup",
       "instruction": "Nimm die kleine Tasse mit dem Henkel.",
-      "success": "Richtig! Du hast die Tasse genommen.",
       "reviewOf": "CUR-005",
       "englishInstruction": "Pick up the small cup with a handle."
     },
@@ -1344,7 +1206,6 @@
       "level": "A1.2",
       "targetName": "Contents_Mug",
       "instruction": "Nimm den Becher, nicht das Glas.",
-      "success": "Richtig! Du hast den Becher genommen.",
       "reviewOf": "CUR-017",
       "englishInstruction": "Pick up the mug rather than the glass."
     },
@@ -1354,7 +1215,6 @@
       "level": "A2.1",
       "targetName": "Contents_Saucer",
       "instruction": "Nimm den kleinen Teller für die Tasse.",
-      "success": "Richtig! Du hast die Untertasse genommen.",
       "reviewOf": "CUR-018",
       "englishInstruction": "Pick up the small plate for the cup."
     },
@@ -1364,7 +1224,6 @@
       "level": "A2.1",
       "targetName": "Schuessel_Bowl",
       "instruction": "Nimm das tiefe Geschirrstück für den Salat.",
-      "success": "Richtig! Du hast die Schüssel genommen.",
       "reviewOf": "CUR-019",
       "englishInstruction": "Pick up the deep dish for salad."
     },
@@ -1374,7 +1233,6 @@
       "level": "A2.1",
       "targetName": "Kochtopf_Pot",
       "instruction": "Nimm den Topf, nicht die Pfanne.",
-      "success": "Richtig! Du hast den Kochtopf genommen.",
       "reviewOf": "CUR-031",
       "englishInstruction": "Pick up the pot rather than the frying pan."
     },
@@ -1384,7 +1242,6 @@
       "level": "A2.1",
       "targetName": "Bratpfanne_FryingPan",
       "instruction": "Nimm das Kochgeschirr mit dem langen Stiel.",
-      "success": "Richtig! Du hast die Bratpfanne genommen.",
       "reviewOf": "CUR-032",
       "englishInstruction": "Pick up the cookware with a long handle."
     },
@@ -1394,7 +1251,6 @@
       "level": "A2.1",
       "targetName": "Schneidebrett_CuttingBoard",
       "instruction": "Nimm die Unterlage zum Schneiden.",
-      "success": "Richtig! Du hast das Schneidebrett genommen.",
       "reviewOf": "CUR-030",
       "englishInstruction": "Pick up the board used for cutting."
     },
@@ -1404,7 +1260,6 @@
       "level": "A2.1",
       "targetName": "Wasserkessel_Kettle",
       "instruction": "Nimm den Kessel für das Wasser.",
-      "success": "Richtig! Du hast den Wasserkessel genommen.",
       "reviewOf": "CUR-033",
       "englishInstruction": "Pick up the kettle for water."
     },
@@ -1414,7 +1269,6 @@
       "level": "A2.1",
       "targetName": "Contents_Teapot",
       "instruction": "Nimm die Kanne für den Tee.",
-      "success": "Richtig! Du hast die Teekanne genommen.",
       "reviewOf": "CUR-034",
       "englishInstruction": "Pick up the pot for tea."
     },
@@ -1424,7 +1278,6 @@
       "level": "A2.1",
       "targetName": "Contents_MeasuringJug",
       "instruction": "Nimm das Gefäß zum Abmessen von Flüssigkeiten.",
-      "success": "Richtig! Du hast den Messbecher genommen.",
       "reviewOf": "CUR-035",
       "englishInstruction": "Pick up the vessel used to measure liquids."
     },
@@ -1434,7 +1287,6 @@
       "level": "A2.1",
       "targetName": "Contents_Colander",
       "instruction": "Nimm das Küchengerät, durch das Wasser ablaufen kann.",
-      "success": "Richtig! Du hast das Sieb genommen.",
       "reviewOf": "CUR-036",
       "englishInstruction": "Pick up the kitchen tool through which water drains."
     },
@@ -1444,7 +1296,6 @@
       "level": "A2.1",
       "targetName": "Contents_Grater",
       "instruction": "Nimm das Gerät, mit dem man Käse reibt.",
-      "success": "Richtig! Du hast die Reibe genommen.",
       "reviewOf": "CUR-037",
       "englishInstruction": "Pick up the tool used to grate cheese."
     },
@@ -1454,7 +1305,6 @@
       "level": "A2.1",
       "targetName": "Contents_Peeler",
       "instruction": "Nimm das Gerät zum Schälen von Gemüse.",
-      "success": "Richtig! Du hast den Schäler genommen.",
       "reviewOf": "CUR-038",
       "englishInstruction": "Pick up the tool used to peel vegetables."
     },
@@ -1464,7 +1314,6 @@
       "level": "A2.1",
       "targetName": "Contents_Spatula",
       "instruction": "Nimm das Gerät zum Wenden von Essen in der Pfanne.",
-      "success": "Richtig! Du hast den Pfannenwender genommen.",
       "reviewOf": "CUR-039",
       "englishInstruction": "Pick up the tool used to turn food in the pan."
     },
@@ -1474,7 +1323,6 @@
       "level": "A2.1",
       "targetName": "Contents_CanOpener",
       "instruction": "Nimm das Gerät zum Öffnen von Konservendosen.",
-      "success": "Richtig! Du hast den Dosenöffner genommen.",
       "reviewOf": "CUR-040",
       "englishInstruction": "Pick up the tool used to open food cans."
     },
@@ -1484,7 +1332,6 @@
       "level": "A2.1",
       "targetName": "Contents_RollingPin",
       "instruction": "Nimm das Gerät zum Ausrollen von Teig.",
-      "success": "Richtig! Du hast das Nudelholz genommen.",
       "reviewOf": "CUR-041",
       "englishInstruction": "Pick up the tool used to roll dough."
     },
@@ -1494,7 +1341,6 @@
       "level": "A2.1",
       "targetName": "Contents_BakingTin",
       "instruction": "Nimm die Form für einen Kuchen.",
-      "success": "Richtig! Du hast die Backform genommen.",
       "reviewOf": "CUR-042",
       "englishInstruction": "Pick up the cake tin."
     },
@@ -1504,7 +1350,6 @@
       "level": "A2.1",
       "targetName": "Contents_Casserole",
       "instruction": "Nimm die Form für einen Auflauf.",
-      "success": "Richtig! Du hast die Auflaufform genommen.",
       "reviewOf": "CUR-043",
       "englishInstruction": "Pick up the casserole dish."
     },
@@ -1514,7 +1359,6 @@
       "level": "A2.1",
       "targetName": "Contents_StorageBox",
       "instruction": "Nimm den Behälter zum Aufbewahren von Lebensmitteln.",
-      "success": "Richtig! Du hast die Vorratsdose genommen.",
       "reviewOf": "CUR-029",
       "englishInstruction": "Pick up the food storage container."
     },
@@ -1524,7 +1368,6 @@
       "level": "A2.1",
       "targetName": "Contents_SugarBowl",
       "instruction": "Nimm den Behälter für den Zucker.",
-      "success": "Richtig! Du hast die Zuckerdose genommen.",
       "reviewOf": "CUR-028",
       "englishInstruction": "Pick up the sugar bowl."
     },
@@ -1534,7 +1377,6 @@
       "level": "A2.1",
       "targetName": "Salzstreuer_SaltShaker",
       "instruction": "Nimm den Streuer für Salz.",
-      "success": "Richtig! Du hast den Salzstreuer genommen.",
       "reviewOf": "CUR-020",
       "englishInstruction": "Pick up the shaker for salt."
     },
@@ -1544,7 +1386,6 @@
       "level": "A2.1",
       "targetName": "Pfefferstreuer_PepperShaker",
       "instruction": "Nimm den Streuer für Pfeffer.",
-      "success": "Richtig! Du hast den Pfefferstreuer genommen.",
       "reviewOf": "CUR-021",
       "englishInstruction": "Pick up the shaker for pepper."
     },
@@ -1554,7 +1395,6 @@
       "level": "A2.1",
       "targetName": "Contents_Apple",
       "instruction": "Nimm das Obst, das du als „Apfel“ kennengelernt hast.",
-      "success": "Richtig! Du hast den Apfel genommen.",
       "reviewOf": "CUR-007",
       "englishInstruction": "Pick up the fruit introduced as an apple."
     },
@@ -1564,7 +1404,6 @@
       "level": "A2.1",
       "targetName": "Contents_Tomato",
       "instruction": "Nimm die Tomate für einen Salat.",
-      "success": "Richtig! Du hast die Tomate genommen.",
       "reviewOf": "CUR-008",
       "englishInstruction": "Pick up the tomato for a salad."
     },
@@ -1574,7 +1413,6 @@
       "level": "A2.1",
       "targetName": "Contents_Cucumber",
       "instruction": "Nimm die Gurke für einen Salat.",
-      "success": "Richtig! Du hast die Gurke genommen.",
       "reviewOf": "CUR-009",
       "englishInstruction": "Pick up the cucumber for a salad."
     },
@@ -1584,7 +1422,6 @@
       "level": "A2.1",
       "targetName": "Contents_Egg",
       "instruction": "Nimm das Ei für das Frühstück.",
-      "success": "Richtig! Du hast das Ei genommen.",
       "reviewOf": "CUR-010",
       "englishInstruction": "Pick up the egg for breakfast."
     },
@@ -1594,7 +1431,6 @@
       "level": "A2.1",
       "targetName": "Contents_Milk",
       "instruction": "Nimm das Getränk für das Müsli: die Milch.",
-      "success": "Richtig! Du hast die Milch genommen.",
       "reviewOf": "CUR-011",
       "englishInstruction": "Pick up the drink for muesli: milk."
     },
@@ -1604,7 +1440,6 @@
       "level": "A2.1",
       "targetName": "Contents_Cheese",
       "instruction": "Nimm das Milchprodukt, das man reiben kann: den Käse.",
-      "success": "Richtig! Du hast den Käse genommen.",
       "reviewOf": "CUR-012",
       "englishInstruction": "Pick up the dairy product that can be grated: cheese."
     },
@@ -1614,7 +1449,6 @@
       "level": "A2.1",
       "targetName": "Contents_Butter",
       "instruction": "Nimm die Butter für das Frühstück.",
-      "success": "Richtig! Du hast die Butter genommen.",
       "reviewOf": "CUR-013",
       "englishInstruction": "Pick up the butter for breakfast."
     },
@@ -1624,7 +1458,6 @@
       "level": "A2.1",
       "targetName": "Contents_Yogurt",
       "instruction": "Nimm den Joghurt, nicht die Milch.",
-      "success": "Richtig! Du hast den Joghurt genommen.",
       "reviewOf": "CUR-014",
       "englishInstruction": "Pick up the yogurt rather than the milk."
     },
@@ -1634,7 +1467,6 @@
       "level": "A2.1",
       "targetName": "Contents_Jam",
       "instruction": "Nimm den süßen Fruchtaufstrich.",
-      "success": "Richtig! Du hast die Marmelade genommen.",
       "reviewOf": "CUR-015",
       "englishInstruction": "Pick up the sweet fruit spread."
     },
@@ -1644,7 +1476,6 @@
       "level": "A2.1",
       "targetName": "Contents_Juice",
       "instruction": "Nimm den Saft, nicht den Tee.",
-      "success": "Richtig! Du hast den Saft genommen.",
       "reviewOf": "CUR-016",
       "englishInstruction": "Pick up the juice rather than the tea."
     },
@@ -1654,7 +1485,6 @@
       "level": "A2.1",
       "targetName": "Contents_Tea",
       "instruction": "Nimm den Tee für die Teekanne.",
-      "success": "Richtig! Du hast den Tee genommen.",
       "reviewOf": "CUR-022",
       "englishInstruction": "Pick up the tea for the teapot."
     },
@@ -1664,7 +1494,6 @@
       "level": "A2.1",
       "targetName": "Contents_Coffee",
       "instruction": "Nimm den Kaffee für das Frühstück.",
-      "success": "Richtig! Du hast den Kaffee genommen.",
       "reviewOf": "CUR-023",
       "englishInstruction": "Pick up the coffee for breakfast."
     },
@@ -1674,7 +1503,6 @@
       "level": "A2.1",
       "targetName": "Contents_Cereal",
       "instruction": "Nimm das Müsli für die Schüssel.",
-      "success": "Richtig! Du hast das Müsli genommen.",
       "reviewOf": "CUR-024",
       "englishInstruction": "Pick up the muesli for the bowl."
     },
@@ -1684,7 +1512,6 @@
       "level": "A2.1",
       "targetName": "Contents_Rice",
       "instruction": "Nimm den Reis, nicht die Nudeln.",
-      "success": "Richtig! Du hast den Reis genommen.",
       "reviewOf": "CUR-025",
       "englishInstruction": "Pick up the rice rather than the pasta."
     },
@@ -1694,7 +1521,6 @@
       "level": "A2.1",
       "targetName": "Contents_Pasta",
       "instruction": "Nimm die Nudeln für das Abendessen.",
-      "success": "Richtig! Du hast die Nudeln genommen.",
       "reviewOf": "CUR-026",
       "englishInstruction": "Pick up the pasta for dinner."
     },
@@ -1704,7 +1530,6 @@
       "level": "A2.1",
       "targetName": "Contents_Flour",
       "instruction": "Nimm das Mehl für einen Kuchen.",
-      "success": "Richtig! Du hast das Mehl genommen.",
       "reviewOf": "CUR-027",
       "englishInstruction": "Pick up the flour for a cake."
     },
@@ -1714,7 +1539,6 @@
       "level": "A2.1",
       "targetName": "Contents_IceCream",
       "instruction": "Nimm das Eis aus unserem Wortschatz.",
-      "success": "Richtig! Du hast das Eis genommen.",
       "reviewOf": "CUR-044",
       "englishInstruction": "Pick up the ice cream from our vocabulary."
     },
@@ -1724,7 +1548,6 @@
       "level": "A2.1",
       "targetName": "Contents_WineGlass",
       "instruction": "Nimm das Glas mit dem Stiel.",
-      "success": "Richtig! Du hast das Weinglas genommen.",
       "reviewOf": "CUR-045",
       "englishInstruction": "Pick up the stemmed glass."
     },
@@ -1734,7 +1557,6 @@
       "level": "A2.1",
       "targetName": "Geschirrtuch_Portable",
       "instruction": "Nimm das Tuch zum Abtrocknen des Geschirrs.",
-      "success": "Richtig! Du hast das Geschirrtuch genommen.",
       "reviewOf": "CUR-046",
       "englishInstruction": "Pick up the towel used to dry dishes."
     },
@@ -1744,7 +1566,6 @@
       "level": "A2.1",
       "targetName": "Spuelschwamm_Sponge",
       "instruction": "Nimm den Schwamm zum Spülen.",
-      "success": "Richtig! Du hast den Spülschwamm genommen.",
       "reviewOf": "CUR-047",
       "englishInstruction": "Pick up the sponge used for washing dishes."
     },
@@ -1754,7 +1575,6 @@
       "level": "A2.1",
       "targetName": "Spuelmittel_DishSoap",
       "instruction": "Nimm das Mittel zum Spülen des Geschirrs.",
-      "success": "Richtig! Du hast das Spülmittel genommen.",
       "reviewOf": "CUR-048",
       "englishInstruction": "Pick up the dishwashing liquid."
     },
@@ -1764,7 +1584,6 @@
       "level": "A2.1",
       "targetName": "Contents_DishBrush",
       "instruction": "Nimm die Bürste zum Spülen.",
-      "success": "Richtig! Du hast die Spülbürste genommen.",
       "reviewOf": "CUR-049",
       "englishInstruction": "Pick up the dish brush."
     },
@@ -1774,7 +1593,6 @@
       "level": "A2.1",
       "targetName": "Abtropfgestell_DishRack",
       "instruction": "Nimm das Gestell zum Trocknen des Geschirrs.",
-      "success": "Richtig! Du hast das Abtropfgestell genommen.",
       "reviewOf": "CUR-050",
       "englishInstruction": "Pick up the dish drying rack."
     },
@@ -1784,7 +1602,6 @@
       "level": "A2.1",
       "targetName": "Muelleimer_TrashBin",
       "instruction": "Nimm den Behälter für Abfall.",
-      "success": "Richtig! Du hast den Mülleimer genommen.",
       "reviewOf": "CUR-051",
       "englishInstruction": "Pick up the rubbish bin."
     },
@@ -1794,7 +1611,6 @@
       "level": "A2.1",
       "targetName": "Contents_Bucket",
       "instruction": "Nimm den Eimer zum Putzen.",
-      "success": "Richtig! Du hast den Eimer genommen.",
       "reviewOf": "CUR-052",
       "englishInstruction": "Pick up the bucket used for cleaning."
     },
@@ -1804,7 +1620,6 @@
       "level": "A2.1",
       "targetName": "Contents_Cleaner",
       "instruction": "Nimm das Reinigungsmittel, nicht das Spülmittel.",
-      "success": "Richtig! Du hast das Reinigungsmittel genommen.",
       "reviewOf": "CUR-053",
       "englishInstruction": "Pick up the cleaning product rather than dishwashing liquid."
     },
@@ -1814,7 +1629,6 @@
       "level": "A2.1",
       "targetName": "Bath_Toilet",
       "instruction": "Finde die Toilette im Bad und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast die Toilette erkannt.",
       "reviewOf": "CUR-054",
       "englishInstruction": "Find the toilet in the bathroom and tap “Anhören”."
     },
@@ -1824,7 +1638,6 @@
       "level": "A2.1",
       "targetName": "Bath_Cistern",
       "instruction": "Finde den Wasserbehälter über der Toilette und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Spülkasten erkannt.",
       "reviewOf": "CUR-055",
       "englishInstruction": "Find the tank above the toilet and tap “Anhören”."
     },
@@ -1834,7 +1647,6 @@
       "level": "A2.1",
       "targetName": "Bath_Washbasin",
       "instruction": "Finde das Becken zum Händewaschen und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast das Waschbecken erkannt.",
       "reviewOf": "CUR-056",
       "englishInstruction": "Find the handwashing basin and tap “Anhören”."
     },
@@ -1844,7 +1656,6 @@
       "level": "A2.1",
       "targetName": "Bath_Mirror",
       "instruction": "Finde den Spiegel im Bad und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Spiegel erkannt.",
       "reviewOf": "CUR-109",
       "englishInstruction": "Find the bathroom mirror and tap “Anhören”."
     },
@@ -1854,7 +1665,6 @@
       "level": "A2.1",
       "targetName": "Bedroom1_Bed",
       "instruction": "Finde das Bett im ersten Schlafzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast das Bett erkannt.",
       "reviewOf": "CUR-064",
       "englishInstruction": "Find the first bedroom bed and tap “Anhören”."
     },
@@ -1864,7 +1674,6 @@
       "level": "A2.1",
       "targetName": "Bedroom2_Bed",
       "instruction": "Finde das Bett im zweiten Schlafzimmer und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast das Bett erkannt.",
       "reviewOf": "CUR-074",
       "englishInstruction": "Find the second bedroom bed and tap “Anhören”."
     },
@@ -1874,7 +1683,6 @@
       "level": "A2.1",
       "targetName": "Living_Remote",
       "instruction": "Finde das Gerät zum Bedienen des Fernsehers und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast die Fernbedienung erkannt.",
       "reviewOf": "CUR-089",
       "englishInstruction": "Find the TV control device and tap “Anhören”."
     },
@@ -1884,7 +1692,6 @@
       "level": "A2.1",
       "targetName": "Hall_Key",
       "instruction": "Finde den Schlüssel, nicht das Schlüsselbrett, und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Schlüssel erkannt.",
       "reviewOf": "CUR-104",
       "englishInstruction": "Find the key rather than the key rack and tap “Anhören”."
     },
@@ -1894,7 +1701,6 @@
       "level": "A2.1",
       "targetName": "Hall_Umbrella",
       "instruction": "Finde den Gegenstand für Regentage und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Regenschirm erkannt.",
       "reviewOf": "CUR-106",
       "englishInstruction": "Find the item used on rainy days and tap “Anhören”."
     },
@@ -1904,7 +1710,6 @@
       "level": "A2.1",
       "targetName": "Bath_Washer",
       "instruction": "Finde das Gerät zum Waschen der Kleidung und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast die Waschmaschine erkannt.",
       "reviewOf": "CUR-115",
       "englishInstruction": "Find the machine for washing clothes and tap “Anhören”."
     },
@@ -1914,7 +1719,6 @@
       "level": "A2.1",
       "targetName": "Bedroom2_DryingRack",
       "instruction": "Finde das Gestell zum Trocknen der Kleidung und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Wäscheständer erkannt.",
       "reviewOf": "CUR-118",
       "englishInstruction": "Find the rack for drying clothes and tap “Anhören”."
     },
@@ -1924,7 +1728,6 @@
       "level": "A2.1",
       "targetName": "Bath_Broom",
       "instruction": "Finde das Reinigungsgerät ohne Motor und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Besen erkannt.",
       "reviewOf": "CUR-121",
       "englishInstruction": "Find the cleaning tool without a motor and tap “Anhören”."
     },
@@ -1934,7 +1737,6 @@
       "level": "A2.1",
       "targetName": "Bath_Vacuum",
       "instruction": "Finde das Reinigungsgerät mit Motor und tippe auf „Anhören“.",
-      "success": "Richtig! Du hast den Staubsauger erkannt.",
       "reviewOf": "CUR-120",
       "englishInstruction": "Find the cleaning tool with a motor and tap “Anhören”."
     },
@@ -1944,7 +1746,6 @@
       "level": "A2.2",
       "targetName": "Loeffel_Spoon",
       "instruction": "Nimm den Gegenstand mit dem Namen „Löffel“. Wähle den Artikel in der Grundform.",
-      "success": "Richtig! Die Grundform lautet: der Löffel.",
       "reviewOf": "CUR-001",
       "action": "P",
       "question": "… Löffel",
@@ -1963,7 +1764,6 @@
       "level": "A2.2",
       "targetName": "Gabel_Fork",
       "instruction": "Nimm den Gegenstand mit dem Namen „Gabel“. Wähle den Artikel in der Grundform.",
-      "success": "Richtig! Die Grundform lautet: die Gabel.",
       "reviewOf": "CUR-002",
       "action": "P",
       "question": "… Gabel",
@@ -1982,7 +1782,6 @@
       "level": "A2.2",
       "targetName": "Messer_Knife",
       "instruction": "Nimm den Gegenstand mit dem Namen „Messer“. Wähle den Artikel in der Grundform.",
-      "success": "Richtig! Die Grundform lautet: das Messer.",
       "reviewOf": "CUR-006",
       "action": "P",
       "question": "… Messer",
@@ -2001,7 +1800,6 @@
       "level": "A2.2",
       "targetName": "Teller_Plate",
       "instruction": "Nimm den Gegenstand mit dem Namen „Teller“. Wähle den Artikel in der Grundform.",
-      "success": "Richtig! Die Grundform lautet: der Teller.",
       "reviewOf": "CUR-003",
       "action": "P",
       "question": "… Teller",
@@ -2020,7 +1818,6 @@
       "level": "A2.2",
       "targetName": "Glas_DrinkingGlass",
       "instruction": "Nimm den Gegenstand mit dem Namen „Glas“. Wähle den Artikel in der Grundform.",
-      "success": "Richtig! Die Grundform lautet: das Glas.",
       "reviewOf": "CUR-004",
       "action": "P",
       "question": "… Glas",
@@ -2039,7 +1836,6 @@
       "level": "A2.2",
       "targetName": "Contents_Cup",
       "instruction": "Nimm den Gegenstand mit dem Namen „Tasse“. Wähle den Artikel in der Grundform.",
-      "success": "Richtig! Die Grundform lautet: die Tasse.",
       "reviewOf": "CUR-005",
       "action": "P",
       "question": "… Tasse",
@@ -2058,7 +1854,6 @@
       "level": "A2.2",
       "targetName": "Contents_Apple",
       "instruction": "Nimm den Gegenstand mit dem Namen „Apfel“. Wähle den Artikel in der Grundform.",
-      "success": "Richtig! Die Grundform lautet: der Apfel.",
       "reviewOf": "CUR-007",
       "action": "P",
       "question": "… Apfel",
@@ -2077,7 +1872,6 @@
       "level": "A2.2",
       "targetName": "Schuessel_Bowl",
       "instruction": "Nimm den Gegenstand mit dem Namen „Schüssel“. Wähle den Artikel in der Grundform.",
-      "success": "Richtig! Die Grundform lautet: die Schüssel.",
       "reviewOf": "CUR-019",
       "action": "P",
       "question": "… Schüssel",
@@ -2096,7 +1890,6 @@
       "level": "A2.2",
       "targetName": "Contents_Egg",
       "instruction": "Nimm den Gegenstand mit dem Namen „Ei“. Wähle den Artikel in der Grundform.",
-      "success": "Richtig! Die Grundform lautet: das Ei.",
       "reviewOf": "CUR-010",
       "action": "P",
       "question": "… Ei",
@@ -2115,7 +1908,6 @@
       "level": "A2.2",
       "targetName": "Contents_Tomato",
       "instruction": "Nimm den Gegenstand mit dem Namen „Tomate“. Wähle den Artikel in der Grundform.",
-      "success": "Richtig! Die Grundform lautet: die Tomate.",
       "reviewOf": "CUR-008",
       "action": "P",
       "question": "… Tomate",
@@ -2134,7 +1926,6 @@
       "level": "A2.2",
       "targetName": "Loeffel_Spoon",
       "instruction": "Nimm den Gegenstand mit dem Namen „Löffel“. Ergänze den bestimmten Artikel im Akkusativ.",
-      "success": "Richtig! Ich nehme den Löffel.",
       "reviewOf": "CUR-001",
       "action": "P",
       "question": "Ich nehme … Löffel.",
@@ -2153,7 +1944,6 @@
       "level": "A2.2",
       "targetName": "Gabel_Fork",
       "instruction": "Nimm den Gegenstand mit dem Namen „Gabel“. Ergänze den bestimmten Artikel im Akkusativ.",
-      "success": "Richtig! Ich nehme die Gabel.",
       "reviewOf": "CUR-002",
       "action": "P",
       "question": "Ich nehme … Gabel.",
@@ -2172,7 +1962,6 @@
       "level": "A2.2",
       "targetName": "Messer_Knife",
       "instruction": "Nimm den Gegenstand mit dem Namen „Messer“. Ergänze den bestimmten Artikel im Akkusativ.",
-      "success": "Richtig! Ich nehme das Messer.",
       "reviewOf": "CUR-006",
       "action": "P",
       "question": "Ich nehme … Messer.",
@@ -2191,7 +1980,6 @@
       "level": "A2.2",
       "targetName": "Teller_Plate",
       "instruction": "Nimm den Gegenstand mit dem Namen „Teller“. Ergänze den bestimmten Artikel im Akkusativ.",
-      "success": "Richtig! Ich nehme den Teller.",
       "reviewOf": "CUR-003",
       "action": "P",
       "question": "Ich nehme … Teller.",
@@ -2210,7 +1998,6 @@
       "level": "A2.2",
       "targetName": "Glas_DrinkingGlass",
       "instruction": "Nimm den Gegenstand mit dem Namen „Glas“. Ergänze den bestimmten Artikel im Akkusativ.",
-      "success": "Richtig! Ich nehme das Glas.",
       "reviewOf": "CUR-004",
       "action": "P",
       "question": "Ich nehme … Glas.",
@@ -2229,7 +2016,6 @@
       "level": "A2.2",
       "targetName": "Contents_Cup",
       "instruction": "Nimm den Gegenstand mit dem Namen „Tasse“. Ergänze den bestimmten Artikel im Akkusativ.",
-      "success": "Richtig! Ich nehme die Tasse.",
       "reviewOf": "CUR-005",
       "action": "P",
       "question": "Ich nehme … Tasse.",
@@ -2248,7 +2034,6 @@
       "level": "A2.2",
       "targetName": "Contents_Apple",
       "instruction": "Nimm den Gegenstand mit dem Namen „Apfel“. Ergänze den bestimmten Artikel im Akkusativ.",
-      "success": "Richtig! Ich nehme den Apfel.",
       "reviewOf": "CUR-007",
       "action": "P",
       "question": "Ich nehme … Apfel.",
@@ -2267,7 +2052,6 @@
       "level": "A2.2",
       "targetName": "Schuessel_Bowl",
       "instruction": "Nimm den Gegenstand mit dem Namen „Schüssel“. Ergänze den bestimmten Artikel im Akkusativ.",
-      "success": "Richtig! Ich nehme die Schüssel.",
       "reviewOf": "CUR-019",
       "action": "P",
       "question": "Ich nehme … Schüssel.",
@@ -2286,7 +2070,6 @@
       "level": "A2.2",
       "targetName": "Contents_Egg",
       "instruction": "Nimm den Gegenstand mit dem Namen „Ei“. Ergänze den bestimmten Artikel im Akkusativ.",
-      "success": "Richtig! Ich nehme das Ei.",
       "reviewOf": "CUR-010",
       "action": "P",
       "question": "Ich nehme … Ei.",
@@ -2305,7 +2088,6 @@
       "level": "A2.2",
       "targetName": "Contents_Tomato",
       "instruction": "Nimm den Gegenstand mit dem Namen „Tomate“. Ergänze den bestimmten Artikel im Akkusativ.",
-      "success": "Richtig! Ich nehme die Tomate.",
       "reviewOf": "CUR-008",
       "action": "P",
       "question": "Ich nehme … Tomate.",
@@ -2324,7 +2106,6 @@
       "level": "A2.2",
       "targetName": "Loeffel_Spoon",
       "instruction": "Nimm den Gegenstand mit dem Namen „Löffel“. Ergänze den unbestimmten Artikel im Akkusativ.",
-      "success": "Richtig! Ich brauche einen Löffel.",
       "reviewOf": "CUR-001",
       "action": "P",
       "question": "Ich brauche … Löffel.",
@@ -2343,7 +2124,6 @@
       "level": "A2.2",
       "targetName": "Gabel_Fork",
       "instruction": "Nimm den Gegenstand mit dem Namen „Gabel“. Ergänze den unbestimmten Artikel im Akkusativ.",
-      "success": "Richtig! Ich brauche eine Gabel.",
       "reviewOf": "CUR-002",
       "action": "P",
       "question": "Ich brauche … Gabel.",
@@ -2362,7 +2142,6 @@
       "level": "A2.2",
       "targetName": "Messer_Knife",
       "instruction": "Nimm den Gegenstand mit dem Namen „Messer“. Ergänze den unbestimmten Artikel im Akkusativ.",
-      "success": "Richtig! Ich brauche ein Messer.",
       "reviewOf": "CUR-006",
       "action": "P",
       "question": "Ich brauche … Messer.",
@@ -2381,7 +2160,6 @@
       "level": "A2.2",
       "targetName": "Teller_Plate",
       "instruction": "Nimm den Gegenstand mit dem Namen „Teller“. Ergänze den unbestimmten Artikel im Akkusativ.",
-      "success": "Richtig! Ich brauche einen Teller.",
       "reviewOf": "CUR-003",
       "action": "P",
       "question": "Ich brauche … Teller.",
@@ -2400,7 +2178,6 @@
       "level": "A2.2",
       "targetName": "Glas_DrinkingGlass",
       "instruction": "Nimm den Gegenstand mit dem Namen „Glas“. Ergänze den unbestimmten Artikel im Akkusativ.",
-      "success": "Richtig! Ich brauche ein Glas.",
       "reviewOf": "CUR-004",
       "action": "P",
       "question": "Ich brauche … Glas.",
@@ -2419,7 +2196,6 @@
       "level": "A2.2",
       "targetName": "Contents_Cup",
       "instruction": "Nimm den Gegenstand mit dem Namen „Tasse“. Ergänze den unbestimmten Artikel im Akkusativ.",
-      "success": "Richtig! Ich brauche eine Tasse.",
       "reviewOf": "CUR-005",
       "action": "P",
       "question": "Ich brauche … Tasse.",
@@ -2438,7 +2214,6 @@
       "level": "A2.2",
       "targetName": "Contents_Apple",
       "instruction": "Nimm den Gegenstand mit dem Namen „Apfel“. Ergänze den unbestimmten Artikel im Akkusativ.",
-      "success": "Richtig! Ich brauche einen Apfel.",
       "reviewOf": "CUR-007",
       "action": "P",
       "question": "Ich brauche … Apfel.",
@@ -2457,7 +2232,6 @@
       "level": "A2.2",
       "targetName": "Schuessel_Bowl",
       "instruction": "Nimm den Gegenstand mit dem Namen „Schüssel“. Ergänze den unbestimmten Artikel im Akkusativ.",
-      "success": "Richtig! Ich brauche eine Schüssel.",
       "reviewOf": "CUR-019",
       "action": "P",
       "question": "Ich brauche … Schüssel.",
@@ -2476,7 +2250,6 @@
       "level": "A2.2",
       "targetName": "Contents_Egg",
       "instruction": "Nimm den Gegenstand mit dem Namen „Ei“. Ergänze den unbestimmten Artikel im Akkusativ.",
-      "success": "Richtig! Ich brauche ein Ei.",
       "reviewOf": "CUR-010",
       "action": "P",
       "question": "Ich brauche … Ei.",
@@ -2495,7 +2268,6 @@
       "level": "A2.2",
       "targetName": "Contents_Tomato",
       "instruction": "Nimm den Gegenstand mit dem Namen „Tomate“. Ergänze den unbestimmten Artikel im Akkusativ.",
-      "success": "Richtig! Ich brauche eine Tomate.",
       "reviewOf": "CUR-008",
       "action": "P",
       "question": "Ich brauche … Tomate.",
@@ -2514,7 +2286,6 @@
       "level": "A2.2",
       "targetName": "Loeffel_Spoon",
       "instruction": "Nimm den Gegenstand mit dem Namen „Löffel“. Verneine danach nur den Übungssatz: Ich brauche … Löffel.",
-      "success": "Richtig! Ich brauche keinen Löffel.",
       "reviewOf": "CUR-001",
       "action": "P",
       "question": "Ich brauche … Löffel.",
@@ -2534,7 +2305,6 @@
       "level": "A2.2",
       "targetName": "Gabel_Fork",
       "instruction": "Nimm den Gegenstand mit dem Namen „Gabel“. Verneine danach nur den Übungssatz: Ich brauche … Gabel.",
-      "success": "Richtig! Ich brauche keine Gabel.",
       "reviewOf": "CUR-002",
       "action": "P",
       "question": "Ich brauche … Gabel.",
@@ -2554,7 +2324,6 @@
       "level": "A2.2",
       "targetName": "Messer_Knife",
       "instruction": "Nimm den Gegenstand mit dem Namen „Messer“. Verneine danach nur den Übungssatz: Ich brauche … Messer.",
-      "success": "Richtig! Ich brauche kein Messer.",
       "reviewOf": "CUR-006",
       "action": "P",
       "question": "Ich brauche … Messer.",
@@ -2574,7 +2343,6 @@
       "level": "A2.2",
       "targetName": "Teller_Plate",
       "instruction": "Nimm den Gegenstand mit dem Namen „Teller“. Verneine danach nur den Übungssatz: Ich brauche … Teller.",
-      "success": "Richtig! Ich brauche keinen Teller.",
       "reviewOf": "CUR-003",
       "action": "P",
       "question": "Ich brauche … Teller.",
@@ -2594,7 +2362,6 @@
       "level": "A2.2",
       "targetName": "Glas_DrinkingGlass",
       "instruction": "Nimm den Gegenstand mit dem Namen „Glas“. Verneine danach nur den Übungssatz: Ich brauche … Glas.",
-      "success": "Richtig! Ich brauche kein Glas.",
       "reviewOf": "CUR-004",
       "action": "P",
       "question": "Ich brauche … Glas.",
@@ -2614,7 +2381,6 @@
       "level": "A2.2",
       "targetName": "Contents_Cup",
       "instruction": "Nimm den Gegenstand mit dem Namen „Tasse“. Verneine danach nur den Übungssatz: Ich brauche … Tasse.",
-      "success": "Richtig! Ich brauche keine Tasse.",
       "reviewOf": "CUR-005",
       "action": "P",
       "question": "Ich brauche … Tasse.",
@@ -2634,7 +2400,6 @@
       "level": "A2.2",
       "targetName": "Contents_Apple",
       "instruction": "Nimm den Gegenstand mit dem Namen „Apfel“. Verneine danach nur den Übungssatz: Ich brauche … Apfel.",
-      "success": "Richtig! Ich brauche keinen Apfel.",
       "reviewOf": "CUR-007",
       "action": "P",
       "question": "Ich brauche … Apfel.",
@@ -2654,7 +2419,6 @@
       "level": "A2.2",
       "targetName": "Schuessel_Bowl",
       "instruction": "Nimm den Gegenstand mit dem Namen „Schüssel“. Verneine danach nur den Übungssatz: Ich brauche … Schüssel.",
-      "success": "Richtig! Ich brauche keine Schüssel.",
       "reviewOf": "CUR-019",
       "action": "P",
       "question": "Ich brauche … Schüssel.",
@@ -2674,7 +2438,6 @@
       "level": "A2.2",
       "targetName": "Contents_Egg",
       "instruction": "Nimm den Gegenstand mit dem Namen „Ei“. Verneine danach nur den Übungssatz: Ich brauche … Ei.",
-      "success": "Richtig! Ich brauche kein Ei.",
       "reviewOf": "CUR-010",
       "action": "P",
       "question": "Ich brauche … Ei.",
@@ -2694,7 +2457,6 @@
       "level": "A2.2",
       "targetName": "Contents_Tomato",
       "instruction": "Nimm den Gegenstand mit dem Namen „Tomate“. Verneine danach nur den Übungssatz: Ich brauche … Tomate.",
-      "success": "Richtig! Ich brauche keine Tomate.",
       "reviewOf": "CUR-008",
       "action": "P",
       "question": "Ich brauche … Tomate.",
@@ -2714,7 +2476,6 @@
       "level": "B1.1",
       "targetName": "Loeffel_Spoon",
       "instruction": "Finde den Löffel und tippe auf „Anhören“. Bilde den Plural mit Artikel: der Löffel → … .",
-      "success": "Richtig! Der Plural lautet: die Löffel.",
       "reviewOf": "CUR-001",
       "action": "I",
       "question": "Löffel → …",
@@ -2734,7 +2495,6 @@
       "level": "B1.1",
       "targetName": "Gabel_Fork",
       "instruction": "Finde die Gabel und tippe auf „Anhören“. Bilde den Plural mit Artikel: die Gabel → … .",
-      "success": "Richtig! Der Plural lautet: die Gabeln.",
       "reviewOf": "CUR-002",
       "action": "I",
       "question": "Gabel → …",
@@ -2754,7 +2514,6 @@
       "level": "B1.1",
       "targetName": "Messer_Knife",
       "instruction": "Finde das Messer und tippe auf „Anhören“. Bilde den Plural mit Artikel: das Messer → … .",
-      "success": "Richtig! Der Plural lautet: die Messer.",
       "reviewOf": "CUR-006",
       "action": "I",
       "question": "Messer → …",
@@ -2774,7 +2533,6 @@
       "level": "B1.1",
       "targetName": "Teller_Plate",
       "instruction": "Finde den Teller und tippe auf „Anhören“. Bilde den Plural mit Artikel: der Teller → … .",
-      "success": "Richtig! Der Plural lautet: die Teller.",
       "reviewOf": "CUR-003",
       "action": "I",
       "question": "Teller → …",
@@ -2794,7 +2552,6 @@
       "level": "B1.1",
       "targetName": "Glas_DrinkingGlass",
       "instruction": "Finde das Glas und tippe auf „Anhören“. Bilde den Plural mit Artikel: das Glas → … .",
-      "success": "Richtig! Der Plural lautet: die Gläser.",
       "reviewOf": "CUR-004",
       "action": "I",
       "question": "Glas → …",
@@ -2814,7 +2571,6 @@
       "level": "B1.1",
       "targetName": "Contents_Cup",
       "instruction": "Finde die Tasse und tippe auf „Anhören“. Bilde den Plural mit Artikel: die Tasse → … .",
-      "success": "Richtig! Der Plural lautet: die Tassen.",
       "reviewOf": "CUR-005",
       "action": "I",
       "question": "Tasse → …",
@@ -2834,7 +2590,6 @@
       "level": "B1.1",
       "targetName": "Contents_Apple",
       "instruction": "Finde den Apfel und tippe auf „Anhören“. Bilde den Plural mit Artikel: der Apfel → … .",
-      "success": "Richtig! Der Plural lautet: die Äpfel.",
       "reviewOf": "CUR-007",
       "action": "I",
       "question": "Apfel → …",
@@ -2854,7 +2609,6 @@
       "level": "B1.1",
       "targetName": "Schuessel_Bowl",
       "instruction": "Finde die Schüssel und tippe auf „Anhören“. Bilde den Plural mit Artikel: die Schüssel → … .",
-      "success": "Richtig! Der Plural lautet: die Schüsseln.",
       "reviewOf": "CUR-019",
       "action": "I",
       "question": "Schüssel → …",
@@ -2874,7 +2628,6 @@
       "level": "B1.1",
       "targetName": "Contents_Egg",
       "instruction": "Finde das Ei und tippe auf „Anhören“. Bilde den Plural mit Artikel: das Ei → … .",
-      "success": "Richtig! Der Plural lautet: die Eier.",
       "reviewOf": "CUR-010",
       "action": "I",
       "question": "Ei → …",
@@ -2894,7 +2647,6 @@
       "level": "B1.1",
       "targetName": "Contents_Tomato",
       "instruction": "Finde die Tomate und tippe auf „Anhören“. Bilde den Plural mit Artikel: die Tomate → … .",
-      "success": "Richtig! Der Plural lautet: die Tomaten.",
       "reviewOf": "CUR-008",
       "action": "I",
       "question": "Tomate → …",
@@ -2914,7 +2666,6 @@
       "level": "B1.1",
       "targetName": "Loeffel_Spoon",
       "instruction": "Lege den Löffel neben die Gabel in die markierte Tischzone. Die Pfeilspitze zeigt nach vorne. Ergänze danach den Ort: Der Löffel befindet sich neben … .",
-      "success": "Richtig! Der Löffel befindet sich neben der Gabel .",
       "reviewOf": "CUR-001",
       "action": "L",
       "question": "Der Löffel befindet sich neben … .",
@@ -2936,7 +2687,6 @@
       "level": "B1.1",
       "targetName": "Gabel_Fork",
       "instruction": "Lege die Gabel neben das Messer in die markierte Tischzone. Die Pfeilspitze zeigt nach vorne. Ergänze danach den Ort: Die Gabel befindet sich neben … .",
-      "success": "Richtig! Die Gabel befindet sich neben dem Messer .",
       "reviewOf": "CUR-002",
       "action": "L",
       "question": "Die Gabel befindet sich neben … .",
@@ -2958,7 +2708,6 @@
       "level": "B1.1",
       "targetName": "Messer_Knife",
       "instruction": "Lege das Messer vor den Teller in die markierte Tischzone. Die Pfeilspitze zeigt nach vorne. Ergänze danach den Ort: Das Messer befindet sich vor … .",
-      "success": "Richtig! Das Messer befindet sich vor dem Teller .",
       "reviewOf": "CUR-006",
       "action": "L",
       "question": "Das Messer befindet sich vor … .",
@@ -2980,7 +2729,6 @@
       "level": "B1.1",
       "targetName": "Teller_Plate",
       "instruction": "Lege den Teller neben das Glas in die markierte Tischzone. Die Pfeilspitze zeigt nach vorne. Ergänze danach den Ort: Der Teller befindet sich neben … .",
-      "success": "Richtig! Der Teller befindet sich neben dem Glas .",
       "reviewOf": "CUR-003",
       "action": "L",
       "question": "Der Teller befindet sich neben … .",
@@ -3002,7 +2750,6 @@
       "level": "B1.1",
       "targetName": "Glas_DrinkingGlass",
       "instruction": "Stelle das Glas hinter die Tasse in die markierte Tischzone. Die Pfeilspitze zeigt nach vorne. Ergänze danach den Ort: Das Glas befindet sich hinter … .",
-      "success": "Richtig! Das Glas befindet sich hinter der Tasse .",
       "reviewOf": "CUR-004",
       "action": "L",
       "question": "Das Glas befindet sich hinter … .",
@@ -3024,7 +2771,6 @@
       "level": "B1.1",
       "targetName": "Contents_Cup",
       "instruction": "Stelle die Tasse vor die Schüssel in die markierte Tischzone. Die Pfeilspitze zeigt nach vorne. Ergänze danach den Ort: Die Tasse befindet sich vor … .",
-      "success": "Richtig! Die Tasse befindet sich vor der Schüssel .",
       "reviewOf": "CUR-005",
       "action": "L",
       "question": "Die Tasse befindet sich vor … .",
@@ -3046,7 +2792,6 @@
       "level": "B1.1",
       "targetName": "Contents_Apple",
       "instruction": "Lege den Apfel neben das Ei in die markierte Tischzone. Die Pfeilspitze zeigt nach vorne. Ergänze danach den Ort: Der Apfel befindet sich neben … .",
-      "success": "Richtig! Der Apfel befindet sich neben dem Ei .",
       "reviewOf": "CUR-007",
       "action": "L",
       "question": "Der Apfel befindet sich neben … .",
@@ -3068,7 +2813,6 @@
       "level": "B1.1",
       "targetName": "Schuessel_Bowl",
       "instruction": "Stelle die Schüssel neben den Teller in die markierte Tischzone. Die Pfeilspitze zeigt nach vorne. Ergänze danach den Ort: Die Schüssel befindet sich neben … .",
-      "success": "Richtig! Die Schüssel befindet sich neben dem Teller .",
       "reviewOf": "CUR-019",
       "action": "L",
       "question": "Die Schüssel befindet sich neben … .",
@@ -3090,7 +2834,6 @@
       "level": "B1.1",
       "targetName": "Contents_Egg",
       "instruction": "Lege das Ei hinter die Tomate in die markierte Tischzone. Die Pfeilspitze zeigt nach vorne. Ergänze danach den Ort: Das Ei befindet sich hinter … .",
-      "success": "Richtig! Das Ei befindet sich hinter der Tomate .",
       "reviewOf": "CUR-010",
       "action": "L",
       "question": "Das Ei befindet sich hinter … .",
@@ -3112,7 +2855,6 @@
       "level": "B1.1",
       "targetName": "Contents_Tomato",
       "instruction": "Lege die Tomate vor den Apfel in die markierte Tischzone. Die Pfeilspitze zeigt nach vorne. Ergänze danach den Ort: Die Tomate befindet sich vor … .",
-      "success": "Richtig! Die Tomate befindet sich vor dem Apfel .",
       "reviewOf": "CUR-008",
       "action": "L",
       "question": "Die Tomate befindet sich vor … .",
@@ -3134,7 +2876,6 @@
       "level": "B1.1",
       "targetName": "Loeffel_Spoon",
       "instruction": "Lege den Löffel neben die Gabel in die markierte Tischzone. Die Pfeilspitze zeigt nach vorne. Wähle die Artikel für Richtung und Ort.",
-      "success": "Richtig! Richtung: neben die Gabel legen oder stellen. Ort: sich neben der Gabel befinden.",
       "reviewOf": "CUR-001",
       "action": "L",
       "question": "Richtung: neben … Gabel legen/stellen. Ort: sich neben … Gabel befinden.",
@@ -3156,7 +2897,6 @@
       "level": "B1.1",
       "targetName": "Gabel_Fork",
       "instruction": "Lege die Gabel neben das Messer in die markierte Tischzone. Die Pfeilspitze zeigt nach vorne. Wähle die Artikel für Richtung und Ort.",
-      "success": "Richtig! Richtung: neben das Messer legen oder stellen. Ort: sich neben dem Messer befinden.",
       "reviewOf": "CUR-002",
       "action": "L",
       "question": "Richtung: neben … Messer legen/stellen. Ort: sich neben … Messer befinden.",
@@ -3178,7 +2918,6 @@
       "level": "B1.1",
       "targetName": "Messer_Knife",
       "instruction": "Lege das Messer vor den Teller in die markierte Tischzone. Die Pfeilspitze zeigt nach vorne. Wähle die Artikel für Richtung und Ort.",
-      "success": "Richtig! Richtung: vor den Teller legen oder stellen. Ort: sich vor dem Teller befinden.",
       "reviewOf": "CUR-006",
       "action": "L",
       "question": "Richtung: vor … Teller legen/stellen. Ort: sich vor … Teller befinden.",
@@ -3200,7 +2939,6 @@
       "level": "B1.1",
       "targetName": "Teller_Plate",
       "instruction": "Lege den Teller neben das Glas in die markierte Tischzone. Die Pfeilspitze zeigt nach vorne. Wähle die Artikel für Richtung und Ort.",
-      "success": "Richtig! Richtung: neben das Glas legen oder stellen. Ort: sich neben dem Glas befinden.",
       "reviewOf": "CUR-003",
       "action": "L",
       "question": "Richtung: neben … Glas legen/stellen. Ort: sich neben … Glas befinden.",
@@ -3222,7 +2960,6 @@
       "level": "B1.1",
       "targetName": "Glas_DrinkingGlass",
       "instruction": "Stelle das Glas hinter die Tasse in die markierte Tischzone. Die Pfeilspitze zeigt nach vorne. Wähle die Artikel für Richtung und Ort.",
-      "success": "Richtig! Richtung: hinter die Tasse legen oder stellen. Ort: sich hinter der Tasse befinden.",
       "reviewOf": "CUR-004",
       "action": "L",
       "question": "Richtung: hinter … Tasse legen/stellen. Ort: sich hinter … Tasse befinden.",
@@ -3244,7 +2981,6 @@
       "level": "B1.1",
       "targetName": "Contents_Cup",
       "instruction": "Stelle die Tasse vor die Schüssel in die markierte Tischzone. Die Pfeilspitze zeigt nach vorne. Wähle die Artikel für Richtung und Ort.",
-      "success": "Richtig! Richtung: vor die Schüssel legen oder stellen. Ort: sich vor der Schüssel befinden.",
       "reviewOf": "CUR-005",
       "action": "L",
       "question": "Richtung: vor … Schüssel legen/stellen. Ort: sich vor … Schüssel befinden.",
@@ -3266,7 +3002,6 @@
       "level": "B1.1",
       "targetName": "Contents_Apple",
       "instruction": "Lege den Apfel neben das Ei in die markierte Tischzone. Die Pfeilspitze zeigt nach vorne. Wähle die Artikel für Richtung und Ort.",
-      "success": "Richtig! Richtung: neben das Ei legen oder stellen. Ort: sich neben dem Ei befinden.",
       "reviewOf": "CUR-007",
       "action": "L",
       "question": "Richtung: neben … Ei legen/stellen. Ort: sich neben … Ei befinden.",
@@ -3288,7 +3023,6 @@
       "level": "B1.1",
       "targetName": "Schuessel_Bowl",
       "instruction": "Stelle die Schüssel neben den Teller in die markierte Tischzone. Die Pfeilspitze zeigt nach vorne. Wähle die Artikel für Richtung und Ort.",
-      "success": "Richtig! Richtung: neben den Teller legen oder stellen. Ort: sich neben dem Teller befinden.",
       "reviewOf": "CUR-019",
       "action": "L",
       "question": "Richtung: neben … Teller legen/stellen. Ort: sich neben … Teller befinden.",
@@ -3310,7 +3044,6 @@
       "level": "B1.1",
       "targetName": "Contents_Egg",
       "instruction": "Lege das Ei hinter die Tomate in die markierte Tischzone. Die Pfeilspitze zeigt nach vorne. Wähle die Artikel für Richtung und Ort.",
-      "success": "Richtig! Richtung: hinter die Tomate legen oder stellen. Ort: sich hinter der Tomate befinden.",
       "reviewOf": "CUR-010",
       "action": "L",
       "question": "Richtung: hinter … Tomate legen/stellen. Ort: sich hinter … Tomate befinden.",
@@ -3332,7 +3065,6 @@
       "level": "B1.1",
       "targetName": "Contents_Tomato",
       "instruction": "Lege die Tomate vor den Apfel in die markierte Tischzone. Die Pfeilspitze zeigt nach vorne. Wähle die Artikel für Richtung und Ort.",
-      "success": "Richtig! Richtung: vor den Apfel legen oder stellen. Ort: sich vor dem Apfel befinden.",
       "reviewOf": "CUR-008",
       "action": "L",
       "question": "Richtung: vor … Apfel legen/stellen. Ort: sich vor … Apfel befinden.",
@@ -3354,7 +3086,6 @@
       "level": "B1.1",
       "targetName": "Loeffel_Spoon",
       "instruction": "Nimm den Gegenstand mit dem Namen „Löffel“. Der Gegenstand gehört mir. Ergänze: Ich nehme … Löffel.",
-      "success": "Richtig! Ich nehme meinen Löffel.",
       "reviewOf": "CUR-001",
       "action": "P",
       "question": "Ich nehme … Löffel.",
@@ -3374,7 +3105,6 @@
       "level": "B1.1",
       "targetName": "Gabel_Fork",
       "instruction": "Nimm den Gegenstand mit dem Namen „Gabel“. Der Gegenstand gehört dir. Ergänze: Ich nehme … Gabel.",
-      "success": "Richtig! Ich nehme deine Gabel.",
       "reviewOf": "CUR-002",
       "action": "P",
       "question": "Ich nehme … Gabel.",
@@ -3394,7 +3124,6 @@
       "level": "B1.1",
       "targetName": "Messer_Knife",
       "instruction": "Nimm den Gegenstand mit dem Namen „Messer“. Der Gegenstand gehört Anna. Ergänze: Ich nehme … Messer.",
-      "success": "Richtig! Ich nehme ihr Messer.",
       "reviewOf": "CUR-006",
       "action": "P",
       "question": "Ich nehme … Messer.",
@@ -3414,7 +3143,6 @@
       "level": "B1.1",
       "targetName": "Teller_Plate",
       "instruction": "Nimm den Gegenstand mit dem Namen „Teller“. Der Gegenstand gehört Paul. Ergänze: Ich nehme … Teller.",
-      "success": "Richtig! Ich nehme seinen Teller.",
       "reviewOf": "CUR-003",
       "action": "P",
       "question": "Ich nehme … Teller.",
@@ -3434,7 +3162,6 @@
       "level": "B1.1",
       "targetName": "Glas_DrinkingGlass",
       "instruction": "Nimm den Gegenstand mit dem Namen „Glas“. Der Gegenstand gehört uns. Ergänze: Ich nehme … Glas.",
-      "success": "Richtig! Ich nehme unser Glas.",
       "reviewOf": "CUR-004",
       "action": "P",
       "question": "Ich nehme … Glas.",
@@ -3454,7 +3181,6 @@
       "level": "B1.1",
       "targetName": "Contents_Cup",
       "instruction": "Nimm den Gegenstand mit dem Namen „Tasse“. Der Gegenstand gehört euch. Ergänze: Ich nehme … Tasse.",
-      "success": "Richtig! Ich nehme eure Tasse.",
       "reviewOf": "CUR-005",
       "action": "P",
       "question": "Ich nehme … Tasse.",
@@ -3474,7 +3200,6 @@
       "level": "B1.1",
       "targetName": "Contents_Apple",
       "instruction": "Nimm den Gegenstand mit dem Namen „Apfel“. Der Gegenstand gehört Anna. Ergänze: Ich nehme … Apfel.",
-      "success": "Richtig! Ich nehme ihren Apfel.",
       "reviewOf": "CUR-007",
       "action": "P",
       "question": "Ich nehme … Apfel.",
@@ -3494,7 +3219,6 @@
       "level": "B1.1",
       "targetName": "Schuessel_Bowl",
       "instruction": "Nimm den Gegenstand mit dem Namen „Schüssel“. Der Gegenstand gehört Paul. Ergänze: Ich nehme … Schüssel.",
-      "success": "Richtig! Ich nehme seine Schüssel.",
       "reviewOf": "CUR-019",
       "action": "P",
       "question": "Ich nehme … Schüssel.",
@@ -3514,7 +3238,6 @@
       "level": "B1.1",
       "targetName": "Contents_Egg",
       "instruction": "Nimm den Gegenstand mit dem Namen „Ei“. Der Gegenstand gehört uns. Ergänze: Ich nehme … Ei.",
-      "success": "Richtig! Ich nehme unser Ei.",
       "reviewOf": "CUR-010",
       "action": "P",
       "question": "Ich nehme … Ei.",
@@ -3534,7 +3257,6 @@
       "level": "B1.1",
       "targetName": "Contents_Tomato",
       "instruction": "Nimm den Gegenstand mit dem Namen „Tomate“. Der Gegenstand gehört euch. Ergänze: Ich nehme … Tomate.",
-      "success": "Richtig! Ich nehme eure Tomate.",
       "reviewOf": "CUR-008",
       "action": "P",
       "question": "Ich nehme … Tomate.",
@@ -3554,7 +3276,6 @@
       "level": "B1.2",
       "targetName": "Loeffel_Spoon",
       "instruction": "Nimm den Löffel. Ergänze die Übungskarte: Das ist der Löffel, mit … ich Suppe esse.",
-      "success": "Richtig! Das ist der Löffel, mit dem ich Suppe esse.",
       "reviewOf": "CUR-001",
       "action": "P",
       "question": "Das ist der Löffel, mit … ich Suppe esse.",
@@ -3574,7 +3295,6 @@
       "level": "B1.2",
       "targetName": "Gabel_Fork",
       "instruction": "Nimm die Gabel. Ergänze die Übungskarte: Das ist die Gabel, … ich brauche.",
-      "success": "Richtig! Das ist die Gabel, die ich brauche.",
       "reviewOf": "CUR-002",
       "action": "P",
       "question": "Das ist die Gabel, … ich brauche.",
@@ -3594,7 +3314,6 @@
       "level": "B1.2",
       "targetName": "Messer_Knife",
       "instruction": "Nimm das Messer. Ergänze die Übungskarte: Das ist das Messer, dessen … zum Schneiden dient.",
-      "success": "Richtig! Das ist das Messer, dessen Klinge zum Schneiden dient.",
       "reviewOf": "CUR-006",
       "action": "P",
       "question": "Das ist das Messer, dessen … zum Schneiden dient.",
@@ -3614,7 +3333,6 @@
       "level": "B1.2",
       "targetName": "Teller_Plate",
       "instruction": "Nimm den Teller. Ergänze die Übungskarte: Das ist der Teller, … ich nehme.",
-      "success": "Richtig! Das ist der Teller, den ich nehme.",
       "reviewOf": "CUR-003",
       "action": "P",
       "question": "Das ist der Teller, … ich nehme.",
@@ -3634,7 +3352,6 @@
       "level": "B1.2",
       "targetName": "Glas_DrinkingGlass",
       "instruction": "Nimm das Glas. Ergänze die Übungskarte: Das ist das Glas, … auf der Karte zu sehen ist.",
-      "success": "Richtig! Das ist das Glas, das auf der Karte zu sehen ist.",
       "reviewOf": "CUR-004",
       "action": "P",
       "question": "Das ist das Glas, … auf der Karte zu sehen ist.",
@@ -3654,7 +3371,6 @@
       "level": "B1.2",
       "targetName": "Contents_Cup",
       "instruction": "Nimm die Tasse. Ergänze die Übungskarte: Das ist die Tasse, deren … ich anfasse.",
-      "success": "Richtig! Das ist die Tasse, deren Henkel ich anfasse.",
       "reviewOf": "CUR-005",
       "action": "P",
       "question": "Das ist die Tasse, deren … ich anfasse.",
@@ -3674,7 +3390,6 @@
       "level": "B1.2",
       "targetName": "Contents_Apple",
       "instruction": "Nimm den Apfel. Ergänze die Übungskarte: Das ist der Apfel, … auf der Karte zu sehen ist.",
-      "success": "Richtig! Das ist der Apfel, der auf der Karte zu sehen ist.",
       "reviewOf": "CUR-007",
       "action": "P",
       "question": "Das ist der Apfel, … auf der Karte zu sehen ist.",
@@ -3694,7 +3409,6 @@
       "level": "B1.2",
       "targetName": "Schuessel_Bowl",
       "instruction": "Nimm die Schüssel. Ergänze die Übungskarte: Das ist die Schüssel, in … der Löffel liegt.",
-      "success": "Richtig! Das ist die Schüssel, in der der Löffel liegt.",
       "reviewOf": "CUR-019",
       "action": "P",
       "question": "Das ist die Schüssel, in … der Löffel liegt.",
@@ -3714,7 +3428,6 @@
       "level": "B1.2",
       "targetName": "Contents_Egg",
       "instruction": "Nimm das Ei. Ergänze die Übungskarte: Das ist das Ei, … ich nehme.",
-      "success": "Richtig! Das ist das Ei, das ich nehme.",
       "reviewOf": "CUR-010",
       "action": "P",
       "question": "Das ist das Ei, … ich nehme.",
@@ -3734,7 +3447,6 @@
       "level": "B1.2",
       "targetName": "Contents_Tomato",
       "instruction": "Nimm die Tomate. Ergänze die Übungskarte: Das ist die Tomate, … ich für den Salat brauche.",
-      "success": "Richtig! Das ist die Tomate, die ich für den Salat brauche.",
       "reviewOf": "CUR-008",
       "action": "P",
       "question": "Das ist die Tomate, … ich für den Salat brauche.",
@@ -3763,7 +3475,6 @@
         "die / das / der / die"
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! der / die / das / das",
       "steps": [
         {
           "op": "arrange",
@@ -3862,7 +3573,6 @@
         "Ich brauche sie, weil ich Suppe essen möchte."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ich brauche sie, weil ich Suppe essen möchte.",
       "steps": [
         {
           "op": "arrange",
@@ -3931,7 +3641,6 @@
         "die Löffel, das Gabel, der Glas"
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! der Löffel, die Gabel, das Glas",
       "steps": [
         {
           "op": "arrange",
@@ -4015,7 +3724,6 @@
         "Das Gabel liegt auf dem Tisch."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die Gabel liegt auf dem Tisch.",
       "steps": [
         {
           "op": "place",
@@ -4055,7 +3763,6 @@
         "Ich nehme den Apfel. Der Apfel liegt auf dem Tisch."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ich nehme den Apfel. Der Apfel liegt auf dem Tisch.",
       "steps": [
         {
           "op": "pickup",
@@ -4101,7 +3808,6 @@
         "Es steht neben dem Glas. Sie steht neben der Tasse."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Sie steht neben dem Glas. Es steht neben der Tasse.",
       "steps": [
         {
           "op": "arrange",
@@ -4170,7 +3876,6 @@
         "Ich habe das Messer entfernt, weil es den Grundartikel die hat."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ich habe die Gabel entfernt, weil sie den Grundartikel die hat.",
       "steps": [
         {
           "op": "pickup",
@@ -4228,7 +3933,6 @@
         "Glas ist neutral. Der bestimmte Artikel bleibt im Nominativ und Akkusativ das."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Glas ist neutral. Der bestimmte Artikel bleibt im Nominativ und Akkusativ das.",
       "steps": [
         {
           "op": "arrange",
@@ -4282,7 +3986,6 @@
         "Die Gabel liegt neben den Teller."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die Gabel liegt neben dem Teller.",
       "steps": [
         {
           "op": "pickup",
@@ -4344,7 +4047,6 @@
         "Ich werde die Schublade öffnen, obwohl alle vier Gegenstände noch fehlen."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ich habe Teller, Tasse, Löffel und Schüssel bereitgestellt, damit ich frühstücken kann.",
       "steps": [
         {
           "op": "arrange",
@@ -4443,7 +4145,6 @@
         "Ich habe das Wohnzimmerlicht ausgeschaltet."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ich habe das Wohnzimmerlicht ausgeschaltet.",
       "steps": [
         {
           "op": "state",
@@ -4481,7 +4182,6 @@
         "Es ist heller, weil ich das Licht ausgeschaltet habe."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Es ist heller, weil ich das Wohnzimmerlicht eingeschaltet habe.",
       "steps": [
         {
           "op": "state",
@@ -4519,7 +4219,6 @@
         "Der Küchenhahn ist geschlossen und das Wasser ist abgestellt."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Der Küchenwasserhahn ist aufgedreht. Das Wasser läuft.",
       "steps": [
         {
           "op": "state",
@@ -4557,7 +4256,6 @@
         "Vorher lief Wasser. Jetzt ist der Küchenhahn zugedreht."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Vorher lief Wasser. Jetzt ist der Küchenhahn zugedreht.",
       "steps": [
         {
           "op": "state",
@@ -4595,7 +4293,6 @@
         "Ich öffne stattdessen den Kühlschrank."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ich betätige dieselbe Schranktür noch einmal und warte, bis sie geschlossen ist.",
       "steps": [
         {
           "op": "state",
@@ -4633,7 +4330,6 @@
         "Ich habe die Waschmaschinentür geöffnet."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ich habe die Küchenschranktür geschlossen.",
       "steps": [
         {
           "op": "state",
@@ -4671,7 +4367,6 @@
         "In der Schublade liegen eine Gabel und ein Messer."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! In der Schublade liegen eine Gabel und ein Messer.",
       "steps": [
         {
           "op": "state",
@@ -4720,7 +4415,6 @@
         "Ich ziehe die Schublade nach außen."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ich bewege die geöffnete Schublade nach innen, bis sie geschlossen ist.",
       "steps": [
         {
           "op": "state",
@@ -4758,7 +4452,6 @@
         "Ich sehe eine Lampe und eine Tasse."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ich sehe Milch und einen Apfel.",
       "steps": [
         {
           "op": "state",
@@ -4807,7 +4500,6 @@
         "Damit die Lebensmittel kühl bleiben und keine unnötige Energie verbraucht wird."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Damit die Lebensmittel kühl bleiben und keine unnötige Energie verbraucht wird.",
       "steps": [
         {
           "op": "state",
@@ -4845,7 +4537,6 @@
         "Ich habe zuerst den Kühlschrank geschlossen und dann Milch genommen."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ich habe die Spültaste betätigt. Wasser floss in die Toilette; danach endete die Spülung.",
       "steps": [
         {
           "op": "flush",
@@ -4878,7 +4569,6 @@
         "Die Haube spült die Toilette."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die Haube führt beim Kochen Dampf und Gerüche ab.",
       "steps": [
         {
           "op": "state",
@@ -4916,7 +4606,6 @@
         "Nachdem das Kochen beendet war, habe ich die Haube ausgeschaltet."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Nachdem das Kochen beendet war, habe ich die Haube ausgeschaltet.",
       "steps": [
         {
           "op": "cue",
@@ -4961,7 +4650,6 @@
         "Ich habe die Armatur zugedreht; jetzt läuft kein Wasser."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ich habe die Armatur aufgedreht; jetzt läuft Wasser.",
       "steps": [
         {
           "op": "state",
@@ -4999,7 +4687,6 @@
         "Ich drehe sie zu, um das Licht einzuschalten."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ich drehe sie zu, damit kein Wasser unnötig weiterläuft.",
       "steps": [
         {
           "op": "state",
@@ -5037,7 +4724,6 @@
         "Zuerst habe ich die Dusche eingeschaltet und anschließend wieder ausgeschaltet."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Zuerst habe ich die Dusche eingeschaltet und anschließend wieder ausgeschaltet.",
       "steps": [
         {
           "op": "state",
@@ -5081,7 +4767,6 @@
         "Die Trommeltür ist das Fach für Waschmittel."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die Trommeltür gibt den Zugang zur Wäsche frei; das Waschmittelfach nimmt Waschmittel auf.",
       "steps": [
         {
           "op": "state",
@@ -5119,7 +4804,6 @@
         "Das Waschmittelfach ist eine offene Kühlschranktür."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die Waschmaschinentür ist geschlossen.",
       "steps": [
         {
           "op": "state",
@@ -5157,7 +4841,6 @@
         "Die Nachttischlampe steht im ersten Schlafzimmer auf dem Nachttisch."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die Nachttischlampe steht im ersten Schlafzimmer auf dem Nachttisch.",
       "steps": [
         {
           "op": "state",
@@ -5195,7 +4878,6 @@
         "Ich habe zuerst die Dusche und danach den Kühlschrank eingeschaltet."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ich habe die Nachttischlampe zuerst eingeschaltet und danach ausgeschaltet.",
       "steps": [
         {
           "op": "state",
@@ -5239,7 +4921,6 @@
         "Ich habe den Löffel erst nach dem Schließen aus der geschlossenen Schublade genommen."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ich habe die Schublade geöffnet, den Löffel herausgenommen und sie danach geschlossen.",
       "steps": [
         {
           "op": "state",
@@ -5295,7 +4976,6 @@
         "Nachdem ich die Milch herausgenommen habe, schließe ich ihn, damit die übrigen Lebensmittel kühl bleiben."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Nachdem ich die Milch herausgenommen habe, schließe ich ihn, damit die übrigen Lebensmittel kühl bleiben.",
       "steps": [
         {
           "op": "state",
@@ -5351,7 +5031,6 @@
         "Ich habe die Tasse in den geschlossenen Schrank gestellt."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ich habe den Schrank geöffnet, die Tasse herausgenommen und sie auf den Tisch gestellt.",
       "steps": [
         {
           "op": "state",
@@ -5408,7 +5087,6 @@
         "Ich bin in die Flurzone gegangen und habe das Wasser aufgedreht."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Nachdem ich das Wohnzimmerlicht ausgeschaltet hatte, bin ich in die markierte Flurzone gegangen.",
       "steps": [
         {
           "op": "state",
@@ -5452,7 +5130,6 @@
         "Ich habe den Hahn geöffnet, „Spülen beendet“ bestätigt und ihn geschlossen; echtes Geschirrspülen wird nicht gemessen."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ich habe den Hahn geöffnet, „Spülen beendet“ bestätigt und ihn geschlossen; echtes Geschirrspülen wird nicht gemessen.",
       "steps": [
         {
           "op": "state",
@@ -5502,7 +5179,6 @@
         "Ich habe die Trommeltür geöffnet und das Waschmittelfach geschlossen gelassen."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ich habe das Waschmittelfach geöffnet und geschlossen; die Trommeltür blieb geschlossen.",
       "steps": [
         {
           "op": "state",
@@ -5550,7 +5226,6 @@
         "Ich habe nur die Duscharmatur geöffnet."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Nachdem die Spülung beendet war, habe ich den Toilettendeckel geschlossen.",
       "steps": [
         {
           "op": "flush",
@@ -5594,7 +5269,6 @@
         "Ich habe die Haube eingeschaltet, auf „Fertig“ gewartet und sie danach ausgeschaltet."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ich habe die Haube eingeschaltet, auf „Fertig“ gewartet und sie danach ausgeschaltet.",
       "steps": [
         {
           "op": "state",
@@ -5645,7 +5319,6 @@
         "Nur der Kühlschrank muss geschlossen sein."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Beide Türen müssen geschlossen sein; keine der beiden Handlungen setzt die andere voraus.",
       "steps": [
         {
           "op": "allStates",
@@ -5695,7 +5368,6 @@
         "Der Küchenhahn läuft noch, aber das Wohnzimmerlicht ist ausgeschaltet."
       ],
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Weder läuft der Küchenhahn noch ist das Wohnzimmerlicht eingeschaltet.",
       "steps": [
         {
           "op": "allStates",
@@ -5746,7 +5418,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ich habe Tasse und Löffel bereitgestellt; ein Glas gehört nicht zum gewünschten Platz.",
       "steps": [
         {
           "op": "arrange",
@@ -5830,7 +5501,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die korrigierte Karte verlangt eine Schüssel statt eines Tellers.",
       "steps": [
         {
           "op": "arrange",
@@ -5898,7 +5568,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ich habe den Kühlschrank geschlossen, bevor ich die Tasse auf den Tisch gestellt habe.",
       "steps": [
         {
           "op": "state",
@@ -5955,7 +5624,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die Bedingung ist erfüllt: Die Karte nennt Lesen.",
       "steps": [
         {
           "op": "cue",
@@ -6005,7 +5673,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die Karte nennt Schlafen. Die Bedingung Lesen ist nicht erfüllt.",
       "steps": [
         {
           "op": "cue",
@@ -6058,7 +5725,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Gern, ich habe den Küchenwasserhahn zugedreht.",
       "steps": [
         {
           "op": "state",
@@ -6101,7 +5767,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ich habe nicht den Kühlschrank, sondern den markierten Vorratsschrank geöffnet.",
       "steps": [
         {
           "op": "state",
@@ -6150,7 +5815,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Bevor ich die Tür öffne, lege ich den getragenen Teller ab.",
       "steps": [
         {
           "op": "place",
@@ -6207,7 +5871,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Zum vorbereiteten Suppenplatz gehören Schüssel und Löffel; die Gabel habe ich entfernt.",
       "steps": [
         {
           "op": "pickup",
@@ -6303,7 +5966,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ich habe das Wasser abgestellt, den Kühlschrank geschlossen und die Tasse auf den Tisch gestellt.",
       "steps": [
         {
           "op": "allStates",
@@ -6372,7 +6034,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Das Kochen war beendet, doch die Haube lief weiter. Ich habe sie ausgeschaltet.",
       "steps": [
         {
           "op": "cue",
@@ -6422,7 +6083,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die Karte meldet keine aktuelle Küchennutzung. Ich habe den unnötigen Wasserfluss beendet.",
       "steps": [
         {
           "op": "state",
@@ -6465,7 +6125,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die laufende Haube kann Geräusche erzeugen; Licht ist keine entsprechende Geräuschquelle. Das Licht blieb unverändert.",
       "steps": [
         {
           "op": "state",
@@ -6514,7 +6173,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ich stand zu nah im vorgesehenen Bewegungsraum. Nach dem Zurücktreten konnte ich die Tür öffnen.",
       "steps": [
         {
           "op": "blocked",
@@ -6569,7 +6227,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Nach der Rückfrage habe ich die markierte Tür des Schuhschranks im Flur geschlossen.",
       "steps": [
         {
           "op": "dialogue",
@@ -6633,7 +6290,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die Spültaste löst den Wasserablauf der Toilettenspülung aus. Der Siphon ist ein Geruchsverschluss und wurde nicht geöffnet.",
       "steps": [
         {
           "op": "flush",
@@ -6671,7 +6327,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ich habe Licht angeboten, die Zustimmung abgewartet und es danach eingeschaltet.",
       "steps": [
         {
           "op": "dialogue",
@@ -6735,7 +6390,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ich habe nach der Priorität gefragt. Bestätigt wurde Lesen, deshalb habe ich die Leselampe eingeschaltet.",
       "steps": [
         {
           "op": "dialogue",
@@ -6799,7 +6453,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ich habe die irrtümlich offene Kühlschranktür geschlossen und den markierten Schrank geöffnet.",
       "steps": [
         {
           "op": "state",
@@ -6852,7 +6505,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Wasser aus habe ich am Küchenhahn umgesetzt; Licht an an der Wohnzimmerbeleuchtung.",
       "steps": [
         {
           "op": "allStates",
@@ -6907,7 +6559,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die Haube hat die zehnfache Nennleistung. Der Energiebedarf hängt zusätzlich von der Betriebsdauer ab.",
       "steps": [
         {
           "op": "allStates",
@@ -6962,7 +6613,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Fünf Minuten sind eine Dauer. Ohne Durchflussrate lässt sich daraus keine Literzahl berechnen.",
       "steps": [
         {
           "op": "state",
@@ -7005,7 +6655,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Das Messer liegt weiter vom Rand entfernt und bleibt in der markierten Mitte erreichbar.",
       "steps": [
         {
           "op": "place",
@@ -7068,7 +6717,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ich habe die Tür geschlossen. Könnten wir den Durchgang bitte freihalten?",
       "steps": [
         {
           "op": "state",
@@ -7111,7 +6759,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Das Wohnzimmerlicht ist aus, während die Leselampe im zweiten Schlafzimmer an ist.",
       "steps": [
         {
           "op": "allStates",
@@ -7166,7 +6813,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Haube einschalten, Zustand prüfen, Haube ausschalten.",
       "steps": [
         {
           "op": "state",
@@ -7222,7 +6868,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Gemeint war der Küchenwasserhahn. Ich habe ihn zugedreht.",
       "steps": [
         {
           "op": "dialogue",
@@ -7286,7 +6931,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Der erste Versuch wurde wegen fehlenden Abstands abgewiesen. Nach mehr Platz öffnete die Tür; ein Defekt ist dadurch nicht belegt.",
       "steps": [
         {
           "op": "blocked",
@@ -7341,7 +6985,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Zuerst habe ich Schüssel und Löffel bereitgestellt, danach beide Türen geschlossen.",
       "steps": [
         {
           "op": "arrange",
@@ -7440,7 +7083,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Küchenwasser und Haube sind aus, der Kühlschrank ist zu und die Leselampe an. Der Zählerstand ist ungeprüft.",
       "steps": [
         {
           "op": "allStates",
@@ -7507,7 +7149,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Mara möchte unnötigen Betrieb vermeiden. Nils braucht einen nutzbaren Leseplatz und hält pauschale Dunkelheit für ungeeignet.",
       "steps": [
         {
           "op": "read",
@@ -7556,7 +7197,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ein ungenutztes Wohnzimmer und Nils’ belegter Leseplatz sind unterschiedliche Situationen. Die Leselampe darf für die aktuelle Nutzung anbleiben.",
       "steps": [
         {
           "op": "read",
@@ -7617,7 +7257,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Beobachtet wurden fünf Minuten Wasserfluss; die Durchflussrate fehlt. Die versprochenen fünfzig Liter sind nicht belegt.",
       "steps": [
         {
           "op": "read",
@@ -7666,7 +7305,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Eine einzelne Maßnahme löst nicht jedes Problem. Dennoch ist es sinnvoll, die offen vorgefundene Kühlschranktür zu schließen; eine konkrete Einsparung wurde nicht gemessen.",
       "steps": [
         {
           "op": "read",
@@ -7715,7 +7353,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! 80 W mal 0,5 h ergeben 40 Wh. Die 8-W-Lampe braucht bei gleicher Dauer 4 Wh; für Kosten fehlt der Tarif.",
       "steps": [
         {
           "op": "read",
@@ -7764,7 +7401,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ein nutzbarer Arbeitsplatz ist nachvollziehbar. Wir lassen die Leselampe während des Lesens an und schalten ungenutzte Geräte aus.",
       "steps": [
         {
           "op": "read",
@@ -7813,7 +7449,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ungenutzte Geräte werden ausgeschaltet; die Haube darf beim Kochen und das Leselicht am belegten Leseplatz laufen.",
       "steps": [
         {
           "op": "read",
@@ -7874,7 +7509,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Nils liest aktuell im zweiten Schlafzimmer. Die Regel unterscheidet belegtes Leselicht von ungenutzter Wohnzimmerbeleuchtung.",
       "steps": [
         {
           "op": "read",
@@ -7929,7 +7563,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Offene Kühlschranktüren schließen und ungenutzte Geräte ausschalten sind nachvollziehbare Maßnahmen. Konkrete Einsparbeträge erfordern weitere Messwerte.",
       "steps": [
         {
           "op": "read",
@@ -7978,7 +7611,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die Haube und ungenutztes Wohnzimmerlicht sind aus. Nils’ belegter Leseplatz bleibt beleuchtet; absolute Dunkelheit würde eine berechtigte Nutzung verhindern.",
       "steps": [
         {
           "op": "read",
@@ -8045,7 +7677,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die Tür stand im Laufweg; ein Öffnungsversuch scheiterte am Abstand. Die behauptete Unachtsamkeit einer Person ist dadurch nicht bewiesen.",
       "steps": [
         {
           "op": "read",
@@ -8094,7 +7725,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Bei der Übergabe am 21. November um 18 Uhr lief Küchenwasser. Nach dem Zudrehen war kein Strahl sichtbar. Bitte den Zustand prüfen; die frühere Ursache ist ungeklärt.",
       "steps": [
         {
           "op": "read",
@@ -8143,7 +7773,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Nach mehr Abstand ließ sich die Tür öffnen. Das stützt einen Platzkonflikt; ein mechanischer Fehler wurde nicht nachgewiesen.",
       "steps": [
         {
           "op": "read",
@@ -8204,7 +7833,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Sie hätten gern mehr Licht zum Lesen. Gern, die Leselampe im zweiten Schlafzimmer ist jetzt eingeschaltet.",
       "steps": [
         {
           "op": "read",
@@ -8253,7 +7881,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die Kühlschranktür wurde bei der Übergabe offen vorgefunden und nun geschlossen. Ein Dichtungsschaden ist bislang nicht nachgewiesen.",
       "steps": [
         {
           "op": "read",
@@ -8302,7 +7929,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Zuerst habe ich den Wasserfluss beendet, dann den Durchgang freigemacht. Das begrenzt laufenden Verbrauch und stellt den Weg frei; Ursachen und Ansprüche bleiben ungeklärt.",
       "steps": [
         {
           "op": "read",
@@ -8361,7 +7987,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Kollegial: Ich habe das Wohnzimmerlicht ausgemacht. Förmlich: Die Wohnzimmerbeleuchtung wurde ausgeschaltet.",
       "steps": [
         {
           "op": "read",
@@ -8410,7 +8035,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die Tür verschließt den Zugang zur Wäsche, die Trommel nimmt die Wäsche auf, und das Fach ist für Waschmittel vorgesehen.",
       "steps": [
         {
           "op": "read",
@@ -8459,7 +8083,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Der freie Weg und verständliche Informationen sind berechtigte Anliegen. Die Tür ist geschlossen; wir beschreiben Beobachtungen und prüfen offene Ursachen ohne persönliche Vorwürfe.",
       "steps": [
         {
           "op": "read",
@@ -8508,7 +8131,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Wasser ist aus, Kühlschrank und Schrank sind zu, Leselicht ist an. Diese Maßnahmen sind bestätigt; eine Fehlerursache oder Schuld ist daraus nicht bewiesen.",
       "steps": [
         {
           "op": "read",
@@ -8581,7 +8203,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Sara braucht abends Ruhe, Ben benötigt Leselicht, und Lina braucht die Haube während des Kochens. Alle wollen ungenutzten Betrieb vermeiden.",
       "steps": [
         {
           "op": "read",
@@ -8630,7 +8251,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ab 22 Uhr Wohnzimmerlicht aus; belegtes Leselicht und die Haube beim Kochen bleiben begrenzte Ausnahmen. Eine Wochenprüfung ist bislang nur vorgeschlagen.",
       "steps": [
         {
           "op": "read",
@@ -8679,7 +8299,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Der freie Weg ist wichtig; ich habe die Tür geschlossen. Immer ist durch die Notiz nicht belegt. Wir können den Zustand konkret prüfen.",
       "steps": [
         {
           "op": "read",
@@ -8728,7 +8347,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die Haube darf beim Kochen laufen; nach Fertig habe ich sie ausgeschaltet. Die Nutzungsausnahme erlaubt keinen unbegrenzten Leerlauf.",
       "steps": [
         {
           "op": "read",
@@ -8784,7 +8402,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Sie bestätigt einen geschlossenen Hahn, aber weder eine Verbrauchsmenge noch eine verantwortliche Person.",
       "steps": [
         {
           "op": "read",
@@ -8836,7 +8453,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Gegen ungenutzten Betrieb besteht Konsens; die Form der Ausnahmen ist umstritten. Eine Wochenprüfung wurde vorgeschlagen, aber nicht einstimmig beschlossen.",
       "steps": [
         {
           "op": "read",
@@ -8885,7 +8501,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Förmlich: Belegtes Leselicht ist zulässig. Alltagssprachlich: Wenn jemand liest, darf die Leselampe anbleiben; ungenutztes Wohnzimmerlicht bleibt aus.",
       "steps": [
         {
           "op": "read",
@@ -8946,7 +8561,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Unklare Ausnahmen können Probleme schaffen. Eine an Anlass und Nutzung gebundene Ausnahme verhindert jedoch keine wirksame Grundregel.",
       "steps": [
         {
           "op": "read",
@@ -8995,7 +8609,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Unklare Ausnahmen könnten zur Gewohnheit werden. Klare Nutzungsbedingungen und eine noch zu vereinbarende Nachprüfung begrenzen dieses Risiko.",
       "steps": [
         {
           "op": "read",
@@ -9080,7 +8693,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Wohnzimmerlicht für die vereinbarte Suche, höchstens zehn Minuten; danach gilt wieder Licht aus. Wasser und Haube bleiben aus.",
       "steps": [
         {
           "op": "read",
@@ -9161,7 +8773,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die 18-Uhr-Notiz beschrieb den Sollzustand. Das Prüfblatt von 18:20 dokumentierte Wasser an und Kühlschrank offen; ich habe den Kühlschrank nun geschlossen.",
       "steps": [
         {
           "op": "read",
@@ -9210,7 +8821,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Um 18 Uhr wurde der gewünschte Zustand notiert, nicht dessen Kontrolle. Um 18:20 wurden laufendes Wasser und eine offene Kühlschranktür festgestellt.",
       "steps": [
         {
           "op": "read",
@@ -9280,7 +8890,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Ungenutzte Haube aus, bestätigtes Leselicht an; Maßnahmen konkret dokumentieren. Das verbindet Nutzungskomfort und Nachvollziehbarkeit, ohne Einsparungen zu erfinden.",
       "steps": [
         {
           "op": "read",
@@ -9329,7 +8938,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Im Wohnzimmer ist das Licht aus. Im zweiten Schlafzimmer bleibt die Leselampe an, solange dort tatsächlich gelesen wird.",
       "steps": [
         {
           "op": "read",
@@ -9411,7 +9019,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Je Gerät Raum, gewünschte Stellung und tatsächliche Bestätigung nennen; etwa Kühlschrank in der Küche geschlossen, Zählerstand noch ungeprüft.",
       "steps": [
         {
           "op": "read",
@@ -9460,7 +9067,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Wasser und Haube sind aus. Verbrauchsersparnis, technische Ursache und ungeprüfter Zählerstand sind damit noch nicht festgestellt.",
       "steps": [
         {
           "op": "read",
@@ -9521,7 +9127,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die Maßnahmen sind bestätigt. Für eine konkrete Garantie fehlen Messungen, Dauer beziehungsweise Tarif; ich kann keinen festen Betrag zusichern.",
       "steps": [
         {
           "op": "read",
@@ -9591,7 +9196,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Bestätigt: Wasser, Haube und Wohnzimmerlicht aus, Kühlschrank und Schrank zu, Leselicht für die aktuelle Nutzung an. Ausstehend: Zählerstand und ungeklärte Ursachen.",
       "steps": [
         {
           "op": "read",
@@ -9697,7 +9301,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die Meldung Lesen beendet ändert die Voraussetzung der Ausnahme. Deshalb ist die Leselampe nun aus; das ungenutzte Wohnzimmerlicht blieb aus.",
       "steps": [
         {
           "op": "read",
@@ -9759,7 +9362,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Alle Bewohner sind gegangen. Die bestätigten Lernlichter, Wasser und Haube sind aus, Kühlschrank und Schrank zu. Zählerstand und Fehlerursachen bleiben ungeprüft.",
       "steps": [
         {
           "op": "read",
@@ -9871,7 +9473,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die Suche ist beendet. Deshalb habe ich das Wohnzimmerlicht wieder ausgeschaltet; die Vereinbarung war keine dauerhafte Freigabe.",
       "steps": [
         {
           "op": "read",
@@ -9927,7 +9528,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Der Kochbedarf wurde bestätigt, die Haube eingeschaltet und nach Fertig wieder ausgeschaltet.",
       "steps": [
         {
           "op": "read",
@@ -10010,7 +9610,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Saras Sorge betrifft ausufernde Ausnahmen. Bens bestätigter Leseplatz kann unter einer klaren Nutzungsbedingung beleuchtet bleiben.",
       "steps": [
         {
           "op": "read",
@@ -10080,7 +9679,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Sie ist ein Vorschlag, kein einstimmiger Beschluss. Der bestätigte Küchenhahn blieb geschlossen.",
       "steps": [
         {
           "op": "read",
@@ -10153,7 +9751,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die Kühlschranktür war offen und ist jetzt geschlossen. Bitte prüfen wir sie bei der nächsten Nutzung erneut.",
       "steps": [
         {
           "op": "read",
@@ -10202,7 +9799,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Aktuell liest niemand mehr. Deshalb habe ich die bisher genutzte Leselampe ausgeschaltet, statt die ältere Annahme fortzuschreiben.",
       "steps": [
         {
           "op": "read",
@@ -10278,7 +9874,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Förmlich: Der Durchgang ist durch Schließen freizuhalten. Alltagssprachlich: Bitte mach die Schranktür zu, damit der Weg frei bleibt.",
       "steps": [
         {
           "op": "read",
@@ -10327,7 +9922,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die ungenutzte Haube ist aus. Über Zeitpunkt und Zustimmung zur Wochenprüfung muss noch eine Vereinbarung getroffen werden.",
       "steps": [
         {
           "op": "read",
@@ -10376,7 +9970,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die begrenzte Leseausnahme berücksichtigt Ben; klare Kriterien helfen gegen Saras Sorge, dass Ausnahmen unbemerkt ausufern.",
       "steps": [
         {
           "op": "read",
@@ -10461,7 +10054,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Bestätigt ist nur die konkret befristete Suche. Wasser und Haube bleiben aus; daraus folgt keine pauschale Freigabe aller Geräte.",
       "steps": [
         {
           "op": "read",
@@ -10542,7 +10134,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die Dauer von fünf Minuten wurde notiert, die Durchflussrate nicht. Die zugesagte Literzahl bleibt ohne Beleg.",
       "steps": [
         {
           "op": "read",
@@ -10603,7 +10194,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Bei gleicher halber Stunde sind es für 80 W rechnerisch 40 Wh und für 8 W 4 Wh. Andere Dauern können das Verhältnis der Energien ändern.",
       "steps": [
         {
           "op": "read",
@@ -10652,7 +10242,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Das belegte Lesebedürfnis begründet Licht am Arbeitsplatz. Eine konkrete Kostenersparnis erfordert zusätzliche Daten und folgt daraus nicht automatisch.",
       "steps": [
         {
           "op": "read",
@@ -10701,7 +10290,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die Tür war offen und wurde geschlossen. Ein Schaden an der Dichtung ist dadurch weder nachgewiesen noch ausgeschlossen.",
       "steps": [
         {
           "op": "read",
@@ -10750,7 +10338,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Bei Ankunft lief Wasser; nach Zudrehen war kein Strahl sichtbar. Bitte den Zustand prüfen; Ursache und persönliche Verantwortung sind ungeklärt.",
       "steps": [
         {
           "op": "read",
@@ -10799,7 +10386,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die Trommeltür wurde geschlossen. Trommel und Waschmittelfach sind andere Teile; das Fach blieb unbetätigt.",
       "steps": [
         {
           "op": "read",
@@ -10875,7 +10461,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die spätere 18:20-Prüfung beschrieb den beobachteten Zustand. Die 18-Uhr-Notiz war ein Sollzustand.",
       "steps": [
         {
           "op": "read",
@@ -10945,7 +10530,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Wasser und Haube wurden abgestellt. Eine bestimmte Menge oder ein Geldbetrag wurde dabei nicht gemessen.",
       "steps": [
         {
           "op": "read",
@@ -11006,7 +10590,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Das Wohnzimmerlicht ist aus; die Leselampe im zweiten Schlafzimmer bleibt für die bestätigte aktuelle Nutzung an.",
       "steps": [
         {
           "op": "read",
@@ -11088,7 +10671,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die Schranktür ist geschlossen. Der Zählerstand ist weiterhin ungeprüft; beides sind getrennte Aussagen.",
       "steps": [
         {
           "op": "read",
@@ -11137,7 +10719,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die aktuelle Antwort bestätigt das Ende des Lesens. Deshalb wurde die Leselampe ausgeschaltet; das Wohnzimmerlicht blieb aus.",
       "steps": [
         {
           "op": "read",
@@ -11213,7 +10794,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Zustimmung, bestimmter Suchzweck und Ende der Suche begrenzen die Lichtnutzung. Anschließend wurde der vereinbarte Aus-Zustand wiederhergestellt.",
       "steps": [
         {
           "op": "read",
@@ -11307,7 +10887,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Beobachtung: spätere Notiz widersprach dem Soll. Maßnahmen: bestätigte Geräte eingestellt. Offen: Zählerstand, technische Ursache und konkrete Ersparnis.",
       "steps": [
         {
           "op": "read",
@@ -11413,7 +10992,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Der freie Weg und nachvollziehbare Angaben sind wichtig. Wasser ist aus und die Tür zu; wir klären Ursachen, statt eine Person ohne Beleg zu beschuldigen.",
       "steps": [
         {
           "op": "read",
@@ -11474,7 +11052,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Eine aktuelle Nutzungsmeldung kann eine ältere Annahme ersetzen. Ich habe die ausdrücklich bestätigte Beleuchtung umgesetzt und keine dauerhafte Regeländerung behauptet.",
       "steps": [
         {
           "op": "read",
@@ -11554,7 +11131,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Konsens: ungenutzten Betrieb vermeiden. Einwand: Ausnahmen könnten ausufern. Vorschlag: nach einer Woche gemeinsam prüfen.",
       "steps": [
         {
           "op": "read",
@@ -11606,7 +11182,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die Türen sind geschlossen. Eine feste Einspargarantie folgt daraus nicht, weil relevante Messwerte und Nutzungsdaten fehlen.",
       "steps": [
         {
           "op": "read",
@@ -11667,7 +11242,6 @@
       ],
       "answerIndex": 1,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Der Kompromiss schützt einen nutzbaren Leseplatz und vermeidet ungenutzten Haubenbetrieb. Er ersetzt jedoch keine Messung konkreter Einsparungen.",
       "steps": [
         {
           "op": "read",
@@ -11734,7 +11308,6 @@
       ],
       "answerIndex": 0,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die bestätigten Zustände wurden je Gerät umgesetzt. Das ist ein nachvollziehbarer Handlungsnachweis, keine Feststellung einer Fehlerursache.",
       "steps": [
         {
           "op": "read",
@@ -11846,7 +11419,6 @@
       ],
       "answerIndex": 2,
       "answerHelp": "Wähle die passende Antwort.",
-      "success": "Richtig! Die Wohnung ist jetzt unbenutzt. Die bestätigten Lernlichter, Wasser und Haube sind aus, beide Türen zu. Zählerstand, Ursachen und konkrete Einsparungen bleiben ungeprüft.",
       "steps": [
         {
           "op": "read",

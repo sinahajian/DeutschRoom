@@ -7,7 +7,7 @@ for b in blocks:
  if b.startswith('4 &'):
   tid=re.match(r'4 &(\d+)',b)[1];gid=re.search(r'm_GameObject: \{fileID: (\d+)\}',b)[1];trans[tid]=(vec(b,'m_LocalPosition'),vec(b,'m_LocalRotation'),vec(b,'m_LocalScale'));bygo[gid]=tid;parents[tid]=re.search(r'm_Father: \{fileID: (\d+)\}',b)[1]
  if b.startswith('33 &'):
-  gid=re.search(r'm_GameObject: \{fileID: (\d+)\}',b)[1];mesh[gid]=re.search(r'm_Mesh: \{fileID: (\d+), guid: ([a-f0-9]+)',b).groups()
+  gid=re.search(r'm_GameObject: \{fileID: (\d+)\}',b)[1];mesh[gid]=re.search(r'm_Mesh: \{fileID: (-?\d+), guid: ([a-f0-9]+)',b).groups()
 meta={}
 for file in pathlib.Path('Assets').rglob('*.asset.meta'):
  m=re.search(r'^guid: (\w+)',file.read_text(),re.M)

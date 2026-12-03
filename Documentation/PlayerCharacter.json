@@ -4,7 +4,6 @@
   "resource": "Characters/PlayerVisual",
   "runtimePrefab": "Assets/Resources/Characters/PlayerVisual.prefab",
   "adapter": "Assets/scripts/ImportedPlayerBody.cs",
-  "sourcePrefab": "Assets/StylizedCore/StylizedWoodMonsters/URP/AnimationGallery/Prefab/Player.prefab",
   "model": "Assets/StylizedCore/StylizedWoodMonsters/URP/AnimationGallery/Models/Player.fbx",
   "modelGuid": "9d96fe4fcd35cd94bb044fc76f910622",
   "controller": "Assets/Resources/Characters/PlayerLocomotion.controller",
@@ -112,7 +111,6 @@
       "gripCasesTested": 324
     }
   },
-  "originalController": "Assets/StylizedCore/StylizedWoodMonsters/URP/AnimationGallery/Animations/Animations Controllers/AC_Player.controller",
   "states": [
     "Idle",
     "Walking",

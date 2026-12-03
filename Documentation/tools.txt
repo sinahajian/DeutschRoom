@@ -1,4 +1,5 @@
 DeutschRoom — فهرست سه‌زبانهٔ وسایل و اجزای صحنه
+2026-12-03 — Europe/Berlin
 ترتیب ستون‌ها: Deutsch | فارسی | English
 این فهرست نام وسایل و اجزای اصلی است؛ قطعات تکراری مدل جداگانه شمارش نشده‌اند.
 شمارهٔ بخش‌ها مراحل توسعه‌اند؛ ترتیب مراحل قابل بازی از مرحلهٔ ۰ در Documentation/GameStages.md آمده است.
@@ -375,7 +376,7 @@ die Toilettenschüssel | کاسه توالت | toilet bowl
 der Toilettensitz | نشیمن توالت | toilet seat
 der Toilettendeckel | درپوش توالت | toilet lid
 der Spülkasten | فلاش‌تانک | toilet cistern
-die Spültaste | دکمه فلاش | flush button
+der Spülhebel | اهرم فلاش | flush lever
 der Waschbeckenunterschrank | کابینت زیر روشویی | vanity cabinet
 die Schranktür | در کابینت | cabinet door
 der Schrankgriff | دستگیره کابینت | cabinet handle
@@ -430,7 +431,6 @@ die Tischplatte | صفحه میز | tabletop
 مرحله ۱۶ — وسایل ساخته‌شدهٔ دو اتاق خواب
 Deutsch | فارسی | English
 das Bett | تخت | bed
-das Kopfteil | تاج تخت | headboard
 der Bettrahmen | چارچوب تخت | bed frame
 der Bettfuß | پایه تخت | bed leg
 die Matratze | تشک | mattress
@@ -671,3 +671,23 @@ die Spielfigur | شخصیت بازیکن | player character
 مدل Stylized Player Character جای مدل رویه‌ای قبلی است. نام‌های بدن و اجزای بالا حفظ‌اند؛ این تغییر ظاهر است، نه وسیله/هدف یا مرحلهٔ تازه. جمعیت جاری ۵۳ قابل حمل/۷۹ ثابت است.
 Stylized Player Character replaces the procedural model. Existing body/part vocabulary remains; appearance change only, no new object/target/stage. Current population: 53 portable/79 fixed.
 Stylized Player Character ersetzt prozedurales Modell. Vorhandene Körper-/Teilwörter bleiben; nur Aussehen geändert, keine neuen Objekte/Ziele/Stufen. Aktuell 53 tragbare/79 feste Ziele.
+
+نمایش آب / Water visuals / Wasserdarstellung
+Deutsch | فارسی | English
+der Wasserstand | سطح آب | water level
+die Wasseroberfläche | سطح روی آب | water surface
+سطح آب هنگام بازبودن شیر بالا می‌رود و پس از بستن آن تخلیه می‌شود؛ این‌ها نمایش آب همان سینک‌ها هستند و هدف یا وظیفهٔ جداگانه نیستند.
+Water rises while a tap runs and drains after closing it; these are visuals of the existing sinks, not separate learning targets or tasks.
+Bei laufender Armatur steigt der Wasserstand; nach dem Schließen läuft das Wasser ab. Dies sind Darstellungen der bestehenden Becken, keine eigenen Lernziele oder Aufgaben.
+
+جزئیات اتاق‌خواب / Bedroom details / Schlafzimmerdetails
+Deutsch | فارسی | English
+das Bild | عکس سی‌وسه‌پل بالای میز اتاق‌خواب دوم | Si-o-se-Pol photograph above the second bedroom desk
+das Buch | کتاب روی میز با عنوان GameDevelopment و نام استاد و طراحان | desk book with the GameDevelopment title and professor/designer credits
+این جزئیات تزئینی‌اند؛ کتاب همان هدف موجود است و مرحلهٔ تازه‌ای اضافه نمی‌شود.
+These are decorative details; the book retains its existing learning target and no new task is added.
+Dies sind dekorative Details; das Buch behält sein bestehendes Lernziel. Es kommt keine neue Aufgabe hinzu.
+
+تابلوی اتاق تلویزیون / TV-room picture / Bild im Fernsehzimmer
+Deutsch | فارسی | English
+das Bild | عکس پردیس بین‌الملل دانشگاه شیراز در قاب پذیرایی | Shiraz University International Division photograph in the living-room frame

@@ -87,7 +87,7 @@ public static class LivingHallFurnishingBuilder
     static void Seating()
     {
         Seat(Item("Living_Sofa","das Sofa","مبل","sofa",30,new Vector3(-1.75f,0,-5.68f)),2.35f);
-        Seat(Item("Living_Armchair","der Sessel","مبل تک‌نفره","armchair",31,new Vector3(-4.08f,0,-9.05f),-90),.86f);
+        ImportedHomeBuilder.ApplyChair(Item("Living_Armchair","der Sessel","مبل تک‌نفره","armchair",31,new Vector3(-4.08f,0,-9.05f),-90).gameObject,"Armchair");
     }
     static void TablesAndTV()
     {
@@ -170,9 +170,10 @@ public static class LivingHallFurnishingBuilder
         Tube(t,"PotBody",new Vector3(0,.04f,0),new Vector3(0,.45f,0),.23f,ceramic);Tube(t,"PotRim",new Vector3(0,.43f,0),new Vector3(0,.48f,0),.245f,ceramic);Tube(t,"Soil",new Vector3(0,.479f,0),new Vector3(0,.482f,0),.217f,soil);Anchor(t,new Vector3(.24f,.25f,0));
         t=Item("Living_Picture","das Bild","تابلو","picture",44,new Vector3(-1.7f,1.95f,-5.12f));
         Box(t,"ArtBacking",Vector3.zero,new Vector3(1.27f,.69f,.025f),oak);
-        Panel(t,"Landscape",new Vector3(0,0,-.016f),new Vector3(1.14f,.56f,.008f),art);
+        Panel(t,"Landscape",new Vector3(0,0,-.016f),new Vector3(1.14f,.56f,.008f),oak);
         foreach(float x in new[]{-.62f,.62f})Part(Box(t,"PictureFrame",new Vector3(x,0,-.027f),new Vector3(.035f,.69f,.04f),oak),"der Bilderrahmen","قاب تابلو","picture frame");
         foreach(float y in new[]{-.325f,.325f})Box(t,"PictureFrame",new Vector3(0,y,-.027f),new Vector3(1.27f,.035f,.04f),oak);
+        PersonalDetailsBuilder.LivingPicture();
     }
     static void Hall()
     {

@@ -13,7 +13,7 @@ public static class IntroLessonValidation
     public static void Run(PlayerInteraction player)
     {
         LearningProgress learning = player.Learning;
-        string[] fields = { "data", "items", "fixedTargets", "introCatalog", "introTargets", "introHeldAtActivation", "introCarryAtActivation", "reviewHintRequested", "grammarIdentified", "grammarPicked", "grammarPickupSequence", "grammarPlacementAtActivation" };
+        string[] fields = { "data", "items", "introCatalog", "introTargets", "introHeldAtActivation", "introCarryAtActivation", "reviewHintRequested", "grammarIdentified", "grammarPicked", "grammarPickupSequence", "grammarPlacementAtActivation" };
         object[] previous = fields.Select(name => Field(name).GetValue(learning)).ToArray();
         bool persistence = learning.PersistenceEnabled;
         LessonPresentation presentation = player.GetComponent<LessonPresentation>();
@@ -27,7 +27,7 @@ public static class IntroLessonValidation
         if (scenarioWasActive) learning.ScenarioSession.Finish();
         bool placementWasActive = learning.PlacementScenario != null && learning.PlacementScenario.Active;
         if (placementWasActive) learning.PlacementScenario.Finish(player);
-        PickupItem[] all = (PickupItem[])Field("allItems").GetValue(learning);
+        PickupItem[] all = (PickupItem[])Field("items").GetValue(learning);
         var positions = all.Select(item => item.transform.position).ToArray();
         var rotations = all.Select(item => item.transform.rotation).ToArray();
         var parents = all.Select(item => item.transform.parent).ToArray();
@@ -46,7 +46,6 @@ public static class IntroLessonValidation
             Field("introCatalog").SetValue(learning, catalog);
             Field("items").SetValue(learning, all);
             Field("introTargets").SetValue(learning, targets);
-            Field("fixedTargets").SetValue(learning, fixtures);
             Field("data").SetValue(learning, JsonUtility.FromJson("{\"started\":false,\"stage\":0,\"completedTasks\":[],\"poses\":[]}", Field("data").FieldType));
             Check(learning.IsIntroCourse && learning.TotalStages == IntroLessonCatalog.ImplementedTaskCount && learning.IsPreview,
                 "Intro course must expose exactly 428 implemented introduction/review tasks.");
@@ -76,13 +75,13 @@ public static class IntroLessonValidation
                   presentation.PlayVoice && !presentation.ShowText,
                 "Installed intro recordings did not enable voice-only narration.");
             for (int index = 0; index < catalog.tasks.Length; index++)
-                foreach (string phrase in new[] { catalog.tasks[index].instruction, catalog.tasks[index].success,
-                    targets[index]?.DisplayName, catalog.tasks[index].question, GermanLessonSpeech.Stage(index + 1) }.Where(phrase => !string.IsNullOrEmpty(phrase)))
+                foreach (string phrase in new[] { catalog.tasks[index].instruction,
+                    targets[index]?.DisplayName, catalog.tasks[index].question }.Where(phrase => !string.IsNullOrEmpty(phrase)))
                     Check(player.Voice.ClipFor(phrase) != null && player.Voice.ClipFor(phrase).length > .1f,
                         "Missing or empty intro recording: " + phrase);
             foreach (string phrase in new[] { GermanLessonSpeech.IntroComplete(IntroLessonCatalog.ImplementedTaskCount), GermanLessonSpeech.IntroWelcome,
-                GermanLessonSpeech.ReleaseBeforeNext, GermanLessonSpeech.WrongPickup, GermanLessonSpeech.PickupHelp,
-                GermanLessonSpeech.IdentifyHelp, GermanLessonSpeech.ReleaseOptional, GermanLessonSpeech.ReviewHint,
+                GermanLessonSpeech.ReleaseBeforeNext, GermanLessonSpeech.WrongPickup,
+                GermanLessonSpeech.ReleaseOptional, GermanLessonSpeech.ReviewHint,
                 GermanLessonSpeech.PickupHelpTouch,GermanLessonSpeech.PickupHelpKeyboard,
                 GermanLessonSpeech.IdentifyHelpTouch,GermanLessonSpeech.IdentifyHelpKeyboard })
                 Check(player.Voice.ClipFor(phrase) != null, "Missing shared intro guidance: " + phrase);
@@ -222,8 +221,8 @@ public static class IntroLessonValidation
                     if (i != 131) Release(player);
                     player.Identify(target);
                 }
-                Check(learning.Stage == i + 1 && player.Voice.LastRequest[0] == catalog.tasks[i].success,
-                    "Actual interaction did not complete exactly one matching task.");
+                Check(learning.Stage == i + 1,
+                    "Interaction failed at " + catalog.tasks[i].id + "; actual stage " + learning.Stage);
                 if (i + 1 < targets.Length)
                 {
                     Check(player.Voice.LastRequest.Contains(catalog.tasks[i + 1].instruction), "Next instruction missing.");
@@ -395,12 +394,18 @@ public static class IntroLessonValidation
         uint carry = spoon.CarrySequence, place = spoon.PlacementSequence, turned = player.RotationSequence;
         try
         {
+            if(Application.isBatchMode) {
+                // A headless Editor has no focused Game View; this fixture simulates one.
+                typeof(PlayerControls).GetMethod("OnApplicationFocus",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(controls,new object[]{true});
+                typeof(PlayerControls).GetMethod("OnApplicationPause",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(controls,new object[]{false});
+            }
             controls.SetMode(PlayerControls.ControlMode.Touch);
             room.OpenTutorial();
             var practice = room.HandsOn;
             Check(room.HandsOnActive && !room.ModalOpen && controls.GameplayActive && Time.timeScale > 0 && player.Learning.ControlsPracticeActive,
                 "Hands-on practice did not enable real gameplay and isolate lessons.");
-            Action tick = () => practice.SendMessage("Update");
+            var updatePractice=typeof(HandsOnTutorial).GetMethod("Update",BindingFlags.Instance|BindingFlags.NonPublic);
+            Action tick = () => updatePractice.Invoke(practice,null);
             room.AdvanceTutorial(); tick();
             Check(practice.Step == HandsOnTutorial.PracticeStep.Move, "Next/idle input bypassed required walking.");
             player.GetComponent<CharacterController>().Move(Vector3.forward * .7f); tick();

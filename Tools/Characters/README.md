@@ -15,7 +15,7 @@ Height checks call `BakeMesh(mesh, true)` before transforming vertices to player
 
 Latest native run (2026-11-27, Unity 6000.6.7f1): passed; 54 bones, height 1.7599999 m, 30,682 full / 26,274 first-person triangles. Safe report is embedded in PlayerCharacter.json. Runtime and Editor compilation and asset/localization checks passed.
 
-Directional controller regeneration: `Tools > DeutschRoom > Build Human Basic Motions Locomotion` (`PlayerLocomotionBuilder.Build`). It references original non-RM male Walk/Run FBX clips, keeps the original idle and preserves asset GUID on rebuild. No source imports, demo scenes or vendor models are altered. Sprint/jump/turn actions are not added. This package has no sitting, lying or pickup animation; those still use existing bone adaptation.
+Directional controller regeneration: `Tools > DeutschRoom > Build Human Basic Motions Locomotion` (`PlayerLocomotionBuilder.Build`). It references original non-RM male Walk/Run FBX clips, keeps the original idle and preserves asset GUID on rebuild. Only the original idle and sixteen used in-place clips are retained; the runtime prefab loads the directional controller directly. Sprint/jump/turn actions are not added. This package has no sitting, lying or pickup animation; those still use existing bone adaptation.
 
 Latest directional native run (2026-11-27, Unity 6000.6.7f1): all sixteen directions selected their intended clip above 95% weight, animated the retargeted foot, kept bone poses finite and left the gameplay root fixed. Existing head/mirror/posture/finger checks also passed. No rendered appearance or device-performance claim follows from the headless test.
 

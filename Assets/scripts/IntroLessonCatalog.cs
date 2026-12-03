@@ -28,7 +28,6 @@ public sealed class IntroLessonCatalog
         public string targetName;
         public string instruction;
         public string englishInstruction;
-        public string success;
         public string reviewOf;
         public string action, question, answer, answerHelp, referenceName, relation;
         public string[] choices;
@@ -102,7 +101,7 @@ public sealed class IntroLessonCatalog
         {
             if (task == null || string.IsNullOrEmpty(task.id) || !ids.Add(task.id) ||
                 string.IsNullOrEmpty(task.targetName) ||
-                string.IsNullOrEmpty(task.instruction) || string.IsNullOrWhiteSpace(task.englishInstruction) || string.IsNullOrEmpty(task.success) ||
+                string.IsNullOrEmpty(task.instruction) || string.IsNullOrWhiteSpace(task.englishInstruction) ||
                 (task.level != "A1.1" && task.level != "A1.2" && task.level != "A2.1" && task.level != "A2.2" && task.level != "B1.1" && task.level != "B1.2" && task.level != "B2.1" && task.level != "B2.2" && task.level != "C1.1" && task.level != "C1.2"))
                 throw new InvalidOperationException("Invalid or duplicated lesson task.");
             if (task.IsReview)

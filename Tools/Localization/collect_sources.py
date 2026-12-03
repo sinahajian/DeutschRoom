@@ -20,7 +20,7 @@ sources.update(['Menu','Pause','Text & voice','Text only','Voice only','Both','V
 sources.update(['Repeat instruction', 'Take your time', 'Hold to read · X or outside to close', 'Hold and scroll to read · X or outside to close', 'Alt + scroll to read · X or outside to close', 'Restart course', 'Controls: touch', 'Controls: mouse + keyboard', 'Music on', 'Music off', 'Restart this course?', 'Your saved course progress will be cleared.', 'Keep my progress', 'Start over'])
 # Feedback English keys are authored alongside the German runtime messages.
 feedback=(root/'Assets/scripts/GermanLessonSpeech.cs').read_text()
-feedback=feedback[feedback.index('public static string FeedbackEnglish'):feedback.index('public static string Stage')]
+feedback=feedback[feedback.index('public static string FeedbackEnglish'):feedback.index('public static string Accusative')]
 sources.update(json.loads('"'+literal+'"') for literal in re.findall(r'=> "((?:[^"\\]|\\.)*)"',feedback))
 # Map help uses the same translated UI boundary and explicit authored keys.
 map_help=(root/'Assets/scripts/MapTargetHelp.cs').read_text()
