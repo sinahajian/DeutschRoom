@@ -84,7 +84,9 @@ DeutschRoom یک بازی آموزشی سه‌بعدی اول‌شخص است ک
 
 ![حمام · بهداشت، شست‌وشو و نظافت](VisualReview/bathroom-after.png)
 
-محتوای آموزشی به ۵۳ شیء قابل حمل و ۷۹ هدف ثابت متصل است. اشیای قابل حمل، ظروف و ابزار و خوراکی‌ها را در بر می‌گیرند؛ هدف‌های ثابت شامل مبلمان و تجهیزات اتاق‌ها هستند. اجزایی مانند دستگیره، در، پایه و صفحه نیز در صورت داشتن برچسب، نام مستقل دارند. باغِ بیرون پنجره به فضای خانه عمق بصری می‌دهد.
+خانه ۵۳ شیء قابل حمل شامل ظروف، ابزار و خوراکی، و ۷۹ هدف ثابت شامل مبلمان و تجهیزات دارد. اجزای برچسب‌دار نیز نام مستقل دارند. نزدیک پنجره، اشیای قابل‌دیدنِ باغ را از پشت شیشه با دوبار لمس/کلیک یا ANHÖREN / F نام بشنوید؛ قابل برداشتن نیستند و وظیفه‌ای اضافه نمی‌کنند.
+
+ساعت دیواری راهرو زمان محلی دستگاه کاربر را خودکار نشان می‌دهد؛ تنظیم یا لمس لازم نیست. با بازگشت به بازی نیز با زمان دستگاه هماهنگ می‌شود. خواندن ساعت وظیفه‌ای را کامل نمی‌کند.
 
 ### 5. مکانیک‌ها و کنترل‌ها
 
@@ -103,9 +105,9 @@ DeutschRoom یک بازی آموزشی سه‌بعدی اول‌شخص است ک
 
 #### قواعد تعامل
 
-برای تعامل باید به شیء نزدیک و روبه‌روی آن بود. درها و کشوها باز و بسته می‌شوند. گذاشتن روی سطح رو به بالا و در دسترس انجام می‌شود؛ چرخش هر بار ۴۵ درجه است. در حالت درازکش، بدن روی شکم و نگاه رو به جلو است. بلندشدن به فضای خالی بالای سر نیاز دارد. نام‌شنیدن یک دستگیره، عمل بازکردن درِ متعلق به آن را از بین نمی‌برد.
+برای تعامل نزدیک شیء و روبه‌روی آن باشید. درها و کشوها باز و بسته می‌شوند. وسیله روی سطح رو به بالای نزدیک گذاشته می‌شود؛ برای قفسهٔ بلند، لبهٔ همان طبقه را هدف بگیرید. چرخش ۴۵ درجه است. درازکشیدن روی شکم با نگاه رو به جلو است؛ بلندشدن فضای خالی می‌خواهد. شنیدن نام دستگیره، بازکردن درِ آن را مختل نمی‌کند.
 
-شیر آشپزخانه یا روشویی را با BENUTZEN یا E باز و بسته کنید. با بازبودن شیر، آب با صدای جریان در نزدیکی سینک بالا می‌رود؛ بستن شیر صدا را قطع و آب را تخلیه می‌کند. توقف بازی صدا را متوقف می‌کند. کنترل مخزن توالت را با همان دکمه بزنید و تا پایان فلاش صبر کنید؛ درپوش جداگانه باز و بسته می‌شود. پیشروی به دستور وظیفه وابسته است. درهای اتاق و مایکروویو با شروع بازشدن صدا دارند.
+شیرهای سینک و دوش با BENUTZEN یا E باز و بسته می‌شوند. آب سینک با صدای جریان بالا می‌رود؛ بستن شیر صدا را قطع و آب را تخلیه می‌کند. دوش قطره می‌پاشد و آب در سینی جمع می‌شود؛ با بستن تخلیه می‌شود. توقف، صدا و حرکت آب را متوقف می‌کند. با همان دکمه فلاش بزنید و تا پایان صبر کنید؛ درپوش جداگانه باز می‌شود. پیشروی به عمل وظیفه وابسته است. درهای اتاق و مایکروویو هنگام بازشدن صدا دارند.
 
 ### 6. ساختار مسیر آموزشی
 
@@ -373,7 +375,9 @@ Rooms connect through a shared hallway. Each space introduces vocabulary and eve
 
 ![Bathroom · hygiene, washing and cleaning](VisualReview/bathroom-after.png)
 
-Learning content is linked to 53 portable objects and 79 fixed targets. Portable objects include tableware, tools and food; fixed targets include room furnishings and fixtures. Labelled parts such as handles, doors, legs and tabletops also have their own names. The garden outside the window adds visual depth.
+The home has 53 portable objects (tableware, tools and food) and 79 fixed targets (furniture and fixtures). Labelled parts have their own names. Near a window, double-tap/click visible garden objects or use ANHÖREN / F to name them through glass; they cannot be picked up and add no tasks.
+
+The hallway wall clock automatically shows the local time of your device; no setting or tap is needed. It stays in sync when you return to the game. Reading the time does not complete a task.
 
 ### 5. Mechanics & controls
 
@@ -392,9 +396,9 @@ The centre mark supports aiming. The interaction button offers pickup or use acc
 
 #### Interaction rules
 
-Interaction requires being near and facing the object. Doors and drawers open and close. Objects are placed on reachable upward-facing surfaces and rotate in 45-degree steps. Lying is prone with a forward view. Rising requires headroom. Identifying a handle preserves the associated door-opening action.
+Interact near and facing the object. Doors and drawers open and close. Place on reachable upward-facing surfaces; for a high shelf, aim at its edge to place on top. Rotate in 45-degree steps. Lying is prone, looking forward; rising requires headroom. Naming a handle preserves its door-opening action.
 
-Use BENUTZEN or E on either sink tap to open or close it. Water rises with audible flow near the sink; closing the tap stops the sound and drains it. Pausing pauses the sound. Use the same button on the cistern to flush and wait until it finishes; the lid opens and closes separately. Progression requires the task’s action. Room and microwave doors make a sound when they start opening.
+Toggle sink taps and the shower mixer with BENUTZEN or E. Sink water rises with nearby flow sound; closing stops the sound and drains it. Shower spray collects in the tray and drains after closing. Pause freezes sound and water movement. Use the same button to flush and wait for completion; the lid opens separately. Progression requires the task’s action. Room and microwave doors sound when opening.
 
 ### 6. Curriculum structure
 
@@ -662,7 +666,9 @@ Die Räume sind über einen gemeinsamen Flur verbunden. Jeder Bereich führt Wor
 
 ![Bad · Hygiene, Wäsche und Reinigung](VisualReview/bathroom-after.png)
 
-Die Lerninhalte sind mit 53 tragbaren Objekten und 79 festen Zielen verknüpft. Tragbare Objekte umfassen Geschirr, Werkzeuge und Lebensmittel; feste Ziele umfassen Möbel und Ausstattung. Beschriftete Teile wie Griffe, Türen, Beine und Tischplatten haben eigene Namen. Der Garten vor dem Fenster ergänzt die räumliche Tiefe.
+Die Wohnung enthält 53 tragbare Gegenstände (Geschirr, Werkzeuge, Lebensmittel) und 79 feste Ziele (Möbel, Ausstattung). Beschriftete Teile haben eigene Namen. Nahe am Fenster sichtbare Gartengegenstände durch Glas doppelt antippen/anklicken oder mit ANHÖREN / F benennen; sie lassen sich nicht aufheben und fügen keine Aufgaben hinzu.
+
+Die Wanduhr im Flur zeigt automatisch die Ortszeit deines Geräts; Einstellen oder Antippen ist nicht nötig. Auch nach der Rückkehr ins Spiel bleibt sie synchron. Das Ablesen erfüllt keine Aufgabe.
 
 ### 5. Mechaniken & Steuerung
 
@@ -681,9 +687,9 @@ Die Markierung in der Bildschirmmitte dient dem Zielen. Die Interaktionstaste bi
 
 #### Interaktionsregeln
 
-Interaktionen erfordern Nähe und Ausrichtung zum Objekt. Türen und Schubladen lassen sich öffnen und schließen. Ablage erfolgt auf erreichbaren, nach oben gerichteten Flächen; gedreht wird in 45-Grad-Schritten. Im Liegen liegt die Figur auf dem Bauch und blickt nach vorne. Aufstehen erfordert Kopffreiheit. Die Griffbenennung erhält die zugehörige Türaktion.
+Zum Interagieren nahe am Objekt stehen und es anvisieren. Türen und Schubladen öffnen und schließen sich. Auf erreichbaren, nach oben gerichteten Flächen ablegen; bei hohen Regalbrettern die Kante anvisieren. Drehung in 45-Grad-Schritten. Liegen erfolgt auf dem Bauch mit Blick nach vorne; Aufstehen braucht Kopffreiheit. Griffbenennung erhält die Türaktion.
 
-Beide Beckenarmaturen lassen sich mit BENUTZEN oder E öffnen und schließen. Bei laufendem Wasser steigt der Wasserstand mit hörbarem Fließgeräusch in Beckennähe; Schließen stoppt den Ton und leert das Becken. Pausieren stoppt auch den Ton. Die Spülkastenbedienung mit derselben Taste betätigen und das Spülende abwarten; der Deckel öffnet und schließt separat. Fortschritt erfordert die verlangte Lernhandlung. Zimmer- und Mikrowellentüren erzeugen beim beginnenden Öffnen ein Geräusch.
+Becken- und Duscharmaturen mit BENUTZEN oder E bedienen. Beckenwasser steigt mit Fließgeräusch; Schließen stoppt den Ton und leert das Becken. Duschtropfen sammeln sich in der Wanne und laufen nach dem Schließen ab. Pause hält Ton und Wasserbewegung an. Mit derselben Taste spülen und das Ende abwarten; der Deckel öffnet separat. Fortschritt erfordert die Lernhandlung. Zimmer- und Mikrowellentüren erzeugen beim Öffnen Geräusche.
 
 ### 6. Aufbau des Lernpfads
 

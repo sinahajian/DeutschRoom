@@ -40,32 +40,34 @@ public sealed class PantryFoodVisuals : MonoBehaviour
         var grooves = new Geometry();
         // Local deterministic sampling never changes Unity's gameplay random state.
         var random = new System.Random(rice ? 71 : pasta ? 83 : 97);
-        int count = rice ? 1300 : pasta ? 110 : 240;
+        // Rice and coffee fill the jar with a solid core; only the outer layer, the part
+        // visible through the glass, is modelled grain by grain. Keeps the kitchen light.
+        if (!pasta) contents.Tube(new Vector3(0,.087f,0), Quaternion.identity, rice ? .047f : .044f, 0, .142f, 16);
+        int count = rice ? 640 : pasta ? 110 : 200;
         for (int i = 0; i < count; i++)
         {
             float angle = (float)random.NextDouble() * Mathf.PI * 2;
-            float radius = Mathf.Sqrt((rice && i % 4 != 0 ? .62f : 0f) + (rice && i % 4 != 0 ? .38f : 1f) * (float)random.NextDouble()) * (pasta ? .044f : .050f);
+            float radius = pasta ? Mathf.Sqrt((float)random.NextDouble()) * .044f
+                : Mathf.Sqrt((rice ? .80f : .62f) + (rice ? .20f : .38f) * (float)random.NextDouble()) * .050f;
             Vector3 center = new Vector3(Mathf.Cos(angle)*radius, .016f + (float)random.NextDouble()*.142f, Mathf.Sin(angle)*radius);
             Quaternion rotation = Quaternion.Euler((float)random.NextDouble()*180, (float)random.NextDouble()*360, (float)random.NextDouble()*180);
             if (pasta)
-                contents.Tube(center, rotation, .0055f, .0032f, .026f);
+                contents.Tube(center, rotation, .0055f, .0032f, .026f, 10);
             else
             {
                 Vector3 dimensions = rice ? new Vector3(.0023f,.007f,.002f) : new Vector3(.006f,.008f,.004f);
-                contents.Ellipsoid(center, rotation, dimensions);
-                if (!rice)
+                if (rice) contents.Ellipsoid(center, rotation, dimensions, 5, 3);
+                else
                 {
-                    // A dark, slightly curved seam makes each bean distinguishable from cereal.
-                    for (int j = 0; j < 3; j++)
-                    {
-                        Vector3 offset = new Vector3(Mathf.Sin(j*1.5f)*.0006f, (j-1)*.004f, -.0038f);
-                        grooves.Ellipsoid(center + rotation*offset, rotation, new Vector3(.0007f,.003f,.0006f));
-                    }
+                    contents.Ellipsoid(center, rotation, dimensions, 6, 3);
+                    // A dark seam makes each bean distinguishable from cereal.
+                    grooves.Ellipsoid(center + rotation*new Vector3(0, 0, -.0038f), rotation, new Vector3(.0007f,.0075f,.0006f), 4, 2);
                 }
             }
         }
-        Draw(visual, "Visible contents", contents, food);
-        if (!rice && !pasta) Draw(visual, "Coffee bean seams", grooves, Surface("Roast seam", new Color(.055f,.018f,.006f), .15f));
+        // Contents sit inside the glass jar; their own shadows would be invisible but costly.
+        Draw(visual, "Visible contents", contents, food).shadowCastingMode = ShadowCastingMode.Off;
+        if (!rice && !pasta) Draw(visual, "Coffee bean seams", grooves, Surface("Roast seam", new Color(.055f,.018f,.006f), .15f)).shadowCastingMode = ShadowCastingMode.Off;
         var rims = new Geometry();
         rims.Tube(new Vector3(0,.007f,0), Quaternion.identity, .064f,.058f,.010f);
         rims.Tube(new Vector3(0,.176f,0), Quaternion.identity, .064f,.059f,.006f);
@@ -115,9 +117,8 @@ public sealed class PantryFoodVisuals : MonoBehaviour
         public readonly List<Vector3> vertices = new List<Vector3>();
         public readonly List<int> triangles = new List<int>();
 
-        public void Ellipsoid(Vector3 center, Quaternion rotation, Vector3 radii)
+        public void Ellipsoid(Vector3 center, Quaternion rotation, Vector3 radii, int sides = 8, int rows = 4)
         {
-            const int sides = 8, rows = 4;
             int start = vertices.Count;
             for (int row = 0; row <= rows; row++)
             {
@@ -136,10 +137,9 @@ public sealed class PantryFoodVisuals : MonoBehaviour
             }
         }
 
-        public void Tube(Vector3 center, Quaternion rotation, float outer, float inner, float height)
+        public void Tube(Vector3 center, Quaternion rotation, float outer, float inner, float height, int sides = 20)
         {
             // Separate wall/end vertices keep the tube opening and flat rim legible.
-            const int sides = 20;
             Vector2[] profile = {new Vector2(outer,-height/2),new Vector2(outer,height/2),new Vector2(inner,height/2),new Vector2(inner,-height/2),new Vector2(outer,-height/2)};
             for (int p=0;p<profile.Length-1;p++)
             {

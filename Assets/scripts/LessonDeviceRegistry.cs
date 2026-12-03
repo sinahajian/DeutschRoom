@@ -74,7 +74,7 @@ public sealed class LessonDeviceRegistry
         if (basin.transform.Find("LessonDeviceEffect") == null) basin.AddFlow(new Vector3(6.15f,1.12f,-11.49f),new Vector3(6.15f,.88f,-11.49f));
         r.devices.Add("basin",basin);
         var showerRoot=Required("Bath_Shower"); var shower=Add(showerRoot.GetComponentInChildren<Collider>().gameObject,LessonDevice.DeviceMode.Toggle,"die Dusche");
-        if (shower.transform.Find("LessonDeviceEffect") == null) shower.AddFlow(new Vector3(8.65f,2.02f,-15.47f),new Vector3(8.65f,.13f,-15.47f));
+        shower.ConfigureShower(Required("Bath_Enclosure").GetComponent<ShowerWaterEffect>());
         r.devices.Add("shower",shower);
         var lampRoot=Required("Bedroom1_NightLamp");r.devices.Add("lamp",Add(lampRoot.transform.Find("LampBase").gameObject,LessonDevice.DeviceMode.Toggle,"die Nachttischlampe",lampRoot.GetComponentInChildren<Light>()));
         var deskRoot=Required("Bedroom2_DeskLamp");

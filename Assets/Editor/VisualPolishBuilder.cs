@@ -96,9 +96,13 @@ public static class VisualPolishBuilder
             pipeline.renderScale = 1;
             // Deferred PC rendering uses SMAA; forward mobile rendering uses 2x MSAA.
             pipeline.msaaSampleCount = name == "Mobile" ? 2 : 1;
-            pipeline.supportsHDR = true; pipeline.shadowDistance = 32;
+            // Indoor house: rooms are under 10 m, so shorter shadow ranges keep texel density
+            // while drawing far fewer casters. Mobile uses one cascade and low soft filtering.
+            bool mobile = name == "Mobile";
+            pipeline.supportsHDR = true; pipeline.shadowDistance = mobile ? 15 : 20;
             SerializedObject settings = new SerializedObject(pipeline);
-            Set(settings, "m_MainLightShadowmapResolution", 2048); Set(settings, "m_SoftShadowsSupported", true); Set(settings, "m_ShadowCascadeCount", 2);
+            Set(settings, "m_MainLightShadowmapResolution", 2048); Set(settings, "m_SoftShadowsSupported", true); Set(settings, "m_ShadowCascadeCount", mobile ? 1 : 2);
+            if (mobile) Set(settings, "m_SoftShadowQuality", 1);
             settings.ApplyModifiedPropertiesWithoutUndo(); EditorUtility.SetDirty(pipeline);
         }
         foreach (Camera camera in UnityEngine.Object.FindObjectsByType<Camera>())

@@ -121,3 +121,24 @@ device from help. Clear help on TaskChanged and hide overlays in menus, modal UI
 startup and reflection cameras. Protected scenarios must not receive extra door-
 opening instructions. Keep map Help/Hide help/Close map and guidance text translated
 through SupportLanguages, including the RTL rendering boundary.
+
+
+## Replacing object models
+
+When replacing an object model, delete its previous scene geometry and colliders;
+do not leave the old model hidden or disabled behind the replacement. Preserve
+the learning owner, stable IDs, identification anchors and interaction behavior,
+and transfer needed part labels and colliders onto the new model.
+
+
+## Rendering performance setup
+
+Run Tools > DeutschRoom > Apply Performance Setup (batch: PerformanceSetup.Run)
+after any builder regenerates architecture, furnishings or pantry visuals, and
+after Apply Visual Polish. It regenerates the lighter rice/pasta/coffee jars,
+turns off shadows for renderers under 0.25 m, marks only fixed opaque walls,
+floors and ceilings as occluder/occludee static and rebakes occlusion culling.
+Never mark doors, glass, frames, pickups or other moving objects static, and do
+not enable static batching (help proxies and runtime code read original meshes).
+Voice clips import as Compressed In Memory (Tools/Voice/generate.py) to avoid a
+decode hitch on first playback. Mobile shadows use 15 m and one cascade; PC 20 m.

@@ -18,6 +18,12 @@ To see and hear a name, quickly double-tap or double-click the same nearby objec
 
 Um einen Namen zu sehen und zu hören, denselben nahen Gegenstand zweimal kurz antippen oder doppelt anklicken; alternativ anvisieren und ANHÖREN / F verwenden. Einmaliges Antippen benennt ihn nicht. Die Näherkommen-Meldung durch Antippen außerhalb schließen. Der letzte Einführungsschritt übt ebenfalls das doppelte Antippen/Anklicken eines nahen Gegenstands.
 
+نزدیک پنجره، روی شیء قابل‌دیدنِ باغ دوبار لمس یا کلیک کنید، یا هدف بگیرید و ANHÖREN / F را بزنید تا نام همان شیء گفته شود. قاب و لبهٔ پنجره همچنان نام خود را دارند؛ دیوار و موانع جلوی شناسایی را می‌گیرند. اشیای باغ قابل برداشتن نیستند و وظیفهٔ تازه‌ای اضافه نمی‌کنند.
+
+Near a window, double-tap or double-click a visible garden object, or aim and use ANHÖREN / F, to hear its name through the glass. Frames and sills retain their own names; walls and solid obstructions block naming. Garden objects cannot be picked up and add no tasks.
+
+Nahe am Fenster einen sichtbaren Gartengegenstand doppelt antippen oder anklicken; alternativ anvisieren und ANHÖREN / F verwenden. Sein Name wird durch das Glas benannt. Rahmen und Fensterbank behalten ihre Namen; Wände und feste Hindernisse blockieren die Benennung. Gartengegenstände lassen sich nicht aufheben und fügen keine Aufgaben hinzu.
+
 چهار قاب عکس در پذیرایی، دو اتاق‌خواب و راهرو هستند. تابلوهای باغ شاهزاده در اتاق‌خواب و فردوسی در راهرو با روش معمول نام‌شنیدن قابل شناسایی‌اند و وظیفهٔ تازه‌ای اضافه نمی‌کنند.
 
 Four framed photographs decorate the living room, both bedrooms and hallway. The Shazdeh Garden picture in the bedroom and Ferdowsi picture in the hallway can be named with the usual controls; they add no lesson tasks.
@@ -31,6 +37,12 @@ Vier gerahmte Fotos schmücken Wohnzimmer, beide Schlafzimmer und Flur. Das Scha
 Use BENUTZEN or E on either sink tap to open or close it. Water rises with audible flow near the sink; closing the tap stops the sound and drains it. Pausing pauses the sound. Use the same button on the cistern to flush and wait until it finishes; the lid opens and closes separately. Progression requires the task’s action. Room and microwave doors make a sound when they start opening.
 
 Beide Beckenarmaturen lassen sich mit BENUTZEN oder E öffnen und schließen. Bei laufendem Wasser steigt der Wasserstand mit hörbarem Fließgeräusch in Beckennähe; Schließen stoppt den Ton und leert das Becken. Pausieren stoppt auch den Ton. Die Spülkastenbedienung mit derselben Taste betätigen und das Spülende abwarten; der Deckel öffnet und schließt separat. Fortschritt erfordert die verlangte Lernhandlung. Zimmer- und Mikrowellentüren erzeugen beim beginnenden Öffnen ein Geräusch.
+
+دوش را با هدف‌گرفتن شیر آن و BENUTZEN یا E روشن و خاموش کنید؛ قطره‌ها پخش می‌شوند و آب داخل سینی جمع می‌شود. پس از بستن، آب تخلیه می‌شود؛ توقف بازی حرکت و جمع‌شدن آب را متوقف می‌کند. این نمایش به‌تنهایی وظیفه‌ای را کامل نمی‌کند.
+
+Aim at the shower mixer and tap BENUTZEN or press E to toggle it. Spray falls and water collects inside the tray, then drains after switching off. Pausing freezes the spray and water level. These visuals alone do not complete tasks.
+
+Die Duscharmatur anvisieren und mit BENUTZEN oder E ein- und ausschalten. Tropfen fallen; Wasser sammelt sich in der Duschwanne und läuft nach dem Ausschalten ab. Pausieren hält Tropfen und Wasserstand an. Diese Darstellung allein erfüllt keine Aufgabe.
 
 ## منوی کوچک / Quick menu / Schnellmenü
 
@@ -55,6 +67,18 @@ Karte öffnen und Help wählen: Das genaue Ziel der aktuellen Aufgabe erscheint 
 Each walking or running footfall plays one short sound; stationary, blocked, paused, sitting or lying movement is silent. Room doors, the fridge and drawers have opening/closing effects; microwave and washer doors share their sounds. Light switches click on manual use and the hood hums only while on. These effects pause with the game and never complete tasks.
 
 Jeder Schritt beim Gehen oder Laufen erzeugt einen kurzen Ton; im Stillstand, bei Blockierung, Pause, Sitzen oder Liegen bleibt er aus. Zimmertüren, Kühlschrank und Schubladen haben Öffnungs-/Schließgeräusche; Mikrowellen- und Waschmaschinentür teilen ihre Töne. Lichtschalter klicken bei manueller Bedienung, die Dunstabzugshaube summt nur eingeschaltet. Diese Effekte pausieren mit dem Spiel und erfüllen keine Aufgaben.
+
+ساعت دیواری راهرو زمان محلی دستگاه کاربر را خودکار نشان می‌دهد؛ تنظیم یا لمس لازم نیست. با بازگشت به بازی نیز با زمان دستگاه هماهنگ می‌شود. خواندن ساعت وظیفه‌ای را کامل نمی‌کند.
+
+The hallway wall clock automatically shows the local time of your device; no setting or tap is needed. It stays in sync when you return to the game. Reading the time does not complete a task.
+
+Die Wanduhr im Flur zeigt automatisch die Ortszeit deines Geräts; Einstellen oder Antippen ist nicht nötig. Auch nach der Rückkehr ins Spiel bleibt sie synchron. Das Ablesen erfüllt keine Aufgabe.
+
+برای برگرداندن وسیله به قفسهٔ بلندِ در دسترس، لبهٔ همان طبقه را هدف بگیرید و ABLEGEN یا G را بزنید؛ وسیله روی آن قرار می‌گیرد.
+
+To return an item to a reachable high shelf, aim at that shelf’s edge and tap ABLEGEN or press G; the item is placed on top.
+
+Um einen Gegenstand auf ein erreichbares hohes Regalbrett zurückzulegen, dessen Kante anvisieren und ABLEGEN antippen oder G drücken; er wird oben abgelegt.
 
 ## مرحلهٔ ۰ / Stage 0 / Stufe 0
 

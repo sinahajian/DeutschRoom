@@ -8,6 +8,7 @@ public sealed class LessonDevice : KitchenInteractable
     private bool configured;
     private Light lamp;
     private SinkWaterEffect basin;
+    private ShowerWaterEffect shower;
     private DeviceSound sound;
     private EZPZGames.FunctionalBathroom.ToiletController flushAnimation;
     private GameObject effect;
@@ -29,6 +30,12 @@ public sealed class LessonDevice : KitchenInteractable
         sound = GetComponentInParent<DeviceSound>();
         openPosition = transform.localPosition; openRotation = transform.localRotation;
         SetLessonState(type == DeviceMode.Lid || (light != null && light.enabled));
+    }
+    public void ConfigureShower(ShowerWaterEffect value)
+    {
+        ClearFlow();
+        shower = value;
+        if (shower != null) shower.SetRunning(IsOn);
     }
     public void ConfigureFlush(EZPZGames.FunctionalBathroom.ToiletController animation)
     {
@@ -60,14 +67,14 @@ public sealed class LessonDevice : KitchenInteractable
             if (flushAnimation != null) flushAnimation.Flush();
             else { remaining = 1.6f; if (effect != null) effect.SetActive(true); }
         }
-        else { IsOn = !IsOn; if(sound!=null)sound.SetState(IsOn,true); if (basin != null) basin.SetRunning(IsOn); if (lamp != null) lamp.enabled = IsOn; if (effect != null) effect.SetActive(IsOn); }
+        else { IsOn = !IsOn; if(sound!=null)sound.SetState(IsOn,true); if (basin != null) basin.SetRunning(IsOn); if (shower != null) shower.SetRunning(IsOn); if (lamp != null) lamp.enabled = IsOn; if (effect != null) effect.SetActive(IsOn); }
     }
     public void SetLessonState(bool value)
     {
         if (flushAnimation != null) flushAnimation.CancelFlush();
         remaining = 0; IsOn = mode != DeviceMode.Flush && value;
         if (sound != null) sound.SetState(IsOn,false);
-        if (basin != null) basin.SetRunning(IsOn);
+        if (basin != null) basin.SetRunning(IsOn); if (shower != null) shower.SetRunning(IsOn);
         if (lamp != null) lamp.enabled = IsOn;
         if (effect != null) effect.SetActive(IsOn);
         if (mode == DeviceMode.Lid) { lidProgress = IsOn ? 1 : 0; ApplyLid(); }

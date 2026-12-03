@@ -113,6 +113,12 @@ public static class FoodAndApartmentRefresh
 
     static void RefreshPantry()
     {
+        RefreshPantryJars();
+        RefreshPantryPackaging();
+    }
+    // Regenerates only the rice/pasta/coffee jar visuals into their existing mesh/material assets.
+    internal static void RefreshPantryJars()
+    {
         foreach(string id in new[]{"Rice","Pasta","Coffee"})
         {
             var item=GameObject.Find("Contents_"+id);
@@ -131,6 +137,9 @@ public static class FoodAndApartmentRefresh
             }
             UnityEngine.Object.DestroyImmediate(builder);
         }
+    }
+    static void RefreshPantryPackaging()
+    {
         foreach(string id in new[]{"Flour","Tea","Cereal","SugarBowl"})
         {
             Begin("Contents_"+id);

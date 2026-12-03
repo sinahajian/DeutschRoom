@@ -23,6 +23,8 @@ ROOT = Path(__file__).resolve().parents[2]
 def audio_meta(guid):
     # Bare GUID-only WAV metadata is interpreted as obsolete AudioImporter v1 by
     # Unity 6. Keep the existing playback/compression defaults explicit.
+    # loadType 1 = Compressed In Memory: avoids a main-thread Vorbis decode hitch
+    # each time a new phrase is first spoken.
     return f"""fileFormatVersion: 2
 guid: {guid}
 AudioImporter:
@@ -30,7 +32,7 @@ AudioImporter:
   serializedVersion: 8
   defaultSettings:
     serializedVersion: 2
-    loadType: 0
+    loadType: 1
     sampleRateSetting: 0
     sampleRateOverride: 24000
     compressionFormat: 1

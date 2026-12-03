@@ -206,7 +206,7 @@ die Gartenbank | نیمکت باغ | garden bench
 der Hügel | تپه | hill
 der Stein | سنگ | stone
 
-فضای بیرون تزئینی است و از پنجره دیده می‌شود؛ وسایل قابل برداشتن نیستند.
+اشیای بیرون از پشت شیشهٔ پنجرهٔ نزدیک با دوبار لمس/کلیک یا ANHÖREN / F قابل نام‌شنیدن‌اند؛ تزئینی و غیرقابل‌برداشتن هستند و وظیفهٔ تازه‌ای اضافه نمی‌کنند.
 
 مرحله ۱۲ — ساختمان خانه، بدون وسایل
 Deutsch | فارسی | English
@@ -552,7 +552,7 @@ der Stiel | دسته بلند | long handle
 das Kehrblech | خاک‌انداز | dustpan
 der Wischmopp | تی | mop
 
-۲۰ مورد F09، F12، F13 و چهار ردیف اول F14 ساخته شدند؛ تعداد موارد در انتظار: 0. اشیا هدف شناسایی ثابت‌اند. در و کشوی لباس‌شویی باز می‌شوند؛ چرخهٔ شست‌وشو، نظافت، ساعت زنده و بازتاب زندهٔ آینه شبیه‌سازی نشده‌اند.
+۲۰ مورد F09، F12، F13 و چهار ردیف اول F14 ساخته شدند؛ تعداد موارد در انتظار: 0. اشیا هدف شناسایی ثابت‌اند. در و کشوی لباس‌شویی باز می‌شوند؛ ساعت دیواری زمان محلی دستگاه را خودکار نشان می‌دهد؛ چرخهٔ شست‌وشو و نظافت شبیه‌سازی نشده‌اند.
 
 
 مرحله ۱۹ — ده وسیلهٔ نهایی خانه و آشپزخانه
@@ -676,9 +676,9 @@ Stylized Player Character ersetzt prozedurales Modell. Vorhandene Körper-/Teilw
 Deutsch | فارسی | English
 der Wasserstand | سطح آب | water level
 die Wasseroberfläche | سطح روی آب | water surface
-سطح آب هنگام بازبودن شیر بالا می‌رود و پس از بستن آن تخلیه می‌شود؛ این‌ها نمایش آب همان سینک‌ها هستند و هدف یا وظیفهٔ جداگانه نیستند.
-Water rises while a tap runs and drains after closing it; these are visuals of the existing sinks, not separate learning targets or tasks.
-Bei laufender Armatur steigt der Wasserstand; nach dem Schließen läuft das Wasser ab. Dies sind Darstellungen der bestehenden Becken, keine eigenen Lernziele oder Aufgaben.
+آب هنگام بازبودن شیر در سینک بالا می‌رود و زیر دوش در سینی جمع می‌شود؛ پس از بستن تخلیه می‌شود. این نمایش‌ها هدف یا وظیفهٔ جداگانه نیستند.
+Water rises in sinks and collects in the shower tray while running, then drains after closing; these visuals add no learning targets or tasks.
+Bei laufender Armatur steigt das Beckenwasser; Duschwasser sammelt sich in der Wanne. Nach dem Schließen läuft es ab. Diese Darstellung fügt keine Lernziele oder Aufgaben hinzu.
 
 جزئیات اتاق‌خواب / Bedroom details / Schlafzimmerdetails
 Deutsch | فارسی | English

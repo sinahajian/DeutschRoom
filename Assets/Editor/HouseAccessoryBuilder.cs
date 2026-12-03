@@ -27,6 +27,7 @@ public static class HouseAccessoryBuilder
         mirror=AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/LivingHall/Mirror.mat");
         root=new GameObject("HouseAccessories").transform;catalog=new Catalog();
         Hall();Bathroom();Laundry();Cleaning();RoomSoundBuilder.WasherDoor();
+        ClockTVBuilder.Replace("Hall_Clock", "Assets/Clock/Prefabs/Clock.prefab", .5f, false);
         File.WriteAllText("Documentation/HouseAccessoryContent.json",JsonUtility.ToJson(catalog,true)+"\n");Inventory();
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene());AssetDatabase.SaveAssets();
         Debug.Log("HOUSE_ACCESSORIES_BUILD_PASS: twenty new targets at orders 50-69; washer door and detergent drawer open.");
@@ -161,6 +162,7 @@ public static class HouseAccessoryBuilder
         // Perforations on the visible drum back are named with their drum owner.
         Part(drum,"die Waschtrommel","دیگ لباس‌شویی","washing drum");
         var hinge=new GameObject("WasherDoorHinge").transform;hinge.SetParent(t,false);hinge.localPosition=new Vector3(-.245f,.42f,-.33f);
+        // Left hinge, front at local -Z: positive yaw swings the door outward.
         var open=hinge.gameObject.AddComponent<Openable>();Name(open,"die Waschmaschine");var s=new SerializedObject(open);s.FindProperty("openAngle").floatValue=105;s.ApplyModifiedPropertiesWithoutUndo();
         Part(Ring(hinge,"WasherDoorRim",new Vector3(.245f,0,0),.225f,.025f,white),"die Waschmaschinentür","در ماشین لباس‌شویی","washing-machine door");
         var glass=AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/VisualPolish/Glass.mat");Oval(hinge,"DoorWindow",new Vector3(.245f,0,0),new Vector3(.405f,.405f,.022f),glass);
