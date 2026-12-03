@@ -28,6 +28,7 @@ public static class BathroomFurnishingBuilder
         Toilet(); Vanity(); Shower(); AnnotateExisting();
         ImportedHomeBuilder.ApplyWater();
         ShowerThrowBuilder.ApplyShower();
+        RoomSoundBuilder.CabinetsAndShower();
         File.WriteAllText("Documentation/BathroomContent.json", JsonUtility.ToJson(catalog, true) + "\n");
         UpdateInventory();
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene()); EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene()); AssetDatabase.SaveAssets();

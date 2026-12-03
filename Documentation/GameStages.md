@@ -68,6 +68,12 @@ Each walking or running footfall plays one short sound; stationary, blocked, pau
 
 Jeder Schritt beim Gehen oder Laufen erzeugt einen kurzen Ton; im Stillstand, bei Blockierung, Pause, Sitzen oder Liegen bleibt er aus. Zimmertüren, Kühlschrank und Schubladen haben Öffnungs-/Schließgeräusche; Mikrowellen- und Waschmaschinentür teilen ihre Töne. Lichtschalter klicken bei manueller Bedienung, die Dunstabzugshaube summt nur eingeschaltet. Diese Effekte pausieren mit dem Spiel und erfüllen keine Aufgaben.
 
+درهای کابینت و کمد با دکمهٔ تعامل یا E باز و بسته می‌شوند و برای هر جهت صدای جدا دارند. دوش را با BENUTZEN یا E روشن و خاموش کنید؛ صدای آن فقط هنگام بازبودن شیر پخش می‌شود. توقف بازی صداها را متوقف می‌کند. صداها به‌تنهایی وظیفه‌ای را کامل نمی‌کنند.
+
+Open and close cabinet and wardrobe doors with the interaction button or E; each direction has its own sound. Toggle the shower with BENUTZEN or E; its sound loops only while on. Pausing pauses these sounds. Audio alone does not complete tasks.
+
+Schranktüren mit der Interaktionstaste oder E öffnen und schließen; jede Richtung hat einen eigenen Ton. Die Dusche mit BENUTZEN oder E bedienen; ihr Ton läuft nur eingeschaltet. Pause hält die Geräusche an. Ton allein erfüllt keine Aufgabe.
+
 ساعت دیواری راهرو زمان محلی دستگاه کاربر را خودکار نشان می‌دهد؛ تنظیم یا لمس لازم نیست. با بازگشت به بازی نیز با زمان دستگاه هماهنگ می‌شود. خواندن ساعت وظیفه‌ای را کامل نمی‌کند.
 
 The hallway wall clock automatically shows the local time of your device; no setting or tap is needed. It stays in sync when you return to the game. Reading the time does not complete a task.
