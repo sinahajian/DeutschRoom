@@ -3,7 +3,7 @@
   "pagesPerEdition": 17,
   "inputs": {
     "Tools/Documentation/generate_gdd.py": "4d7ff3d9ddba7f4299ae1e818ab59c1ba1194ca57524a6751ba6f7c1eafe5bbb",
-    "Documentation/Presentation/content.json": "122fa73192fa449c5a45396fb96b5b089c90759daaf8acfba429d580afc0322b",
+    "Documentation/Presentation/content.json": "b630f378c9672119076daea7af4597798d658d0e77e74d5c796a40672f844380",
     "Assets/Resources/Lessons/IntroA11.json": "eb3bbf3868a606f7000fd2ea7a0fc7d629e8f42f0df4be432fd89d80ecc47abd",
     "Assets/Art/Branding/DeutschRoom-icon.png": "e7072efb4fb51dbbf08f6689781631347a56b19bbb4bf3d84167c6e9ed3d39c7",
     "Tools/Localization/Fonts/NotoNaskhArabic-Regular.ttf": "2f4b88e6ee50fa82c617e2d1d4ba18281cb1c6cd71c3af3ec64970c23995db4b",
@@ -16,12 +16,12 @@
     "Documentation/VisualReview/clarity-Loeffel_Spoon-after.png": "77cc5612d75090ce9e46c43e9ea0a25e75afdbcec17f1cd2acc82af6dd230f09"
   },
   "outputs": {
-    "Documentation/GDD.md": "ad01b7bc5ceb59e052f7290b333273910fb00f4cf527bad38966a393a48f6b78",
-    "Documentation/GDD-fa.html": "b351750532af4ed8be887d2856d08243bc0cbd842603e03737063cd210602e56",
-    "Documentation/GDD-fa.pdf": "6a4330c7938807047bc69275a947f30dcfe696a6287bb251058d82fe31babf50",
-    "Documentation/GDD-en.html": "c67c029daeb8829a10ea6ba06d05287af5d64769a7dfda6fb05f292ca342f41e",
-    "Documentation/GDD-en.pdf": "406ad400ebb0215580a6ff047de10c8aa92795b108c25369ee74ce3e653738d9",
-    "Documentation/GDD-de.html": "50e8928a784ea1c1766fe5192d7a194b312ce3fdb91f299a1d15c462b9acfad3",
-    "Documentation/GDD-de.pdf": "d867163669833372ec2df57270e737fb893d1558619d7d3d7af0dbf0c7ac222d"
+    "Documentation/GDD.md": "77cddd50dc830392fc71725190ce2b7fcee9bb75b06c725b1acd4b02d8b12b05",
+    "Documentation/GDD-fa.html": "25e9d131e77669c52003056645e30108882a04996ce31a5e3f7eb15683bb573f",
+    "Documentation/GDD-fa.pdf": "a472b99765625d1c6bf08cbc35b2373cd945a7aa16ae285bfb81b3236dc49f5c",
+    "Documentation/GDD-en.html": "46342e57cccaf0bddf78ad7a820aea28dbc8b4826bf8d8f0e27d208f59ec1725",
+    "Documentation/GDD-en.pdf": "e973633278ded3889c49a37b82990aa4759cfb2919419bb8e8526f2071455113",
+    "Documentation/GDD-de.html": "095793d1b5f5dc2c20e304ddd5a444d2bd2316ec0ddcc9aff1c32aaeca594848",
+    "Documentation/GDD-de.pdf": "7e12eb34097a3335a95cce54f5cdc6401fd765730875e2e5a6584c50823e34e5"
   }
 }

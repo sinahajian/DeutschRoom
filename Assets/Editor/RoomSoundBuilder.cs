@@ -21,7 +21,25 @@ public static class RoomSoundBuilder
         foreach(var door in UnityEngine.Object.FindObjectsByType<Openable>())
             if(new SerializedObject(door).FindProperty("sliding").boolValue)Configure(door.gameObject,Clip("DrawerOpen"),Clip("DrawerClose"));
         ConfigureDevice(GameObject.Find("Dunstabzug_Hood"),Clip("HoodFan"),true);Switches();
-        WasherDoor();Footsteps();
+        WasherDoor();Footsteps();CabinetsAndShower();
+        EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+    }
+    public static bool IsCabinetDoor(Openable door)
+    {
+        switch(door.DisplayName)
+        {
+            case "der Unterschrank": case "der Spülenunterschrank": case "der Hängeschrank":
+            case "der Kleiderschrank": case "der Schuhschrank": case "der Waschbeckenunterschrank":
+                return true;
+            default: return false;
+        }
+    }
+    public static void CabinetsAndShower()
+    {
+        foreach(var door in UnityEngine.Object.FindObjectsByType<Openable>())
+            if(IsCabinetDoor(door))Configure(door.gameObject,Clip("CabinetOpen"),Clip("CabinetClose"));
+        var shower=GameObject.Find("Bath_Shower");
+        if(shower!=null)ConfigureDevice(shower,Clip("ShowerRunning"),true);
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
     }
     public static void WasherDoor()

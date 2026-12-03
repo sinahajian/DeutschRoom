@@ -263,7 +263,7 @@ DeutschRoom یک بازی آموزشی سه‌بعدی اول‌شخص است ک
 
 نمایش دوزبانه در آغاز فعال است. پس از هر ۵۰ وظیفهٔ تکمیل‌شده تا ۴۰۰، بازی دوباره دربارهٔ ادامه با ترجمه می‌پرسد؛ بازیکن در هر زمان می‌تواند از تنظیمات آن را تغییر دهد. ترجمهٔ راهنما پاسخ صحیح را نشان نمی‌دهد و به‌تنهایی پیشرفت ایجاد نمی‌کند.
 
-هر قدم هنگام راه‌رفتن یا دویدن یک صدای کوتاه دارد؛ ایستادن، گیرکردن به مانع، توقف بازی، نشستن و درازکشیدن صدا را قطع می‌کند. درهای اتاق، یخچال و کشوها افکت بازوبسته‌شدن دارند؛ درِ مایکروویو و لباس‌شویی از صداهای مشترک استفاده می‌کنند. کلید چراغ با عمل بازیکن کلیک می‌کند و هود فقط هنگام روشن‌بودن صدا دارد. این افکت‌ها با توقف بازی متوقف می‌شوند و وظیفه‌ای را کامل نمی‌کنند.
+هر قدم هنگام راه‌رفتن یا دویدن یک صدای کوتاه دارد؛ ایستادن، گیرکردن به مانع، توقف بازی، نشستن و درازکشیدن صدا را قطع می‌کند. درهای اتاق، یخچال، کابینت، کمد و کشوها افکت بازوبسته‌شدن دارند؛ درِ مایکروویو و لباس‌شویی از صداهای مشترک استفاده می‌کنند. کلید چراغ با عمل بازیکن کلیک می‌کند و هود و دوش فقط هنگام روشن‌بودن صدا دارند. این افکت‌ها با توقف بازی متوقف می‌شوند و وظیفه‌ای را کامل نمی‌کنند.
 
 ### 14. هویت بصری و حس حضور
 
@@ -554,7 +554,7 @@ Narration volume, a sound test and “I cannot hear” are available. Music is c
 
 Bilingual display starts enabled. After each 50 completed tasks through 400, the game asks again about continuing with translation; players can change this in settings at any time. Help translations do not disclose the correct answer or create progress on their own.
 
-Each walking or running footfall plays one short sound; stationary, blocked, paused, sitting or lying movement is silent. Room doors, the fridge and drawers have opening/closing effects; microwave and washer doors share their sounds. Light switches click on manual use and the hood hums only while on. These effects pause with the game and never complete tasks.
+Each walking or running footfall plays one short sound; stationary, blocked, paused, sitting or lying movement is silent. Room doors, the fridge, cabinets, wardrobes and drawers have opening/closing effects; microwave and washer doors share their sounds. Light switches click on manual use and the hood and shower loop only while on. These effects pause with the game and never complete tasks.
 
 ### 14. Visual identity & presence
 
@@ -845,7 +845,7 @@ Sprechlautstärke, Tontest und „Ich höre nichts“ sind verfügbar. Musik wir
 
 Die zweisprachige Anzeige ist anfangs aktiv. Nach jeweils 50 erledigten Aufgaben bis 400 fragt das Spiel erneut nach der Übersetzung; die Einstellung bleibt jederzeit änderbar. Hilfsübersetzungen verraten keine richtige Antwort und erzeugen allein keinen Fortschritt.
 
-Jeder Schritt beim Gehen oder Laufen erzeugt einen kurzen Ton; im Stillstand, bei Blockierung, Pause, Sitzen oder Liegen bleibt er aus. Zimmertüren, Kühlschrank und Schubladen haben Öffnungs-/Schließgeräusche; Mikrowellen- und Waschmaschinentür teilen ihre Töne. Lichtschalter klicken bei manueller Bedienung, die Dunstabzugshaube summt nur eingeschaltet. Diese Effekte pausieren mit dem Spiel und erfüllen keine Aufgaben.
+Jeder Schritt beim Gehen oder Laufen erzeugt einen kurzen Ton; im Stillstand, bei Blockierung, Pause, Sitzen oder Liegen bleibt er aus. Zimmertüren, Kühlschrank, Schränke und Schubladen haben Öffnungs-/Schließgeräusche; Mikrowellen- und Waschmaschinentür teilen ihre Töne. Lichtschalter klicken bei manueller Bedienung, Dunstabzugshaube und Dusche sind nur eingeschaltet hörbar. Diese Effekte pausieren mit dem Spiel und erfüllen keine Aufgaben.
 
 ### 14. Bildsprache & Präsenz
 

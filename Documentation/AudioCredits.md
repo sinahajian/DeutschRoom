@@ -16,3 +16,6 @@ Lesson and object-name narration retains its original import quality. Only envir
 - Sliding drawers: `752216__qubodup__sliding-squeaking-drawer-soft-opening.flac` and `752215__qubodup__sliding-squeaking-drawer-soft-closing.flac`; compact 0.7-second motion excerpts.
 
 All sources above were supplied by the user; author credits follow the supplied filenames. New environment effects use mono 24 kHz MP3 (64 kb/s impacts, 48 kb/s fan). No lesson/object narration was re-encoded or reduced in quality.
+
+- Cabinet and wardrobe doors: user-supplied `71576__whorn1__cabinet-open.wav` (whorn1) and `426766__cmilan__cabinet-close.wav` (cmilan), shared mono 24 kHz / 64 kb/s opening and closing effects. Existing sliding drawers retain their own clips.
+- Shower: user-supplied `24089__dobroide__20061021catinshowerangry.flac` (dobroide); a 5.88-second mono 24 kHz / 48 kb/s loop with a 120 ms boundary crossfade, played near the shower only while on. Source identity is preserved from the supplied filename; no additional license metadata was supplied.

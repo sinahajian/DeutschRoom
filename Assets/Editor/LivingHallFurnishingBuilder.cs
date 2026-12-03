@@ -32,6 +32,7 @@ public static class LivingHallFurnishingBuilder
         Seating();TablesAndTV();Textiles();Lighting();PlantAndPicture();Hall();
         File.WriteAllText("Documentation/LivingHallContent.json",JsonUtility.ToJson(catalog,true)+"\n");Inventory();
         ClockTVBuilder.Replace("Living_TV", "Assets/Models/TV/TV Black.prefab", 1.55f, true);
+        RoomSoundBuilder.CabinetsAndShower();
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene());AssetDatabase.SaveAssets();
         Debug.Log("LIVING_HALL_BUILD_PASS: twenty F05-F08 targets at orders 30-49 and two working shoe-cabinet doors.");
     }
