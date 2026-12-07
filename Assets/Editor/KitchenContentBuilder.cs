@@ -150,6 +150,8 @@ public static class KitchenContentBuilder
         Item("Tomato", "die Tomate", "گوجه‌فرنگی", "tomato", new Vector3(3.52f, .684f, 4.27f), "tomato", red);
         Item("Cucumber", "die Gurke", "خیار", "cucumber", new Vector3(3.78f, .684f, 4.36f), "cucumber", green);
         Item("Juice", "der Saft", "آب‌میوه", "juice", new Vector3(3.40f, 1.794f, 4.35f), "carton", orange);
+        // Top fridge shelf: a full-size carton would pass through the fridge ceiling.
+        ScaleParts(GameObject.Find("Contents_Juice").transform, JuiceScale);
         Item("IceCream", "das Eis", "بستنی", "ice cream", new Vector3(3.52f, .334f, 4.30f), "box", blue);
         foreach (GameObject obj in UnityEngine.Object.FindObjectsByType<GameObject>())
             if (obj.name == "Fridge_InteriorShelf") Label(obj, "der Kühlschrankboden", "طبقه یخچال", "refrigerator shelf");
@@ -195,6 +197,13 @@ public static class KitchenContentBuilder
         SerializedObject serialized = new SerializedObject(pickup);
         serialized.FindProperty("lessonOrder").intValue = 1; serialized.ApplyModifiedPropertiesWithoutUndo();
         Record(de, fa, en);
+    }
+
+    // Uniform part scaling about the pickup origin; the root stays unscaled for placement bounds.
+    public const float JuiceScale = .62f;
+    private static void ScaleParts(Transform obj, float scale)
+    {
+        foreach (Transform part in obj) { part.localPosition *= scale; part.localScale *= scale; }
     }
 
     private static void Shape(Transform obj, string kind, Material color)

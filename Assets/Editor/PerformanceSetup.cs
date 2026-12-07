@@ -36,7 +36,12 @@ public static class PerformanceSetup
         StaticOcclusionCulling.smallestOccluder = 1f;
         StaticOcclusionCulling.smallestHole = .1f;
         StaticOcclusionCulling.backfaceThreshold = 100;
-        if (!StaticOcclusionCulling.Compute() || StaticOcclusionCulling.umbraDataSize <= 0)
+        bool computed = StaticOcclusionCulling.Compute();
+        Debug.Log($"PERFORMANCE_SETUP_BAKE: computed={computed} running={StaticOcclusionCulling.isRunning} " +
+                  $"data={StaticOcclusionCulling.umbraDataSize} occluders={occluders}");
+        // umbraDataSize can read 0 in batch mode; the written data asset is authoritative.
+        string dataPath = System.IO.Path.ChangeExtension(ScenePath, null) + "/OcclusionCullingData.asset";
+        if (!computed || !System.IO.File.Exists(dataPath) || new System.IO.FileInfo(dataPath).Length < 1024)
             throw new Exception("Occlusion culling bake failed.");
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene);
@@ -45,7 +50,7 @@ public static class PerformanceSetup
         FoodAndApartmentRefresh.Validate();
         Debug.Log($"PERFORMANCE_SETUP_PASS: {shadowsOff} small renderers stopped casting shadows " +
                   $"({casters} still cast); {occluders} wall/floor/ceiling occluders; occlusion data " +
-                  $"{StaticOcclusionCulling.umbraDataSize / 1024} KB.");
+                  $"{new System.IO.FileInfo(System.IO.Path.ChangeExtension(ScenePath, null) + "/OcclusionCullingData.asset").Length / 1024} KB.");
     }
 
     private static int DisableSmallShadowCasters(out int remaining)
@@ -90,8 +95,9 @@ public static class PerformanceSetup
         Transform t = renderer.transform;
         string name = t.name;
         if (name.Contains("Glass") || name.Contains("Frame")) return false;
+        // Walls/floors are fixed vocabulary targets ("die Wand"), so only movers are excluded.
         if (t.GetComponentInParent<Openable>(true) != null || t.GetComponentInParent<PickupItem>(true) != null ||
-            t.GetComponentInParent<Rigidbody>(true) != null || t.GetComponentInParent<KitchenInteractable>(true) != null)
+            t.GetComponentInParent<Rigidbody>(true) != null)
             return false;
         var material = renderer.sharedMaterial;
         if (material == null || material.renderQueue >= (int)RenderQueue.AlphaTest + 50) return false;

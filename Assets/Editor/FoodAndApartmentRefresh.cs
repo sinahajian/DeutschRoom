@@ -38,6 +38,8 @@ public static class FoodAndApartmentRefresh
         Label("ORANGEN\nSAFT",new Vector3(0,.15f,-.058f),.022f,white);
         Sphere("Orange illustration",new Vector3(0,.067f,-.059f),new Vector3(.064f,.064f,.008f),yellow);
         Sphere("Orange leaf",new Vector3(.018f,.099f,-.062f),new Vector3(.034f,.012f,.006f),green);
+        // The carton stands on the top fridge shelf (about 18 cm below the fridge ceiling).
+        root.localScale=Vector3.one*KitchenContentBuilder.JuiceScale;
         Begin("Contents_Yogurt");
         Lathe("Tapered yogurt pot", new[]{new Vector2(0,0),new Vector2(.041f,0),new Vector2(.057f,.105f),new Vector2(0,.105f)},white);
         Cylinder("Foil lid",new Vector3(0,.108f,0),.12f,.006f,blue);

@@ -83,7 +83,10 @@ Keep Assets/Scenes/Startup.unity first and SampleScene.unity afterwards in build
 scene lists. The test APK builder uses both; StartupBuildValidation rejects
 custom builds that omit that order. StartupLoadingScreen asynchronously shows
 Resources/Branding/DeutschRoom-loading and loads the home directly,
-without an artificial timed hold. Keep gameplay input/IMGUI hidden until its
+without an artificial timed hold. Under the cover it then renders each room once
+in four directions with a temporary camera (frame-count bound, "Wird vorbereitet"),
+so shader pipelines and textures are prepared before play instead of stuttering
+during the first guide steps. Keep gameplay input/IMGUI hidden until its
 cover is gone. Opening SampleScene directly in the Editor intentionally bypasses
 startup; use Startup to inspect the actual entry flow. Native/device appearance
 is not certified by managed or compile checks alone. Per the updated user request,
@@ -142,3 +145,6 @@ Never mark doors, glass, frames, pickups or other moving objects static, and do
 not enable static batching (help proxies and runtime code read original meshes).
 Voice clips import as Compressed In Memory (Tools/Voice/generate.py) to avoid a
 decode hitch on first playback. Mobile shadows use 15 m and one cascade; PC 20 m.
+Adjacent kitchen doors hinged on a shared edge open less so they never intersect:
+sink right/prep left 70°, wall cabinets 01–03 inner doors 85°. The juice carton
+parts are scaled by KitchenContentBuilder.JuiceScale to fit the top fridge shelf.

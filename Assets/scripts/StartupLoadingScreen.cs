@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.Rendering.Universal;
 
 // A deliberately small first scene: render artwork before requesting the home.
 [DefaultExecutionOrder(-10000)]
@@ -108,8 +109,56 @@ public sealed class StartupLoadingScreen : MonoBehaviour
         yield return null;
         SetProgress(StartupLoadingRules.Progress(load.progress, true));
         yield return null;
+        yield return WarmUpHome();
         Destroy(gameObject);
     }
+
+    // Under the cover, render every room once in four directions. The GPU compiles shader
+    // pipelines and uploads textures here instead of stuttering during the first minutes of
+    // play. Frame-count bound (no timed hold); the gameplay camera is untouched.
+    private IEnumerator WarmUpHome()
+    {
+        Camera main = Camera.main;
+        if (main == null) yield break;
+        if (!failed) status.text = "Wird vorbereitet ...";
+        var points = new System.Collections.Generic.List<Vector3> { main.transform.position };
+        var kitchen = GameObject.Find("Floor");
+        if (kitchen != null && kitchen.TryGetComponent(out Collider kitchenFloor)) points.Add(EyeAbove(kitchenFloor.bounds));
+        var home = GameObject.Find("HomeExpansion");
+        if (home != null)
+            foreach (var floor in home.GetComponentsInChildren<Collider>())
+                if (floor.name.EndsWith("_Floor", StringComparison.Ordinal)) points.Add(EyeAbove(floor.bounds));
+        var warm = new GameObject("Shader warm-up camera").AddComponent<Camera>();
+        warm.CopyFrom(main);
+        warm.fieldOfView = 90;
+        warm.depth = main.depth;
+        var source = main.GetUniversalAdditionalCameraData();
+        var target = warm.GetUniversalAdditionalCameraData();
+        target.renderPostProcessing = source.renderPostProcessing;
+        target.antialiasing = source.antialiasing;
+        target.antialiasingQuality = source.antialiasingQuality;
+        target.renderShadows = source.renderShadows;
+        target.requiresColorOption = source.requiresColorOption;
+        target.requiresDepthOption = source.requiresDepthOption;
+        target.volumeLayerMask = source.volumeLayerMask;
+        bool mainEnabled = main.enabled;
+        main.enabled = false;
+        try
+        {
+            for (int p = 0; p < points.Count; p++)
+                for (int yaw = 0; yaw < 360; yaw += 90)
+                {
+                    warm.transform.SetPositionAndRotation(points[p], Quaternion.Euler(20, yaw, 0));
+                    yield return null;
+                }
+        }
+        finally
+        {
+            if (main != null) main.enabled = mainEnabled;
+            Destroy(warm.gameObject);
+        }
+    }
+    private static Vector3 EyeAbove(Bounds floor) => new Vector3(floor.center.x, floor.max.y + 1.6f, floor.center.z);
 
     private void Update() => RefreshLayout();
     private void SetProgress(float value)
