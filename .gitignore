@@ -131,3 +131,6 @@ __pycache__/
 !Tools/**/*.csproj
 /Tools/**/bin/
 /Tools/**/obj/
+
+# Local Persian university presentation (PDF, HTML and text).
+/GDD-University-fa.*
