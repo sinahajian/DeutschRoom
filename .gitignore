@@ -134,3 +134,9 @@ __pycache__/
 
 # Local Persian university presentation (PDF, HTML and text).
 /GDD-University-fa.*
+
+# Local Unity CI licensing and Android signing files.
+*.ulf
+*.alf
+*.keystore
+*.jks

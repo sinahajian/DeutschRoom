@@ -7,6 +7,21 @@ using UnityEngine;
 // Produces an APK without installing it or changing the application's identity/saves.
 public static class DeutschRoomTestBuild
 {
+    // GameCI custom methods must report failures through the process exit code.
+    public static void BuildFromCI()
+    {
+        try
+        {
+            Build();
+            EditorApplication.Exit(0);
+        }
+        catch (Exception error)
+        {
+            Debug.LogException(error);
+            EditorApplication.Exit(1);
+        }
+    }
+
     [MenuItem("Tools/DeutschRoom/Build Android Test APK")]
     public static void Build()
     {

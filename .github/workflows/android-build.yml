@@ -1,0 +1,87 @@
+name: Android test APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check Unity Personal credentials
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        shell: bash
+        run: |
+          missing=0
+          for name in UNITY_LICENSE UNITY_EMAIL UNITY_PASSWORD; do
+            if [[ -z "${!name}" ]]; then
+              echo "::error::Add the $name repository secret under Settings > Secrets and variables > Actions. See Tools/CI/README-fa.md."
+              missing=1
+            fi
+          done
+          exit "$missing"
+
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+          persist-credentials: false
+
+      # These preinstalled SDKs are unused: Android tools live in the Unity container.
+      # This job runs only on a fresh GitHub-hosted machine, never the developer's Mac.
+      - name: Make room for the Unity Android image
+        run: |
+          if [[ "$RUNNER_ENVIRONMENT" != "github-hosted" ]]; then exit 1; fi
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          df -h .
+
+      - name: Cache Android imports
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: unity-6000.6.7f1-android-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: |
+            unity-6000.6.7f1-android-
+
+      - name: Build test APK
+        uses: game-ci/unity-builder@v6
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: Android
+          # Exact project editor and Android/IL2CPP toolchain; no Unity upgrade.
+          customImage: unityci/editor:ubuntu-6000.6.7f1-android-4.0.0
+          buildMethod: DeutschRoomTestBuild.BuildFromCI
+          versioning: None
+
+      - name: Save APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: DeutschRoom-test-APK-${{ github.run_number }}-${{ github.run_attempt }}
+          path: Builds/*.apk
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Save build logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Android-build-logs-${{ github.run_number }}-${{ github.run_attempt }}
+          path: |
+            build/**/*.log
+            Logs/**/*.log
+          if-no-files-found: ignore
+          retention-days: 7
