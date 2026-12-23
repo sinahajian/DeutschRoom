@@ -1,15 +1,21 @@
-name: Android test APK
+name: Android build
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      build_format:
+        description: Output format
+        type: choice
+        options: [aab, apk]
+        default: aab
 
 permissions:
   contents: read
 
 concurrency:
-  group: android-apk-${{ github.ref }}
+  group: android-build-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -17,15 +23,27 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
-      - name: Check Unity Personal credentials
+      - name: Check credentials
         env:
+          BUILD_FORMAT: ${{ inputs.build_format || 'aab' }}
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          ANDROID_KEYALIAS_NAME: ${{ secrets.ANDROID_KEYALIAS_NAME }}
+          ANDROID_KEYALIAS_PASS: ${{ secrets.ANDROID_KEYALIAS_PASS }}
         shell: bash
         run: |
+          required=(UNITY_LICENSE UNITY_EMAIL UNITY_PASSWORD)
+          if [[ "$BUILD_FORMAT" == aab ]]; then
+            required+=(ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASS ANDROID_KEYALIAS_NAME ANDROID_KEYALIAS_PASS)
+          elif [[ "$BUILD_FORMAT" != apk ]]; then
+            echo '::error::Unknown build format.'
+            exit 1
+          fi
           missing=0
-          for name in UNITY_LICENSE UNITY_EMAIL UNITY_PASSWORD; do
+          for name in "${required[@]}"; do
             if [[ -z "${!name}" ]]; then
               echo "::error::Add the $name repository secret under Settings > Secrets and variables > Actions. See Tools/CI/README-fa.md."
               missing=1
@@ -38,8 +56,7 @@ jobs:
           lfs: true
           persist-credentials: false
 
-      # These preinstalled SDKs are unused: Android tools live in the Unity container.
-      # This job runs only on a fresh GitHub-hosted machine, never the developer's Mac.
+      # These SDKs are unused: Android tools live inside the Unity container.
       - name: Make room for the Unity Android image
         run: |
           if [[ "$RUNNER_ENVIRONMENT" != "github-hosted" ]]; then exit 1; fi
@@ -54,7 +71,10 @@ jobs:
           restore-keys: |
             unity-6000.6.7f1-android-
 
-      - name: Build test APK
+      # GameCI's built-in method applies the signing secrets and increasing versionCode.
+      # Both scenes come from EditorBuildSettings; StartupBuildValidation enforces their order.
+      - name: Build signed AAB
+        if: ${{ inputs.build_format != 'apk' }}
         uses: game-ci/unity-builder@v6
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
@@ -62,16 +82,50 @@ jobs:
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
           targetPlatform: Android
-          # Exact project editor and Android/IL2CPP toolchain; no Unity upgrade.
+          customImage: unityci/editor:ubuntu-6000.6.7f1-android-4.0.0
+          buildName: DeutschRoom
+          buildsPath: build
+          versioning: Custom
+          version: '1'
+          androidVersionCode: ${{ github.run_number }}
+          androidExportType: androidAppBundle
+          androidKeystoreName: android-upload.keystore
+          androidKeystoreBase64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          androidKeystorePass: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          androidKeyaliasName: ${{ secrets.ANDROID_KEYALIAS_NAME }}
+          androidKeyaliasPass: ${{ secrets.ANDROID_KEYALIAS_PASS }}
+
+      - name: Verify AAB signature
+        if: ${{ inputs.build_format != 'apk' }}
+        shell: bash
+        run: |
+          test -s build/Android/DeutschRoom.aab
+          jarsigner -J-Duser.language=en -verify build/Android/DeutschRoom.aab > "$RUNNER_TEMP/aab-verification.txt"
+          if ! grep -q 'jar verified\.' "$RUNNER_TEMP/aab-verification.txt"; then
+            echo '::error::The AAB signature could not be verified.'
+            exit 1
+          fi
+
+      - name: Build test APK
+        if: ${{ inputs.build_format == 'apk' }}
+        uses: game-ci/unity-builder@v6
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: Android
           customImage: unityci/editor:ubuntu-6000.6.7f1-android-4.0.0
           buildMethod: DeutschRoomTestBuild.BuildFromCI
           versioning: None
 
-      - name: Save APK
+      - name: Save Android output
         uses: actions/upload-artifact@v4
         with:
-          name: DeutschRoom-test-APK-${{ github.run_number }}-${{ github.run_attempt }}
-          path: Builds/*.apk
+          name: DeutschRoom-${{ inputs.build_format || 'aab' }}-${{ github.run_number }}-${{ github.run_attempt }}
+          path: |
+            build/Android/*.aab
+            Builds/*.apk
           if-no-files-found: error
           retention-days: 7
 

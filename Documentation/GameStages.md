@@ -1,14 +1,14 @@
 # DeutschRoom — مراحل بازی / Game stages / Spielstufen
 
-آخرین به‌روزرسانی / Last updated / Zuletzt aktualisiert: **2026-12-03 — Europe/Berlin**
+آخرین به‌روزرسانی / Last updated / Zuletzt aktualisiert: **2026-12-23 — Europe/Berlin**
 
 ## پیش از مرحلهٔ ۰ / Before stage 0 / Vor Stufe 0
 
-بازی مستقیماً با تصویر بارگذاری DeutschRoom آغاز می‌شود؛ پس از آماده‌شدن خانه، منو خودکار باز می‌شود. این صفحه وظیفهٔ درسی نیست و ورودی نمی‌خواهد.
+بازی با تصویر بارگذاری DeutschRoom آغاز می‌شود و اگر اینترنت وصل باشد نسخه آنلاین بررسی می‌شود. نسخهٔ پایین‌تر از حداقل پشتیبانی‌شده به‌روزرسانی اجباری دارد: «Update öffnen» را لمس یا کلیک کنید (اگر پیوند دانلود موجود باشد)، نصب کنید و «Erneut prüfen» را بزنید؛ تا آن زمان ورود به خانه ممکن نیست. اگر نسخهٔ جدیدتری هست ولی نسخهٔ نصب‌شده هنوز پشتیبانی می‌شود، به‌روزرسانی اختیاری است: «Update öffnen» یا «Später» برای ادامهٔ بازی. بدون اینترنت، با خطای سرور یا پاسخ نامعتبر هیچ پیامی نمایش داده نمی‌شود و بازی عادی ادامه می‌یابد. سپس خانه آماده و منو خودکار باز می‌شود؛ این بررسی وظیفهٔ درسی نیست و پیشرفت را تغییر نمی‌دهد.
 
-The game opens directly with the DeutschRoom loading artwork until the home is ready, then opens the menu automatically. This is not a lesson task and requires no input.
+When online, the loading screen checks the version before preparing the home. A version below the supported minimum requires a forced update: tap or click Update öffnen (when a download link is available), install it and choose Erneut prüfen; play stays blocked until then. If a newer version exists but the installed one is still supported, the update is optional: choose Update öffnen or Später to continue playing. Without internet, on server errors or with an invalid response, no message appears and the game continues normally. The home then loads and opens the menu automatically. This check is not a lesson task and does not change progress.
 
-Das Spiel beginnt direkt mit dem DeutschRoom-Ladebild; sobald die Wohnung bereit ist, öffnet sich das Menü automatisch. Dies ist keine Lernaufgabe und erfordert keine Eingabe.
+Mit Internet prüft der Ladebildschirm die Version, bevor die Wohnung vorbereitet wird. Eine Version unter dem unterstützten Minimum braucht ein Pflicht-Update: „Update öffnen“ antippen oder anklicken (wenn ein Download-Link vorhanden ist), installieren und „Erneut prüfen“ wählen; bis dahin bleibt das Spiel gesperrt. Gibt es eine neuere Version, die installierte wird aber noch unterstützt, ist das Update optional: „Update öffnen“ oder „Später“ zum Weiterspielen. Ohne Internet, bei Serverfehlern oder ungültiger Antwort erscheint keine Meldung und das Spiel läuft normal weiter. Danach wird die Wohnung geladen und das Menü automatisch geöffnet. Die Prüfung ist keine Lernaufgabe und verändert den Fortschritt nicht.
 
 ## شناسایی اشیا / Naming objects / Gegenstände benennen
 

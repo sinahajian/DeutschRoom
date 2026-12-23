@@ -10,6 +10,8 @@ public static class DeutschRoomTestBuild
     // GameCI custom methods must report failures through the process exit code.
     public static void BuildFromCI()
     {
+        // The CI APK is a debug-signed test, independent of the local upload key.
+        PlayerSettings.Android.useCustomKeystore = false;
         try
         {
             Build();

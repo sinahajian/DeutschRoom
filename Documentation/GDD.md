@@ -10,7 +10,7 @@
 | HTML · نمایش رنگی / Read | [GDD-fa.html](GDD-fa.html) | [GDD-en.html](GDD-en.html) | [GDD-de.html](GDD-de.html) |
 | Markdown · Git | [فارسی](#فارسی) | [English](#english) | [Deutsch](#deutsch) |
 
-2026-12-03 — Europe/Berlin
+2026-12-23 — Europe/Berlin
 
 ## فارسی
 
@@ -58,7 +58,7 @@ DeutschRoom یک بازی آموزشی سه‌بعدی اول‌شخص است ک
 
 ### 3. مسیر تجربهٔ بازیکن
 
-بازی با تصویر DeutschRoom و پیشرفت بارگذاری آغاز می‌شود؛ با آماده‌شدن خانه، منو خودکار باز می‌شود. سپس زبان راهنما و کنترل‌ها معرفی می‌شوند؛ آموزش کنترل‌ها از مسیر درسی جداست.
+هنگام شروع، اگر اینترنت وصل باشد نسخه آنلاین بررسی می‌شود؛ سپس خانه آماده و منو باز می‌شود. به‌روزرسانی اجباری بازی را متوقف می‌کند: «Update öffnen» را لمس یا کلیک کنید، نصب کنید و «Erneut prüfen» را بزنید. به‌روزرسانی اختیاری با «Update öffnen» نصب یا با «Später» رد می‌شود. بدون اینترنت یا با پاسخ نامعتبر، پیامی نمایش داده نمی‌شود و بازی عادی شروع می‌شود.
 
 1. **انتخاب زبان** — فارسی، انگلیسی، عربی یا اوکراینی برای راهنما و ترجمه
 2. **آموزش عملی** — حرکت، نزدیک‌شدن به میز، یافتن و نام‌شنیدن قاشق، برداشتن، چرخاندن و گذاشتن
@@ -349,7 +349,7 @@ Progress is visible through task numbers, clear feedback and a growing scope of 
 
 ### 3. The player journey
 
-The game opens with DeutschRoom artwork and loading progress; the menu appears automatically when the home is ready. Players then choose a support language and learn the controls, separately from course progression.
+When online, startup checks the version, then prepares the home and opens the menu. A forced update blocks play: tap or click Update öffnen, install it, then choose Erneut prüfen. An optional update can be installed with Update öffnen or skipped with Später. Without internet or with an invalid response, no message appears and the game starts normally.
 
 1. **Choose a language** — Persian, English, Arabic or Ukrainian for help and translation
 2. **Hands-on introduction** — Move, approach the table, find and identify the spoon, pick it up, rotate and place it
@@ -640,7 +640,7 @@ Aufgabennummern, klare Rückmeldungen und wachsende Verantwortung machen den For
 
 ### 3. Der Weg der Spielenden
 
-Das Spiel beginnt mit dem DeutschRoom-Motiv und dem Ladefortschritt; sobald die Wohnung bereit ist, öffnet sich das Menü automatisch. Danach folgen Hilfssprache und Steuerungseinführung, getrennt vom Lernfortschritt.
+Mit Internet prüft der Start die Version, danach wird die Wohnung vorbereitet und das Menü geöffnet. Ein Pflicht-Update sperrt das Spiel: „Update öffnen“ antippen oder anklicken, installieren und „Erneut prüfen“ wählen. Ein optionales Update mit „Update öffnen“ installieren oder mit „Später“ überspringen. Ohne Internet oder bei ungültiger Antwort erscheint keine Meldung und das Spiel startet normal.
 
 1. **Sprache wählen** — Persisch, Englisch, Arabisch oder Ukrainisch für Hilfe und Übersetzung
 2. **Praktische Einführung** — Bewegen, zum Tisch gehen, Löffel finden und benennen, aufheben, drehen und ablegen

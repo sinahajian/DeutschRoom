@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Networking;
 using UnityEngine.UI;
 using UnityEngine.Rendering.Universal;
 
@@ -15,6 +16,7 @@ public sealed class StartupLoadingScreen : MonoBehaviour
     private static StartupLoadingScreen instance;
     public static bool IsVisible => instance != null;
     private RectTransform safeRoot, titleRect, statusRect, trackRect;
+    private Canvas loadingCanvas;
     private RawImage artwork;
     private Image fill;
     private Text status;
@@ -22,6 +24,8 @@ public sealed class StartupLoadingScreen : MonoBehaviour
     private Vector2 lastSize;
     private Rect lastSafeArea;
     private bool failed;
+    private bool updateCheckWaiting, retryUpdateCheck, continueWithoutUpdate, updateRequired;
+    private string updateStoreUrl, updateMessage;
     private float progress;
     private static readonly Color Navy = new Color(.035f, .10f, .16f);
     private static readonly Color Mint = new Color(.60f, .89f, .79f);
@@ -43,7 +47,7 @@ public sealed class StartupLoadingScreen : MonoBehaviour
         camera.depth = -100;
         var canvasRoot = new GameObject("Loading canvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
         canvasRoot.transform.SetParent(transform, false);
-        var canvas = canvasRoot.GetComponent<Canvas>();
+        var canvas = loadingCanvas = canvasRoot.GetComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = 32767;
         var scaler = canvasRoot.GetComponent<CanvasScaler>();
@@ -91,6 +95,7 @@ public sealed class StartupLoadingScreen : MonoBehaviour
         // Give the actual loading UI a rendered frame before the expensive scene.
         yield return null;
         yield return null;
+        yield return CheckAppVersion();
         AsyncOperation load = null;
         try
         {
@@ -111,6 +116,104 @@ public sealed class StartupLoadingScreen : MonoBehaviour
         yield return null;
         yield return WarmUpHome();
         Destroy(gameObject);
+    }
+
+    // Google Play versionCode can advance while the displayed release stays "1".
+    private static int InstalledVersionCode
+    {
+        get
+        {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            try
+            {
+                using (var player = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+                using (var activity = player.GetStatic<AndroidJavaObject>("currentActivity"))
+                using (var manager = activity.Call<AndroidJavaObject>("getPackageManager"))
+                using (var info = manager.Call<AndroidJavaObject>("getPackageInfo", Application.identifier, 0))
+                    return info.Get<int>("versionCode");
+            }
+            catch (Exception error)
+            {
+                Debug.LogWarning("Installed Android versionCode could not be read: " + error.GetType().Name);
+                return 0;
+            }
+#else
+            return AppUpdatePolicy.VersionCode;
+#endif
+        }
+    }
+
+    // Only a real update policy interrupts start-up. Offline devices, server errors and
+    // invalid replies continue silently; a forced update blocks, an optional one can be skipped.
+    private IEnumerator CheckAppVersion()
+    {
+        while (true)
+        {
+            status.text = "Version wird geprüft ...";
+            AppUpdatePolicy.Response response = null;
+            using (var request = UnityWebRequest.Get(AppUpdatePolicy.CheckUrl))
+            {
+                request.timeout = 5;
+                yield return request.SendWebRequest();
+                if (request.result == UnityWebRequest.Result.Success)
+                {
+                    try { response = JsonUtility.FromJson<AppUpdatePolicy.Response>(request.downloadHandler.text); }
+                    catch (ArgumentException) { response = null; }
+                }
+            }
+            int installedVersion = InstalledVersionCode;
+            bool required = AppUpdatePolicy.RequiresUpdate(response, installedVersion);
+            bool optional = AppUpdatePolicy.HasOptionalUpdate(response, installedVersion);
+            if (!required && !optional) yield break;
+
+            updateRequired = required;
+            updateStoreUrl = AppUpdatePolicy.IsSafeStoreUrl(response.storeUrl) ? response.storeUrl : null;
+            updateMessage = response.updateMessage;
+            status.text = required ? "Update erforderlich" : "Update verfügbar";
+            // Overlay canvases render above IMGUI, so reveal the update controls.
+            loadingCanvas.enabled = false;
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            updateCheckWaiting = true;
+            retryUpdateCheck = continueWithoutUpdate = false;
+            while (!retryUpdateCheck && !continueWithoutUpdate) yield return null;
+            updateCheckWaiting = false;
+            loadingCanvas.enabled = true;
+            if (continueWithoutUpdate) yield break;
+        }
+    }
+
+    private void OnGUI()
+    {
+        if (!updateCheckWaiting) return;
+        var previousMatrix = GUI.matrix;
+        float scale = Mathf.Min(Screen.width / 720f, Screen.height / 560f);
+        GUI.matrix = Matrix4x4.TRS(Vector3.zero, Quaternion.identity, Vector3.one * scale);
+        Rect safe = Screen.safeArea;
+        if (safe.width <= 0 || safe.height <= 0) safe = new Rect(0, 0, Screen.width, Screen.height);
+        float x = safe.center.x / scale - 320, y = (Screen.height - safe.center.y) / scale - 220;
+        GUI.Box(new Rect(x, y, 640, 440), GUIContent.none);
+        var text = new GUIStyle(GUI.skin.label) { fontSize = 23, wordWrap = true, richText = false, alignment = TextAnchor.UpperCenter };
+        var button = new GUIStyle(GUI.skin.button) { fontSize = 24 };
+        string message = updateRequired
+            ? "Update erforderlich. Bitte installiere die aktuelle Version, um weiterzuspielen."
+            : "Eine neue Version ist verfügbar. Du kannst jetzt aktualisieren oder später weiterspielen.";
+        if (!string.IsNullOrWhiteSpace(updateMessage)) message += "\n" + updateMessage;
+        GUI.Label(new Rect(x + 24, y + 24, 592, 260), message, text);
+        bool enter = Event.current.type == EventType.KeyDown && Event.current.keyCode == KeyCode.Return;
+        if (!string.IsNullOrEmpty(updateStoreUrl))
+        {
+            if (GUI.Button(new Rect(x + 24, y + 290, 592, 58), "Update öffnen", button) || enter)
+            {
+                Application.OpenURL(updateStoreUrl);
+                if (enter) Event.current.Use();
+            }
+        }
+        else if (enter) { if (updateRequired) retryUpdateCheck = true; else continueWithoutUpdate = true; Event.current.Use(); }
+        // Forced: re-check after installing. Optional: continue to the game.
+        if (updateRequired) { if (GUI.Button(new Rect(x + 24, y + 360, 592, 58), "Erneut prüfen", button)) retryUpdateCheck = true; }
+        else if (GUI.Button(new Rect(x + 24, y + 360, 592, 58), "Später", button)) continueWithoutUpdate = true;
+        GUI.matrix = previousMatrix;
     }
 
     // Under the cover, render every room once in four directions. The GPU compiles shader

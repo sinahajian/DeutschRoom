@@ -4,7 +4,7 @@
     "en",
     "de"
   ],
-  "date": "2026-12-03",
+  "date": "2026-12-23",
   "pages": [
     {
       "title": {
@@ -251,9 +251,9 @@
         {
           "type": "lead",
           "text": {
-            "fa": "بازی با تصویر DeutschRoom و پیشرفت بارگذاری آغاز می‌شود؛ با آماده‌شدن خانه، منو خودکار باز می‌شود. سپس زبان راهنما و کنترل‌ها معرفی می‌شوند؛ آموزش کنترل‌ها از مسیر درسی جداست.",
-            "en": "The game opens with DeutschRoom artwork and loading progress; the menu appears automatically when the home is ready. Players then choose a support language and learn the controls, separately from course progression.",
-            "de": "Das Spiel beginnt mit dem DeutschRoom-Motiv und dem Ladefortschritt; sobald die Wohnung bereit ist, öffnet sich das Menü automatisch. Danach folgen Hilfssprache und Steuerungseinführung, getrennt vom Lernfortschritt."
+            "fa": "هنگام شروع، اگر اینترنت وصل باشد نسخه آنلاین بررسی می‌شود؛ سپس خانه آماده و منو باز می‌شود. به‌روزرسانی اجباری بازی را متوقف می‌کند: «Update öffnen» را لمس یا کلیک کنید، نصب کنید و «Erneut prüfen» را بزنید. به‌روزرسانی اختیاری با «Update öffnen» نصب یا با «Später» رد می‌شود. بدون اینترنت یا با پاسخ نامعتبر، پیامی نمایش داده نمی‌شود و بازی عادی شروع می‌شود.",
+            "en": "When online, startup checks the version, then prepares the home and opens the menu. A forced update blocks play: tap or click Update öffnen, install it, then choose Erneut prüfen. An optional update can be installed with Update öffnen or skipped with Später. Without internet or with an invalid response, no message appears and the game starts normally.",
+            "de": "Mit Internet prüft der Start die Version, danach wird die Wohnung vorbereitet und das Menü geöffnet. Ein Pflicht-Update sperrt das Spiel: „Update öffnen“ antippen oder anklicken, installieren und „Erneut prüfen“ wählen. Ein optionales Update mit „Update öffnen“ installieren oder mit „Später“ überspringen. Ohne Internet oder bei ungültiger Antwort erscheint keine Meldung und das Spiel startet normal."
           }
         },
         {
