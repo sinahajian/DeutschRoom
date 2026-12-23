@@ -51,7 +51,7 @@ jobs:
           done
           exit "$missing"
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           lfs: true
           persist-credentials: false
@@ -64,7 +64,7 @@ jobs:
           df -h .
 
       - name: Cache Android imports
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: Library
           key: unity-6000.6.7f1-android-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
@@ -120,7 +120,7 @@ jobs:
           versioning: None
 
       - name: Save Android output
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: DeutschRoom-${{ inputs.build_format || 'aab' }}-${{ github.run_number }}-${{ github.run_attempt }}
           path: |
@@ -131,7 +131,7 @@ jobs:
 
       - name: Save build logs
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: Android-build-logs-${{ github.run_number }}-${{ github.run_attempt }}
           path: |
