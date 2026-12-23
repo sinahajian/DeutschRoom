@@ -4,7 +4,7 @@ c=json.loads((root/'Assets/Resources/Lessons/IntroA11.json').read_text())
 sources={t['englishInstruction'] for t in c['tasks']}
 for step in c['controlsPractice']:
  sources.update(step[k] for k in ['title','englishInstruction','touchHelp','keyboardHelp'])
-s=(root/'Assets/scripts/RoomExperience.cs').read_text()
+s=(root/'Assets/scripts/RoomExperience.Guide.cs').read_text()
 # These are player-facing text literals, not source code. Include the full reference and menus.
 for part in [s[s.index('private readonly string[] tutorialTitles'):s.index('public int TutorialStepCount')],s[s.index('private string TutorialText'):s.index('public Rect TutorialHighlightRect')],s[s.index('private string TutorialAction'):s.index('// Prefer a roomy side')]]:
  for literal in re.findall(r'"((?:[^"\\]|\\.)*)"',part):

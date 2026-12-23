@@ -3,7 +3,7 @@
 Run from the repository root:
 
 - `python3 Tools/Lessons/validate_assets.py` checks actual scene bindings/orders, authored answers, task/document counts, links, and mesh-derived fit of spatial targets in the practice zone. It does not execute Unity physics or render the UI.
-- Compile the runtime scripts, then run `dotnet run --project Tools/Lessons/ManagedChecks/ManagedChecks.csproj -p:DeutschRoomAssembly=/absolute/path/to/Assembly-CSharp.dll -- Assets/Resources/Lessons/IntroA11.json` using .NET 10. This executes the compiled catalog, migration, answer/action and placement geometry rules without Unity native calls. Use `BaseIntermediateOutputPath` and `OutputPath` overrides for outputs outside the repository.
+- Compile the runtime scripts (Assets/scripts, assembly DeutschRoom.Runtime; Unity writes Library/ScriptAssemblies/DeutschRoom.Runtime.dll), then run `dotnet run --project Tools/Lessons/ManagedChecks/ManagedChecks.csproj -p:DeutschRoomAssembly=/absolute/path/to/DeutschRoom.Runtime.dll -- Assets/Resources/Lessons/IntroA11.json` using .NET 10. This executes the compiled catalog, migration, answer/action and placement geometry rules without Unity native calls. Use `BaseIntermediateOutputPath` and `OutputPath` overrides for outputs outside the repository.
 - `python Tools/Voice/generate.py --pack intro --audit-only` checks installed recordings using the voice tool's dependencies.
 - `IntroLessonValidation.Run` is integrated into the existing Unity interaction validation. It exercises actual pickup, primary identification, placement, resets, choice-pointer routing, original-pose saving and legacy profile preservation. The previous headless Unity licensing blocker prevents claiming a current native interaction pass; phone verification is separate.
 

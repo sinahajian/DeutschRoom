@@ -40,8 +40,9 @@ public static class ScenarioLessonValidation
             Check(session.Failed,"Forbidden change of preserved device accepted.");
             l.ResetPlacementPractice();Check(!session.Failed,"Reset retained preserved-device failure.");
         }
-        if(task.id=="CUR-321")
-            Check(!player.TryPickUp(Item("Loeffel_Spoon")),"Spoon was reachable through closed drawer gate.");
+        // An item that must stay held while a closed drawer gates it cannot be taken early.
+        if(!string.IsNullOrEmpty(task.requiredHeld)&&Array.Exists(task.scenarioItems,s=>s.name==task.requiredHeld&&s.source=="drawer"))
+            Check(!player.TryPickUp(Item(task.requiredHeld)),task.requiredHeld+" was reachable through closed drawer gate.");
         int guard=0;
         while(session.CurrentStep!=null)
         {
@@ -136,8 +137,9 @@ public static class ScenarioLessonValidation
                     typeof(LessonScenarioSession).GetField("stepTime",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(session,step.seconds+.01f);Tick(session);break;
                 case "hall":
                     var cc=player.GetComponent<CharacterController>();bool enabled=cc.enabled;Vector3 previous=player.transform.position;
-                    cc.enabled=false;player.transform.position=new Vector3(1,previous.y,-9.9f);Tick(session);
-                    player.transform.position=new Vector3(2.8f,previous.y,-9.9f);Tick(session);player.transform.position=previous;cc.enabled=enabled;break;
+                    cc.enabled=false;Vector3 hall=SceneBindings.HallZone.center;
+                    player.transform.position=new Vector3(hall.x-1.8f,previous.y,hall.z);Tick(session);
+                    player.transform.position=new Vector3(hall.x,previous.y,hall.z);Tick(session);player.transform.position=previous;cc.enabled=enabled;break;
             }
             Check(session.StepIndex==before+1&&!session.Failed,"Scenario action failed: "+task.id+" / "+step.op+" before="+before+" after="+session.StepIndex+" failed="+session.Failed+" timeScale="+Time.timeScale+" practice="+l.ControlsPracticeActive+" case="+session.CaseReaderOpen+" menu="+room.MenuOpen);
         }

@@ -7,6 +7,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Program.cs" />
-    <Reference Include="Assembly-CSharp"><HintPath>$(DeutschRoomAssembly)</HintPath></Reference>
+    <Reference Include="DeutschRoom.Runtime"><HintPath>$(DeutschRoomAssembly)</HintPath></Reference>
   </ItemGroup>
 </Project>

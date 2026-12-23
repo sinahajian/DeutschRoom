@@ -38,6 +38,10 @@ public sealed class IntroLessonCatalog
         public ScenarioZone[] zones;
         public string[] keepOnTable, fixedItems;
         public string forbiddenDevice, startHeld, blockedDevice, caseId;
+        // Scenario completion also requires holding this item (e.g. close the drawer while holding the spoon).
+        public string requiredHeld;
+        // "back" places table items on the far row instead of the front row.
+        public string tableRow;
         public string[] unchangedDevices, excludedItems;
         public bool IsScenario => kind == "C";
         public bool IsGrammar => kind == "G" || IsScenario;

@@ -262,7 +262,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 071c04664a4a916bf957efdd3bb4deb8, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::EZPZGames.FunctionalBathroom.ToiletController
+  m_EditorClassIdentifier: DeutschRoom.Runtime::EZPZGames.FunctionalBathroom.ToiletController
   flushStateName: Flush
   flushSpeed: 1
   audioSource: {fileID: 7185963162756703099}

@@ -74,7 +74,7 @@ public sealed class MapTargetHelp : MonoBehaviour
         markerBlue.SetFloat("_StencilRef", 0); markerBlue.SetFloat("_StencilPass", 0);
         markerBlue.SetFloat("_Cull", 0); markerBlue.SetColor("_Color", new Color(.10f, .58f, 1, .95f));
         foreach (var collider in FindObjectsByType<BoxCollider>())
-            if (collider.name == "Floor" || collider.name.EndsWith("_Floor")) floors.Add(collider);
+            if (collider.name == SceneBindings.KitchenFloor || collider.name.EndsWith(SceneBindings.FloorSuffix)) floors.Add(collider);
         ready = true;
     }
     public bool Show()
@@ -158,7 +158,7 @@ public sealed class MapTargetHelp : MonoBehaviour
             if (floor == null) continue;
             Bounds b = floor.bounds;
             if (point.x < b.min.x || point.x > b.max.x || point.z < b.min.z || point.z > b.max.z) continue;
-            if (floor.name == "Floor") return "Kitchen";
+            if (floor.name == SceneBindings.KitchenFloor) return "Kitchen";
             if (floor.name.Contains("LivingRoom")) return "Living room";
             if (floor.name.Contains("Bedroom")) return "Bedroom";
             if (floor.name.Contains("Bathroom")) return "Bathroom";

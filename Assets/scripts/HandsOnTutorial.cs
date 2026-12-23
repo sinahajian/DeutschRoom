@@ -51,7 +51,7 @@ public sealed class HandsOnTutorial : MonoBehaviour
         view = camera != null ? camera.transform : owner.transform;
         var pickups = FindObjectsByType<PickupItem>(FindObjectsInactive.Include);
         Target = Array.Find(pickups, item => item.name == "Loeffel_Spoon");
-        table = GameObject.Find("TableTop")?.GetComponent<Collider>();
+        table = SceneBindings.Find(SceneBindings.TableTop)?.GetComponent<Collider>();
         if (Target == null || table == null || movement == null || controls == null) return false;
 
         originalHeld = player.HeldItem; originalCarryYaw = player.PracticeCarryYaw;

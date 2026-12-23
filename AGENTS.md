@@ -174,3 +174,24 @@ limit per-object lights instead. By user decision (2026-12-23) voice clips impor
 sound effects such as footsteps, doors and water (Assets/Audio, Flush.wav) at 30%.
 Background music (streamed) is at 50%. Do not change these levels without asking.
 
+
+## Code layout
+
+Assets/scripts is the DeutschRoom.Runtime assembly (DeutschRoom.Runtime.asmdef; refs:
+Input System, URP Core/Universal runtime, uGUI). Assets/Editor stays in
+Assembly-CSharp-Editor and third-party scripts (Clock, Brick Project Studio) stay in
+Assembly-CSharp, so runtime code must not reference them. New package dependencies in
+Assets/scripts need an asmdef reference. Lesson checks load DeutschRoom.Runtime.dll.
+RoomExperience is split into partial files: main (state, lifecycle, styles), Layout
+(safe area, UI scale, rects), Pointer (hit testing), Hud (OnGUI, menu, HUD, scenario,
+case and answer panels), Guide (How to play/controls reference texts; read by
+Tools/Localization/collect_sources.py), HandsOn (First steps card), Language,
+MapHelp and Visuals.
+
+Runtime code finds scene objects only through Assets/scripts/SceneBindings.cs (names,
+paths, the hall zone). When a builder renames or moves a bound object, update that file
+and run `python3 Tools/Lessons/validate_bindings.py`, which checks every binding against
+SampleScene and rejects new GameObject.Find literals or "CUR-..." branches in runtime
+code. Task-specific scenario behaviour belongs in IntroA11.json fields (requiredHeld,
+tableRow; "hall" steps draw the hall zone), not in task-ID checks.
+

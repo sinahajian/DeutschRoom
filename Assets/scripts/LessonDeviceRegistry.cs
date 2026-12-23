@@ -35,7 +35,7 @@ public sealed class LessonDeviceRegistry
     }
     public Vector3 Point(string key)
     { var d=Get(key); var c=d.GetComponentInChildren<Collider>(); return c != null ? c.bounds.center : d.transform.position; }
-    private static GameObject Required(string path) => GameObject.Find(path) ?? throw new InvalidOperationException("Missing lesson binding " + path);
+    private static GameObject Required(string path) => SceneBindings.Require(path, "lesson devices");
     private static LessonDevice Add(GameObject part, LessonDevice.DeviceMode mode, string name, Light light = null)
     {
         if (part.GetComponent<KitchenInteractable>() != null && part.GetComponent<LessonDevice>() == null)
@@ -61,29 +61,29 @@ public sealed class LessonDeviceRegistry
     {
         var r = new LessonDeviceRegistry();
         r.devices.Add("living", UnityEngine.Object.FindAnyObjectByType<RoomLightSwitch>() ?? throw new InvalidOperationException("Missing hallway light switch."));
-        r.devices.Add("kitchenTap", Required("Faucet_Interactive").GetComponent<Faucet>());
-        foreach (var pair in new[] { ("cupboard","Schrank_Cabinet/Hinge_der_Unterschrank_Left"), ("drawer","Schrank_Cabinet/Schublade_Drawer"),
-            ("fridge","Kitchen_Stage2/Hinge_der_Kuehlschrank"), ("washer","HouseAccessories/Bath_Washer/WasherDoorHinge"), ("detergent","HouseAccessories/Bath_Washer/DetergentDrawer"), ("shoe","LivingHallFurnishings/Hall_ShoeCabinet/ShoeCabinetHinge") })
+        r.devices.Add("kitchenTap", Required(SceneBindings.KitchenTap).GetComponent<Faucet>());
+        foreach (var pair in new[] { ("cupboard",SceneBindings.Cupboard), ("drawer",SceneBindings.CutleryDrawer),
+            ("fridge",SceneBindings.Fridge), ("washer",SceneBindings.WasherDoor), ("detergent",SceneBindings.DetergentDrawer), ("shoe",SceneBindings.ShoeCabinet) })
             r.devices.Add(pair.Item1, Required(pair.Item2).GetComponent<Openable>());
-        var hoodRoot=Required("Dunstabzug_Hood"); var hoodPart=hoodRoot.GetComponentInChildren<Collider>().gameObject;
+        var hoodRoot=Required(SceneBindings.Hood); var hoodPart=hoodRoot.GetComponentInChildren<Collider>().gameObject;
         var hood=Add(hoodPart,LessonDevice.DeviceMode.Toggle,"die Dunstabzugshaube");
         if (hood.transform.Find("LessonDeviceEffect") == null)
         { var c=hoodRoot.GetComponentInChildren<Collider>().bounds; hood.AddFlow(c.center+Vector3.down*.05f,c.center+Vector3.down*.30f,true); }
         r.devices.Add("hood",hood);
-        var basin=Add(Required("BathroomFurnishings/Bath_BasinTap/TapLever"),LessonDevice.DeviceMode.Toggle,"die Armatur");
+        var basin=Add(Required(SceneBindings.BasinTap),LessonDevice.DeviceMode.Toggle,"die Armatur");
         if (basin.transform.Find("LessonDeviceEffect") == null) basin.AddFlow(new Vector3(6.15f,1.12f,-11.49f),new Vector3(6.15f,.88f,-11.49f));
         r.devices.Add("basin",basin);
-        var showerRoot=Required("Bath_Shower"); var shower=Add(showerRoot.GetComponentInChildren<Collider>().gameObject,LessonDevice.DeviceMode.Toggle,"die Dusche");
-        shower.ConfigureShower(Required("Bath_Enclosure").GetComponent<ShowerWaterEffect>());
+        var showerRoot=Required(SceneBindings.Shower); var shower=Add(showerRoot.GetComponentInChildren<Collider>().gameObject,LessonDevice.DeviceMode.Toggle,"die Dusche");
+        shower.ConfigureShower(Required(SceneBindings.ShowerEnclosure).GetComponent<ShowerWaterEffect>());
         r.devices.Add("shower",shower);
-        var lampRoot=Required("Bedroom1_NightLamp");r.devices.Add("lamp",Add(lampRoot.transform.Find("LampBase").gameObject,LessonDevice.DeviceMode.Toggle,"die Nachttischlampe",lampRoot.GetComponentInChildren<Light>()));
-        var deskRoot=Required("Bedroom2_DeskLamp");
-        r.devices.Add("desk",Add(deskRoot.transform.Find("LampBase").gameObject,LessonDevice.DeviceMode.Toggle,"die Schreibtischlampe",deskRoot.GetComponentInChildren<Light>()));
-        var flush=Add(Required("BathroomFurnishings/Bath_Cistern/FlushButton"),LessonDevice.DeviceMode.Flush,"der Spülkasten");
-        var flushAnimation = Required("Bath_Toilet").GetComponentInChildren<EZPZGames.FunctionalBathroom.ToiletController>();
+        var lampRoot=Required(SceneBindings.NightLamp);r.devices.Add("lamp",Add(lampRoot.transform.Find(SceneBindings.LampBase).gameObject,LessonDevice.DeviceMode.Toggle,"die Nachttischlampe",lampRoot.GetComponentInChildren<Light>()));
+        var deskRoot=Required(SceneBindings.DeskLamp);
+        r.devices.Add("desk",Add(deskRoot.transform.Find(SceneBindings.LampBase).gameObject,LessonDevice.DeviceMode.Toggle,"die Schreibtischlampe",deskRoot.GetComponentInChildren<Light>()));
+        var flush=Add(Required(SceneBindings.FlushButton),LessonDevice.DeviceMode.Flush,"der Spülkasten");
+        var flushAnimation = Required(SceneBindings.Toilet).GetComponentInChildren<EZPZGames.FunctionalBathroom.ToiletController>();
         flush.ConfigureFlush(flushAnimation);
         r.devices.Add("flush",flush);
-        r.devices.Add("lid",Add(Required("BathroomFurnishings/Bath_Toilet/ToiletLid"),LessonDevice.DeviceMode.Lid,"die Toilette"));
+        r.devices.Add("lid",Add(Required(SceneBindings.ToiletLid),LessonDevice.DeviceMode.Lid,"die Toilette"));
         foreach (string key in r.Keys) if (r.Get(key)==null) throw new InvalidOperationException("Missing action owner " + key);
         return r;
     }

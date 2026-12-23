@@ -143,6 +143,13 @@
       "uk": "Перенесіть, націліться на поверхню, потім натисніть ABLEGEN."
     },
     {
+      "source": "Change your language or German + translation in Settings.",
+      "en": "Change your language or German + translation in Settings.",
+      "fa": "زبان یا «آلمانی همراه با ترجمه» را در «تنظیمات» تغییر دهید.",
+      "ar": "غيّر لغتك أو «الألمانية مع الترجمة» من «الإعدادات».",
+      "uk": "Змініть мову або режим «Німецька з перекладом» у «Налаштуваннях»."
+    },
+    {
       "source": "Check kitchen and living room, turn water and lights off and report with weder … noch. Select the language response from three choices.",
       "en": "Check kitchen and living room, turn water and lights off and report with weder … noch. Select the language response from three choices.",
       "fa": "آشپزخانه و اتاق نشیمن را بررسی کنید، آب و چراغ ها را خاموش کنید و با weder… noch گزارش دهید. پاسخ زبان را از سه گزینه انتخاب کنید.",
@@ -4271,6 +4278,13 @@
       "fa": "زبان راهنمای شما",
       "ar": "لغة المساعدة",
       "uk": "Мова підказок"
+    },
+    {
+      "source": "Your support language helps you understand the German. When you first start, choose Persian, English, Arabic or Ukrainian. With German + translation, your language appears under each German instruction and explanation; with German only, you read the German alone. To change either choice, tap Menu, then Pause and Settings; on a keyboard, press Escape and choose Settings. Every 50 completed tasks, you are asked whether to keep both languages. Translations never give answers or complete tasks.",
+      "en": "Your support language helps you understand the German. When you first start, choose Persian, English, Arabic or Ukrainian. With German + translation, your language appears under each German instruction and explanation; with German only, you read the German alone. To change either choice, tap Menu, then Pause and Settings; on a keyboard, press Escape and choose Settings. Every 50 completed tasks, you are asked whether to keep both languages. Translations never give answers or complete tasks.",
+      "fa": "زبان راهنما به شما کمک می‌کند آلمانی را بفهمید. در اولین اجرا، فارسی، انگلیسی، عربی یا اوکراینی را انتخاب کنید. با «آلمانی همراه با ترجمه»، زبان شما زیر هر دستور و توضیح آلمانی نمایش داده می‌شود؛ با «فقط آلمانی»، فقط متن آلمانی را می‌خوانید. برای تغییر هر کدام، «منو» را لمس کنید، سپس «توقف» و «تنظیمات» را بزنید؛ با صفحه‌کلید، Escape را فشار دهید و «تنظیمات» را انتخاب کنید. پس از هر ۵۰ مرحلهٔ انجام‌شده، از شما پرسیده می‌شود که هر دو زبان نمایش داده شوند یا نه. ترجمه‌ها هرگز پاسخ را نشان نمی‌دهند و مرحله‌ای را کامل نمی‌کنند.",
+      "ar": "تساعدك لغة المساعدة على فهم الألمانية. عند البدء لأول مرة، اختر الفارسية أو الإنجليزية أو العربية أو الأوكرانية. مع «الألمانية مع الترجمة» تظهر لغتك تحت كل تعليمة وشرح بالألمانية؛ ومع «الألمانية فقط» تقرأ النص الألماني وحده. لتغيير أي من الخيارين، اضغط «القائمة» ثم «إيقاف مؤقت» و«الإعدادات»؛ وعلى لوحة المفاتيح اضغط Escape واختر «الإعدادات». بعد كل 50 مهمة مكتملة، تُسأل هل تريد إبقاء اللغتين معًا. الترجمات لا تعطي الإجابات أبدًا ولا تُكمل المهام.",
+      "uk": "Мова підказок допомагає вам розуміти німецьку. Під час першого запуску виберіть перську, англійську, арабську або українську. У режимі «Німецька з перекладом» ваша мова з’являється під кожною німецькою інструкцією та поясненням; у режимі «Лише німецька» ви читаєте тільки німецький текст. Щоб змінити будь-який із цих виборів, торкніться «Меню», потім «Пауза» і «Налаштування»; на клавіатурі натисніть Escape і виберіть «Налаштування». Після кожних 50 виконаних завдань вас запитають, чи залишити обидві мови. Переклади ніколи не підказують відповіді й не виконують завдання."
     }
   ]
 }

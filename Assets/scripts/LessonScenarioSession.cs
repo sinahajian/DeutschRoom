@@ -123,7 +123,7 @@ public sealed class LessonScenarioSession : MonoBehaviour
                 float x=count==1?-.65f:count==2?-.45f+.9f*spec.slot:count==3?-.64f+.64f*spec.slot:-.72f+.48f*spec.slot;
                 Vector3 at=new Vector3(top.center.x+x,top.max.y,top.center.z-.38f);
                 if(Array.IndexOf(task.fixedItems??Array.Empty<string>(),spec.name)>=0) at=new Vector3(top.center.x,top.max.y,top.center.z);
-                if(task.id=="CUR-297") at.z=top.center.z+.2f;
+                if(task.tableRow=="back") at.z=top.center.z+.2f;
                 if (!string.IsNullOrEmpty(spec.zone)) at=Zone(spec.zone).center;
                 Put(i,at,null);
             }
@@ -226,7 +226,7 @@ public sealed class LessonScenarioSession : MonoBehaviour
             default:return false;
         }
     }
-    private bool InsideHall() => player!=null&&player.transform.position.x>=2.2f&&player.transform.position.x<=3.4f&&player.transform.position.z>=-10.4f&&player.transform.position.z<=-9.4f;
+    private bool InsideHall() => player!=null&&SceneBindings.InHallZone(player.transform.position);
     private bool FreshPlaced(PickupItem i) => i.LastPlacementSurface!=null&&LessonScenarioRules.FreshPlacement(i.CarrySequence,initialCarry[i.name],i.PlacementSequence,initialPlace[i.name],i.LastPlacedCarrySequence,i.IsHeld);
     private bool OnTable(PickupItem i)
     {if(!i.gameObject.activeInHierarchy)return false;Bounds b=i.BoundsAt(i.transform.position,i.transform.rotation),t=table.bounds;return !i.IsHeld&&LessonPlacementRules.Accepts(b.min.x,b.max.x,b.min.z,b.max.z,b.min.y,t.min.x,t.max.x,t.min.z,t.max.z,t.max.y);}
@@ -268,8 +268,7 @@ public sealed class LessonScenarioSession : MonoBehaviour
             if(s.op=="offTable"&&(items[s.key].IsHeld||OnTable(items[s.key])))return false;
             if(s.op=="flush"&&!devices.Settled(s.key))return false;
         }
-        if(task.id=="CUR-321"&&player.HeldItem!=items["Loeffel_Spoon"])return false;
-        if(task.id=="CUR-322"&&player.HeldItem!=items["Contents_Milk"])return false;
+        if(!string.IsNullOrEmpty(task.requiredHeld)&&player.HeldItem!=items[task.requiredHeld])return false;
         return true;
     }
     public bool TryGetTarget(out Vector3 at) => TryGetHelpTarget(out at, out _);
@@ -283,7 +282,7 @@ public sealed class LessonScenarioSession : MonoBehaviour
             owner = wrong.transform; at = owner.position; return true;
         }
         var s = CurrentStep;
-        if (s.op == "hall") { at = new Vector3(2.8f, 0, -9.9f); return true; }
+        if (s.op == "hall") { at = SceneBindings.HallZone.center; return true; }
         if (s.op == "state" || s.op == "flush" || s.op == "blocked")
         { owner = devices.Get(s.key).transform; at = devices.Point(s.key); return true; }
         if (s.op == "clearance")
@@ -323,8 +322,8 @@ public sealed class LessonScenarioSession : MonoBehaviour
         markerMaterial=LessonMarkerMaterial.Instance();
         foreach(var z in task.zones)
         {var b=Zone(z.id);Outline(b);labels.Add((b.center+Vector3.up*.02f,z.label));}
-        if(task.id=="CUR-324")
-        {var b=new Bounds(new Vector3(2.8f,.02f,-9.9f),new Vector3(1.2f,.01f,1));Outline(b);labels.Add((b.center+Vector3.up*.04f,"Flurzone"));}
+        if(Array.Exists(task.steps??Array.Empty<IntroLessonCatalog.ScenarioStep>(),s=>s.op=="hall"))
+        {var b=SceneBindings.HallZone;b.center=new Vector3(b.center.x,.02f,b.center.z);b.size=new Vector3(b.size.x,.01f,b.size.z);Outline(b);labels.Add((b.center+Vector3.up*.04f,"Flurzone"));}
     }
     private void Outline(Bounds b)
     {

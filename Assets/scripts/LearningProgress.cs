@@ -110,7 +110,7 @@ public sealed class LearningProgress : MonoBehaviour
         Array.Sort(fixedTargets, (a, b) => a.Order.CompareTo(b.Order));
         introCatalog = IntroLessonCatalog.Load();
         introTargets = introCatalog.Resolve(items, fixedTargets);
-        GameObject tabletop = GameObject.Find("TableTop");
+        GameObject tabletop = SceneBindings.Find(SceneBindings.TableTop);
         if (tabletop != null) table = tabletop.GetComponent<Collider>();
         try
         {
@@ -125,7 +125,7 @@ public sealed class LearningProgress : MonoBehaviour
         {
             PickupItem item = Array.Find(items, candidate => Id(candidate) == pose.id);
             if (item == null) continue;
-            Transform anchor = pose.parentLocal && !string.IsNullOrEmpty(pose.parentPath) ? GameObject.Find(pose.parentPath)?.transform : null;
+            Transform anchor = pose.parentLocal && !string.IsNullOrEmpty(pose.parentPath) ? SceneBindings.Find(pose.parentPath)?.transform : null;
             if (anchor != null)
             {
                 item.transform.SetParent(anchor, false);

@@ -19,9 +19,9 @@ public sealed class PantryFoodVisuals : MonoBehaviour
 
     private static void Install()
     {
-        foreach (string id in new[] { "Contents_Rice", "Contents_Pasta", "Contents_Coffee" })
+        foreach (string id in SceneBindings.PantryJars)
         {
-            GameObject item = GameObject.Find(id);
+            GameObject item = SceneBindings.Find(id);
             if (item != null && item.transform.Find("Pantry food visual") == null && item.GetComponent<PantryFoodVisuals>() == null)
                 item.AddComponent<PantryFoodVisuals>().Build(id);
         }

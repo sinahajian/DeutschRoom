@@ -22,7 +22,7 @@ public sealed class FurnishingSoftness : MonoBehaviour
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Install()
     {
-        var root = GameObject.Find("LivingHallFurnishings");
+        var root = SceneBindings.Find(SceneBindings.LivingHallFurnishings);
         if (root != null && root.GetComponent<FurnishingSoftness>() == null)
             root.AddComponent<FurnishingSoftness>().Apply();
     }

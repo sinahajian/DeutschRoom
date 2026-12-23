@@ -27,7 +27,7 @@ public sealed class GardenNaming : MonoBehaviour
     static void Loaded(Scene scene, LoadSceneMode mode) => Install();
     public static void Install()
     {
-        var root=GameObject.Find("WindowGarden");
+        var root=SceneBindings.Find(SceneBindings.WindowGarden);
         if(root==null)return;
         current=root.GetComponent<GardenNaming>();
         if(current==null)current=root.AddComponent<GardenNaming>();

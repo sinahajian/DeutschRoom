@@ -257,12 +257,12 @@ public sealed class StartupLoadingScreen : MonoBehaviour
         if (main == null) yield break;
         if (!failed) status.text = "Wird vorbereitet ...";
         var points = new System.Collections.Generic.List<Vector3> { main.transform.position };
-        var kitchen = GameObject.Find("Floor");
+        var kitchen = SceneBindings.Find(SceneBindings.KitchenFloor);
         if (kitchen != null && kitchen.TryGetComponent(out Collider kitchenFloor)) points.Add(EyeAbove(kitchenFloor.bounds));
-        var home = GameObject.Find("HomeExpansion");
+        var home = SceneBindings.Find(SceneBindings.HomeExpansion);
         if (home != null)
             foreach (var floor in home.GetComponentsInChildren<Collider>())
-                if (floor.name.EndsWith("_Floor", StringComparison.Ordinal)) points.Add(EyeAbove(floor.bounds));
+                if (floor.name.EndsWith(SceneBindings.FloorSuffix, StringComparison.Ordinal)) points.Add(EyeAbove(floor.bounds));
         var warm = new GameObject("Shader warm-up camera").AddComponent<Camera>();
         warm.CopyFrom(main);
         warm.fieldOfView = 90;

@@ -24,14 +24,14 @@ public sealed class LessonMinimap : MonoBehaviour
         player = GetComponent<PlayerInteraction>();
         var floorList = new System.Collections.Generic.List<Bounds>();
         var wallList = new System.Collections.Generic.List<Bounds>();
-        var mainFloor = GameObject.Find("Floor");
+        var mainFloor = SceneBindings.Find(SceneBindings.KitchenFloor);
         if (mainFloor != null && mainFloor.TryGetComponent(out Collider mainFloorCollider)) floorList.Add(mainFloorCollider.bounds);
         else Debug.LogWarning("Minimap: no main Floor collider; using room floors only.");
-        Transform home = GameObject.Find("HomeExpansion")?.transform;
+        Transform home = SceneBindings.Find(SceneBindings.HomeExpansion)?.transform;
         if (home != null)
             foreach (BoxCollider part in home.GetComponentsInChildren<BoxCollider>())
             {
-                if (part.name.EndsWith("_Floor")) floorList.Add(part.bounds);
+                if (part.name.EndsWith(SceneBindings.FloorSuffix)) floorList.Add(part.bounds);
                 else if (part.bounds.min.y < 1.2f && part.bounds.max.y > 1.2f && part.GetComponentInParent<Openable>() == null) wallList.Add(part.bounds);
             }
         foreach (BoxCollider part in FindObjectsByType<BoxCollider>())
@@ -46,7 +46,7 @@ public sealed class LessonMinimap : MonoBehaviour
         var leaves = new List<Collider>();
         foreach (Openable door in doors)
         {
-            if (door == null || (door.transform.parent != null && door.transform.parent.name != "HomeExpansion") && door.name != "Hinge_die_Tuer") continue;
+            if (door == null || (door.transform.parent != null && door.transform.parent.name != SceneBindings.HomeExpansion) && door.name != SceneBindings.KitchenDoor) continue;
             Collider leaf = door.GetComponentInChildren<Collider>();
             if (leaf != null) leaves.Add(leaf);
         }

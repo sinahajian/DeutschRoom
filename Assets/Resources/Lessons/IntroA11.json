@@ -3908,7 +3908,8 @@
       "fixedItems": [],
       "forbiddenDevice": "",
       "answerIndex": 0,
-      "englishInstruction": "From the preset spoon, fork and knife table remove the die-object and explain. Select the language response from three choices."
+      "englishInstruction": "From the preset spoon, fork and knife table remove the die-object and explain. Select the language response from three choices.",
+      "tableRow": "back"
     },
     {
       "id": "CUR-298",
@@ -4951,7 +4952,8 @@
       "fixedItems": [],
       "forbiddenDevice": "",
       "answerIndex": 0,
-      "englishInstruction": "Open the drawer, take the spoon and close it; explain the order. Select the language response from three choices."
+      "englishInstruction": "Open the drawer, take the spoon and close it; explain the order. Select the language response from three choices.",
+      "requiredHeld": "Loeffel_Spoon"
     },
     {
       "id": "CUR-322",
@@ -5006,7 +5008,8 @@
       "fixedItems": [],
       "forbiddenDevice": "",
       "answerIndex": 2,
-      "englishInstruction": "Open the fridge, take the milk and close it; justify the last step. Select the language response from three choices."
+      "englishInstruction": "Open the fridge, take the milk and close it; justify the last step. Select the language response from three choices.",
+      "requiredHeld": "Contents_Milk"
     },
     {
       "id": "CUR-323",
