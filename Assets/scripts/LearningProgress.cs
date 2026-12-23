@@ -381,8 +381,19 @@ public sealed class LearningProgress : MonoBehaviour
             });
         }
         if (!PersistenceEnabled) return;
+        // The value is current immediately; the disk write (a full preferences file on
+        // Android) is batched so placing objects or finishing tasks does not hitch.
         PlayerPrefs.SetString(IntroSaveKey, JsonUtility.ToJson(data));
-        PlayerPrefs.Save();
+        if (flushAt < 0) flushAt = Time.unscaledTime + FlushDelay;
     }
+
+    private const float FlushDelay = 3f;
+    private float flushAt = -1;
+    private void LateUpdate() { if (flushAt >= 0 && Time.unscaledTime >= flushAt) Flush(); }
+    private void Flush() { if (flushAt < 0) return; flushAt = -1; PlayerPrefs.Save(); }
+    // Android may kill a paused app without further callbacks: write before leaving.
+    private void OnApplicationPause(bool paused) { if (paused) Flush(); }
+    private void OnApplicationQuit() => Flush();
+    private void OnDisable() => Flush();
 
 }

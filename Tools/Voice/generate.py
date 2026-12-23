@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[2]
 def audio_meta(guid):
     # Bare GUID-only WAV metadata is interpreted as obsolete AudioImporter v1 by
     # Unity 6. Keep the existing playback/compression defaults explicit.
+    # Speech is mono 24 kHz: Vorbis 60% is transparent for voice and much smaller than 100%.
     # loadType 1 = Compressed In Memory: avoids a main-thread Vorbis decode hitch
     # each time a new phrase is first spoken.
     return f"""fileFormatVersion: 2
@@ -36,7 +37,7 @@ AudioImporter:
     sampleRateSetting: 0
     sampleRateOverride: 24000
     compressionFormat: 1
-    quality: 1
+    quality: 0.6
     conversionMode: 0
     preloadAudioData: 0
   platformSettingOverrides: {{}}
@@ -44,7 +45,7 @@ AudioImporter:
   normalize: 1
   loadInBackground: 0
   ambisonic: 0
-  3D: 1
+  3D: 0
   userData:
   assetBundleName:
   assetBundleVariant:

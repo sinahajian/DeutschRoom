@@ -87,14 +87,17 @@ public static class SupportTextLayout
         { '\u06d2', new[] { '\ufbae', '\ufbaf', '\u06d2', '\u06d2' } },
         { '\u06d3', new[] { '\ufbb0', '\ufbb1', '\u06d3', '\u06d3' } },
     };
-    private static readonly Dictionary<string,string> Cache = new Dictionary<string,string>();
+    // Keyed by the original text and style parameters: no string is built per lookup,
+    // because the HUD asks for the same wrapped text on every GUI event.
+    private static readonly Dictionary<(Font font,int size,int width,bool rtl,string text),string> Cache =
+        new Dictionary<(Font,int,int,bool,string),string>();
     public static string Wrap(string text, GUIStyle style, float width, bool rtl)
     {
         if (string.IsNullOrEmpty(text)) return "";
-        if (rtl) text=RemoveDirectionControls(text);
         width=Math.Max(16,width);
-        string key=(style.font == null ? "default" : style.font.name)+":"+style.fontSize+":"+(int)width+":"+rtl+":"+text;
+        var key=(style.font,style.fontSize,(int)width,rtl,text);
         if (Cache.TryGetValue(key,out string cached)) return cached;
+        if (rtl) text=RemoveDirectionControls(text);
         var result=new StringBuilder();
         foreach (string paragraph in text.Replace("\r","").Split('\n'))
         {

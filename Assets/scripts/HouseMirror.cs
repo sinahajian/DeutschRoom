@@ -55,6 +55,38 @@ public sealed class HouseMirror : MonoBehaviour
                 renderer.gameObject.AddComponent<HouseMirror>();
     }
 
+    private readonly RaycastHit[] sightHits = new RaycastHit[8];
+    private int sightFrame = -1;
+    private bool sightResult;
+
+    // Five points across the glass; one clear line is enough. Colliders of this mirror,
+    // its frame and anything under the player do not count as blockers.
+    private bool LineOfSight(Vector3 eye, Vector3 normal)
+    {
+        if (sightFrame == Time.frameCount) return sightResult;
+        sightFrame = Time.frameCount; sightResult = false;
+        Transform owner = transform.parent != null ? transform.parent : transform;
+        Transform player = Camera.main != null ? Camera.main.transform.root : null;
+        for (int i = 0; i < 5 && !sightResult; i++)
+        {
+            Vector3 local = i == 0 ? new Vector3(0, 0, -.5f) : new Vector3(i % 2 == 0 ? .4f : -.4f, i < 3 ? .4f : -.4f, -.5f);
+            Vector3 target = transform.TransformPoint(local) + normal * .01f;
+            Vector3 delta = target - eye;
+            float distance = delta.magnitude;
+            if (distance < .01f) { sightResult = true; break; }
+            int hits = Physics.RaycastNonAlloc(eye, delta / distance, sightHits, distance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            bool blocked = false;
+            for (int h = 0; h < hits && !blocked; h++)
+            {
+                Transform hit = sightHits[h].transform;
+                if (hit.IsChildOf(owner) || player != null && hit.IsChildOf(player)) continue;
+                blocked = true;
+            }
+            sightResult = !blocked;
+        }
+        return sightResult;
+    }
+
     private void Awake()
     {
         surface = GetComponent<Renderer>();
@@ -89,13 +121,17 @@ public sealed class HouseMirror : MonoBehaviour
         GeometryUtility.CalculateFrustumPlanes(source, frustumPlanes);
         if (!GeometryUtility.TestPlanesAABB(frustumPlanes, surface.bounds)) return;
         if (!MirrorViewport(source, out Rect view)) return;
+        // Frustum tests pass through walls; render only when the glass can actually be seen.
+        if (!LineOfSight(source.transform.position, normal)) return;
 
         bool mobile = Application.isMobilePlatform;
-        float quality = mobile ? .85f : 1f;
+        float quality = mobile ? MobileFramePacing.Profile.mirrorQuality : 1f;
+        // The main view itself may render below screen resolution; match it.
+        if (GraphicsSettings.currentRenderPipeline is UniversalRenderPipelineAsset pipeline) quality *= Mathf.Clamp(pipeline.renderScale, .25f, 1);
         int maxSize = mobile ? 1536 : 2048;
         int needW = Mathf.Clamp(Mathf.CeilToInt(view.width * source.pixelWidth * quality), 64, maxSize);
         int needH = Mathf.Clamp(Mathf.CeilToInt(view.height * source.pixelHeight * quality), 64, maxSize);
-        EnsureTexture(needW, needH, maxSize, source.allowHDR, mobile ? 2 : 4);
+        EnsureTexture(needW, needH, maxSize, source.allowHDR, mobile ? MobileFramePacing.Profile.mirrorMsaa : 4);
 
         reflection.CopyFrom(source);
         reflection.enabled = false;
@@ -158,16 +194,37 @@ public sealed class HouseMirror : MonoBehaviour
     }
 
     // Viewport rectangle of the mirror's front face, padded a few pixels for filtering.
+    // Corners behind the camera are clipped against the near plane first; snapping to the
+    // whole screen would render (and allocate) a full-screen reflection when standing close.
+    private readonly Vector3[] quad = new Vector3[4];
+    private readonly Vector3[] clipped = new Vector3[8];
     private bool MirrorViewport(Camera source, out Rect view)
     {
-        float minX = 1, minY = 1, maxX = 0, maxY = 0;
+        view = default;
+        Matrix4x4 toCamera = source.worldToCameraMatrix;
+        quad[0] = toCamera.MultiplyPoint(transform.TransformPoint(new Vector3(-.5f, -.5f, -.5f)));
+        quad[1] = toCamera.MultiplyPoint(transform.TransformPoint(new Vector3(.5f, -.5f, -.5f)));
+        quad[2] = toCamera.MultiplyPoint(transform.TransformPoint(new Vector3(.5f, .5f, -.5f)));
+        quad[3] = toCamera.MultiplyPoint(transform.TransformPoint(new Vector3(-.5f, .5f, -.5f)));
+        // Camera space looks down -z; keep the part with depth beyond the near plane.
+        float near = source.nearClipPlane * 1.001f;
+        int count = 0;
         for (int i = 0; i < 4; i++)
         {
-            Vector3 corner = transform.TransformPoint(new Vector3((i & 1) == 0 ? -.5f : .5f, (i & 2) == 0 ? -.5f : .5f, -.5f));
-            Vector3 v = source.WorldToViewportPoint(corner);
-            if (v.z <= source.nearClipPlane) { view = new Rect(0, 0, 1, 1); return true; }
-            minX = Mathf.Min(minX, v.x); maxX = Mathf.Max(maxX, v.x);
-            minY = Mathf.Min(minY, v.y); maxY = Mathf.Max(maxY, v.y);
+            Vector3 a = quad[i], b = quad[(i + 1) & 3];
+            float da = -a.z - near, db = -b.z - near;
+            if (da >= 0) clipped[count++] = a;
+            if ((da >= 0) != (db >= 0)) clipped[count++] = Vector3.Lerp(a, b, da / (da - db));
+        }
+        if (count == 0) return false;
+        Matrix4x4 projection = source.projectionMatrix;
+        float minX = 1, minY = 1, maxX = 0, maxY = 0;
+        for (int i = 0; i < count; i++)
+        {
+            Vector3 ndc = projection.MultiplyPoint(clipped[i]);
+            float x = ndc.x * .5f + .5f, y = ndc.y * .5f + .5f;
+            minX = Mathf.Min(minX, x); maxX = Mathf.Max(maxX, x);
+            minY = Mathf.Min(minY, y); maxY = Mathf.Max(maxY, y);
         }
         float padX = 3f / Mathf.Max(1, source.pixelWidth), padY = 3f / Mathf.Max(1, source.pixelHeight);
         view = Rect.MinMaxRect(Mathf.Clamp01(minX - padX), Mathf.Clamp01(minY - padY), Mathf.Clamp01(maxX + padX), Mathf.Clamp01(maxY + padY));

@@ -113,20 +113,20 @@ Check(catalog.tasks.All(t => !string.IsNullOrWhiteSpace(t.englishInstruction)), 
 Reject(c => c.tasks.Single(t=>t.id=="CUR-001").englishInstruction = " ", "Blank English instruction accepted");
 Console.WriteLine("PASS: English instruction coverage and missing-translation rejection.");
 
-Check(catalog.controlsPractice.Length == 8 && catalog.controlsPractice.All(s => !string.IsNullOrWhiteSpace(s.englishInstruction)),
-    "Hands-on guide is missing translated controls instructions");
+Check(catalog.controlsPractice.Length == 7 && catalog.controlsPractice.All(s => !string.IsNullOrWhiteSpace(s.englishInstruction)),
+    "First-steps guide is missing translated controls instructions");
+Check(string.Join(",", catalog.controlsPractice.Select(s => s.id)) == "CTRL-LOOK,CTRL-MOVE,CTRL-SPOON,CTRL-NAME,CTRL-PICKUP,CTRL-ROTATE,CTRL-PLACE",
+    "First-steps guide order changed");
 Reject(c => c.controlsPractice[0].englishInstruction = "", "Missing practice translation accepted");
 Reject(c => c.controlsPractice[1].id = c.controlsPractice[0].id, "Duplicate practice ID accepted");
 for (int step = 0; step < 7; step++)
 {
-    Check(!HandsOnTutorialRules.Ready(step, 0, 10, false, false, false, false, false), "Idle guide advanced " + step);
+    Check(!HandsOnTutorialRules.Ready(step, 0, 0, false, false, false, false, false), "Idle guide advanced " + step);
     for (int action = 0; action < 7; action++)
-        Check(HandsOnTutorialRules.Ready(step, action == 0 ? .65f : 0, action == 1 ? .4f : 10,
+        Check(HandsOnTutorialRules.Ready(step, action == 0 ? 45 : 0, action == 1 ? .65f : 0,
             action == 2, action == 3, action == 4, action == 5, action == 6) == (action == step),
-            "Wrong action advanced hands-on step " + step);
+            "Wrong action advanced first-steps step " + step);
 }
-Check(!HandsOnTutorialRules.Ready(7,100,0,true,false,true,true,true),"Explore accepted old actions without a fresh direct name");
-Check(HandsOnTutorialRules.Ready(7,0,10,false,true,false,false,false),"Explore rejected a fresh direct name");
 Check(ObjectNameTapRules.Accepts(.1f,2,true),"Short object tap rejected");
 Check(!ObjectNameTapRules.Accepts(.1f,19,true),"Look drag became a name tap");
 Check(!ObjectNameTapRules.Accepts(.6f,0,true),"Long hold became a name tap");
@@ -146,25 +146,10 @@ Check(!doubleName.Tap(ownerA,float.NaN),"Invalid time reached naming");
 Check(!doubleName.Tap(ownerA,4),"Invalid time kept a previous candidate");
 doubleName.Reset();
 Check(!doubleName.Tap(ownerA,4.1f),"UI/drag cancellation kept a previous candidate");
-Check(!HandsOnTutorialRules.Ready(8, 100, 0, true, true, true, true, true), "Completed practice advanced again");
-Check(!HandsOnTutorialRules.Ready(0, .64f, 0, true, true, true, true, true), "Movement threshold skipped");
-Check(!HandsOnTutorialRules.Ready(1, 100, .41f, true, true, true, true, true), "Table distance threshold skipped");
-bool[] cells = Enumerable.Repeat(true, 25).ToArray();
-cells[2] = cells[7] = cells[12] = cells[17] = false;
-var previousCells = new int[cells.Length]; var frontier = new Queue<int>(); var routeCells = new List<int>();
-Check(TutorialRouteSearch.Find(cells, 5, 0, 4, previousCells, frontier, routeCells), "Route failed to go around obstacle wall");
-Check(routeCells[0] == 0 && routeCells[^1] == 4 && routeCells.Contains(22), "Route cut through barrier");
-for (int i = 0; i < routeCells.Count; i++)
-{
-    Check(cells[routeCells[i]], "Route crossed an occupied cell");
-    if (i > 0) Check(Math.Abs(routeCells[i] % 5 - routeCells[i-1] % 5) + Math.Abs(routeCells[i] / 5 - routeCells[i-1] / 5) == 1,
-        "Route jumped or cut a diagonal corner");
-}
-cells[22] = false;
-Check(!TutorialRouteSearch.Find(cells, 5, 0, 4, previousCells, frontier, routeCells) && routeCells.Count == 0, "Blocked route left a misleading line");
-Check(!TutorialRouteSearch.Find(cells, 5, -1, 4, previousCells, frontier, routeCells), "Invalid start accepted");
-Check(TutorialRouteSearch.Find(cells, 5, 0, 0, previousCells, frontier, routeCells) && routeCells.SequenceEqual(new[] {0}), "Same-cell arrival failed");
-Console.WriteLine("PASS: eight translated hands-on steps; real-action gates and distance boundaries; obstacle detours, cardinal adjacency, blocked/invalid/same-cell routes.");
+Check(!HandsOnTutorialRules.Ready(7, 1000, 100, true, true, true, true, true), "Completed practice advanced again");
+Check(!HandsOnTutorialRules.Ready(0, 44.9f, 100, true, true, true, true, true), "Look threshold skipped");
+Check(!HandsOnTutorialRules.Ready(1, 1000, .64f, true, true, true, true, true), "Movement threshold skipped");
+Console.WriteLine("PASS: seven translated first-steps steps; real-action gates plus look and walk thresholds.");
 
 Check(ManipulationMotion.Ease(-1)==0 && ManipulationMotion.Ease(1)==1 && ManipulationMotion.Ease(2)==1,"Manipulation easing endpoints/clamps failed");
 float previousEase=0;

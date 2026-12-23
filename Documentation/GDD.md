@@ -61,7 +61,7 @@ DeutschRoom یک بازی آموزشی سه‌بعدی اول‌شخص است ک
 هنگام شروع، اگر اینترنت وصل باشد نسخه آنلاین بررسی می‌شود؛ سپس خانه آماده و منو باز می‌شود. به‌روزرسانی اجباری بازی را متوقف می‌کند: «Update öffnen» را لمس یا کلیک کنید، نصب کنید و «Erneut prüfen» را بزنید. به‌روزرسانی اختیاری با «Update öffnen» نصب یا با «Später» رد می‌شود. بدون اینترنت یا با پاسخ نامعتبر، پیامی نمایش داده نمی‌شود و بازی عادی شروع می‌شود.
 
 1. **انتخاب زبان** — فارسی، انگلیسی، عربی یا اوکراینی برای راهنما و ترجمه
-2. **آموزش عملی** — حرکت، نزدیک‌شدن به میز، یافتن و نام‌شنیدن قاشق، برداشتن، چرخاندن و گذاشتن
+2. **قدم‌های اول** — هفت قدم: نگاه به اطراف، راه‌رفتن، یافتن و نام‌شنیدن قاشق، برداشتن، چرخاندن و گذاشتن
 3. **شروع مسیر درسی** — خواندن یا شنیدن دستور و انجام نخستین وظیفه با قاشق
 4. **تمرین و گسترش** — شناخت اشیا، مرور، دستور زبان و موقعیت‌های ترکیبی
 5. **ادامه یا مرور آزاد** — ادامهٔ مسیر ذخیره‌شده؛ تمرین آزاد پس از پایان
@@ -301,6 +301,18 @@ DeutschRoom یک بازی آموزشی سه‌بعدی اول‌شخص است ک
 
 > خروجی تجربه: فهم دستور آلمانی، انتخاب عمل درست و انتقال همان واژگان به موقعیت‌های تازهٔ خانه.
 
+### 16. سیاست حریم خصوصی
+
+در منوی اصلی «سیاست حریم خصوصی» را لمس یا کلیک کنید تا صفحهٔ sinahm.de در مرورگر باز شود. خواندن صفحه به اینترنت و در دسترس بودن صفحهٔ وب نیاز دارد. بازکردن پیوند پیشرفت یا پاسخ وظیفه را تغییر نمی‌دهد.
+
+#### بازکردن و خواندن
+
+هنگام بازی، Menu و سپس Pause را لمس کنید یا Escape را روی صفحه‌کلید بزنید. در منوی اصلی به پایین بروید و «سیاست حریم خصوصی» را انتخاب کنید. صفحه در مرورگر باز می‌شود؛ برای ادامهٔ بازی به اپ برگردید.
+
+#### اطلاعاتی که توضیح داده می‌شوند
+
+متن دربارهٔ ذخیرهٔ پیشرفت و تنظیمات روی دستگاه، درخواست آنلاین بررسی نسخه، داده‌های فنی Diagnostics فعال Unity، مدت نگهداری و راه تماس برای پرسش یا درخواست حریم خصوصی توضیح می‌دهد. صدای آموزشی ضبط‌شده است؛ خواندن سیاست یا شنیدن درس صدای شما را ضبط نمی‌کند.
+
 <!-- Technical tracking IDs remain defined in GDD-Technical-2026-11-30.md; preserved registry: GDD-01, GDD-02, GDD-03, GDD-04, GDD-05, GDD-06, GDD-07, GDD-08, GDD-09, GDD-10, GDD-11, GDD-12, GDD-13, GDD-14, GDD-15, GDD-16, GDD-17, GDD-18, GDD-19, GDD-20, GDD-21, GDD-22, GDD-23, GDD-24, GDD-25, GDD-26, GDD-27, GDD-28, GDD-29, GDD-30, GDD-31, GDD-32, GDD-33, GDD-34, GDD-35, GDD-36, GDD-37, GDD-38, GDD-39, GDD-40, GDD-41, GDD-42, GDD-43, GDD-44, GDD-45, GDD-46, GDD-47, GDD-48, GDD-49, GDD-50, GDD-51, GDD-52, GDD-53, GDD-54, GDD-55, GDD-56, GDD-57, GDD-58, GDD-59, GDD-60, GDD-61, GDD-62, GDD-63, GDD-64, GDD-65, GDD-66, GDD-67, GDD-68, GDD-69, GDD-70, GDD-71, GDD-72, GDD-73, GDD-74, GDD-75, GDD-76, GDD-77, GDD-78, GDD-79, GDD-80, GDD-81, GDD-82, GDD-83 -->
 
 ## English
@@ -352,7 +364,7 @@ Progress is visible through task numbers, clear feedback and a growing scope of 
 When online, startup checks the version, then prepares the home and opens the menu. A forced update blocks play: tap or click Update öffnen, install it, then choose Erneut prüfen. An optional update can be installed with Update öffnen or skipped with Später. Without internet or with an invalid response, no message appears and the game starts normally.
 
 1. **Choose a language** — Persian, English, Arabic or Ukrainian for help and translation
-2. **Hands-on introduction** — Move, approach the table, find and identify the spoon, pick it up, rotate and place it
+2. **First steps guide** — Seven steps: look around, walk, find and hear the spoon, pick it up, turn it and put it back
 3. **Begin the course** — Read or hear the instruction and complete the first spoon task
 4. **Practise and expand** — Object recognition, review, grammar and integrated situations
 5. **Resume or explore freely** — Continue saved progress; practise freely after completion
@@ -592,6 +604,18 @@ Instruction, object name, narration and action must refer to the same target. Co
 
 > Experience outcome: understand German instructions, choose the right action and reuse the vocabulary in new household situations.
 
+### 16. Privacy policy
+
+Tap or click Privacy policy in the main menu to open the page on sinahm.de in your browser. Reading requires an internet connection and an available hosted page. Opening the link does not change progress or answer a task.
+
+#### Open and read
+
+During play, tap Menu then Pause, or press Escape on a keyboard. Scroll down in the main menu and choose Privacy policy. The page opens in your browser; return to the app to continue playing.
+
+#### What the policy explains
+
+The text explains on-device progress and preferences, online version checks, technical data from enabled Unity Diagnostics, retention and how to contact the developer about privacy. Lesson narration is prerecorded; reading the policy or listening to a lesson does not record your voice.
+
 <!-- Technical tracking IDs remain defined in GDD-Technical-2026-11-30.md; preserved registry: GDD-01, GDD-02, GDD-03, GDD-04, GDD-05, GDD-06, GDD-07, GDD-08, GDD-09, GDD-10, GDD-11, GDD-12, GDD-13, GDD-14, GDD-15, GDD-16, GDD-17, GDD-18, GDD-19, GDD-20, GDD-21, GDD-22, GDD-23, GDD-24, GDD-25, GDD-26, GDD-27, GDD-28, GDD-29, GDD-30, GDD-31, GDD-32, GDD-33, GDD-34, GDD-35, GDD-36, GDD-37, GDD-38, GDD-39, GDD-40, GDD-41, GDD-42, GDD-43, GDD-44, GDD-45, GDD-46, GDD-47, GDD-48, GDD-49, GDD-50, GDD-51, GDD-52, GDD-53, GDD-54, GDD-55, GDD-56, GDD-57, GDD-58, GDD-59, GDD-60, GDD-61, GDD-62, GDD-63, GDD-64, GDD-65, GDD-66, GDD-67, GDD-68, GDD-69, GDD-70, GDD-71, GDD-72, GDD-73, GDD-74, GDD-75, GDD-76, GDD-77, GDD-78, GDD-79, GDD-80, GDD-81, GDD-82, GDD-83 -->
 
 ## Deutsch
@@ -643,7 +667,7 @@ Aufgabennummern, klare Rückmeldungen und wachsende Verantwortung machen den For
 Mit Internet prüft der Start die Version, danach wird die Wohnung vorbereitet und das Menü geöffnet. Ein Pflicht-Update sperrt das Spiel: „Update öffnen“ antippen oder anklicken, installieren und „Erneut prüfen“ wählen. Ein optionales Update mit „Update öffnen“ installieren oder mit „Später“ überspringen. Ohne Internet oder bei ungültiger Antwort erscheint keine Meldung und das Spiel startet normal.
 
 1. **Sprache wählen** — Persisch, Englisch, Arabisch oder Ukrainisch für Hilfe und Übersetzung
-2. **Praktische Einführung** — Bewegen, zum Tisch gehen, Löffel finden und benennen, aufheben, drehen und ablegen
+2. **Erste Schritte** — Sieben Schritte: umschauen, gehen, Löffel finden und hören, aufheben, drehen und zurücklegen
 3. **Lernpfad beginnen** — Anweisung lesen oder hören und die erste Löffelaufgabe erledigen
 4. **Üben und erweitern** — Objekte erkennen, wiederholen, Grammatik und kombinierte Situationen
 5. **Fortsetzen oder frei üben** — Gespeicherten Stand fortsetzen; nach Abschluss frei üben
@@ -882,6 +906,18 @@ Aufgabenfortschritt und gespeicherte Positionen tragbarer Objekte werden auf dem
 Anweisung, Objektname, Sprachausgabe und Handlung müssen dasselbe Ziel betreffen. Abschluss setzt die jeweilige Aufgabenbedingung voraus. Falsche Antworten, unpassende Handlungen und Hilfen schließen nichts ab. Fortsetzen stellt die gespeicherte Aufgabe wieder her. Texte bleiben lesbar, Bedienelemente im sicheren Bildschirmbereich.
 
 > Erlebnisresultat: Deutsche Anweisungen verstehen, passende Handlungen wählen und denselben Wortschatz auf neue Alltagssituationen übertragen.
+
+### 16. Datenschutzerklärung
+
+Im Hauptmenü Privacy policy antippen oder anklicken, um die Seite auf sinahm.de im Browser zu öffnen. Zum Lesen sind Internet und eine erreichbare Webseite erforderlich. Das Öffnen verändert weder den Fortschritt noch die Antwort auf eine Aufgabe.
+
+#### Öffnen und lesen
+
+Im Spiel Menu und dann Pause antippen oder Escape auf der Tastatur drücken. Im Hauptmenü nach unten scrollen und Privacy policy wählen. Die Seite öffnet sich im Browser; zum Weiterspielen zur App zurückkehren.
+
+#### Was die Erklärung beschreibt
+
+Der Text erläutert lokalen Fortschritt und Einstellungen, Online-Versionsprüfungen, technische Daten der aktivierten Unity Diagnostics, Aufbewahrung und Kontaktmöglichkeiten zum Datenschutz. Die Lernstimme ist vorab aufgenommen; das Lesen oder Anhören einer Lektion zeichnet Ihre Stimme nicht auf.
 
 <!-- Technical tracking IDs remain defined in GDD-Technical-2026-11-30.md; preserved registry: GDD-01, GDD-02, GDD-03, GDD-04, GDD-05, GDD-06, GDD-07, GDD-08, GDD-09, GDD-10, GDD-11, GDD-12, GDD-13, GDD-14, GDD-15, GDD-16, GDD-17, GDD-18, GDD-19, GDD-20, GDD-21, GDD-22, GDD-23, GDD-24, GDD-25, GDD-26, GDD-27, GDD-28, GDD-29, GDD-30, GDD-31, GDD-32, GDD-33, GDD-34, GDD-35, GDD-36, GDD-37, GDD-38, GDD-39, GDD-40, GDD-41, GDD-42, GDD-43, GDD-44, GDD-45, GDD-46, GDD-47, GDD-48, GDD-49, GDD-50, GDD-51, GDD-52, GDD-53, GDD-54, GDD-55, GDD-56, GDD-57, GDD-58, GDD-59, GDD-60, GDD-61, GDD-62, GDD-63, GDD-64, GDD-65, GDD-66, GDD-67, GDD-68, GDD-69, GDD-70, GDD-71, GDD-72, GDD-73, GDD-74, GDD-75, GDD-76, GDD-77, GDD-78, GDD-79, GDD-80, GDD-81, GDD-82, GDD-83 -->
 

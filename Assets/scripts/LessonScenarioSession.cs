@@ -100,7 +100,8 @@ public sealed class LessonScenarioSession : MonoBehaviour
         if (!string.IsNullOrEmpty(task.caseId))
         { if (caseCatalog == null) caseCatalog = LessonCaseCatalog.Load(); currentCase = caseCatalog.Get(task.caseId); }
         items.Clear(); fixedPositions.Clear(); initialCarry.Clear();initialPlace.Clear();finalStates.Clear();labels.Clear();
-        foreach(var i in all) items.Add(i.name,i);
+        // Scenario items are bound by name; a duplicate must not abort the lesson.
+        foreach(var i in all) if(!items.TryAdd(i.name,i)) Debug.LogWarning("Duplicate pickup name in scenario binding: " + i.name, i);
         foreach(var p in task.presets) devices.SetState(p.key,p.state);
         foreach(var spec in task.scenarioItems) if (!items.ContainsKey(spec.name)) throw new InvalidOperationException("Missing scenario item " + spec.name);
         if (table==null) throw new InvalidOperationException("Missing scenario table.");
@@ -286,7 +287,11 @@ public sealed class LessonScenarioSession : MonoBehaviour
         if (s.op == "state" || s.op == "flush" || s.op == "blocked")
         { owner = devices.Get(s.key).transform; at = devices.Point(s.key); return true; }
         if (s.op == "clearance")
-        { var door = (Openable)devices.Get(s.key); at = door.LessonControlPoint - door.transform.parent.forward * 1.2f; return true; }
+        {
+            if (!(devices.Get(s.key) is Openable door)) return false;
+            Transform frame = door.transform.parent != null ? door.transform.parent : door.transform;
+            owner = door.transform; at = door.LessonControlPoint - frame.forward * 1.2f; return true;
+        }
         if (s.op == "allStates")
         {
             for (int i = 0; i < s.keys.Length; i++)
@@ -315,7 +320,7 @@ public sealed class LessonScenarioSession : MonoBehaviour
     private void DrawMarkers()
     {
         markers=new GameObject("LessonScenarioMarkers"){hideFlags=HideFlags.DontSave};
-        markerMaterial=new Material(Resources.Load<Material>("Lessons/PlacementZone")){hideFlags=HideFlags.DontSave};
+        markerMaterial=LessonMarkerMaterial.Instance();
         foreach(var z in task.zones)
         {var b=Zone(z.id);Outline(b);labels.Add((b.center+Vector3.up*.02f,z.label));}
         if(task.id=="CUR-324")
@@ -350,5 +355,9 @@ public sealed class LessonScenarioSession : MonoBehaviour
     private void ClearMarkers(){if(markers!=null){markers.SetActive(false);Destroy(markers);}if(markerMaterial!=null)Destroy(markerMaterial);}
     public void Finish()
     {if(originals.Count==0)return;player.CancelCarry();Restore();originals.Clear();originalStates.Clear();task=null;CaseReaderOpen=false;currentCase=null;ClearMarkers();Physics.SyncTransforms();}
-    private void OnDestroy(){Restore();ClearMarkers();}
+    private void OnDestroy()
+    {
+        if (!SceneTeardown.InProgress(this)) { Restore(); ClearMarkers(); return; }
+        if (markerMaterial != null) Destroy(markerMaterial);
+    }
 }

@@ -95,16 +95,28 @@ public sealed class StartupLoadingScreen : MonoBehaviour
         // Give the actual loading UI a rendered frame before the expensive scene.
         yield return null;
         yield return null;
-        yield return CheckAppVersion();
+        // The version check runs while the home loads; activation waits for its answer,
+        // so a forced update still blocks play but no longer delays loading.
+        versionCheckDone = false;
+        StartCoroutine(RunVersionCheck());
         AsyncOperation load = null;
         try
         {
             if (!Application.CanStreamedLevelBeLoaded(GameplayScenePath))
                 throw new InvalidOperationException("The home scene is absent from the build: " + GameplayScenePath);
             load = SceneManager.LoadSceneAsync(GameplayScenePath, LoadSceneMode.Single);
+            if (load != null) load.allowSceneActivation = false;
         }
         catch (Exception error) { failed = true; Debug.LogException(error); }
         if (load == null) { failed = true; status.text = "Laden fehlgeschlagen. Bitte neu starten."; yield break; }
+        // Without activation, native progress stops at 0.9.
+        while (load.progress < .9f || !versionCheckDone)
+        {
+            if (load.progress >= .9f && !updateCheckWaiting) status.text = "Version wird geprüft ...";
+            else if (!updateCheckWaiting) SetProgress(StartupLoadingRules.Progress(load.progress, false));
+            yield return null;
+        }
+        load.allowSceneActivation = true;
         while (!load.isDone)
         {
             SetProgress(StartupLoadingRules.Progress(load.progress, false));
@@ -119,10 +131,19 @@ public sealed class StartupLoadingScreen : MonoBehaviour
     }
 
     // Google Play versionCode can advance while the displayed release stays "1".
-    private static int InstalledVersionCode
+    // Read once per run; MobileFramePacing also keys device data to the installed build.
+    private static int cachedVersionCode = -1;
+    public static int InstalledVersionCode
     {
         get
         {
+            if (cachedVersionCode < 0) cachedVersionCode = ReadInstalledVersionCode();
+            return cachedVersionCode;
+        }
+    }
+
+    private static int ReadInstalledVersionCode()
+    {
 #if UNITY_ANDROID && !UNITY_EDITOR
             try
             {
@@ -140,16 +161,21 @@ public sealed class StartupLoadingScreen : MonoBehaviour
 #else
             return AppUpdatePolicy.VersionCode;
 #endif
-        }
     }
 
     // Only a real update policy interrupts start-up. Offline devices, server errors and
     // invalid replies continue silently; a forced update blocks, an optional one can be skipped.
+    private bool versionCheckDone;
+    private IEnumerator RunVersionCheck()
+    {
+        try { yield return CheckAppVersion(); }
+        finally { versionCheckDone = true; }
+    }
+
     private IEnumerator CheckAppVersion()
     {
         while (true)
         {
-            status.text = "Version wird geprüft ...";
             AppUpdatePolicy.Response response = null;
             using (var request = UnityWebRequest.Get(AppUpdatePolicy.CheckUrl))
             {

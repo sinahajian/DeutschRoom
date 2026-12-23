@@ -1,0 +1,68 @@
+{
+  "title": "DeutschRoom Privacy Policy",
+  "date": "2026-12-23",
+  "appIdentifier": "com.Sinahm.DeutschRoom",
+  "sections": [
+    {
+      "heading": "1. Scope and controller",
+      "paragraphs": [
+        "This policy explains how DeutschRoom, a German-language learning game, handles information when you use the app. It applies to the app with package identifier com.Sinahm.DeutschRoom and its update-check service.",
+        "The controller is Sina Hajianmanesh, Bodinusstraße 8, 50735 Köln, Germany. For privacy questions or requests, email sina@sinahm.de. These contact details are also published in the legal notice at https://sinahm.de/en/impressum."
+      ]
+    },
+    {
+      "heading": "2. Information stored on your device",
+      "paragraphs": [
+        "DeutschRoom saves lesson progress, completed-task identifiers, saved positions of portable objects, tutorial status and preferences such as support language, translation display, text/voice presentation, voice volume and background music on your device. This allows you to continue learning and keep your chosen settings.",
+        "The app's update-check code does not upload this learning progress, object layout or preferences. There is no DeutschRoom player account or login, and the app does not ask you to enter your name, email address, age or payment details. Spoken lessons and translations are included with the app; the app does not record your voice or use speech recognition."
+      ]
+    },
+    {
+      "heading": "3. Online version checks and server logs",
+      "paragraphs": [
+        "At startup, the app requests update information over HTTPS from https://sinahm.de/api/apps/check-update?appIdentifier=com.Sinahm.DeutschRoom. The app identifier identifies DeutschRoom, not an individual user. The installed Android version code is checked on your device against the response; the request does not send your lesson progress or a user profile.",
+        "The server necessarily receives your IP address and technical request information, such as the request time, requested address, response status, transferred data size and client information supplied by the networking software. We use this information to provide the update service and maintain its security and availability.",
+        "The published hosting policy for sinahm.de identifies Contabo GmbH, Welfenstraße 22, 81541 München, Germany as the hosting provider, with a data-processing agreement. It provides for deletion of server logs within 14 days, unless a security incident requires longer retention for investigation. See https://sinahm.de/en/datenschutz. This server-log policy also describes the technical processing involved when you open the hosted privacy page."
+      ]
+    },
+    {
+      "heading": "4. Unity Diagnostics",
+      "paragraphs": [
+        "DeutschRoom is built with Unity, and diagnostic-data collection is enabled for this release. Unity processes technical diagnostic information to help identify crashes, errors and performance or stability problems. This can include crash and error reports, technical configuration and device information, an installation-specific identifier, and the network information needed to deliver those reports. This diagnostic information is separate from the lesson-progress save described above.",
+        "Unity acts as a processor for Diagnostics. Its published documentation specifies a default 90-day retention period for personal data in this service. You can contact us to request information or deletion; handling such requests may require coordinating with Unity and identifying the relevant installation.",
+        "Further information: https://docs.unity.com/en-us/cloud/developer-data/privacy-overview and https://unity.com/legal/game-player-and-app-user-privacy-policy. Unity and its service providers may process information in other countries under the safeguards described in their applicable data-processing and privacy terms."
+      ]
+    },
+    {
+      "heading": "5. Purposes, legal bases and recipients",
+      "paragraphs": [
+        "We process information necessary to provide the learning functions you request and to keep the app and update service reliable and secure. Where applicable, the legal bases are performance of the requested service under Article 6(1)(b) GDPR and our legitimate interests in technical operation, security and error diagnosis under Article 6(1)(f) GDPR. Storage required for functions you request is addressed by Section 25(2), no. 2 TDDDG. Rights and any additional requirements under applicable law remain unaffected.",
+        "Technical information may be processed by the hosting provider and Unity and their relevant service providers for the purposes described above. Information may also be disclosed when legally required. The app does not contain advertising, an advertising SDK or in-app purchases, and does not sell personal information or use it for targeted advertising. We do not operate cross-app advertising profiles.",
+        "If you email us, we process your email address and message to answer you. We keep this correspondence until your request is resolved and any applicable legal retention period has expired. Google Play, your device platform and any external website you choose to open have their own privacy policies."
+      ]
+    },
+    {
+      "heading": "6. Retention and deletion of local information",
+      "paragraphs": [
+        "Local learning data and preferences remain until you clear them or the app's local storage is removed. Restart course in the main menu, followed by confirmation, deletes course progress but does not reset every preference. To remove the app's local data on Android, use the device's app settings and clear storage. Removing the app normally removes its local storage; operating-system backups or restore settings may retain or restore a copy independently of DeutschRoom.",
+        "Deleting local progress does not automatically delete earlier server logs or diagnostic reports. For those requests, contact sina@sinahm.de. Server-log and Diagnostics retention are described in sections 3 and 4."
+      ]
+    },
+    {
+      "heading": "7. Children and privacy rights",
+      "paragraphs": [
+        "DeutschRoom does not ask children or other users to create an account or provide contact details. The technical processing described in this policy can also occur when a child uses the app. Parents or guardians can contact us about their child's information or use the device controls to clear local app data.",
+        "Subject to the conditions and exceptions in applicable law, you may request access, correction, erasure, restriction or portability of your personal information and object to processing based on legitimate interests. Where processing relies on consent, it may be withdrawn. Contact sina@sinahm.de to exercise these rights; we may need sufficient information to locate the relevant records without asking for unnecessary personal data.",
+        "You may complain to a data-protection supervisory authority, including the State Commissioner for Data Protection and Freedom of Information of North Rhine-Westphalia: https://www.ldi.nrw.de."
+      ]
+    },
+    {
+      "heading": "8. Security, availability and changes",
+      "paragraphs": [
+        "The app's version-check connection uses HTTPS. Local data is stored using the app's platform storage. No method of storage or transmission can be guaranteed completely secure.",
+        "To read the policy, open the main menu and choose Privacy policy. The link opens https://sinahm.de/deutschroom-privacy.html in your browser and requires an internet connection. During play, tap Menu then Pause, or press Escape on a keyboard, to reach the main menu. Return to the app to continue playing.",
+        "We may update this policy when the app or its data practices change. The last-updated date identifies this version. The current public policy will be available at the URL linked from the Google Play listing."
+      ]
+    }
+  ]
+}

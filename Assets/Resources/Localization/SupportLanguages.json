@@ -199,11 +199,11 @@
       "uk": "Натисніть Меню для швидкого керування."
     },
     {
-      "source": "Click in the game, then use W A S D or the arrow keys to move.",
-      "en": "Click in the game, then use W A S D or the arrow keys to move.",
-      "fa": "داخل بازی کلیک کنید و با W A S D یا کلیدهای جهت حرکت کنید.",
-      "ar": "انقر داخل اللعبة، ثم استخدم W A S D أو مفاتيح الأسهم للتحرك.",
-      "uk": "Клацніть у грі, а потім рухайтеся клавішами W A S D або стрілками."
+      "source": "Click in the game, then move the mouse to look around.",
+      "en": "Click in the game, then move the mouse to look around.",
+      "fa": "داخل بازی کلیک کنید و برای نگاه‌کردن به اطراف، ماوس را حرکت دهید.",
+      "ar": "انقر داخل اللعبة، ثم حرّك الفأرة لتنظر حولك.",
+      "uk": "Клацніть у грі, а потім рухайте мишею, щоб озирнутися."
     },
     {
       "source": "Click the map to enlarge or close it.",
@@ -260,13 +260,6 @@
       "fa": "درب واشر را ببندید و وضعیت نهایی را شرح دهید. پاسخ زبان را از سه گزینه انتخاب کنید.",
       "ar": "أغلق باب الغسالة ووصف الحالة النهائية. اختر استجابة اللغة من بين ثلاثة اختيارات.",
       "uk": "Закрийте дверцята пральної машини та опишіть кінцевий стан. Виберіть мову відповіді з трьох варіантів."
-    },
-    {
-      "source": "Come over to the table",
-      "en": "Come over to the table",
-      "fa": "بیایید کنار میز",
-      "ar": "تعال إلى الطاولة",
-      "uk": "Підійдіть до столу"
     },
     {
       "source": "Confirm an action",
@@ -360,25 +353,11 @@
       "uk": "Спочатку виконайте завдання. Потім торкніться відповіді."
     },
     {
-      "source": "Double-tap a nearby object to see its German name and hear it when sound is on. On a computer, double-click it; hold Alt to move the pointer. You can also aim at a nearby object and tap ANHÖREN or press F. A single tap does not name an object. Tap or click outside a move-closer message to dismiss it. Naming does not pick up or open the object. The garden picture in the bedroom and Ferdowsi picture in the hallway use the same naming controls; they are decorations, not extra tasks.",
-      "en": "Double-tap a nearby object to see its German name and hear it when sound is on. On a computer, double-click it; hold Alt to move the pointer. You can also aim at a nearby object and tap ANHÖREN or press F. A single tap does not name an object. Tap or click outside a move-closer message to dismiss it. Naming does not pick up or open the object. The garden picture in the bedroom and Ferdowsi picture in the hallway use the same naming controls; they are decorations, not extra tasks.",
-      "fa": "روی همان شیء نزدیک دو بار سریع بزنید تا نام آلمانی‌اش را ببینید و در صورت فعال‌بودن صدا بشنوید. در رایانه دوبار کلیک کنید؛ برای جابه‌جایی نشانگر Alt را نگه دارید. همچنین می‌توانید به شیء نزدیک اشاره کنید و ANHÖREN را بزنید یا F را فشار دهید. یک لمس نام را فعال نمی‌کند. برای بستن پیام نزدیک‌شدن، بیرون پیام بزنید یا کلیک کنید. نام‌گویی شیء را برنمی‌دارد و باز نمی‌کند. تابلوی باغ در اتاق‌خواب و تابلوی فردوسی در راهرو با همین روش نام‌شنیدن شناسایی می‌شوند؛ این‌ها تزئینی‌اند و وظیفهٔ اضافه نیستند.",
-      "ar": "اضغط مرتين بسرعة على الشيء القريب نفسه لرؤية اسمه الألماني وسماعه عند تشغيل الصوت. على الكمبيوتر انقر مرتين؛ واضغط Alt لتحريك المؤشر. يمكنك أيضًا توجيه النظر إلى شيء قريب ثم الضغط على ANHÖREN أو F. ضغطة واحدة لا تنطق الاسم. لإغلاق رسالة الاقتراب اضغط خارجها. تسمية الشيء لا تلتقطه ولا تفتحه. تُسمّى لوحة الحديقة في غرفة النوم ولوحة الفردوسي في الممر بالطريقة نفسها؛ وهما للزينة وليستا مهمتين إضافيتين.",
-      "uk": "Двічі швидко торкніться того самого предмета поруч, щоб побачити його німецьку назву та почути її, якщо звук увімкнено. На комп’ютері клацніть двічі; утримуйте Alt для переміщення вказівника. Також можна навестися на предмет поруч і натиснути ANHÖREN або F. Один дотик не називає предмет. Щоб закрити повідомлення про наближення, торкніться або клацніть поза ним. Називання не піднімає і не відкриває предмет. Картину із садом у спальні та картину з Фірдоусі в коридорі можна назвати так само; це декор, а не додаткові завдання."
-    },
-    {
-      "source": "Double-tap a nearby object to see its German name.",
-      "en": "Double-tap a nearby object to see its German name.",
-      "fa": "روی یک شیء نزدیک دو بار سریع بزنید تا نام آلمانی‌اش را ببینید.",
-      "ar": "اضغط مرتين على شيء قريب لرؤية اسمه الألماني.",
-      "uk": "Двічі торкніться предмета поруч, щоб побачити його німецьку назву."
-    },
-    {
-      "source": "Drag the right side of the screen until the spoon is under the centre mark.",
-      "en": "Drag the right side of the screen until the spoon is under the centre mark.",
-      "fa": "سمت راست صفحه را بکشید تا نشانهٔ وسط صفحه روی قاشق قرار بگیرد.",
-      "ar": "اسحب الجانب الأيمن من الشاشة حتى تصبح الملعقة تحت علامة الوسط.",
-      "uk": "Проведіть по правій частині екрана, щоб навести центральну позначку на ложку."
+      "source": "Drag the right side of the screen to look around.",
+      "en": "Drag the right side of the screen to look around.",
+      "fa": "برای نگاه‌کردن به اطراف، سمت راست صفحه را بکشید.",
+      "ar": "اسحب الجانب الأيمن من الشاشة لتنظر حولك.",
+      "uk": "Проведіть по правій частині екрана, щоб озирнутися."
     },
     {
       "source": "During reviews, Ziel zeigen reveals the target on the map. The next review hides the hint again.",
@@ -624,13 +603,6 @@
       "fa": "به شیء آبی نزدیک شوید و کار خواسته‌شده را انجام دهید.",
       "ar": "اقترب من الشيء الأزرق ونفّذ ما تطلبه المهمة.",
       "uk": "Підійдіть до синього предмета й виконайте завдання."
-    },
-    {
-      "source": "Follow the green line to the table.",
-      "en": "Follow the green line to the table.",
-      "fa": "خط سبز را تا میز دنبال کنید.",
-      "ar": "اتبع الخط الأخضر إلى الطاولة.",
-      "uk": "Ідіть зеленою лінією до столу."
     },
     {
       "source": "From the preset spoon, fork and knife table remove the die-object and explain. Select the language response from three choices.",
@@ -1396,6 +1368,13 @@
       "uk": "Дивись і прицілюйся"
     },
     {
+      "source": "Look around",
+      "en": "Look around",
+      "fa": "به اطراف نگاه کنید",
+      "ar": "انظر حولك",
+      "uk": "Озирніться"
+    },
+    {
       "source": "Look around by dragging the right side of the screen or moving the mouse. The mark in the middle helps you point at things. You can look around next to walls normally; the camera keeps nearby walls visible automatically, with no extra touch gesture or key. Look down to see your character’s feet, hands and the outside of the body. Your view stays outside the torso automatically. Look in the bathroom mirror to see the whole character. Your character’s steps follow your movement, including moving backwards and sideways. No extra buttons are needed. Each walking or running footfall plays one short sound, including backwards and sideways. It stops while stationary, blocked, paused, sitting or lying; no extra control is needed.",
       "en": "Look around by dragging the right side of the screen or moving the mouse. The mark in the middle helps you point at things. You can look around next to walls normally; the camera keeps nearby walls visible automatically, with no extra touch gesture or key. Look down to see your character’s feet, hands and the outside of the body. Your view stays outside the torso automatically. Look in the bathroom mirror to see the whole character. Your character’s steps follow your movement, including moving backwards and sideways. No extra buttons are needed. Each walking or running footfall plays one short sound, including backwards and sideways. It stops while stationary, blocked, paused, sitting or lying; no extra control is needed.",
       "fa": "با کشیدن سمت راست صفحه یا حرکت ماوس، اطراف را نگاه کن. نشانهٔ وسط صفحه کمک می‌کند به اشیا اشاره کنی. پایین را نگاه کن تا بدن و دست‌های شخصیتت را ببینی؛ در آینهٔ حمام می‌توانی تمام شخصیت را ببینی. قدم‌های شخصیت با جهت حرکتت هماهنگ می‌شوند، حتی وقتی عقب یا به طرفین می‌روی. دکمهٔ اضافه‌ای لازم نیست. کنار دیوار هم معمولی به اطراف نگاه کنید؛ دوربین خودکار دیوار نزدیک را نشان می‌دهد و لمس یا کلید اضافه‌ای لازم نیست. با نگاه به پایین، پاها، دست‌ها و سطح بیرونی بدن دیده می‌شوند؛ دید خودکار بیرون بالاتنه می‌ماند. بازخورد شیء اشتباه در حالت دوزبانه ترجمه دارد و پاسخ را نشان نمی‌دهد. هر قدم هنگام راه‌رفتن یا دویدن، از جمله عقب و کنار، یک صدای کوتاه دارد؛ هنگام ایستادن، گیرکردن، توقف بازی، نشستن یا درازکشیدن قطع است و دکمهٔ اضافه‌ای نمی‌خواهد.",
@@ -1403,18 +1382,18 @@
       "uk": "Озирайся, проводячи пальцем по правій частині екрана або рухаючи мишею. Позначка посередині допомагає вказувати на предмети. Подивись униз, щоб побачити тіло й руки персонажа, або в дзеркало у ванній, щоб побачити його повністю. Кроки персонажа відповідають напрямку руху, зокрема назад і вбік. Додаткові кнопки не потрібні. Біля стін можна оглядатися як завжди; камера автоматично зберігає видимість близьких стін без додаткових жестів чи клавіш. Коли дивишся вниз, видно стопи, руки й зовнішню поверхню тіла; камера автоматично залишається зовні тулуба. Повідомлення про неправильний предмет має переклад у двомовному режимі без розкриття відповіді. Кожен крок під час ходьби або бігу, зокрема назад і вбік, має один короткий звук; він припиняється під час зупинки, блокування, паузи, сидіння чи лежання. Додаткова кнопка не потрібна."
     },
     {
-      "source": "Look at a nearby object and tap AUFHEBEN to pick it up, or press E. The same button opens and closes doors and drawers. Room and microwave doors make a sound when they start opening. You can carry one thing at a time. Your hand holds the object automatically; cutlery is held by its handle. To turn a tap on or off, aim at its control and tap BENUTZEN or press E. Water gradually fills the sink while the tap runs and drains after you turn it off. Use BENUTZEN or E on the cistern control to flush; wait for its water and tank animation to finish before flushing again. Use the same control on the toilet lid to open or close it. You hear running water near either sink while its tap is on; it stops when the tap is closed or the game is paused. Closing room doors, the fridge and sliding drawers have matching effects; microwave and washer doors share their sounds. Light switches click when used, and the hood hums only while on. Pausing pauses these effects.",
-      "en": "Look at a nearby object and tap AUFHEBEN to pick it up, or press E. The same button opens and closes doors and drawers. Room and microwave doors make a sound when they start opening. You can carry one thing at a time. Your hand holds the object automatically; cutlery is held by its handle. To turn a tap on or off, aim at its control and tap BENUTZEN or press E. Water gradually fills the sink while the tap runs and drains after you turn it off. Use BENUTZEN or E on the cistern control to flush; wait for its water and tank animation to finish before flushing again. Use the same control on the toilet lid to open or close it. You hear running water near either sink while its tap is on; it stops when the tap is closed or the game is paused. Closing room doors, the fridge and sliding drawers have matching effects; microwave and washer doors share their sounds. Light switches click when used, and the hood hums only while on. Pausing pauses these effects.",
-      "fa": "به یک وسیلهٔ نزدیک نگاه کنید و برای برداشتن، AUFHEBEN را بزنید یا E را فشار دهید. همین دکمه درها و کشوها را باز و بسته می‌کند. هر بار یک وسیله حمل می‌کنید؛ گرفتن آن خودکار است و قاشق و چنگال و چاقو از دسته گرفته می‌شوند. برای باز و بسته‌کردن شیر، کنترل آن را هدف بگیرید و BENUTZEN یا E را بزنید. با بازبودن شیر سطح آب سینک به‌تدریج بالا می‌رود و پس از بستن شیر پایین می‌آید. برای فلاش، کنترل مخزن را با BENUTZEN یا E به کار بیندازید؛ پیش از فلاش بعدی صبر کنید حرکت آب و مخزن تمام شود. روی درپوش توالت نیز همین کنترل آن را باز و بسته می‌کند. وقتی شیر هر سینک باز است، نزدیک آن صدای جریان آب شنیده می‌شود؛ با بستن شیر یا توقف بازی صدا قطع می‌شود. درهای اتاق و مایکروویو هنگام شروع بازشدن صدا دارند. بستن درهای اتاق، یخچال و کشوهای کشویی افکت متناسب دارد؛ در مایکروویو و لباس‌شویی صداهای مشترک دارند. کلید چراغ هنگام استفاده کلیک می‌کند و هود فقط هنگام روشن‌بودن صدا دارد. توقف بازی این افکت‌ها را نیز متوقف می‌کند.",
-      "ar": "انظر إلى غرض قريب واضغط AUFHEBEN أو المفتاح E لالتقاطه. يفتح الزر نفسه الأبواب والأدراج ويغلقها. تحمل غرضًا واحدًا في كل مرة، وتمسكه اليد تلقائيًا؛ وتُمسك أدوات المائدة من مقابضها. لفتح الصنبور أو إغلاقه، وجّه النظر إلى أداة التحكم واضغط BENUTZEN أو E. يرتفع ماء الحوض تدريجيًا أثناء تشغيل الصنبور وينخفض بعد إغلاقه. استخدم BENUTZEN أو E على أداة تحكم خزان المرحاض لتشغيل السيفون، وانتظر انتهاء حركة الماء والخزان قبل تشغيله مجددًا. استخدم أداة التحكم نفسها على غطاء المرحاض لفتحه أو إغلاقه. يُسمع صوت الماء الجاري قرب كل حوض أثناء فتح الصنبور؛ ويتوقف عند إغلاقه أو إيقاف اللعبة مؤقتًا. تُصدر أبواب الغرف والميكروويف صوتًا عند بدء فتحها. لإغلاق أبواب الغرف والثلاجة والأدراج المنزلقة مؤثرات مناسبة؛ ويشترك بابا الميكروويف والغسالة في الأصوات. تنقر مفاتيح الإضاءة عند استخدامها وتُسمع المروحة فقط أثناء تشغيل الشفاط. يتوقف الصوت مؤقتًا مع اللعبة.",
-      "uk": "Подивіться на близький предмет і натисніть AUFHEBEN або клавішу E, щоб узяти його. Ця сама кнопка відкриває й закриває двері та шухляди. Одночасно можна нести один предмет; рука тримає його автоматично, а столові прибори — за ручку. Щоб відкрити або закрити кран, наведіть погляд на його елемент керування й натисніть BENUTZEN або E. Поки кран відкритий, рівень води в раковині поступово піднімається; після закриття вода стікає. Для змиву натисніть BENUTZEN або E на елементі керування бачком і дочекайтеся завершення руху води та бачка перед наступним змивом. Так само відкривайте й закривайте кришку унітаза. Біля кожної раковини чути воду, поки кран відкритий; звук припиняється після закриття крана або під час паузи. Двері кімнат і мікрохвильовки видають звук, коли починають відчинятися. Зачинення дверей кімнат, холодильника та висувних шухляд має відповідні звуки; дверцята мікрохвильовки й пральної машини використовують спільні звуки. Вимикачі клацають під час натискання, а витяжка гуде лише коли ввімкнена. Пауза гри призупиняє ці звуки."
+      "source": "Look around the room.",
+      "en": "Look around the room.",
+      "fa": "به اطراف اتاق نگاه کنید.",
+      "ar": "انظر حولك في الغرفة.",
+      "uk": "Озирніться в кімнаті."
     },
     {
-      "source": "Look at the highlighted spoon on the table.",
-      "en": "Look at the highlighted spoon on the table.",
-      "fa": "به قاشق مشخص‌شدهٔ روی میز نگاه کنید.",
-      "ar": "انظر إلى الملعقة المميزة على الطاولة.",
-      "uk": "Подивіться на виділену ложку на столі."
+      "source": "Look at a nearby object and tap AUFHEBEN to pick it up, or press E. The same button opens and closes doors and drawers. Room and microwave doors make a sound when they start opening. You can carry one thing at a time. Your hand holds the object automatically; cutlery is held by its handle. To turn a tap on or off, aim at its control and tap BENUTZEN or press E. Water gradually fills the sink while the tap runs and drains after you turn it off. Use BENUTZEN or E on the cistern control to flush; wait for its water and tank animation to finish before flushing again. Use the same control on the toilet lid to open or close it. Aim at the shower mixer and tap BENUTZEN or press E to toggle it. Spray falls and water collects inside the tray, then drains after switching off. Pausing freezes the spray and water level. These visuals alone do not complete tasks. You hear running water near either sink while its tap is on; it stops when the tap is closed or the game is paused. Cabinet and wardrobe doors share separate opening and closing sounds; use the interaction button or E. The shower plays a loop only while its mixer is on; use BENUTZEN or E. Closing room doors, the fridge and sliding drawers have matching effects; microwave and washer doors share their sounds. Light switches click when used, and the hood hums only while on. Pausing pauses these effects.",
+      "en": "Look at a nearby object and tap AUFHEBEN to pick it up, or press E. The same button opens and closes doors and drawers. Room and microwave doors make a sound when they start opening. You can carry one thing at a time. Your hand holds the object automatically; cutlery is held by its handle. To turn a tap on or off, aim at its control and tap BENUTZEN or press E. Water gradually fills the sink while the tap runs and drains after you turn it off. Use BENUTZEN or E on the cistern control to flush; wait for its water and tank animation to finish before flushing again. Use the same control on the toilet lid to open or close it. Aim at the shower mixer and tap BENUTZEN or press E to toggle it. Spray falls and water collects inside the tray, then drains after switching off. Pausing freezes the spray and water level. These visuals alone do not complete tasks. You hear running water near either sink while its tap is on; it stops when the tap is closed or the game is paused. Cabinet and wardrobe doors share separate opening and closing sounds; use the interaction button or E. The shower plays a loop only while its mixer is on; use BENUTZEN or E. Closing room doors, the fridge and sliding drawers have matching effects; microwave and washer doors share their sounds. Light switches click when used, and the hood hums only while on. Pausing pauses these effects.",
+      "fa": "به یک وسیلهٔ نزدیک نگاه کنید و برای برداشتن، AUFHEBEN را بزنید یا E را فشار دهید. همین دکمه درها و کشوها را باز و بسته می‌کند. هر بار یک وسیله حمل می‌کنید؛ گرفتن آن خودکار است و قاشق و چنگال و چاقو از دسته گرفته می‌شوند. برای باز و بسته‌کردن شیر، کنترل آن را هدف بگیرید و BENUTZEN یا E را بزنید. با بازبودن شیر سطح آب سینک به‌تدریج بالا می‌رود و پس از بستن شیر پایین می‌آید. برای فلاش، کنترل مخزن را با BENUTZEN یا E به کار بیندازید؛ پیش از فلاش بعدی صبر کنید حرکت آب و مخزن تمام شود. روی درپوش توالت نیز همین کنترل آن را باز و بسته می‌کند. مخلوط‌کن دوش را هدف بگیرید و برای روشن یا خاموش‌کردن آن BENUTZEN را بزنید یا E را فشار دهید. آب دوش می‌ریزد و داخل زیردوشی جمع می‌شود و پس از خاموش‌کردن تخلیه می‌شود. توقف بازی ریزش آب و سطح آن را ثابت نگه می‌دارد. این جلوه‌ها به‌تنهایی وظیفه‌ای را کامل نمی‌کنند. وقتی شیر هر سینک باز است، نزدیک آن صدای جریان آب شنیده می‌شود؛ با بستن شیر یا توقف بازی صدا قطع می‌شود. درهای کابینت و کمد صدای جداگانه‌ای برای بازشدن و بسته‌شدن دارند؛ از دکمهٔ تعامل یا E استفاده کنید. دوش فقط وقتی مخلوط‌کن آن روشن است صدای پیوسته دارد؛ از BENUTZEN یا E استفاده کنید. درهای اتاق و مایکروویو هنگام شروع بازشدن صدا دارند. بستن درهای اتاق، یخچال و کشوهای کشویی افکت متناسب دارد؛ در مایکروویو و لباس‌شویی صداهای مشترک دارند. کلید چراغ هنگام استفاده کلیک می‌کند و هود فقط هنگام روشن‌بودن صدا دارد. توقف بازی این افکت‌ها را نیز متوقف می‌کند.",
+      "ar": "انظر إلى غرض قريب واضغط AUFHEBEN أو المفتاح E لالتقاطه. يفتح الزر نفسه الأبواب والأدراج ويغلقها. تحمل غرضًا واحدًا في كل مرة، وتمسكه اليد تلقائيًا؛ وتُمسك أدوات المائدة من مقابضها. لفتح الصنبور أو إغلاقه، وجّه النظر إلى أداة التحكم واضغط BENUTZEN أو E. يرتفع ماء الحوض تدريجيًا أثناء تشغيل الصنبور وينخفض بعد إغلاقه. استخدم BENUTZEN أو E على أداة تحكم خزان المرحاض لتشغيل السيفون، وانتظر انتهاء حركة الماء والخزان قبل تشغيله مجددًا. استخدم أداة التحكم نفسها على غطاء المرحاض لفتحه أو إغلاقه. وجّه النظر إلى خلاط الدش واضغط BENUTZEN أو E لتشغيله أو إيقافه. يتساقط الرذاذ ويتجمع الماء داخل حوض الدش، ثم يُصرَّف بعد الإيقاف. يُجمّد الإيقاف المؤقت الرذاذ ومستوى الماء. هذه المؤثرات وحدها لا تُكمل المهام. يُسمع صوت الماء الجاري قرب كل حوض أثناء فتح الصنبور؛ ويتوقف عند إغلاقه أو إيقاف اللعبة مؤقتًا. لأبواب الخزائن وخزانة الملابس أصوات منفصلة للفتح والإغلاق؛ استخدم زر التفاعل أو E. يُشغّل الدش صوتًا متكررًا فقط أثناء تشغيل الخلاط؛ استخدم BENUTZEN أو E. تُصدر أبواب الغرف والميكروويف صوتًا عند بدء فتحها. لإغلاق أبواب الغرف والثلاجة والأدراج المنزلقة مؤثرات مناسبة؛ ويشترك بابا الميكروويف والغسالة في الأصوات. تنقر مفاتيح الإضاءة عند استخدامها وتُسمع المروحة فقط أثناء تشغيل الشفاط. يتوقف الصوت مؤقتًا مع اللعبة.",
+      "uk": "Подивіться на близький предмет і натисніть AUFHEBEN або клавішу E, щоб узяти його. Ця сама кнопка відкриває й закриває двері та шухляди. Одночасно можна нести один предмет; рука тримає його автоматично, а столові прибори — за ручку. Щоб відкрити або закрити кран, наведіть погляд на його елемент керування й натисніть BENUTZEN або E. Поки кран відкритий, рівень води в раковині поступово піднімається; після закриття вода стікає. Для змиву натисніть BENUTZEN або E на елементі керування бачком і дочекайтеся завершення руху води та бачка перед наступним змивом. Так само відкривайте й закривайте кришку унітаза. Наведіть погляд на змішувач душу й натисніть BENUTZEN або E, щоб увімкнути чи вимкнути його. Вода розбризкується й збирається в піддоні, а після вимкнення стікає. Пауза зупиняє бризки та рівень води. Самі ці ефекти не виконують завдань. Біля кожної раковини чути воду, поки кран відкритий; звук припиняється після закриття крана або під час паузи. Дверцята шаф і гардероба мають окремі звуки відчинення й зачинення; використовуйте кнопку взаємодії або E. Душ звучить безперервно лише тоді, коли змішувач увімкнено; використовуйте BENUTZEN або E. Двері кімнат і мікрохвильовки видають звук, коли починають відчинятися. Зачинення дверей кімнат, холодильника та висувних шухляд має відповідні звуки; дверцята мікрохвильовки й пральної машини використовують спільні звуки. Вимикачі клацають під час натискання, а витяжка гуде лише коли ввімкнена. Пауза гри призупиняє ці звуки."
     },
     {
       "source": "Look at the spoon and press E.",
@@ -1424,18 +1403,18 @@
       "uk": "Подивіться на ложку й натисніть E."
     },
     {
-      "source": "Look at the spoon and press F. Its name will appear; you can hear it if sound is on.",
-      "en": "Look at the spoon and press F. Its name will appear; you can hear it if sound is on.",
-      "fa": "به قاشق نگاه کنید و F را بزنید. نامش نمایش داده می‌شود؛ اگر صدا روشن باشد، آن را هم می‌شنوید.",
-      "ar": "انظر إلى الملعقة واضغط F. سيظهر اسمها، وستسمعه إذا كان الصوت مفعّلًا.",
-      "uk": "Подивіться на ложку й натисніть F. З’явиться назва; якщо звук увімкнено, ви також її почуєте."
+      "source": "Look at the spoon and press F, or double-click it. Its name will appear; you can hear it if sound is on.",
+      "en": "Look at the spoon and press F, or double-click it. Its name will appear; you can hear it if sound is on.",
+      "fa": "به قاشق نگاه کنید و F را بزنید، یا روی آن دوبار کلیک کنید. نامش نمایش داده می‌شود؛ اگر صدا روشن باشد، آن را هم می‌شنوید.",
+      "ar": "انظر إلى الملعقة واضغط F، أو انقر عليها نقرًا مزدوجًا. سيظهر اسمها، وستسمعه إذا كان الصوت مفعّلًا.",
+      "uk": "Подивіться на ложку й натисніть F або двічі клацніть по ній. З’явиться назва; якщо звук увімкнено, ви також її почуєте."
     },
     {
-      "source": "Look at the spoon and tap ANHÖREN. Its name will appear; you can hear it if sound is on.",
-      "en": "Look at the spoon and tap ANHÖREN. Its name will appear; you can hear it if sound is on.",
-      "fa": "به قاشق نگاه کنید و ANHÖREN را لمس کنید. نامش نمایش داده می‌شود؛ اگر صدا روشن باشد، آن را هم می‌شنوید.",
-      "ar": "انظر إلى الملعقة واضغط ANHÖREN. سيظهر اسمها، وستسمعه إذا كان الصوت مفعّلًا.",
-      "uk": "Подивіться на ложку й торкніться ANHÖREN. З’явиться назва; якщо звук увімкнено, ви також її почуєте."
+      "source": "Look at the spoon and tap ANHÖREN, or tap the spoon twice quickly. Its name will appear; you can hear it if sound is on.",
+      "en": "Look at the spoon and tap ANHÖREN, or tap the spoon twice quickly. Its name will appear; you can hear it if sound is on.",
+      "fa": "به قاشق نگاه کنید و ANHÖREN را لمس کنید، یا دو بار سریع روی قاشق بزنید. نامش نمایش داده می‌شود؛ اگر صدا روشن باشد، آن را هم می‌شنوید.",
+      "ar": "انظر إلى الملعقة واضغط ANHÖREN، أو اضغط على الملعقة مرتين بسرعة. سيظهر اسمها، وستسمعه إذا كان الصوت مفعّلًا.",
+      "uk": "Подивіться на ложку й торкніться ANHÖREN або швидко торкніться ложки двічі. З’явиться назва; якщо звук увімкнено, ви також її почуєте."
     },
     {
       "source": "Look at the spoon and tap AUFHEBEN.",
@@ -1515,13 +1494,6 @@
       "uk": "Перемістіть ніж від позначеного краю до безпечного центру столу та обґрунтуйте за двома критеріями. Виберіть мову відповіді; вільне виробництво не оцінюється."
     },
     {
-      "source": "Move the mouse until the spoon is under the centre mark.",
-      "en": "Move the mouse until the spoon is under the centre mark.",
-      "fa": "ماوس را حرکت دهید تا نشانهٔ وسط صفحه روی قاشق قرار بگیرد.",
-      "ar": "حرّك الفأرة حتى تصبح الملعقة تحت علامة الوسط.",
-      "uk": "Рухайте мишею, щоб навести центральну позначку на ложку."
-    },
-    {
       "source": "Music",
       "en": "Music",
       "fa": "موسیقی",
@@ -1550,6 +1522,13 @@
       "uk": "Musik змінює лише фонову музику."
     },
     {
+      "source": "Near a window, double-tap or double-click a visible garden object, or aim and use ANHÖREN / F, to hear its name through the glass. Frames and sills retain their own names; walls and solid obstructions block naming. Garden objects cannot be picked up and add no tasks. Double-tap a nearby object to see its German name and hear it when sound is on. On a computer, double-click it; hold Alt to move the pointer. You can also aim at a nearby object and tap ANHÖREN or press F. A single tap does not name an object. Tap or click outside a move-closer message to dismiss it. Naming does not pick up or open the object. The garden picture in the bedroom and Ferdowsi picture in the hallway use the same naming controls; they are decorations, not extra tasks.",
+      "en": "Near a window, double-tap or double-click a visible garden object, or aim and use ANHÖREN / F, to hear its name through the glass. Frames and sills retain their own names; walls and solid obstructions block naming. Garden objects cannot be picked up and add no tasks. Double-tap a nearby object to see its German name and hear it when sound is on. On a computer, double-click it; hold Alt to move the pointer. You can also aim at a nearby object and tap ANHÖREN or press F. A single tap does not name an object. Tap or click outside a move-closer message to dismiss it. Naming does not pick up or open the object. The garden picture in the bedroom and Ferdowsi picture in the hallway use the same naming controls; they are decorations, not extra tasks.",
+      "fa": "کنار پنجره، روی شیء قابل‌دیدن باغ دو بار بزنید یا دوبار کلیک کنید، یا آن را هدف بگیرید و ANHÖREN / F را به کار ببرید تا نامش را از پشت شیشه بشنوید. قاب و لبهٔ پنجره نام خودشان را دارند؛ دیوارها و موانع جامد مانع نام‌گویی می‌شوند. اشیای باغ برداشته نمی‌شوند و وظیفه‌ای اضافه نمی‌کنند. روی همان شیء نزدیک دو بار سریع بزنید تا نام آلمانی‌اش را ببینید و در صورت فعال‌بودن صدا بشنوید. در رایانه دوبار کلیک کنید؛ برای جابه‌جایی نشانگر Alt را نگه دارید. همچنین می‌توانید به شیء نزدیک اشاره کنید و ANHÖREN را بزنید یا F را فشار دهید. یک لمس نام را فعال نمی‌کند. برای بستن پیام نزدیک‌شدن، بیرون پیام بزنید یا کلیک کنید. نام‌گویی شیء را برنمی‌دارد و باز نمی‌کند. تابلوی باغ در اتاق‌خواب و تابلوی فردوسی در راهرو با همین روش نام‌شنیدن شناسایی می‌شوند؛ این‌ها تزئینی‌اند و وظیفهٔ اضافه نیستند.",
+      "ar": "بالقرب من النافذة، اضغط مرتين أو انقر نقرًا مزدوجًا على شيء ظاهر في الحديقة، أو وجّه النظر إليه واستخدم ANHÖREN / F، لسماع اسمه عبر الزجاج. يحتفظ الإطار وعتبة النافذة باسميهما؛ وتمنع الجدران والعوائق الصلبة التسمية. لا يمكن التقاط أشياء الحديقة ولا تضيف مهام. اضغط مرتين بسرعة على الشيء القريب نفسه لرؤية اسمه الألماني وسماعه عند تشغيل الصوت. على الكمبيوتر انقر مرتين؛ واضغط Alt لتحريك المؤشر. يمكنك أيضًا توجيه النظر إلى شيء قريب ثم الضغط على ANHÖREN أو F. ضغطة واحدة لا تنطق الاسم. لإغلاق رسالة الاقتراب اضغط خارجها. تسمية الشيء لا تلتقطه ولا تفتحه. تُسمّى لوحة الحديقة في غرفة النوم ولوحة الفردوسي في الممر بالطريقة نفسها؛ وهما للزينة وليستا مهمتين إضافيتين.",
+      "uk": "Біля вікна двічі торкніться або двічі клацніть видимий предмет у саду, або наведіться на нього й використайте ANHÖREN / F, щоб почути його назву крізь скло. Рами та підвіконня мають власні назви; стіни й суцільні перешкоди блокують називання. Предмети в саду не можна підняти, і вони не додають завдань. Двічі швидко торкніться того самого предмета поруч, щоб побачити його німецьку назву та почути її, якщо звук увімкнено. На комп’ютері клацніть двічі; утримуйте Alt для переміщення вказівника. Також можна навестися на предмет поруч і натиснути ANHÖREN або F. Один дотик не називає предмет. Щоб закрити повідомлення про наближення, торкніться або клацніть поза ним. Називання не піднімає і не відкриває предмет. Картину із садом у спальні та картину з Фірдоусі в коридорі можна назвати так само; це декор, а не додаткові завдання."
+    },
+    {
       "source": "Neu anordnen resets the practice, not your progress.",
       "en": "Neu anordnen resets the practice, not your progress.",
       "fa": "Neu anordnen تمرین را بازنشانی می‌کند، نه پیشرفت شما را.",
@@ -1557,11 +1536,11 @@
       "uk": "Neu anordnen скидає практику, а не ваш прогрес."
     },
     {
-      "source": "New here? Choose How to play in the menu. We'll show you around, one step at a time. You can leave the guide and come back later. This reference is paused; use Next, Back or Skip. Your first tasks keep the screen simple: the name-listening button appears after one completed task, the map after three, and the part-name button after five. Move, look, pick up, place and the menu remain available from the start. Rotate appears when you carry an object. Tutorials show their own controls. Keyboard shortcuts remain available. Open DeutschRoom using the house icon with the DE speech bubble; in a browser, the same icon appears on the tab. The game starts with the illustrated DeutschRoom loading screen, which prepares the home and opens the menu automatically; no tap or key is needed.",
-      "en": "New here? Choose How to play in the menu. We'll show you around, one step at a time. You can leave the guide and come back later. This reference is paused; use Next, Back or Skip. Your first tasks keep the screen simple: the name-listening button appears after one completed task, the map after three, and the part-name button after five. Move, look, pick up, place and the menu remain available from the start. Rotate appears when you carry an object. Tutorials show their own controls. Keyboard shortcuts remain available. Open DeutschRoom using the house icon with the DE speech bubble; in a browser, the same icon appears on the tab. The game starts with the illustrated DeutschRoom loading screen, which prepares the home and opens the menu automatically; no tap or key is needed.",
-      "fa": "تازه شروع کرده‌اید؟ از منو آموزش بازی را باز کنید تا قدم‌به‌قدم با بازی آشنا شوید. هر وقت خواستید می‌توانید خارج شوید و بعداً برگردید. در این راهنما بازی متوقف است؛ از بعدی، قبلی یا رد کردن استفاده کنید. در وظایف اول صفحه ساده‌تر است: دکمهٔ شنیدن نام پس از تکمیل یک وظیفه، نقشه پس از سه وظیفه و دکمهٔ نام اجزا پس از پنج وظیفه ظاهر می‌شود. حرکت، نگاه، برداشتن، گذاشتن و منو از ابتدا در دسترس‌اند. هنگام حمل شیء، چرخاندن ظاهر می‌شود. آموزش کنترل‌های خودش را نشان می‌دهد. میان‌برهای صفحه‌کلید در دسترس می‌مانند. DeutschRoom را با نشان خانه و حباب گفت‌وگوی DE باز کنید؛ در مرورگر نیز همین نشان روی زبانه دیده می‌شود. بازی با صفحهٔ بارگذاری تصویری DeutschRoom آغاز می‌شود؛ خانه آماده و منو خودکار باز می‌شود و به لمس یا کلید نیاز نیست.",
-      "ar": "هل بدأت للتو؟ اختر كيفية اللعب من القائمة لنرشدك خطوة بخطوة. يمكنك المغادرة والعودة لاحقًا. اللعبة متوقفة في هذا الدليل؛ استخدم التالي أو السابق أو تخطي. تبقى الشاشة بسيطة في المهام الأولى: يظهر زر سماع الاسم بعد إكمال مهمة واحدة، والخريطة بعد ثلاث، وزر أسماء الأجزاء بعد خمس. الحركة والنظر والالتقاط والوضع والقائمة متاحة منذ البداية. يظهر التدوير عند حمل شيء. يعرض التدريب أدواته الخاصة. تبقى اختصارات لوحة المفاتيح متاحة. افتح DeutschRoom باستخدام رمز المنزل وفقاعة المحادثة DE؛ وفي المتصفح يظهر الرمز نفسه على علامة التبويب. تبدأ اللعبة بشاشة تحميل DeutschRoom المصورة التي تجهز المنزل وتفتح القائمة تلقائيًا؛ لا حاجة إلى اللمس أو ضغط مفتاح.",
-      "uk": "Вперше тут? Виберіть Як грати в меню, і ми допоможемо крок за кроком. Можна вийти й повернутися пізніше. У цьому довіднику гра на паузі; користуйтеся Далі, Назад або Пропустити. Перші завдання мають простіший екран: кнопка прослуховування назви з’являється після одного виконаного завдання, карта після трьох, а кнопка назв частин після п’яти. Рух, огляд, підняття, розміщення та меню доступні від початку. Обертання з’являється під час перенесення предмета. Навчання показує власні елементи керування. Клавіатурні скорочення залишаються доступними. Відкривайте DeutschRoom через значок будинку з мовною бульбашкою DE; у браузері той самий значок з’являється на вкладці. Гра починається з ілюстрованого екрана завантаження DeutschRoom, який готує будинок і автоматично відкриває меню; натискати нічого не потрібно."
+      "source": "New here? Choose How to play in the menu. We'll show you around, one step at a time. You can leave the guide and come back later. The guide has seven short steps: look around, walk, find the spoon, hear its name, pick it up, turn it and put it back. This reference is paused; use Next, Back or Skip. Your first tasks keep the screen simple: the name-listening button appears after one completed task, the map after three, and the part-name button after five. Move, look, pick up, place and the menu remain available from the start. Rotate appears when you carry an object. Tutorials show their own controls. Keyboard shortcuts remain available. Open DeutschRoom using the house icon with the DE speech bubble; in a browser, the same icon appears on the tab. When you are online, the illustrated loading screen checks your version before preparing the home and opening the menu. A forced update blocks play: tap or click Update öffnen (or press Enter) to open the download page, install the update, then tap or click Erneut prüfen. An optional update shows Update öffnen and Später; choose Später (or press Enter when there is no download link) to keep playing. Without internet, nothing is shown and the game starts normally. Progress is kept.",
+      "en": "New here? Choose How to play in the menu. We'll show you around, one step at a time. You can leave the guide and come back later. The guide has seven short steps: look around, walk, find the spoon, hear its name, pick it up, turn it and put it back. This reference is paused; use Next, Back or Skip. Your first tasks keep the screen simple: the name-listening button appears after one completed task, the map after three, and the part-name button after five. Move, look, pick up, place and the menu remain available from the start. Rotate appears when you carry an object. Tutorials show their own controls. Keyboard shortcuts remain available. Open DeutschRoom using the house icon with the DE speech bubble; in a browser, the same icon appears on the tab. When you are online, the illustrated loading screen checks your version before preparing the home and opening the menu. A forced update blocks play: tap or click Update öffnen (or press Enter) to open the download page, install the update, then tap or click Erneut prüfen. An optional update shows Update öffnen and Später; choose Später (or press Enter when there is no download link) to keep playing. Without internet, nothing is shown and the game starts normally. Progress is kept.",
+      "fa": "تازه شروع کرده‌اید؟ از منو آموزش بازی را باز کنید تا قدم‌به‌قدم با بازی آشنا شوید. هر وقت خواستید می‌توانید خارج شوید و بعداً برگردید. راهنما هفت قدم کوتاه دارد: به اطراف نگاه کنید، راه بروید، قاشق را پیدا کنید، نامش را بشنوید، آن را بردارید، بچرخانید و سر جایش بگذارید. در این راهنما بازی متوقف است؛ از بعدی، قبلی یا رد کردن استفاده کنید. در وظایف اول صفحه ساده‌تر است: دکمهٔ شنیدن نام پس از تکمیل یک وظیفه، نقشه پس از سه وظیفه و دکمهٔ نام اجزا پس از پنج وظیفه ظاهر می‌شود. حرکت، نگاه، برداشتن، گذاشتن و منو از ابتدا در دسترس‌اند. هنگام حمل شیء، چرخاندن ظاهر می‌شود. آموزش کنترل‌های خودش را نشان می‌دهد. میان‌برهای صفحه‌کلید در دسترس می‌مانند. DeutschRoom را با نشان خانه و حباب گفت‌وگوی DE باز کنید؛ در مرورگر نیز همین نشان روی زبانه دیده می‌شود. وقتی آنلاین هستید، صفحهٔ بارگذاری تصویری پیش از آماده‌کردن خانه و بازکردن منو نسخهٔ شما را بررسی می‌کند. به‌روزرسانی اجباری مانع بازی می‌شود: Update öffnen را لمس یا کلیک کنید (یا Enter را بزنید) تا صفحهٔ دانلود باز شود، به‌روزرسانی را نصب کنید و سپس Erneut prüfen را لمس یا کلیک کنید. به‌روزرسانی اختیاری Update öffnen و Später را نشان می‌دهد؛ برای ادامهٔ بازی Später را انتخاب کنید (یا وقتی پیوند دانلود نیست Enter را بزنید). بدون اینترنت چیزی نشان داده نمی‌شود و بازی عادی شروع می‌شود. پیشرفت شما حفظ می‌شود.",
+      "ar": "هل بدأت للتو؟ اختر كيفية اللعب من القائمة لنرشدك خطوة بخطوة. يمكنك المغادرة والعودة لاحقًا. يتكون الدليل من سبع خطوات قصيرة: انظر حولك، امشِ، ابحث عن الملعقة، استمع إلى اسمها، التقطها، أدرها ثم أعدها إلى مكانها. اللعبة متوقفة في هذا الدليل؛ استخدم التالي أو السابق أو تخطي. تبقى الشاشة بسيطة في المهام الأولى: يظهر زر سماع الاسم بعد إكمال مهمة واحدة، والخريطة بعد ثلاث، وزر أسماء الأجزاء بعد خمس. الحركة والنظر والالتقاط والوضع والقائمة متاحة منذ البداية. يظهر التدوير عند حمل شيء. يعرض التدريب أدواته الخاصة. تبقى اختصارات لوحة المفاتيح متاحة. افتح DeutschRoom باستخدام رمز المنزل وفقاعة المحادثة DE؛ وفي المتصفح يظهر الرمز نفسه على علامة التبويب. عند الاتصال بالإنترنت، تتحقق شاشة التحميل المصورة من إصدارك قبل تجهيز المنزل وفتح القائمة. التحديث الإلزامي يمنع اللعب: اضغط أو انقر Update öffnen (أو اضغط Enter) لفتح صفحة التنزيل، ثبّت التحديث، ثم اضغط أو انقر Erneut prüfen. التحديث الاختياري يعرض Update öffnen وSpäter؛ اختر Später (أو اضغط Enter عند عدم وجود رابط تنزيل) لمتابعة اللعب. بدون إنترنت لا يظهر شيء وتبدأ اللعبة بشكل عادي. يُحفظ تقدمك.",
+      "uk": "Вперше тут? Виберіть Як грати в меню, і ми допоможемо крок за кроком. Можна вийти й повернутися пізніше. Посібник має сім коротких кроків: озирніться, пройдіться, знайдіть ложку, послухайте її назву, візьміть її, поверніть і покладіть назад. У цьому довіднику гра на паузі; користуйтеся Далі, Назад або Пропустити. Перші завдання мають простіший екран: кнопка прослуховування назви з’являється після одного виконаного завдання, карта після трьох, а кнопка назв частин після п’яти. Рух, огляд, підняття, розміщення та меню доступні від початку. Обертання з’являється під час перенесення предмета. Навчання показує власні елементи керування. Клавіатурні скорочення залишаються доступними. Відкривайте DeutschRoom через значок будинку з мовною бульбашкою DE; у браузері той самий значок з’являється на вкладці. Коли ви онлайн, ілюстрований екран завантаження перевіряє вашу версію, перш ніж підготувати будинок і відкрити меню. Обов’язкове оновлення блокує гру: торкніться або клацніть Update öffnen (або натисніть Enter), щоб відкрити сторінку завантаження, встановіть оновлення, а потім торкніться або клацніть Erneut prüfen. Необов’язкове оновлення показує Update öffnen і Später; виберіть Später (або натисніть Enter, якщо посилання для завантаження немає), щоб продовжити гру. Без інтернету нічого не показується, і гра запускається як зазвичай. Прогрес зберігається."
     },
     {
       "source": "Next",
@@ -2873,13 +2852,6 @@
       "uk": "Поставте склянку в зону ДАС і поясніть незмінений знахідний артикль. Виберіть мову відповіді з трьох варіантів."
     },
     {
-      "source": "Point at a nearby object and double-click to see its German name. Hold Alt if you want to move the pointer.",
-      "en": "Point at a nearby object and double-click to see its German name. Hold Alt if you want to move the pointer.",
-      "fa": "به یک شیء نزدیک اشاره کنید و دوبار کلیک کنید تا نام آلمانی‌اش را ببینید. برای جابه‌جایی نشانگر Alt را نگه دارید.",
-      "ar": "أشر إلى شيء قريب وانقر مرتين لرؤية اسمه الألماني. اضغط Alt إذا أردت تحريك المؤشر.",
-      "uk": "Наведіть вказівник на предмет поруч і двічі клацніть, щоб побачити його німецьку назву. Утримуйте Alt для переміщення вказівника."
-    },
-    {
       "source": "Prepare bowl and spoon for the soup card and justify using weil. Select the language response from three choices.",
       "en": "Prepare bowl and spoon for the soup card and justify using weil. Select the language response from three choices.",
       "fa": "کاسه و قاشق را برای کارت سوپ آماده کنید و استفاده از ویل را توجیه کنید. پاسخ زبان را از سه گزینه انتخاب کنید.",
@@ -2906,6 +2878,13 @@
       "fa": "R را فشار دهید تا جسم حمل شده 45 درجه بچرخد.",
       "ar": "اضغط على R لتدوير الشيء المحمول 45 درجة.",
       "uk": "Натисніть R, щоб повернути предмет на 45 градусів."
+    },
+    {
+      "source": "Privacy policy",
+      "en": "Privacy policy",
+      "fa": "سیاست حریم خصوصی",
+      "ar": "سياسة الخصوصية",
+      "uk": "Політика конфіденційності"
     },
     {
       "source": "Push the cutlery drawer closed and explain the verb zuschieben. Select the language response from three choices.",
@@ -3699,11 +3678,11 @@
       "uk": "Налаштування та збережений прогрес"
     },
     {
-      "source": "Settings changes your support language, bilingual display, text/voice mode and sound tests. Translation starts enabled; every 50 completed tasks you can choose again. Wrong-object feedback also shows your selected translation below German when bilingual display is enabled; it does not reveal the correct object. Instructions appear briefly in the centre with translation below German, then fade together. Tap the small task-number card to repeat; on desktop hold Alt and click it. Progress saves locally. Start / Continue resumes; restarting asks for confirmation. How to play and Controls reference replay training in your selected language.",
-      "en": "Settings changes your support language, bilingual display, text/voice mode and sound tests. Translation starts enabled; every 50 completed tasks you can choose again. Wrong-object feedback also shows your selected translation below German when bilingual display is enabled; it does not reveal the correct object. Instructions appear briefly in the centre with translation below German, then fade together. Tap the small task-number card to repeat; on desktop hold Alt and click it. Progress saves locally. Start / Continue resumes; restarting asks for confirmation. How to play and Controls reference replay training in your selected language.",
-      "fa": "در تنظیمات، زبان راهنما، نمایش دوزبانه، حالت متن/صدا و آزمایش صدا را تغییر دهید. ترجمه ابتدا فعال است؛ پس از هر ۵۰ مرحله دوباره انتخاب می‌کنید. دستور و ترجمهٔ زیر آن موقتاً وسط صفحه می‌آیند و با هم محو می‌شوند. برای تکرار، کارت کوچک شماره را لمس کنید؛ در رایانه Alt را نگه دارید و روی آن کلیک کنید. پیشرفت محلی ذخیره می‌شود. شروع / ادامه بازی را ادامه می‌دهد؛ بازنشانی تأیید می‌خواهد. آموزش بازی و راهنمای کنترل‌ها، آموزش زبان انتخابی را تکرار می‌کنند. با نگاه به پایین، پاها، دست‌ها و سطح بیرونی بدن دیده می‌شوند؛ دید خودکار بیرون بالاتنه می‌ماند. بازخورد شیء اشتباه در حالت دوزبانه ترجمه دارد و پاسخ را نشان نمی‌دهد.",
-      "ar": "غيّر لغة المساعدة والعرض باللغتين ووضع النص/الصوت واختبار الصوت في الإعدادات. الترجمة مفعّلة أولًا؛ ويمكنك الاختيار مجددًا بعد كل 50 مهمة. تظهر التعليمات وترجمتها تحتها مؤقتًا وسط الشاشة وتختفيان معًا. للتكرار اضغط بطاقة الرقم الصغيرة؛ وعلى الكمبيوتر اضغط مطولًا Alt وانقرها. يُحفظ التقدم محليًا. ابدأ / تابع يستأنف اللعب؛ وإعادة البدء تتطلب تأكيدًا. كيفية اللعب ودليل التحكم يعيدان التدريب بلغتك. عند النظر إلى الأسفل ترى القدمين واليدين والسطح الخارجي للجسم؛ يبقى المنظور خارج الجذع تلقائياً. تُترجم رسالة اختيار الشيء الخطأ في الوضع الثنائي دون كشف الإجابة.",
-      "uk": "У налаштуваннях змінюйте мову підказок, двомовний показ, режим тексту/голосу та перевіряйте звук. Переклад спочатку ввімкнено; після кожних 50 завдань можна вибрати знову. Інструкції з перекладом під ними ненадовго з’являються в центрі й зникають разом. Для повторення торкніться маленької картки номера; на комп’ютері утримуйте Alt і клацніть її. Прогрес зберігається локально. Почати / Продовжити відновлює гру; перезапуск потребує підтвердження. Як грати та довідник керування повторюють навчання вибраною мовою. Коли дивишся вниз, видно стопи, руки й зовнішню поверхню тіла; камера автоматично залишається зовні тулуба. Повідомлення про неправильний предмет має переклад у двомовному режимі без розкриття відповіді."
+      "source": "Settings changes your support language, bilingual display, text/voice mode and sound tests. Translation starts enabled; every 50 completed tasks you can choose again. Wrong-object feedback also shows your selected translation below German when bilingual display is enabled; it does not reveal the correct object. Instructions appear briefly in the centre with translation below German, then fade together. Tap the small task-number card to repeat; on desktop hold Alt and click it. The hallway wall clock automatically shows the local time of your device; no setting or tap is needed. It stays in sync when you return to the game. Reading the time does not complete a task. Progress saves locally. Start / Continue resumes; restarting asks for confirmation. How to play and Controls reference replay training in your selected language. Open the main menu and tap or click Privacy policy to open the policy on sinahm.de in your browser. During play, tap Menu then Pause, or press Escape on a keyboard. Reading the web page requires internet access. Return to the app to continue; opening the policy does not change progress.",
+      "en": "Settings changes your support language, bilingual display, text/voice mode and sound tests. Translation starts enabled; every 50 completed tasks you can choose again. Wrong-object feedback also shows your selected translation below German when bilingual display is enabled; it does not reveal the correct object. Instructions appear briefly in the centre with translation below German, then fade together. Tap the small task-number card to repeat; on desktop hold Alt and click it. The hallway wall clock automatically shows the local time of your device; no setting or tap is needed. It stays in sync when you return to the game. Reading the time does not complete a task. Progress saves locally. Start / Continue resumes; restarting asks for confirmation. How to play and Controls reference replay training in your selected language. Open the main menu and tap or click Privacy policy to open the policy on sinahm.de in your browser. During play, tap Menu then Pause, or press Escape on a keyboard. Reading the web page requires internet access. Return to the app to continue; opening the policy does not change progress.",
+      "fa": "در تنظیمات، زبان راهنما، نمایش دوزبانه، حالت متن/صدا و آزمایش صدا را تغییر دهید. ترجمه ابتدا فعال است؛ پس از هر ۵۰ مرحله دوباره انتخاب می‌کنید. دستور و ترجمهٔ زیر آن موقتاً وسط صفحه می‌آیند و با هم محو می‌شوند. برای تکرار، کارت کوچک شماره را لمس کنید؛ در رایانه Alt را نگه دارید و روی آن کلیک کنید. پیشرفت محلی ذخیره می‌شود. شروع / ادامه بازی را ادامه می‌دهد؛ بازنشانی تأیید می‌خواهد. آموزش بازی و راهنمای کنترل‌ها، آموزش زبان انتخابی را تکرار می‌کنند. با نگاه به پایین، پاها، دست‌ها و سطح بیرونی بدن دیده می‌شوند؛ دید خودکار بیرون بالاتنه می‌ماند. بازخورد شیء اشتباه در حالت دوزبانه ترجمه دارد و پاسخ را نشان نمی‌دهد. ساعت دیواری راهرو زمان محلی دستگاه را خودکار نشان می‌دهد و هنگام بازگشت به بازی همگام می‌شود؛ خواندن ساعت وظیفه‌ای را کامل نمی‌کند. از منوی اصلی «سیاست حریم خصوصی» را لمس یا کلیک کنید تا صفحهٔ sinahm.de در مرورگر باز شود. هنگام بازی Menu و سپس Pause را لمس کنید یا Escape را روی صفحه‌کلید بزنید. خواندن صفحه به اینترنت نیاز دارد. برای ادامه به اپ برگردید؛ بازکردن سیاست پیشرفت را تغییر نمی‌دهد.",
+      "ar": "غيّر لغة المساعدة والعرض باللغتين ووضع النص/الصوت واختبار الصوت في الإعدادات. الترجمة مفعّلة أولًا؛ ويمكنك الاختيار مجددًا بعد كل 50 مهمة. تظهر التعليمات وترجمتها تحتها مؤقتًا وسط الشاشة وتختفيان معًا. للتكرار اضغط بطاقة الرقم الصغيرة؛ وعلى الكمبيوتر اضغط مطولًا Alt وانقرها. يُحفظ التقدم محليًا. ابدأ / تابع يستأنف اللعب؛ وإعادة البدء تتطلب تأكيدًا. كيفية اللعب ودليل التحكم يعيدان التدريب بلغتك. عند النظر إلى الأسفل ترى القدمين واليدين والسطح الخارجي للجسم؛ يبقى المنظور خارج الجذع تلقائياً. تُترجم رسالة اختيار الشيء الخطأ في الوضع الثنائي دون كشف الإجابة. تعرض ساعة الحائط في الممر الوقت المحلي للجهاز تلقائياً وتتزامن عند العودة إلى اللعبة؛ قراءة الساعة لا تكمل مهمة. افتح القائمة الرئيسية والمس أو انقر «سياسة الخصوصية» لفتح الصفحة على sinahm.de في المتصفح. أثناء اللعب، المس Menu ثم Pause أو اضغط Escape على لوحة المفاتيح. تحتاج قراءة الصفحة إلى الإنترنت. عد إلى التطبيق للمتابعة؛ فتح السياسة لا يغيّر التقدم.",
+      "uk": "У налаштуваннях змінюйте мову підказок, двомовний показ, режим тексту/голосу та перевіряйте звук. Переклад спочатку ввімкнено; після кожних 50 завдань можна вибрати знову. Інструкції з перекладом під ними ненадовго з’являються в центрі й зникають разом. Для повторення торкніться маленької картки номера; на комп’ютері утримуйте Alt і клацніть її. Прогрес зберігається локально. Почати / Продовжити відновлює гру; перезапуск потребує підтвердження. Як грати та довідник керування повторюють навчання вибраною мовою. Коли дивишся вниз, видно стопи, руки й зовнішню поверхню тіла; камера автоматично залишається зовні тулуба. Повідомлення про неправильний предмет має переклад у двомовному режимі без розкриття відповіді. Настінний годинник у коридорі автоматично показує місцевий час пристрою й синхронізується після повернення до гри; читання часу не завершує завдання. Відкрийте головне меню й торкніться або клацніть «Політика конфіденційності», щоб відкрити сторінку sinahm.de у браузері. Під час гри торкніться Menu, потім Pause, або натисніть Escape на клавіатурі. Для читання потрібен інтернет. Поверніться до застосунку, щоб продовжити; відкриття політики не змінює прогрес."
     },
     {
       "source": "Shift + F / Detail names the part you are aiming at.",
@@ -3874,13 +3853,6 @@
       "uk": "Торкніться карти, щоб збільшити або закрити її."
     },
     {
-      "source": "Tap the same nearby object twice, quickly, to see its German name. Try it now!",
-      "en": "Tap the same nearby object twice, quickly, to see its German name. Try it now!",
-      "fa": "روی همان شیء نزدیک دو بار سریع بزنید تا نام آلمانی‌اش را ببینید. حالا امتحان کنید!",
-      "ar": "اضغط مرتين بسرعة على الشيء القريب نفسه لرؤية اسمه الألماني. جرّب الآن!",
-      "uk": "Двічі швидко торкніться того самого предмета поруч, щоб побачити його німецьку назву. Спробуйте зараз!"
-    },
-    {
       "source": "Tap the small task-number card to repeat the temporary bilingual instruction. On desktop, hold Alt and click it.",
       "en": "Tap the small task-number card to repeat the temporary bilingual instruction. On desktop, hold Alt and click it.",
       "fa": "برای تکرار اعلان موقت دوزبانه، کارت کوچک شمارهٔ مرحله را لمس کنید. در رایانه Alt را نگه دارید و روی آن کلیک کنید.",
@@ -4000,11 +3972,11 @@
       "uk": "Ця поверхня недоступна для цієї вправи. Прочитайте завдання ще раз."
     },
     {
-      "source": "To put something down, look at a nearby tabletop or shelf and tap ABLEGEN, or press G. Wait for your hand to let go before doing the next thing. ABLEGEN stays available while carrying. If an action fails, a readable message explains why; bilingual mode shows your selected translation below German without giving the answer. Long messages scroll: drag inside the panel on touch, or hold Alt and use the mouse wheel on desktop. Hold a finger on a message, or hold Alt and point at it, to keep it visible while reading.",
-      "en": "To put something down, look at a nearby tabletop or shelf and tap ABLEGEN, or press G. Wait for your hand to let go before doing the next thing. ABLEGEN stays available while carrying. If an action fails, a readable message explains why; bilingual mode shows your selected translation below German without giving the answer. Long messages scroll: drag inside the panel on touch, or hold Alt and use the mouse wheel on desktop. Hold a finger on a message, or hold Alt and point at it, to keep it visible while reading.",
-      "fa": "برای گذاشتن وسیله، به سطح میز یا قفسهٔ نزدیک نگاه کنید و ABLEGEN را لمس کنید یا G را بزنید. پیش از کار بعدی صبر کنید دستتان وسیله را رها کند. دکمهٔ ABLEGEN هنگام حمل در دسترس می‌ماند. اگر عملی ناموفق باشد، پیام خوانا دلیل را توضیح می‌دهد؛ حالت دوزبانه ترجمهٔ انتخابی را زیر آلمانی بدون افشای جواب نشان می‌دهد. برای پیام بلند داخل پنل با انگشت بکشید یا روی رایانه Alt را نگه دارید و چرخ ماوس را بچرخانید. برای ماندن پیام هنگام خواندن، انگشت را روی آن نگه دارید یا Alt را گرفته و اشاره‌گر را روی پیام ببرید.",
-      "ar": "لوضع شيء، انظر إلى طاولة أو رف قريب واضغط ABLEGEN أو G. انتظر حتى تتركه يدك قبل الخطوة التالية. يبقى ABLEGEN متاحاً أثناء الحمل. عند فشل إجراء توضح رسالة مقروءة السبب؛ يعرض الوضع الثنائي الترجمة المختارة تحت الألمانية دون كشف الإجابة. لقراءة الرسائل الطويلة اسحب داخل اللوحة، أو اضغط Alt واستخدم عجلة الفأرة. أبق إصبعك على الرسالة، أو اضغط Alt وضع المؤشر عليها، لتبقى ظاهرة أثناء القراءة.",
-      "uk": "Щоб покласти річ, подивіться на стіл чи полицю поруч і торкніться ABLEGEN або натисніть G. Перед наступною дією зачекайте, поки рука відпустить річ. ABLEGEN залишається доступною під час перенесення. Якщо дія не вдається, читабельне повідомлення пояснює причину; двомовний режим показує обраний переклад під німецьким текстом без розкриття відповіді. Довгі повідомлення прокручуються: проведіть пальцем усередині панелі або утримуйте Alt і використовуйте колесо миші. Утримуйте палець на повідомленні або Alt з курсором над ним, щоб воно залишалося видимим під час читання."
+      "source": "To return an item to a reachable high shelf, aim at that shelf’s edge and tap ABLEGEN or press G; the item is placed on top. To put something down, look at a nearby tabletop or shelf and tap ABLEGEN, or press G. Wait for your hand to let go before doing the next thing. ABLEGEN stays available while carrying. If an action fails, a readable message explains why; bilingual mode shows your selected translation below German without giving the answer. Long messages scroll: drag inside the panel on touch, or hold Alt and use the mouse wheel on desktop. Hold a finger on a message, or hold Alt and point at it, to keep it visible while reading.",
+      "en": "To return an item to a reachable high shelf, aim at that shelf’s edge and tap ABLEGEN or press G; the item is placed on top. To put something down, look at a nearby tabletop or shelf and tap ABLEGEN, or press G. Wait for your hand to let go before doing the next thing. ABLEGEN stays available while carrying. If an action fails, a readable message explains why; bilingual mode shows your selected translation below German without giving the answer. Long messages scroll: drag inside the panel on touch, or hold Alt and use the mouse wheel on desktop. Hold a finger on a message, or hold Alt and point at it, to keep it visible while reading.",
+      "fa": "برای برگرداندن وسیله به قفسهٔ بلندِ در دسترس، لبهٔ همان قفسه را هدف بگیرید و ABLEGEN را لمس کنید یا G را بزنید؛ وسیله روی قفسه قرار می‌گیرد. برای گذاشتن وسیله، به سطح میز یا قفسهٔ نزدیک نگاه کنید و ABLEGEN را لمس کنید یا G را بزنید. پیش از کار بعدی صبر کنید دستتان وسیله را رها کند. دکمهٔ ABLEGEN هنگام حمل در دسترس می‌ماند. اگر عملی ناموفق باشد، پیام خوانا دلیل را توضیح می‌دهد؛ حالت دوزبانه ترجمهٔ انتخابی را زیر آلمانی بدون افشای جواب نشان می‌دهد. برای پیام بلند داخل پنل با انگشت بکشید یا روی رایانه Alt را نگه دارید و چرخ ماوس را بچرخانید. برای ماندن پیام هنگام خواندن، انگشت را روی آن نگه دارید یا Alt را گرفته و اشاره‌گر را روی پیام ببرید.",
+      "ar": "لإعادة غرض إلى رف مرتفع يمكن الوصول إليه، وجّه النظر إلى حافة ذلك الرف واضغط ABLEGEN أو G؛ فيوضع الغرض فوقه. لوضع شيء، انظر إلى طاولة أو رف قريب واضغط ABLEGEN أو G. انتظر حتى تتركه يدك قبل الخطوة التالية. يبقى ABLEGEN متاحاً أثناء الحمل. عند فشل إجراء توضح رسالة مقروءة السبب؛ يعرض الوضع الثنائي الترجمة المختارة تحت الألمانية دون كشف الإجابة. لقراءة الرسائل الطويلة اسحب داخل اللوحة، أو اضغط Alt واستخدم عجلة الفأرة. أبق إصبعك على الرسالة، أو اضغط Alt وضع المؤشر عليها، لتبقى ظاهرة أثناء القراءة.",
+      "uk": "Щоб повернути предмет на досяжну високу полицю, наведіться на край цієї полиці й торкніться ABLEGEN або натисніть G; предмет буде покладено нагору. Щоб покласти річ, подивіться на стіл чи полицю поруч і торкніться ABLEGEN або натисніть G. Перед наступною дією зачекайте, поки рука відпустить річ. ABLEGEN залишається доступною під час перенесення. Якщо дія не вдається, читабельне повідомлення пояснює причину; двомовний режим показує обраний переклад під німецьким текстом без розкриття відповіді. Довгі повідомлення прокручуються: проведіть пальцем усередині панелі або утримуйте Alt і використовуйте колесо миші. Утримуйте палець на повідомленні або Alt з курсором над ним, щоб воно залишалося видимим під час читання."
     },
     {
       "source": "To sit, swipe down and hold briefly. Let go and repeat to lie down; swipe up and hold to get up. While sitting or lying, tap the small AUFSTEHEN icon above the movement joystick to stand directly. Lying is face down with a forward view. On a keyboard, use C to sit or lie down and X to get up one posture at a time. Move away from low furniture if you cannot stand.",
@@ -4012,13 +3984,6 @@
       "fa": "برای نشستن، رو به پایین بکشید و کمی نگه دارید. رها کنید و تکرار کنید تا روی شکم دراز بکشید؛ نگاه در این حالت رو به جلو است. برای بلندشدن رو به بالا بکشید و نگه دارید، یا دکمهٔ کوچک AUFSTEHEN بالای جوی‌استیک حرکت را بزنید تا مستقیم بایستید. با صفحه‌کلید C برای پایین‌رفتن و X برای بالارفتن یک حالت است. اگر جا نیست از زیر وسیله کنار بروید.",
       "ar": "للجلوس اسحب للأسفل وانتظر قليلًا. ارفع إصبعك وكرر للاستلقاء على البطن والنظر إلى الأمام؛ اسحب للأعلى وانتظر للنهوض. أثناء الجلوس أو الاستلقاء اضغط رمز AUFSTEHEN الصغير فوق عصا الحركة للوقوف مباشرة. بلوحة المفاتيح C للجلوس أو الاستلقاء وX للنهوض وضعية واحدة. ابتعد عن الأثاث المنخفض إن تعذر الوقوف.",
       "uk": "Щоб сісти, проведіть вниз і трохи потримайте. Відпустіть і повторіть, щоб лягти на живіт із поглядом уперед; проведіть вгору й потримайте, щоб підвестися. Сидячи або лежачи, торкніться маленької кнопки AUFSTEHEN над джойстиком руху, щоб одразу встати. На клавіатурі C опускає, X піднімає на одну позу. Якщо заважають низькі меблі, відійдіть."
-    },
-    {
-      "source": "Try another object",
-      "en": "Try another object",
-      "fa": "یک وسیلهٔ دیگر را امتحان کنید",
-      "ar": "جرّب شيئًا آخر",
-      "uk": "Спробуйте інший предмет"
     },
     {
       "source": "Try picking up the spoon.",
@@ -4133,11 +4098,11 @@
       "uk": "Конфлікт двох світлих карт; уточнити пріоритет і запровадити підтверджений стан читання. Виберіть мову відповіді; вільне виробництво не оцінюється."
     },
     {
-      "source": "Use W A S D to walk and move the mouse to look around.",
-      "en": "Use W A S D to walk and move the mouse to look around.",
-      "fa": "با W A S D راه بروید و با حرکت ماوس به اطراف نگاه کنید.",
-      "ar": "تحرك بمفاتيح W A S D وحرّك الفأرة لتنظر حولك.",
-      "uk": "Рухайтеся клавішами W A S D і повертайте погляд мишею."
+      "source": "Use W A S D or the arrow keys to move.",
+      "en": "Use W A S D or the arrow keys to move.",
+      "fa": "با W A S D یا کلیدهای جهت حرکت کنید.",
+      "ar": "استخدم W A S D أو مفاتيح الأسهم للتحرك.",
+      "uk": "Рухайтеся клавішами W A S D або стрілками."
     },
     {
       "source": "Use the joystick on the left to move.",
@@ -4145,13 +4110,6 @@
       "fa": "برای حرکت، جوی‌استیک سمت چپ را بکشید.",
       "ar": "اسحب عصا التحكم على اليسار للتحرك.",
       "uk": "Перетягуйте джойстик ліворуч, щоб рухатися."
-    },
-    {
-      "source": "Use the joystick to walk. Drag the right side of the screen to look around.",
-      "en": "Use the joystick to walk. Drag the right side of the screen to look around.",
-      "fa": "با جوی‌استیک راه بروید. برای نگاه‌کردن به اطراف، سمت راست صفحه را بکشید.",
-      "ar": "تحرك بعصا التحكم. اسحب الجانب الأيمن من الشاشة لتنظر حولك.",
-      "uk": "Рухайтеся джойстиком. Проведіть по правій частині екрана, щоб озирнутися."
     },
     {
       "source": "Voice",
@@ -4187,6 +4145,27 @@
       "fa": "از مسیر اتاق‌ها دور دیوار بروید و شیء آبی را دنبال کنید.",
       "ar": "اسلك طريق الغرف حول الجدار واتجه نحو الشيء الأزرق.",
       "uk": "Обійдіть стіну через кімнати й рухайтеся до синього предмета."
+    },
+    {
+      "source": "Walk to the table and look at the highlighted spoon.",
+      "en": "Walk to the table and look at the highlighted spoon.",
+      "fa": "به سمت میز بروید و به قاشق مشخص‌شده نگاه کنید.",
+      "ar": "امشِ إلى الطاولة وانظر إلى الملعقة المميزة.",
+      "uk": "Підійдіть до столу й подивіться на виділену ложку."
+    },
+    {
+      "source": "Walk with W A S D, then move the mouse until the spoon is under the centre mark.",
+      "en": "Walk with W A S D, then move the mouse until the spoon is under the centre mark.",
+      "fa": "با W A S D راه بروید، سپس ماوس را حرکت دهید تا نشانهٔ وسط صفحه روی قاشق قرار بگیرد.",
+      "ar": "تحرك باستخدام W A S D، ثم حرّك الفأرة حتى تصبح الملعقة تحت علامة الوسط.",
+      "uk": "Рухайтеся клавішами W A S D, а потім рухайте мишею, щоб навести центральну позначку на ложку."
+    },
+    {
+      "source": "Walk with the joystick, then drag the right side of the screen until the spoon is under the centre mark.",
+      "en": "Walk with the joystick, then drag the right side of the screen until the spoon is under the centre mark.",
+      "fa": "با جوی‌استیک راه بروید، سپس سمت راست صفحه را بکشید تا نشانهٔ وسط صفحه روی قاشق قرار بگیرد.",
+      "ar": "تحرك بعصا التحكم، ثم اسحب الجانب الأيمن من الشاشة حتى تصبح الملعقة تحت علامة الوسط.",
+      "uk": "Рухайтеся джойстиком, а потім проведіть по правій частині екрана, щоб навести центральну позначку на ложку."
     },
     {
       "source": "Walk: drag the joystick.",

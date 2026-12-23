@@ -49,7 +49,7 @@ public sealed class LessonDeviceRegistry
                 button.transform.SetParent(part.transform, false);
                 button.transform.localPosition = new Vector3(0,0,-.515f);
                 button.transform.localScale = new Vector3(.08f,.22f,.035f);
-                button.GetComponent<Renderer>().sharedMaterial = Resources.Load<Material>("Lessons/PlacementZone");
+                button.GetComponent<Renderer>().sharedMaterial = LessonMarkerMaterial.Template;
                 part = button;
             }
         }

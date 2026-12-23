@@ -407,17 +407,18 @@ public static class IntroLessonValidation
             var updatePractice=typeof(HandsOnTutorial).GetMethod("Update",BindingFlags.Instance|BindingFlags.NonPublic);
             Action tick = () => updatePractice.Invoke(practice,null);
             room.AdvanceTutorial(); tick();
-            Check(practice.Step == HandsOnTutorial.PracticeStep.Move, "Next/idle input bypassed required walking.");
+            Check(practice.Step == HandsOnTutorial.PracticeStep.Look, "Next/idle input bypassed looking around.");
+            Transform view = player.GetComponentInChildren<Camera>().transform;
+            Quaternion lookStart = view.rotation;
+            view.rotation = Quaternion.AngleAxis(50, Vector3.up) * lookStart; tick();
+            Check(practice.Step == HandsOnTutorial.PracticeStep.Move, "Looking around did not complete the look step.");
+            view.rotation = lookStart; tick();
+            Check(practice.Step == HandsOnTutorial.PracticeStep.Move, "Looking skipped the walking step.");
             player.GetComponent<CharacterController>().Move(Vector3.forward * .7f); tick();
-            Check(practice.Step == HandsOnTutorial.PracticeStep.Table, "Actual movement did not complete walking.");
-            tick(); Check(practice.Step == HandsOnTutorial.PracticeStep.Table, "Walking step skipped arrival at the table.");
-            // Deterministic setup for the later real action callbacks, not a claim of elapsed walking input.
-            var controller = player.GetComponent<CharacterController>(); controller.enabled = false;
-            player.transform.position = practice.Destination; controller.enabled = true; Physics.SyncTransforms(); tick();
-            Check(practice.Step == HandsOnTutorial.PracticeStep.Aim, "Arrival did not unlock aiming.");
-            player.Identify(spoon); Check(string.IsNullOrEmpty(practice.GermanName), "Naming bypassed the aiming step.");
+            Check(practice.Step == HandsOnTutorial.PracticeStep.Spoon, "Actual movement did not complete walking.");
+            player.Identify(spoon); Check(string.IsNullOrEmpty(practice.GermanName), "Naming bypassed finding the spoon.");
             typeof(PlayerInteraction).GetField("focused", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(player, spoon); tick();
-            Check(practice.Step == HandsOnTutorial.PracticeStep.Name, "Aiming did not unlock naming.");
+            Check(practice.Step == HandsOnTutorial.PracticeStep.Name, "Aiming at the spoon did not unlock naming.");
             player.Identify(spoon); tick();
             Check(practice.GermanName == "der Löffel" && practice.Step == HandsOnTutorial.PracticeStep.Pickup, "Actual naming did not display the article/name.");
             Check(player.TryPickUp(spoon), "Practice spoon could not be picked up."); tick();
@@ -429,15 +430,7 @@ public static class IntroLessonValidation
             Check(player.TryPlaceHeld(hit), "Practice table placement failed.");
             Check(player.IsPlacing && player.HeldItem==spoon && !practice.Complete,"Placement committed before its animation finished.");
             FinishPlacement(player); tick();
-            Check(practice.Step==HandsOnTutorial.PracticeStep.Explore && player.HeldItem==null && player.Learning.Stage==stage,"Placement did not unlock object naming.");
-            player.Identify(spoon);tick();
-            Check(!practice.Complete,"The name button bypassed the direct-click lesson.");
-            Camera namingCamera=player.GetComponentInChildren<Camera>();
-            Vector3 namingPoint=spoon.BoundsAt(spoon.transform.position,spoon.transform.rotation).center;
-            Check(!player.TryIdentifyAtScreen(namingCamera.WorldToScreenPoint(namingPoint)),"A single click named an object.");tick();
-            Check(!practice.Complete,"A single click completed direct naming practice.");
-            Check(player.TryIdentifyAtScreen(namingCamera.WorldToScreenPoint(namingPoint)),"Double-click name failed.");tick();
-            Check(practice.Complete && player.Learning.Stage==stage && player.HeldItem==null,"Direct name click changed pickup/progression or failed to finish.");
+            Check(practice.Complete && player.HeldItem==null && player.Learning.Stage==stage,"Placing the spoon did not finish the guide.");
             room.CloseTutorial();
             Check(!room.HandsOnActive && !player.Learning.ControlsPracticeActive &&
                 (spoon.transform.position-position).sqrMagnitude < .000001f && Quaternion.Angle(spoon.transform.rotation,rotation)<.01f &&
@@ -454,7 +447,7 @@ public static class IntroLessonValidation
             Check(!room.TutorialOpen && !player.IsPlacing && player.HeldItem==originallyHeld && player.Learning.Stage==stage && spoon.CarrySequence==carry && spoon.PlacementSequence==place,
                 "Mid-carry Skip leaked practice state/progress.");
             Check(PlayerPrefs.GetString("DeutschRoom.Learning.IntroA11.v1", "") == saved, "Practice modified the saved learning profile.");
-            Debug.Log("HANDS_ON_TUTORIAL_VALIDATION_PASS: live controls, action gates, completion, saved-task isolation, pose/counter restoration and mid-carry Skip.");
+            Debug.Log("HANDS_ON_TUTORIAL_VALIDATION_PASS: first-steps look/walk/spoon/name/pickup/rotate/place gates, completion, saved-task isolation, pose/counter restoration and mid-carry Skip.");
         }
         finally
         {

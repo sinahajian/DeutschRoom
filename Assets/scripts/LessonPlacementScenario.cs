@@ -71,9 +71,7 @@ public sealed class LessonPlacementScenario : MonoBehaviour
         referencePosition = reference.transform.position;
         referenceRotation = reference.transform.rotation;
         markers = new GameObject("LessonPlacementMarkers") { hideFlags = HideFlags.DontSave };
-        Material template = Resources.Load<Material>("Lessons/PlacementZone");
-        if (template == null) throw new InvalidOperationException("Missing placement marker material.");
-        markerMaterial = new Material(template) { hideFlags = HideFlags.DontSave };
+        markerMaterial = LessonMarkerMaterial.Instance();
         float y = top.max.y + .007f;
         Vector3 z = zone.center;
         Line("TargetZone", new[] { new Vector3(z.x-.215f,y,z.z-.18f),new Vector3(z.x+.215f,y,z.z-.18f),
@@ -136,5 +134,9 @@ public sealed class LessonPlacementScenario : MonoBehaviour
         player.CancelCarry(); RestorePoses(); originals.Clear(); ClearMarkers();
         target = reference = null; Physics.SyncTransforms();
     }
-    private void OnDestroy() { RestorePoses(); ClearMarkers(); }
+    private void OnDestroy()
+    {
+        if (!SceneTeardown.InProgress(this)) { RestorePoses(); ClearMarkers(); return; }
+        if (markerMaterial != null) Destroy(markerMaterial);
+    }
 }

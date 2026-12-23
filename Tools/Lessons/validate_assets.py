@@ -3,11 +3,13 @@ text=pathlib.Path('Assets/Scenes/SampleScene.unity').read_text();blocks=re.split
 def vec(b,key):
  v=re.search(r'  '+key+r': \{([^}]+)\}',b)[1];return tuple(float(x.split(':')[1]) for x in v.split(','))
 for b in blocks:
+ if 'stripped' in b.split('\n',1)[0]:continue
  if b.startswith('1 &'):names[re.match(r'1 &(\d+)',b)[1]]=re.search(r'  m_Name: (.*)',b)[1]
  if b.startswith('4 &'):
   tid=re.match(r'4 &(\d+)',b)[1];gid=re.search(r'm_GameObject: \{fileID: (\d+)\}',b)[1];trans[tid]=(vec(b,'m_LocalPosition'),vec(b,'m_LocalRotation'),vec(b,'m_LocalScale'));bygo[gid]=tid;parents[tid]=re.search(r'm_Father: \{fileID: (\d+)\}',b)[1]
  if b.startswith('33 &'):
-  gid=re.search(r'm_GameObject: \{fileID: (\d+)\}',b)[1];mesh[gid]=re.search(r'm_Mesh: \{fileID: (-?\d+), guid: ([a-f0-9]+)',b).groups()
+  ref=re.search(r'm_Mesh: \{fileID: (-?\d+), guid: ([a-f0-9]+)',b)
+  if ref:mesh[re.search(r'm_GameObject: \{fileID: (\d+)\}',b)[1]]=ref.groups()
 meta={}
 for file in pathlib.Path('Assets').rglob('*.asset.meta'):
  m=re.search(r'^guid: (\w+)',file.read_text(),re.M)
@@ -21,7 +23,7 @@ for task in (t for t in json.load(open('Assets/Resources/Lessons/IntroA11.json')
  name=task['targetName'];root=bygo[next(g for g,n in names.items() if n==name)];points=[]
  for gid,(mid,guid) in mesh.items():
   child=bygo[gid];chain=[]
-  while child not in [root,'0']:chain.append(child);child=parents[child]
+  while child not in [root,'0'] and child in parents:chain.append(child);child=parents[child]
   if child!=root:continue
   if guid=='0000000000000000e000000000000000':
    center=(0,0,0);ext=(.5,1,.5) if mid=='10206' else (.5,.5,.5)
@@ -45,7 +47,7 @@ for b in blocks:
 assert len(pickups)==53 and len(fixtures)==79 and sorted(fixtures.values())==[n for n in range(80) if n != 48]
 catalog=json.loads(pathlib.Path('Assets/Resources/Lessons/IntroA11.json').read_text())['tasks']
 controls=json.loads(pathlib.Path('Assets/Resources/Lessons/IntroA11.json').read_text())['controlsPractice']
-assert len(controls)==8 and len({step['id'] for step in controls})==8
+assert len(controls)==7 and len({step['id'] for step in controls})==7
 assert all(all(step.get(key,'').strip() for key in ('title','instruction','englishInstruction','touchHelp','keyboardHelp')) for step in controls)
 voice_index=set(pathlib.Path('Assets/Resources/VoiceIntroA11Index.txt').read_text().splitlines())
 assert voice_index=={p.stem for p in pathlib.Path('Assets/Resources/VoiceIntroA11').glob('*.wav')},'Runtime voice index is stale'

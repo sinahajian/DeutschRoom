@@ -10,13 +10,21 @@ When online, the loading screen checks the version before preparing the home. A 
 
 Mit Internet prüft der Ladebildschirm die Version, bevor die Wohnung vorbereitet wird. Eine Version unter dem unterstützten Minimum braucht ein Pflicht-Update: „Update öffnen“ antippen oder anklicken (wenn ein Download-Link vorhanden ist), installieren und „Erneut prüfen“ wählen; bis dahin bleibt das Spiel gesperrt. Gibt es eine neuere Version, die installierte wird aber noch unterstützt, ist das Update optional: „Update öffnen“ oder „Später“ zum Weiterspielen. Ohne Internet, bei Serverfehlern oder ungültiger Antwort erscheint keine Meldung und das Spiel läuft normal weiter. Danach wird die Wohnung geladen und das Menü automatisch geöffnet. Die Prüfung ist keine Lernaufgabe und verändert den Fortschritt nicht.
 
+## حریم خصوصی / Privacy policy / Datenschutz
+
+در منوی اصلی «سیاست حریم خصوصی» را لمس یا کلیک کنید تا صفحهٔ sinahm.de در مرورگر باز شود. هنگام بازی، Menu و سپس Pause را لمس کنید یا Escape را روی صفحه‌کلید بزنید. خواندن صفحه به اینترنت و در دسترس بودن صفحهٔ وب نیاز دارد. برای ادامه به اپ برگردید؛ این پیوند وظیفه نیست و پیشرفت را تغییر نمی‌دهد.
+
+Tap or click Privacy policy in the main menu to open the page on sinahm.de in your browser. During play, tap Menu then Pause, or press Escape on a keyboard. Reading requires internet access and an available hosted page. Return to the app to continue; this link is not a task and does not change progress.
+
+Im Hauptmenü Privacy policy antippen oder anklicken, um die Seite auf sinahm.de im Browser zu öffnen. Im Spiel Menu und dann Pause antippen oder Escape drücken. Zum Lesen sind Internet und eine erreichbare Webseite erforderlich. Zum Fortsetzen zur App zurückkehren; der Link ist keine Aufgabe und verändert den Fortschritt nicht.
+
 ## شناسایی اشیا / Naming objects / Gegenstände benennen
 
-برای دیدن و شنیدن نام، روی همان شیء نزدیک دو بار سریع بزنید یا دوبار کلیک کنید؛ یا به آن اشاره کنید و ANHÖREN / F را بزنید. یک لمس نام را فعال نمی‌کند. پیام «نزدیک‌تر شوید» با لمس بیرون آن بسته می‌شود. در آخرین بخش آموزش کنترل‌ها نیز دوبار لمس/کلیک روی شیء نزدیک را تمرین می‌کنید.
+برای دیدن و شنیدن نام، روی همان شیء نزدیک دو بار سریع بزنید یا دوبار کلیک کنید؛ یا به آن اشاره کنید و ANHÖREN / F را بزنید. یک لمس نام را فعال نمی‌کند. پیام «نزدیک‌تر شوید» با لمس بیرون آن بسته می‌شود. در قدم نام‌شنیدنِ راهنمای «قدم‌های اول» نیز می‌توانید دوبار لمس/کلیک روی قاشق را تمرین کنید.
 
-To see and hear a name, quickly double-tap or double-click the same nearby object, or aim at it and use ANHÖREN / F. A single tap does not name it. Tap outside the move-closer message to dismiss it. The last controls-practice step also rehearses double-tapping/clicking a nearby object.
+To see and hear a name, quickly double-tap or double-click the same nearby object, or aim at it and use ANHÖREN / F. A single tap does not name it. Tap outside the move-closer message to dismiss it. The naming step of the First steps guide also lets you rehearse double-tapping/clicking the spoon.
 
-Um einen Namen zu sehen und zu hören, denselben nahen Gegenstand zweimal kurz antippen oder doppelt anklicken; alternativ anvisieren und ANHÖREN / F verwenden. Einmaliges Antippen benennt ihn nicht. Die Näherkommen-Meldung durch Antippen außerhalb schließen. Der letzte Einführungsschritt übt ebenfalls das doppelte Antippen/Anklicken eines nahen Gegenstands.
+Um einen Namen zu sehen und zu hören, denselben nahen Gegenstand zweimal kurz antippen oder doppelt anklicken; alternativ anvisieren und ANHÖREN / F verwenden. Einmaliges Antippen benennt ihn nicht. Die Näherkommen-Meldung durch Antippen außerhalb schließen. Im Benennungsschritt der Anleitung „Erste Schritte“ lässt sich auch das doppelte Antippen/Anklicken des Löffels üben.
 
 نزدیک پنجره، روی شیء قابل‌دیدنِ باغ دوبار لمس یا کلیک کنید، یا هدف بگیرید و ANHÖREN / F را بزنید تا نام همان شیء گفته شود. قاب و لبهٔ پنجره همچنان نام خود را دارند؛ دیوار و موانع جلوی شناسایی را می‌گیرند. اشیای باغ قابل برداشتن نیستند و وظیفهٔ تازه‌ای اضافه نمی‌کنند.
 
@@ -88,11 +96,11 @@ Um einen Gegenstand auf ein erreichbares hohes Regalbrett zurückzulegen, dessen
 
 ## مرحلهٔ ۰ / Stage 0 / Stufe 0
 
-پس از انتخاب زبان، تمرین عملیِ کنترل‌ها را انجام دهید: حرکت، نزدیک‌شدن به میز، هدف‌گیری و نام‌شنیدن قاشق، برداشتن، چرخاندن و گذاشتن آن، و سپس نام‌شنیدن یک وسیلهٔ نزدیک. این تمرین از مسیر ۴۲۸وظیفه‌ای جداست؛ Skip شما را به درس برمی‌گرداند و وظیفه‌ای را کامل نمی‌کند.
+پس از انتخاب زبان، راهنمای «قدم‌های اول» در آشپزخانه شروع می‌شود و هفت قدم کوتاه دارد: با کشیدن سمت راست صفحه (یا حرکت ماوس) به اطراف نگاه کنید، با جوی‌استیک (یا W A S D) چند قدم راه بروید، به سمت میز بروید و نشانهٔ وسط صفحه را روی قاشقِ مشخص‌شده با حلقهٔ سبز بیاورید، با ANHÖREN / F یا دو بار لمس/کلیک روی قاشق نامش را بشنوید، آن را با AUFHEBEN / E بردارید، با DREHEN / R بچرخانید و با ABLEGEN / G دوباره روی میز بگذارید. هر قدم فقط با انجام همان کار جلو می‌رود. در پایان «Start lesson» درس را شروع می‌کند. راهنما بعداً هم از منو با «How to play» باز می‌شود. این تمرین از مسیر ۴۲۸وظیفه‌ای جداست؛ Skip شما را به درس برمی‌گرداند و وظیفه‌ای را کامل نمی‌کند.
 
-After selecting a support language, practise movement, approaching the table, aiming at and naming the spoon, picking it up, rotating and placing it, then naming a nearby object. This practice is separate from the 428-task course. Skip returns to the lesson without completing a task.
+After selecting a support language, the First steps guide starts in the kitchen with seven short steps: look around by dragging the right side of the screen (or moving the mouse), take a few steps with the joystick (or W A S D), walk to the table and put the centre mark on the spoon highlighted by a green ring, hear its name with ANHÖREN / F or by double-tapping/clicking the spoon, pick it up with AUFHEBEN / E, turn it with DREHEN / R and put it back on the table with ABLEGEN / G. Each step advances only when you do that action. At the end, Start lesson begins the course. You can open the guide again later from the menu with How to play. This practice is separate from the 428-task course. Skip returns to the lesson without completing a task.
 
-Nach der Sprachwahl Bewegung, Annäherung an den Tisch, Anvisieren und Benennen des Löffels, Aufheben, Drehen und Ablegen sowie das Benennen eines nahen Gegenstands üben. Diese Übung liegt außerhalb des Lernpfads mit 428 Aufgaben. Skip führt ohne Aufgabenabschluss zur Lektion zurück.
+Nach der Sprachwahl beginnt in der Küche die Anleitung „Erste Schritte“ mit sieben kurzen Schritten: durch Ziehen auf der rechten Bildschirmseite (oder mit der Maus) umschauen, mit dem Joystick (oder W A S D) ein paar Schritte gehen, zum Tisch gehen und die Mittelmarkierung auf den grün umrandeten Löffel richten, seinen Namen mit ANHÖREN / F oder durch doppeltes Antippen/Anklicken des Löffels hören, ihn mit AUFHEBEN / E aufheben, mit DREHEN / R drehen und mit ABLEGEN / G wieder auf den Tisch legen. Jeder Schritt geht erst mit der passenden Handlung weiter. Am Ende startet „Start lesson“ die Lektion. Über „How to play“ im Menü lässt sich die Anleitung später erneut öffnen. Diese Übung liegt außerhalb des Lernpfads mit 428 Aufgaben. Skip führt ohne Aufgabenabschluss zur Lektion zurück.
 
 ## مسیر درسی / Course sequence / Lernpfad
 

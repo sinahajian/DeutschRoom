@@ -110,9 +110,9 @@ public sealed partial class RoomExperience
         noticeHintStyle.normal.textColor=UiMuted;
         Rect area=UIArea;
         float width=Mathf.Min(570,area.width-40),padding=24,textWidth=width-padding*2-18;
-        float germanHeight=noticeMainStyle.CalcHeight(new GUIContent(player.Learning.TaskSpeech),textWidth);
+        float germanHeight=TextHeight(noticeMainStyle,player.Learning.TaskSpeech,textWidth);
         string translated=SupportLanguages.Bilingual?SupportLayout(TaskSupportSource,noticeTranslationStyle,textWidth):"";
-        float translationHeight=translated.Length==0?0:noticeTranslationStyle.CalcHeight(new GUIContent(translated),textWidth);
+        float translationHeight=translated.Length==0?0:TextHeight(noticeTranslationStyle,translated,textWidth);
         float supportHeight=translationHeight==0?0:translationHeight+55;
         float contentHeight=germanHeight+supportHeight;
         float height=Mathf.Min(contentHeight+112,Mathf.Min(420,Mathf.Max(150,area.height-160)));

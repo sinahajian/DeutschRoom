@@ -25,14 +25,14 @@ for step in lessons['controlsPractice']:
     for key in ('title', 'englishInstruction', 'touchHelp', 'keyboardHelp'):
         assert step[key] in entries, (step['id'], key)
 # First-time instructions should describe the action, not expose distance gates.
-assert len(lessons['controlsPractice']) == 8
+assert len(lessons['controlsPractice']) == 7
 for step in lessons['controlsPractice']:
     for key in ('title','englishInstruction','touchHelp','keyboardHelp'):
         source = step[key]
         assert not re.search(r'0[.,]65|0[.,]6|metres|meters', source, re.I), source
         for language in ('fa','ar','uk'):
             assert 'آموزش عملی' not in entries[source][language]
-assert lessons['controlsPractice'][-1]['id'] == 'CTRL-EXPLORE'
+assert [s['id'] for s in lessons['controlsPractice']] == ['CTRL-LOOK','CTRL-MOVE','CTRL-SPOON','CTRL-NAME','CTRL-PICKUP','CTRL-ROTATE','CTRL-PLACE']
 overrides = json.loads((root / 'Tools/Localization/ReviewedOverrides.json').read_text())
 for source, translations in overrides.items():
     assert all(entries[source][language] == value for language, value in translations.items()), source

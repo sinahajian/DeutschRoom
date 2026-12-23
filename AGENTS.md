@@ -101,7 +101,9 @@ Single pointer taps/clicks do not name objects. Two short taps/clicks on the sam
 resolved nearby owner name it; aiming and ANHÖREN/F remain available. Dragging,
 holding, cancellation, UI use and switching objects must not form a name pair.
 A fresh outside press dismisses the move-closer feedback without activating
-anything behind it. Keep the final controls-practice instructions consistent.
+anything behind it. The First steps guide (HandsOnTutorial, 7 controlsPractice
+steps: look, move, spoon, name, pickup, rotate, place) teaches double-tap naming in
+its name step; keep its texts, translations and validators consistent.
 
 
 ## Scene installation lifecycle
@@ -145,6 +147,28 @@ Never mark doors, glass, frames, pickups or other moving objects static, and do
 not enable static batching (help proxies and runtime code read original meshes).
 Voice clips import as Compressed In Memory (Tools/Voice/generate.py) to avoid a
 decode hitch on first playback. Mobile shadows use 15 m and one cascade; PC 20 m.
+MobileFramePacing adapts URP renderScale on phones (in memory only), requests a
+60 Hz mode on 90/120 Hz Android panels, keeps the screen awake and lightens bloom.
+DeviceQualityRules picks a Low/Medium/High phone tier from RAM and CPU cores
+(Low: no MSAA/bloom, hard 512 shadows at 10 m, lighter mirror); a phone still slow
+at the minimum render scale drops one tier and stores that cap in PlayerPrefs until
+the installed build changes (Application.version plus the Android versionCode that CI increments). Desktop/Editor keep the authored settings.
+Android stays on OpenGL ES 3 only (Vulkan caused a black screen on one phone).
+The minimap bakes static floors/walls into one texture; the mirror renders only
+with line of sight to its glass.
 Adjacent kitchen doors hinged on a shared edge open less so they never intersect:
 sink right/prep left 70°, wall cabinets 01–03 inner doors 85°. The juice carton
 parts are scaled by KitchenContentBuilder.JuiceScale to fit the top fridge shelf.
+
+
+## Runtime robustness notes
+
+OnDestroy restore logic (poses, activation, practice state) must check
+SceneTeardown.InProgress(this) and only release owned assets during scene unload or
+quit. Lesson highlight materials come from LessonMarkerMaterial (null-safe fallback).
+LearningProgress sets its PlayerPrefs value immediately but batches PlayerPrefs.Save
+(3 s, plus pause/quit/disable). Startup loads SampleScene with allowSceneActivation
+false while the version check runs; activation waits for the check, so a forced update
+still blocks play. Room lights stay realtime because players switch them; mobile tiers
+limit per-object lights instead. Voice clips import at Vorbis 60% (mono 24 kHz sources).
+

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -38,6 +39,7 @@ public sealed partial class RoomExperience : MonoBehaviour
     public Rect CasePageButtonRect(int index) => new Rect(GrammarPanel.x+12+index*(GrammarPanel.width-24)/3,GrammarPanel.y+242,(GrammarPanel.width-36)/3,44);
     private bool entered;
     private bool settingsOpen, resetConfirmation;
+    public const string PrivacyPolicyUrl = "https://sinahm.de/deutschroom-privacy.html";
     private const string TutorialSeenKey = "DeutschRoom.ControlsTutorial.v1";
     private const string HandsOnSeenKey = "DeutschRoom.HandsOnTutorial.v1";
     private bool tutorialOpen, tutorialAutoPending;
@@ -59,6 +61,25 @@ public sealed partial class RoomExperience : MonoBehaviour
     private GUIStyle title, subtitle, button, nameStyle, partNameStyle, small, taskNumber;
     private GUIStyle tutorialTitle, tutorialBody, tutorialLead, tutorialMeta, answerChoice;
     private readonly GUIContent tutorialBodyContent = new GUIContent(), tutorialLeadContent = new GUIContent();
+    private readonly GUIContent handsOnTitle = new GUIContent(), handsOnName = new GUIContent();
+    // GUI text measurement is costly on phones and the HUD repeats it on every GUI event.
+    private readonly GUIContent measured = new GUIContent();
+    private readonly Dictionary<(GUIStyle style,Font font,int size,int width,string text),float> measuredHeights =
+        new Dictionary<(GUIStyle,Font,int,int,string),float>();
+    private float TextHeight(GUIStyle style, string text, float width)
+    {
+        var key=(style,style.font,style.fontSize,Mathf.RoundToInt(width),text ?? "");
+        if (measuredHeights.TryGetValue(key,out float height)) return height;
+        if (measuredHeights.Count>=256) measuredHeights.Clear();
+        measured.text=text;
+        return measuredHeights[key]=style.CalcHeight(measured,width);
+    }
+    private bool handsOnCacheValid, handsOnCachedTouch;
+    private HandsOnTutorial.PracticeStep handsOnCachedStep;
+    private SupportLanguage handsOnCachedLanguage;
+    private float handsOnCachedWidth;
+    private string handsOnCachedName;
+    private float handsOnTitleHeight, handsOnBodyHeight, handsOnNameHeight;
     private float transitionElapsed = 100;
     private int transitionStage;
     private bool transitionComplete;
@@ -403,7 +424,7 @@ public sealed partial class RoomExperience : MonoBehaviour
         if (!entered) Begin(); else SetMenu(false);
         settingsOpen = mapExpanded = quickMenuOpen = false;
         if (HandsOn == null) HandsOn = gameObject.AddComponent<HandsOnTutorial>();
-        tutorialScroll = Vector2.zero; handsOnRenderedStep = -1;
+        tutorialScroll = Vector2.zero; handsOnRenderedStep = -1; handsOnCacheValid = false;
         if (!HandsOn.Begin(player)) { OpenControlsReference(); return; }
         PlayerPrefs.SetInt(HandsOnSeenKey, 1); PlayerPrefs.Save();
         Time.timeScale = previousTimeScale > 0 ? previousTimeScale : 1;
@@ -460,23 +481,32 @@ public sealed partial class RoomExperience : MonoBehaviour
         UiSurfaceBox(card,true);
         SupportLabel(new Rect(card.x+16,card.y+10,card.width-32,24),
             SupportStageNumber(Mathf.Min((int)HandsOn.Step+1,HandsOn.StepCount))+" / "+SupportStageNumber(HandsOn.StepCount),false,false);
-        string heading=HandsOn.Complete?"You're ready!":HandsOn.Instruction.title;
-        string text=HandsOn.Complete?"Nice work! You can now explore the room and start your lesson.":
-            SupportLanguages.Text(HandsOn.Instruction.englishInstruction)+"\n\n"+SupportLanguages.Text(controls.UsesTouch?HandsOn.Instruction.touchHelp:HandsOn.Instruction.keyboardHelp);
         var localizedStyle=SupportStyle();
         float textWidth=card.width-68;
-        string titleText=SupportLayout(heading,localizedStyle,textWidth);
-        tutorialBodyContent.text=SupportLayout(text,localizedStyle,textWidth,HandsOn.Complete);
+        // Text, layout and heights change only with the step, language, input mode or name.
+        var language=SupportLanguages.Selected;
+        if (!handsOnCacheValid || handsOnCachedStep!=HandsOn.Step || handsOnCachedLanguage!=language ||
+            handsOnCachedTouch!=controls.UsesTouch || handsOnCachedWidth!=textWidth || !ReferenceEquals(handsOnCachedName,HandsOn.GermanName))
+        {
+            handsOnCacheValid=true; handsOnCachedStep=HandsOn.Step; handsOnCachedLanguage=language;
+            handsOnCachedTouch=controls.UsesTouch; handsOnCachedWidth=textWidth; handsOnCachedName=HandsOn.GermanName;
+            string heading=HandsOn.Complete?"You're ready!":HandsOn.Instruction.title;
+            string text=HandsOn.Complete?"Nice work! You can now explore the room and start your lesson.":
+                SupportLanguages.Text(HandsOn.Instruction.englishInstruction)+"\n\n"+SupportLanguages.Text(controls.UsesTouch?HandsOn.Instruction.touchHelp:HandsOn.Instruction.keyboardHelp);
+            handsOnTitle.text=SupportLayout(heading,localizedStyle,textWidth);
+            tutorialBodyContent.text=SupportLayout(text,localizedStyle,textWidth,HandsOn.Complete);
+            handsOnName.text=HandsOn.GermanName;
+            handsOnTitleHeight=localizedStyle.CalcHeight(handsOnTitle,textWidth);
+            handsOnBodyHeight=localizedStyle.CalcHeight(tutorialBodyContent,textWidth);
+            handsOnNameHeight=string.IsNullOrEmpty(handsOnName.text)?0:nameStyle.CalcHeight(handsOnName,textWidth)+14;
+        }
         // All copy shares one measured scroll area, so heading/name/body cannot overlap.
         Rect viewport=HandsOnTextViewport;
-        float headingHeight=localizedStyle.CalcHeight(new GUIContent(titleText),textWidth);
-        float bodyHeight=localizedStyle.CalcHeight(tutorialBodyContent,textWidth);
-        string name=HandsOn.GermanName;
-        float nameHeight=string.IsNullOrEmpty(name)?0:nameStyle.CalcHeight(new GUIContent(name),textWidth)+14;
+        float headingHeight=handsOnTitleHeight, bodyHeight=handsOnBodyHeight, nameHeight=handsOnNameHeight;
         float height=headingHeight+16+bodyHeight+nameHeight;
         tutorialScroll=GUI.BeginScrollView(viewport,tutorialScroll,new Rect(0,0,textWidth,Mathf.Max(height,viewport.height)));
-        GUI.Label(new Rect(0,0,textWidth,headingHeight),titleText,localizedStyle);
-        if(nameHeight>0) GUI.Label(new Rect(0,headingHeight+12,textWidth,nameHeight-14),name,nameStyle);
+        GUI.Label(new Rect(0,0,textWidth,headingHeight),handsOnTitle,localizedStyle);
+        if(nameHeight>0) GUI.Label(new Rect(0,headingHeight+12,textWidth,nameHeight-14),handsOnName,nameStyle);
         GUI.Label(new Rect(0,headingHeight+16+nameHeight,textWidth,bodyHeight),tutorialBodyContent,localizedStyle);
         GUI.EndScrollView();
         float progress=(float)(int)HandsOn.Step/HandsOn.StepCount;
@@ -517,7 +547,7 @@ public sealed partial class RoomExperience : MonoBehaviour
             bool touch = controls.UsesTouch;
             switch (tutorialPage)
             {
-                case 0: return "New here? Choose How to play in the menu. We'll show you around, one step at a time. You can leave the guide and come back later. This reference is paused; use Next, Back or Skip. Your first tasks keep the screen simple: the name-listening button appears after one completed task, the map after three, and the part-name button after five. Move, look, pick up, place and the menu remain available from the start. Rotate appears when you carry an object. Tutorials show their own controls. Keyboard shortcuts remain available. Open DeutschRoom using the house icon with the DE speech bubble; in a browser, the same icon appears on the tab. When you are online, the illustrated loading screen checks your version before preparing the home and opening the menu. A forced update blocks play: tap or click Update öffnen (or press Enter) to open the download page, install the update, then tap or click Erneut prüfen. An optional update shows Update öffnen and Später; choose Später (or press Enter when there is no download link) to keep playing. Without internet, nothing is shown and the game starts normally. Progress is kept.";
+                case 0: return "New here? Choose How to play in the menu. We'll show you around, one step at a time. You can leave the guide and come back later. The guide has seven short steps: look around, walk, find the spoon, hear its name, pick it up, turn it and put it back. This reference is paused; use Next, Back or Skip. Your first tasks keep the screen simple: the name-listening button appears after one completed task, the map after three, and the part-name button after five. Move, look, pick up, place and the menu remain available from the start. Rotate appears when you carry an object. Tutorials show their own controls. Keyboard shortcuts remain available. Open DeutschRoom using the house icon with the DE speech bubble; in a browser, the same icon appears on the tab. When you are online, the illustrated loading screen checks your version before preparing the home and opening the menu. A forced update blocks play: tap or click Update öffnen (or press Enter) to open the download page, install the update, then tap or click Erneut prüfen. An optional update shows Update öffnen and Später; choose Später (or press Enter when there is no download link) to keep playing. Without internet, nothing is shown and the game starts normally. Progress is kept.";
                 case 1: return "Look around by dragging the right side of the screen or moving the mouse. The mark in the middle helps you point at things. You can look around next to walls normally; the camera keeps nearby walls visible automatically, with no extra touch gesture or key. Look down to see your character’s feet, hands and the outside of the body. Your view stays outside the torso automatically. Look in the bathroom mirror to see the whole character. Your character’s steps follow your movement, including moving backwards and sideways. No extra buttons are needed. Each walking or running footfall plays one short sound, including backwards and sideways. It stops while stationary, blocked, paused, sitting or lying; no extra control is needed.";
                 case 2: return "To sit, swipe down and hold briefly. Let go and repeat to lie down; swipe up and hold to get up. While sitting or lying, tap the small AUFSTEHEN icon above the movement joystick to stand directly. Lying is face down with a forward view. On a keyboard, use C to sit or lie down and X to get up one posture at a time. Move away from low furniture if you cannot stand.";
                 case 3: return "Look at a nearby object and tap AUFHEBEN to pick it up, or press E. The same button opens and closes doors and drawers. Room and microwave doors make a sound when they start opening. You can carry one thing at a time. Your hand holds the object automatically; cutlery is held by its handle. To turn a tap on or off, aim at its control and tap BENUTZEN or press E. Water gradually fills the sink while the tap runs and drains after you turn it off. Use BENUTZEN or E on the cistern control to flush; wait for its water and tank animation to finish before flushing again. Use the same control on the toilet lid to open or close it. Aim at the shower mixer and tap BENUTZEN or press E to toggle it. Spray falls and water collects inside the tray, then drains after switching off. Pausing freezes the spray and water level. These visuals alone do not complete tasks. You hear running water near either sink while its tap is on; it stops when the tap is closed or the game is paused. Cabinet and wardrobe doors share separate opening and closing sounds; use the interaction button or E. The shower plays a loop only while its mixer is on; use BENUTZEN or E. Closing room doors, the fridge and sliding drawers have matching effects; microwave and washer doors share their sounds. Light switches click when used, and the hood hums only while on. Pausing pauses these effects.";
@@ -537,7 +567,7 @@ public sealed partial class RoomExperience : MonoBehaviour
                 case 17: return touch ? "Tap Menu to open Pause and Musik. Tap anywhere outside these options to close the quick menu; that tap only closes it." : "Tap or click Menu to open the quick controls for Pause and Musik. Hold Alt to use the mouse pointer. Tap or click anywhere outside these options to close the quick menu; that press only closes it.";
                 case 18: return touch ? "Tap Pause to open the main menu. The world pauses; Start / Continue resumes." : "Choose Pause to open the main menu. On a keyboard, Escape also pauses. Pausing freezes movement and world animation; Start / Continue resumes.";
                 case 19: return "Open Menu and tap or click Music on / Music off to toggle background music separately from the spoken German instructions. The label uses your selected support language, and your choice is saved.";
-                case 20: return "Settings changes your support language, bilingual display, text/voice mode and sound tests. Translation starts enabled; every 50 completed tasks you can choose again. Wrong-object feedback also shows your selected translation below German when bilingual display is enabled; it does not reveal the correct object. Instructions appear briefly in the centre with translation below German, then fade together. Tap the small task-number card to repeat; on desktop hold Alt and click it. The hallway wall clock automatically shows the local time of your device; no setting or tap is needed. It stays in sync when you return to the game. Reading the time does not complete a task. Progress saves locally. Start / Continue resumes; restarting asks for confirmation. How to play and Controls reference replay training in your selected language.";
+                case 20: return "Settings changes your support language, bilingual display, text/voice mode and sound tests. Translation starts enabled; every 50 completed tasks you can choose again. Wrong-object feedback also shows your selected translation below German when bilingual display is enabled; it does not reveal the correct object. Instructions appear briefly in the centre with translation below German, then fade together. Tap the small task-number card to repeat; on desktop hold Alt and click it. The hallway wall clock automatically shows the local time of your device; no setting or tap is needed. It stays in sync when you return to the game. Reading the time does not complete a task. Progress saves locally. Start / Continue resumes; restarting asks for confirmation. How to play and Controls reference replay training in your selected language. Open the main menu and tap or click Privacy policy to open the policy on sinahm.de in your browser. During play, tap Menu then Pause, or press Escape on a keyboard. Reading the web page requires internet access. Return to the app to continue; opening the policy does not change progress.";
                 default: return "";
             }
         }
@@ -688,7 +718,7 @@ public sealed partial class RoomExperience : MonoBehaviour
         string heading=SupportLayout(tutorialTitles[tutorialPage],referenceStyle,textWidth);
         tutorialLeadContent.text=SupportLayout(TutorialAction,referenceStyle,textWidth);
         tutorialBodyContent.text=SupportLayout(TutorialText,referenceStyle,textWidth);
-        float headingHeight=referenceStyle.CalcHeight(new GUIContent(heading),textWidth);
+        float headingHeight=TextHeight(referenceStyle,heading,textWidth);
         float leadHeight=referenceStyle.CalcHeight(tutorialLeadContent,textWidth);
         float bodyHeight=referenceStyle.CalcHeight(tutorialBodyContent,textWidth);
         float height=headingHeight+12+leadHeight+12+bodyHeight;
@@ -789,7 +819,7 @@ public sealed partial class RoomExperience : MonoBehaviour
                 float top = Mathf.Max(8, (area.height - viewportHeight) / 2);
                 menuTextViewport=new Rect(0,top,area.width,viewportHeight);
                 menuScroll = GUI.BeginScrollView(menuTextViewport, menuScroll,
-                    new Rect(0, 0, area.width - 20, 472));
+                    new Rect(0, 0, area.width - 20, 524));
                 x -= 10;
                 float y = 0;
                 Fill(new Rect(area.width / 2 - 38, y, 56, 4), mint);
@@ -805,6 +835,8 @@ public sealed partial class RoomExperience : MonoBehaviour
                 if (MenuButton(new Rect(x, y + 212, width, 44), SupportLanguages.Text("How to play"))) OpenTutorial();
                 if (MenuButton(new Rect(x, y + 368, width, 44), SupportLanguages.Text("Controls reference"))) OpenControlsReference();
                 if (MenuButton(new Rect(x, y + 420, width, 44), SupportLanguages.Text("Restart course"))) resetConfirmation=true;
+                if (MenuButton(new Rect(x, y + 472, width, 44), SupportLanguages.Text("Privacy policy")))
+                    Application.OpenURL(PrivacyPolicyUrl);
                 GUI.EndScrollView();
                 GUI.enabled=menuEnabled;
                 if(resetConfirmation)
@@ -877,7 +909,7 @@ public sealed partial class RoomExperience : MonoBehaviour
                 if (caseTextStyle == null) caseTextStyle = new GUIStyle(subtitle) { fontSize = 17, alignment = TextAnchor.UpperLeft, richText = false };
                 caseTextViewport = new Rect(GrammarPanel.x+14,GrammarPanel.y+44,GrammarPanel.width-28,184);
                 float caseWidth = caseTextViewport.width - 20;
-                float caseHeight = Mathf.Max(caseTextViewport.height, caseTextStyle.CalcHeight(new GUIContent(session.CurrentCasePage), caseWidth));
+                float caseHeight = Mathf.Max(caseTextViewport.height, TextHeight(caseTextStyle, session.CurrentCasePage, caseWidth));
                 caseTextScroll = GUI.BeginScrollView(caseTextViewport, caseTextScroll, new Rect(0,0,caseWidth,caseHeight));
                 GUI.Label(new Rect(0,0,caseWidth,caseHeight),session.CurrentCasePage,caseTextStyle);
                 GUI.EndScrollView();
@@ -898,7 +930,7 @@ public sealed partial class RoomExperience : MonoBehaviour
                 {
                     Rect choiceRect=GrammarChoiceRect(i);UiSurfaceBox(choiceRect,choiceRect.Contains(Event.current.mousePosition));
                     string choice=controls.UsesTouch?choices[i]:(i+1)+" · "+choices[i];var style=answerChoice;style.fontSize=small.fontSize;
-                    while(style.fontSize>10&&style.CalcHeight(new GUIContent(choice),choiceRect.width)>choiceRect.height-4)style.fontSize--;
+                    while(style.fontSize>10&&TextHeight(style,choice,choiceRect.width)>choiceRect.height-4)style.fontSize--;
                     GUI.Label(choiceRect,choice,style);
                 }
             }
@@ -982,8 +1014,8 @@ public sealed partial class RoomExperience : MonoBehaviour
         float textWidth = width - 46;
         string source = GermanLessonSpeech.FeedbackEnglish(text);
         string translated = SupportLanguages.Bilingual && source != null ? SupportLayout(source, feedbackSupportStyle, textWidth) : "";
-        float germanHeight = feedbackGermanStyle.CalcHeight(new GUIContent(text), textWidth);
-        float translationHeight = translated.Length == 0 ? 0 : feedbackSupportStyle.CalcHeight(new GUIContent(translated), textWidth) + 16;
+        float germanHeight = TextHeight(feedbackGermanStyle, text, textWidth);
+        float translationHeight = translated.Length == 0 ? 0 : TextHeight(feedbackSupportStyle, translated, textWidth) + 16;
         float contentHeight = germanHeight + translationHeight;
         float top = ShowMapTools && area.width < 700 ? MinimapRect.yMax + 10 : 94;
         float bottom = area.height - 24;
@@ -1012,7 +1044,7 @@ public sealed partial class RoomExperience : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (HandsOnActive) HandsOn.Finish();
+        if (HandsOnActive && !SceneTeardown.InProgress(this)) HandsOn.Finish();
         if (actionCircle != null) Destroy(actionCircle);
         if (player != null && player.Learning != null) player.Learning.TaskChanged -= ShowStageTransition;
         if (MenuOpen || tutorialOpen) Time.timeScale = previousTimeScale;

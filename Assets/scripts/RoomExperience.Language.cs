@@ -33,6 +33,12 @@ public sealed partial class RoomExperience
         GUI.Label(rect, SupportLayout(source, style, rect.width, translate), style);
     }
     private bool SupportButton(Rect rect,string source,bool primary=false) => MenuButton(rect,SupportLanguages.Text(source),primary);
+    private readonly GUIStyle[] languageButtonStyles = new GUIStyle[4];
+    private GUIStyle LanguageButtonStyle(SupportLanguage language)
+    {
+        int i=(int)language;
+        return languageButtonStyles[i] ??= new GUIStyle(button) { font = SupportLanguages.FontFor(language), fontStyle = FontStyle.Normal };
+    }
     private void DrawLanguageChoice(Rect area)
     {
         Fill(area, panel);
@@ -42,7 +48,7 @@ public sealed partial class RoomExperience
         for (int i=0;i<4;i++)
         {
             var language = (SupportLanguage)i;
-            var style = new GUIStyle(button) { font = SupportLanguages.FontFor(language), fontStyle = FontStyle.Normal };
+            var style = LanguageButtonStyle(language);
             string caption = SupportLanguages.Names[i];
             bool rtl = i==0 || i==2;
             caption = SupportTextLayout.Wrap(caption,style,width-24,rtl);
@@ -157,7 +163,7 @@ public sealed partial class RoomExperience
         for (int i=0;i<4;i++)
         {
             var language=(SupportLanguage)i;
-            var style=new GUIStyle(button) { font=SupportLanguages.FontFor(language),fontStyle=FontStyle.Normal };
+            var style=LanguageButtonStyle(language);
             Rect rect=new Rect(0,48+i*48,width,42);
             UiSurfaceBox(rect,language==SupportLanguages.Selected);
             if(language==SupportLanguages.Selected)UiCheck(new Rect(rect.x+16,rect.center.y-8,18,16),UiAccent);

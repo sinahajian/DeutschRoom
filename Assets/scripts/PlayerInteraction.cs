@@ -117,12 +117,13 @@ public sealed class PlayerInteraction : MonoBehaviour
             return;
         }
 
-        Physics.SyncTransforms();
+        // No per-frame Physics.SyncTransforms: movers that matter (doors, lids, placed and
+        // scenario items) sync when they move, and the physics step syncs everything else.
         hasHit = RaycastWorld(new Ray(playerCamera.position, playerCamera.forward), interactionDistance, out focusHit);
         focusedPart = hasHit ? focusHit.collider.GetComponentInParent<VocabularyPart>() : null;
         focused = hasHit ? focusHit.collider.GetComponentInParent<KitchenInteractable>() : null;
         outdoorTarget = hasHit ? OutdoorTarget(new Ray(playerCamera.position, playerCamera.forward), focusHit) : null;
-        if (!controls.UsesTouch && GameInput.GetKeyDown(Key.F) && (focused != null || focusedPart != null))
+        if (!controls.UsesTouch && GameInput.GetKeyDown(Key.F) && (focused != null || focusedPart != null || outdoorTarget != null))
         {
             if (GameInput.GetKey(Key.LeftShift) || GameInput.GetKey(Key.RightShift)) IdentifyFocusedPart();
             else IdentifyFocused();
@@ -372,10 +373,25 @@ public sealed class PlayerInteraction : MonoBehaviour
 
     private void OnDisable() => CancelCarry();
 
+    // All eight key-hint combinations, built once instead of concatenated per GUI event.
+    private static readonly string[] KeyPrompts = BuildKeyPrompts();
+    private static string[] BuildKeyPrompts()
+    {
+        var prompts = new string[8];
+        for (int flags = 0; flags < 8; flags++)
+        {
+            string prompt = "Esc · Menü";
+            if ((flags & 1) != 0) prompt = "E · Benutzen    " + prompt;
+            if ((flags & 2) != 0) prompt = "G · Ablegen    " + prompt;
+            if ((flags & 4) != 0) prompt = "R · Drehen    " + prompt;
+            prompts[flags] = prompt;
+        }
+        return prompts;
+    }
+
     private void OnGUI()
     {
         if (StartupLoadingScreen.IsVisible) return;
-        var experience = GetComponent<RoomExperience>();
         if (experience != null && (experience.MenuOpen || experience.ModalOpen)) return;
         if (playerCamera == null || (controls != null && controls.UsesTouch))
             return;
@@ -390,10 +406,7 @@ public sealed class PlayerInteraction : MonoBehaviour
             return;
         }
         GUI.Label(new Rect(Screen.width / 2f - 5f, Screen.height / 2f - 12f, 20f, 24f), "+");
-        string prompt = "Esc · Menü";
-        if (CanUseFocused) prompt = "E · Benutzen    " + prompt;
-        if (HeldItem != null && !placing) prompt = "G · Ablegen    " + prompt;
-        if (HeldItem != null && CanRotateHeld) prompt = "R · Drehen    " + prompt;
-        GUI.Box(new Rect(Screen.width / 2f - 290f, Screen.height - 65f, 580f, 45f), prompt, promptStyle);
+        int flags = (CanUseFocused ? 1 : 0) | (HeldItem != null && !placing ? 2 : 0) | (HeldItem != null && CanRotateHeld ? 4 : 0);
+        GUI.Box(new Rect(Screen.width / 2f - 290f, Screen.height - 65f, 580f, 45f), KeyPrompts[flags], promptStyle);
     }
 }

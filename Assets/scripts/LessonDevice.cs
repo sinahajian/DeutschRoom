@@ -46,8 +46,7 @@ public sealed class LessonDevice : KitchenInteractable
         ClearFlow();
         effect = new GameObject("LessonDeviceEffect") { hideFlags = HideFlags.DontSave };
         effect.transform.SetParent(transform, true);
-        var template = Resources.Load<Material>("Lessons/PlacementZone");
-        effectMaterial = new Material(template) { hideFlags = HideFlags.DontSave };
+        effectMaterial = LessonMarkerMaterial.Instance();
         effectMaterial.color = hood ? new Color(.7f,.9f,.82f) : new Color(.25f,.72f,1);
         var line = effect.AddComponent<LineRenderer>(); line.sharedMaterial = effectMaterial;
         line.useWorldSpace = true; line.positionCount = 2; line.SetPositions(new[] { from, to });
@@ -104,5 +103,9 @@ public sealed class LessonDevice : KitchenInteractable
         if (effect != null) { effect.SetActive(false); Destroy(effect); effect = null; }
         if (effectMaterial != null) { Destroy(effectMaterial); effectMaterial = null; }
     }
-    private void OnDestroy() => ClearFlow();
+    private void OnDestroy()
+    {
+        if (!SceneTeardown.InProgress(this)) { ClearFlow(); return; }
+        if (effectMaterial != null) Destroy(effectMaterial);
+    }
 }

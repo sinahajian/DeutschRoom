@@ -279,18 +279,18 @@
             {
               "fa": [
                 "۲",
-                "آموزش عملی",
-                "حرکت، نزدیک‌شدن به میز، یافتن و نام‌شنیدن قاشق، برداشتن، چرخاندن و گذاشتن"
+                "قدم‌های اول",
+                "هفت قدم: نگاه به اطراف، راه‌رفتن، یافتن و نام‌شنیدن قاشق، برداشتن، چرخاندن و گذاشتن"
               ],
               "en": [
                 "2",
-                "Hands-on introduction",
-                "Move, approach the table, find and identify the spoon, pick it up, rotate and place it"
+                "First steps guide",
+                "Seven steps: look around, walk, find and hear the spoon, pick it up, turn it and put it back"
               ],
               "de": [
                 "2",
-                "Praktische Einführung",
-                "Bewegen, zum Tisch gehen, Löffel finden und benennen, aufheben, drehen und ablegen"
+                "Erste Schritte",
+                "Sieben Schritte: umschauen, gehen, Löffel finden und hören, aufheben, drehen und zurücklegen"
               ]
             },
             {
@@ -1747,6 +1747,60 @@
         }
       ],
       "layout": "technical"
+    },
+    {
+      "title": {
+        "fa": "سیاست حریم خصوصی",
+        "en": "Privacy policy",
+        "de": "Datenschutzerklärung"
+      },
+      "kicker": {
+        "fa": "اطلاع از داده‌های بازی",
+        "en": "Understanding app data",
+        "de": "Informationen zu App-Daten"
+      },
+      "blocks": [
+        {
+          "type": "lead",
+          "text": {
+            "fa": "در منوی اصلی «سیاست حریم خصوصی» را لمس یا کلیک کنید تا صفحهٔ sinahm.de در مرورگر باز شود. خواندن صفحه به اینترنت و در دسترس بودن صفحهٔ وب نیاز دارد. بازکردن پیوند پیشرفت یا پاسخ وظیفه را تغییر نمی‌دهد.",
+            "en": "Tap or click Privacy policy in the main menu to open the page on sinahm.de in your browser. Reading requires an internet connection and an available hosted page. Opening the link does not change progress or answer a task.",
+            "de": "Im Hauptmenü Privacy policy antippen oder anklicken, um die Seite auf sinahm.de im Browser zu öffnen. Zum Lesen sind Internet und eine erreichbare Webseite erforderlich. Das Öffnen verändert weder den Fortschritt noch die Antwort auf eine Aufgabe."
+          }
+        },
+        {
+          "type": "h",
+          "text": {
+            "fa": "بازکردن و خواندن",
+            "en": "Open and read",
+            "de": "Öffnen und lesen"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fa": "هنگام بازی، Menu و سپس Pause را لمس کنید یا Escape را روی صفحه‌کلید بزنید. در منوی اصلی به پایین بروید و «سیاست حریم خصوصی» را انتخاب کنید. صفحه در مرورگر باز می‌شود؛ برای ادامهٔ بازی به اپ برگردید.",
+            "en": "During play, tap Menu then Pause, or press Escape on a keyboard. Scroll down in the main menu and choose Privacy policy. The page opens in your browser; return to the app to continue playing.",
+            "de": "Im Spiel Menu und dann Pause antippen oder Escape auf der Tastatur drücken. Im Hauptmenü nach unten scrollen und Privacy policy wählen. Die Seite öffnet sich im Browser; zum Weiterspielen zur App zurückkehren."
+          }
+        },
+        {
+          "type": "h",
+          "text": {
+            "fa": "اطلاعاتی که توضیح داده می‌شوند",
+            "en": "What the policy explains",
+            "de": "Was die Erklärung beschreibt"
+          }
+        },
+        {
+          "type": "p",
+          "text": {
+            "fa": "متن دربارهٔ ذخیرهٔ پیشرفت و تنظیمات روی دستگاه، درخواست آنلاین بررسی نسخه، داده‌های فنی Diagnostics فعال Unity، مدت نگهداری و راه تماس برای پرسش یا درخواست حریم خصوصی توضیح می‌دهد. صدای آموزشی ضبط‌شده است؛ خواندن سیاست یا شنیدن درس صدای شما را ضبط نمی‌کند.",
+            "en": "The text explains on-device progress and preferences, online version checks, technical data from enabled Unity Diagnostics, retention and how to contact the developer about privacy. Lesson narration is prerecorded; reading the policy or listening to a lesson does not record your voice.",
+            "de": "Der Text erläutert lokalen Fortschritt und Einstellungen, Online-Versionsprüfungen, technische Daten der aktivierten Unity Diagnostics, Aufbewahrung und Kontaktmöglichkeiten zum Datenschutz. Die Lernstimme ist vorab aufgenommen; das Lesen oder Anhören einer Lektion zeichnet Ihre Stimme nicht auf."
+          }
+        }
+      ]
     }
   ]
 }

@@ -35,3 +35,18 @@ Check(!AppUpdatePolicy.IsValid(new AppUpdatePolicy.Response { latestVersionCode 
 foreach (var url in new string[] { null, "", "http://example.com", "javascript:alert(1)", "file:///tmp/app", "https://user:pass@example.com" })
  Check(!AppUpdatePolicy.IsSafeStoreUrl(url), "Unsafe store URL accepted: " + url);
 Console.WriteLine("PASS: mandatory/optional/equal/newer versions, absent/inconsistent policy and HTTPS download links.");
+
+var low=DeviceQualityTier.Low; var mid=DeviceQualityTier.Medium; var high=DeviceQualityTier.High;
+Check(DeviceQualityRules.Classify(true,3000,8)==low,"3 GB Android phone must use the light profile");
+Check(DeviceQualityRules.Classify(true,6000,4)==low,"Four-core Android phone must use the light profile");
+Check(DeviceQualityRules.Classify(true,5800,8)==mid,"6 GB Android phone must use the middle profile");
+Check(DeviceQualityRules.Classify(true,7600,8)==high,"8 GB eight-core Android phone must use the full profile");
+Check(DeviceQualityRules.Classify(true,0,8)==mid&&DeviceQualityRules.Classify(false,3000,0)==mid,"Unknown hardware must use the middle profile");
+Check(DeviceQualityRules.Classify(false,2800,6)==high&&DeviceQualityRules.Classify(false,1990,6)==mid&&DeviceQualityRules.Classify(false,1000,2)==low,"iPhone memory tiers");
+Check(DeviceQualityRules.Effective(high,0)==low&&DeviceQualityRules.Effective(mid,2)==mid&&DeviceQualityRules.Effective(high,-1)==high&&DeviceQualityRules.Effective(high,7)==high,"Learned cap may only lower the hardware tier");
+Check(DeviceQualityRules.StartScale(high,1170,.65f)==1,"Full profile keeps native iPhone resolution");
+Check(Math.Abs(DeviceQualityRules.StartScale(mid,1080,.65f)-1000f/1080)<1e-4,"Middle profile starts near 1000 lines");
+Check(DeviceQualityRules.StartScale(low,1440,.65f)==.65f&&DeviceQualityRules.StartScale(low,0,.65f)==1,"Start scale bounds");
+var lp=DeviceQualityRules.Profile(low);var mp=DeviceQualityRules.Profile(mid);var hp=DeviceQualityRules.Profile(high);
+Check(lp.msaa==1&&!lp.bloom&&!lp.softShadows&&lp.shadowResolution<mp.shadowResolution&&mp.shadowResolution<hp.shadowResolution&&lp.mirrorQuality<mp.mirrorQuality&&lp.lightsPerObject<mp.lightsPerObject&&mp.lightsPerObject<=hp.lightsPerObject,"Profiles must get lighter from high to low");
+Console.WriteLine("PASS: Android/iPhone hardware tiers, unknown-hardware fallback, learned demotion cap, start resolution and ordered profile costs.");

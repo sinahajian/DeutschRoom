@@ -13,6 +13,7 @@ for part in [s[s.index('private readonly string[] tutorialTitles'):s.index('publ
 extra=['Choose your support language','Language','German + translation','German only','Keep showing German and your language for the next 50 tasks?','Continue with both languages','Continue in German only','Back','Next','Skip','Finish','Start lesson','German instructions and your selected translation appear together in the centre, then disappear. Every 50 completed tasks, choose whether to keep both languages. Change language or translation in Settings.','Your support language','Settings','How to play','Controls reference','Start / Continue','Welcome! Start the course and discover the objects.','Well done! You have completed the course. You can keep practising freely.','Keep German task text visible even when narration is selected. Translation never gives the answer or completes a task.']
 sources.update(extra)
 sources.update(["You're ready!",'Nice work! You can now explore the room and start your lesson.'])
+sources.add('Privacy policy')
 sources.add('Stage')
 sources.add('That is not the requested object yet. Try again.')
 sources.update(['BASICS','LESSON TOOLS','LATER TASKS','MENU & SOUND'])
