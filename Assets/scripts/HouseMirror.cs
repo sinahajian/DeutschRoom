@@ -20,6 +20,8 @@ public sealed class HouseMirror : MonoBehaviour
     private RenderTexture texture;
     private bool textureHdr;
     private static bool rendering;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetRendering() => rendering = false;
     private static readonly System.Collections.Generic.List<HouseMirror> mirrors = new System.Collections.Generic.List<HouseMirror>();
     private readonly Plane[] frustumPlanes = new Plane[6];
     private bool[] hidden = System.Array.Empty<bool>();

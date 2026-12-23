@@ -16,6 +16,8 @@ public sealed class GardenNaming : MonoBehaviour
     }
     private readonly List<Shape> shapes = new List<Shape>();
     private static GardenNaming current;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetCurrent() => current = null;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void Register()
     {

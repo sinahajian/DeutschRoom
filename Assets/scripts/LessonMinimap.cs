@@ -24,7 +24,9 @@ public sealed class LessonMinimap : MonoBehaviour
         player = GetComponent<PlayerInteraction>();
         var floorList = new System.Collections.Generic.List<Bounds>();
         var wallList = new System.Collections.Generic.List<Bounds>();
-        floorList.Add(GameObject.Find("Floor").GetComponent<Collider>().bounds);
+        var mainFloor = GameObject.Find("Floor");
+        if (mainFloor != null && mainFloor.TryGetComponent(out Collider mainFloorCollider)) floorList.Add(mainFloorCollider.bounds);
+        else Debug.LogWarning("Minimap: no main Floor collider; using room floors only.");
         Transform home = GameObject.Find("HomeExpansion")?.transform;
         if (home != null)
             foreach (BoxCollider part in home.GetComponentsInChildren<BoxCollider>())
@@ -34,6 +36,7 @@ public sealed class LessonMinimap : MonoBehaviour
             }
         foreach (BoxCollider part in FindObjectsByType<BoxCollider>())
             if (part.name.StartsWith("WindowWall_") || part.name.StartsWith("DoorWall_") || part.name.StartsWith("Wall_")) wallList.Add(part.bounds);
+        if (floorList.Count == 0) { Debug.LogError("Minimap disabled: no floor colliders found."); enabled = false; return; }
         floors = floorList.ToArray(); walls = wallList.ToArray();
         doors = FindObjectsByType<Openable>();
         Bounds total = floors[0];
@@ -337,9 +340,15 @@ internal static class FlatGuiDrawing
             return;
         }
         // One rotated quad instead of a square per pixel along the diagonal.
+        // GUIUtility.RotateAroundPivot ignores a scaled GUI.matrix when placing its pivot, which
+        // would shift the line under the safe-area UI scale. Rotate after the existing matrix,
+        // around the start point's final position; the UI scale is uniform. The minimap is
+        // drawn at top level (no GUI group or scroll view), so there is no clip offset.
         Matrix4x4 matrix = GUI.matrix;
         float length = delta.magnitude;
-        GUIUtility.RotateAroundPivot(Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg, start);
+        Vector2 pivot = matrix.MultiplyPoint3x4(start);
+        Quaternion turn = Quaternion.Euler(0, 0, Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg);
+        GUI.matrix = Matrix4x4.TRS(pivot, turn, Vector3.one) * Matrix4x4.TRS(-pivot, Quaternion.identity, Vector3.one) * matrix;
         GUI.DrawTexture(new Rect(start.x, start.y - thickness / 2, length, thickness), Texture2D.whiteTexture);
         GUI.matrix = matrix;
         GUI.color = previous;

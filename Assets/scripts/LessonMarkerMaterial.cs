@@ -8,6 +8,9 @@ public static class LessonMarkerMaterial
     private static Material fallback;
     private static bool reported;
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics() { fallback = null; reported = false; }
+
     public static Material Template
     {
         get

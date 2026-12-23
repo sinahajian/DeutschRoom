@@ -31,6 +31,14 @@ public sealed class GermanVoice : MonoBehaviour
     private static readonly LinkedList<CachedClip> recent = new LinkedList<CachedClip>();
     private static readonly List<GermanVoice> voices = new List<GermanVoice>();
     private static long cachedBytes;
+    // Editor play sessions keep statics when domain reload is disabled; clips from the
+    // previous session are unloaded, so start with an empty cache and a fresh voice index.
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics()
+    {
+        indexChecked = false; available = null;
+        clips.Clear(); recent.Clear(); voices.Clear(); cachedBytes = 0;
+    }
     private void OnEnable() => voices.Add(this);
     private void OnDisable()
     {

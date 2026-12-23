@@ -31,7 +31,7 @@ public sealed class StartupLoadingScreen : MonoBehaviour
     private static readonly Color Mint = new Color(.60f, .89f, .79f);
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetStatics() => instance = null;
+    private static void ResetStatics() { instance = null; cachedVersionCode = -1; }
 
     private void Awake()
     {
@@ -151,7 +151,13 @@ public sealed class StartupLoadingScreen : MonoBehaviour
                 using (var activity = player.GetStatic<AndroidJavaObject>("currentActivity"))
                 using (var manager = activity.Call<AndroidJavaObject>("getPackageManager"))
                 using (var info = manager.Call<AndroidJavaObject>("getPackageInfo", Application.identifier, 0))
+                using (var version = new AndroidJavaClass("android.os.Build$VERSION"))
+                {
+                    // versionCode is deprecated from API 28; getLongVersionCode is its replacement.
+                    // Play codes fit in an int (CI uses the run number), so the low part is exact.
+                    if (version.GetStatic<int>("SDK_INT") >= 28) return (int)info.Call<long>("getLongVersionCode");
                     return info.Get<int>("versionCode");
+                }
             }
             catch (Exception error)
             {

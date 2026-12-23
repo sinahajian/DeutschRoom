@@ -170,5 +170,7 @@ LearningProgress sets its PlayerPrefs value immediately but batches PlayerPrefs.
 (3 s, plus pause/quit/disable). Startup loads SampleScene with allowSceneActivation
 false while the version check runs; activation waits for the check, so a forced update
 still blocks play. Room lights stay realtime because players switch them; mobile tiers
-limit per-object lights instead. Voice clips import at Vorbis 60% (mono 24 kHz sources).
+limit per-object lights instead. By user decision (2026-12-23) voice clips import at Vorbis 60% (mono 24 kHz, 2D) and
+sound effects such as footsteps, doors and water (Assets/Audio, Flush.wav) at 30%.
+Background music (streamed) is at 50%. Do not change these levels without asking.
 

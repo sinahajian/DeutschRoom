@@ -139,7 +139,7 @@ public sealed class IntroLessonCatalog
             else throw new InvalidOperationException("A1 task instruction does not match its action.");
         }
         if (pickups != 106 || identifications != 92 || reviews != 156 || grammar != 90 || scenarios != 140 || targets.Count != 132 || tasks[0].targetName != "Loeffel_Spoon")
-            throw new InvalidOperationException("Expected spoon first, 132 introductions, 66 contextual reviews, 90 grammar tasks and 140 scenarios, 106 pickup/92 identification tasks.");
+            throw new InvalidOperationException("Expected spoon first, 132 introductions, 156 contextual reviews, 90 grammar tasks and 140 scenarios, 106 pickup/92 identification tasks.");
     }
 
     public KitchenInteractable[] Resolve(PickupItem[] pickups, FixedLearningTarget[] fixtures)

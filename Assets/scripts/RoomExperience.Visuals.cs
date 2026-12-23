@@ -15,6 +15,28 @@ public sealed partial class RoomExperience
     private bool noticeHeld;
     private bool TaskNoticeVisible => !MenuOpen && !TutorialOpen && !ModalOpen && !mapExpanded &&
         !FeedbackVisible && !player.Learning.IsPreview && transitionElapsed<TaskNoticeDuration && string.IsNullOrEmpty(player.IdentifiedName);
+    // White anti-aliased X, tinted by GUI.color when drawn.
+    private Texture2D CloseCross
+    {
+        get
+        {
+            if(closeCross!=null)return closeCross;
+            const int size=42;
+            closeCross=new Texture2D(size,size,TextureFormat.RGBA32,false){hideFlags=HideFlags.DontSave,filterMode=FilterMode.Bilinear,wrapMode=TextureWrapMode.Clamp};
+            var pixels=new Color32[size*size];
+            float half=size/2f,reach=half-3,thickness=2.6f;
+            for(int y=0;y<size;y++)for(int x=0;x<size;x++)
+            {
+                float px=x+.5f-half,py=y+.5f-half;
+                float d=Mathf.Min(Mathf.Abs(px-py),Mathf.Abs(px+py))/1.41421356f;
+                float inside=Mathf.Max(Mathf.Abs(px),Mathf.Abs(py))<=reach?1:0;
+                float alpha=Mathf.Clamp01(thickness-d)*inside;
+                pixels[y*size+x]=new Color32(255,255,255,(byte)(alpha*255));
+            }
+            closeCross.SetPixels32(pixels);closeCross.Apply(false,true);
+            return closeCross;
+        }
+    }
     private Rect NoticeCloseRect => new Rect(taskNoticeRect.xMax-54,taskNoticeRect.y+10,44,44);
 
     private Rect feedbackRect, feedbackViewport;
@@ -127,14 +149,14 @@ public sealed partial class RoomExperience
         string step=transitionComplete?"Geschafft!":"Aufgabe "+(transitionStage+1)+" / "+player.Learning.TotalStages;
         GUI.Label(new Rect(chip.x+25,chip.y,chip.width-29,chip.height),step,noticeMetaStyle);
         bool closeHover=NoticeCloseRect.Contains(Event.current.mousePosition);
-        // Draw the cross from solid squares: no font glyph or rotated GUI matrix is required.
+        // The cross is one cached texture: no font glyph, rotated GUI matrix or per-pixel squares.
         UiSurfaceBox(NoticeCloseRect,closeHover);
         Fill(new Rect(NoticeCloseRect.x+2,NoticeCloseRect.y+2,40,40),new Color(.14f,.20f,.25f));
-        for(int i=0;i<18;i++)
+        if(Event.current.type==EventType.Repaint)
         {
-            float x=NoticeCloseRect.center.x-9+i;
-            Fill(new Rect(x,NoticeCloseRect.center.y-9+i,3,3),UiText);
-            Fill(new Rect(x,NoticeCloseRect.center.y+8-i,3,3),UiText);
+            Color tint=GUI.color;GUI.color=UiText;
+            GUI.DrawTexture(new Rect(NoticeCloseRect.center.x-10,NoticeCloseRect.center.y-10,21,21),CloseCross);
+            GUI.color=tint;
         }
         Rect viewport=new Rect(taskNoticeRect.x+padding,taskNoticeRect.y+58,width-padding*2,height-110);
         noticeScroll=GUI.BeginScrollView(viewport,noticeScroll,new Rect(0,0,textWidth,Mathf.Max(viewport.height,contentHeight)));

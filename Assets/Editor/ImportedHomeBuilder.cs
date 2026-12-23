@@ -162,10 +162,10 @@ public static class ImportedHomeBuilder
         const string audioPath="Assets/Audio/SinkTap.mp3";
         var importer=(AudioImporter)AssetImporter.GetAtPath(audioPath);
         var settings=importer.defaultSampleSettings;
-        if(settings.loadType!=AudioClipLoadType.CompressedInMemory || settings.quality!=.35f || !importer.forceToMono)
+        if(settings.loadType!=AudioClipLoadType.CompressedInMemory || settings.quality!=.3f || !importer.forceToMono)
         {
             settings.loadType=AudioClipLoadType.CompressedInMemory;settings.compressionFormat=AudioCompressionFormat.Vorbis;
-            settings.quality=.35f;settings.sampleRateSetting=AudioSampleRateSetting.OverrideSampleRate;settings.sampleRateOverride=24000;
+            settings.quality=.3f;settings.sampleRateSetting=AudioSampleRateSetting.OverrideSampleRate;settings.sampleRateOverride=24000;
             settings.preloadAudioData=false;importer.defaultSampleSettings=settings;importer.forceToMono=true;importer.SaveAndReimport();
         }
         var waterMaterial=Asset<Material>("Materials/SinkWater.mat");

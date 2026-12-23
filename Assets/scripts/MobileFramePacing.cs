@@ -23,6 +23,9 @@ public sealed class MobileFramePacing : MonoBehaviour
     public static DeviceQualityTier Tier { get; private set; } = DeviceQualityTier.High;
     public static DeviceQualityProfile Profile => DeviceQualityRules.Profile(Tier);
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics() => Tier = DeviceQualityTier.High;
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Configure()
     {

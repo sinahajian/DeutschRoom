@@ -64,11 +64,13 @@ public sealed partial class RoomExperience : MonoBehaviour
     private readonly GUIContent handsOnTitle = new GUIContent(), handsOnName = new GUIContent();
     // GUI text measurement is costly on phones and the HUD repeats it on every GUI event.
     private readonly GUIContent measured = new GUIContent();
-    private readonly Dictionary<(GUIStyle style,Font font,int size,int width,string text),float> measuredHeights =
-        new Dictionary<(GUIStyle,Font,int,int,string),float>();
+    // Every style property that changes measured height is part of the key, so styles
+    // adjusted between calls (font size, wrapping, weight, padding) never reuse a stale value.
+    private readonly Dictionary<(GUIStyle style,Font font,int size,FontStyle weight,bool wrap,int padding,int width,string text),float> measuredHeights =
+        new Dictionary<(GUIStyle,Font,int,FontStyle,bool,int,int,string),float>();
     private float TextHeight(GUIStyle style, string text, float width)
     {
-        var key=(style,style.font,style.fontSize,Mathf.RoundToInt(width),text ?? "");
+        var key=(style,style.font,style.fontSize,style.fontStyle,style.wordWrap,style.padding.horizontal*1000+style.padding.vertical,Mathf.RoundToInt(width),text ?? "");
         if (measuredHeights.TryGetValue(key,out float height)) return height;
         if (measuredHeights.Count>=256) measuredHeights.Clear();
         measured.text=text;
@@ -221,7 +223,8 @@ public sealed partial class RoomExperience : MonoBehaviour
     public Rect MusicRect => new Rect(QuickMenuRect.x, 124, 120, 44);
     public Rect HearRect => new Rect(UIArea.width - 94, UIArea.height - 210, 76, 76);
     public Rect PartRect => new Rect(UIArea.width - 180, UIArea.height - 210, 76, 76);
-    private Texture2D actionCircle;
+    private Texture2D actionCircle, closeCross;
+    private Camera scenarioCamera;
     public Rect TaskRect => new Rect(UIArea.width-198,18,180,58);
     public Rect PlacementResetRect => new Rect(TaskRect.x,TaskRect.yMax+50,TaskRect.width,34);
     public Rect ReviewHintRect => new Rect(TaskRect.x,TaskRect.yMax+8,TaskRect.width,34);
@@ -886,7 +889,8 @@ public sealed partial class RoomExperience : MonoBehaviour
                 }
                 if (player.Learning.ScenarioNeedsConfirmation)
                 { Fill(ScenarioConfirmRect, panel); GUI.Label(ScenarioConfirmRect, player.Learning.ScenarioSession.ConfirmationLabel + (controls.UsesTouch ? "" : " (T)"), small); }
-                var camera = player.GetComponentInChildren<Camera>();
+                if (scenarioCamera == null) scenarioCamera = player.GetComponentInChildren<Camera>();
+                var camera = scenarioCamera;
                 if (camera != null && !FeedbackVisible)
                     foreach (var marker in player.Learning.ScenarioSession.Labels)
                     {
@@ -1046,6 +1050,7 @@ public sealed partial class RoomExperience : MonoBehaviour
     {
         if (HandsOnActive && !SceneTeardown.InProgress(this)) HandsOn.Finish();
         if (actionCircle != null) Destroy(actionCircle);
+        if (closeCross != null) Destroy(closeCross);
         if (player != null && player.Learning != null) player.Learning.TaskChanged -= ShowStageTransition;
         if (MenuOpen || tutorialOpen) Time.timeScale = previousTimeScale;
     }
