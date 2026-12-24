@@ -171,7 +171,8 @@ LearningProgress sets its PlayerPrefs value immediately but batches PlayerPrefs.
 false while the version check runs; activation waits for the check, so a forced update
 still blocks play. Room lights stay realtime because players switch them; mobile tiers
 limit per-object lights instead. By user decision (2026-12-23) voice clips import at Vorbis 60% (mono 24 kHz, 2D) and
-sound effects such as footsteps, doors and water (Assets/Audio, Flush.wav) at 30%.
+sound effects such as doors and water (Assets/Audio, Flush.wav) at 30%; footsteps
+(FootstepTile.mp3) at 25%.
 Background music (streamed) is at 50%. Do not change these levels without asking.
 
 

@@ -1,6 +1,6 @@
 # Mobile output inspection
 
-**Historical measurement:** these reports used mobile narration quality 0.55. The current configuration (user decision, 2026-12-23) is narration at Vorbis 0.6, sound effects at 0.3 and background music at 0.5. Current build size has not been remeasured; the numbers below describe the earlier build, not the current configuration.
+**Historical measurement:** these reports used mobile narration quality 0.55. The current configuration (user decision, 2026-12-23) is narration at Vorbis 0.6, sound effects at 0.3 (footsteps 0.25) and background music at 0.5. Current build size has not been remeasured; the numbers below describe the earlier build, not the current configuration.
 
 Measured on 2026-12-03 in an isolated copy using Unity 6000.6.7f1. Sizes below are MiB (1,048,576 bytes).
 
