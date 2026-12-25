@@ -13,6 +13,9 @@ public static class SupportLanguages
     [Serializable] private sealed class Catalog { public Entry[] entries = Array.Empty<Entry>(); }
     private static Dictionary<string, Entry> entries;
     private static Font supportFont;
+    // Editor play sessions keep statics (domain reload disabled): reload the catalog/font.
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics() { entries = null; supportFont = null; }
     public static readonly string[] Names = { "فارسی", "English", "العربية", "Українська" };
     public static bool HasSelection => PlayerPrefs.HasKey(LanguageKey);
     public static SupportLanguage Selected => (SupportLanguage)Mathf.Clamp(PlayerPrefs.GetInt(LanguageKey, 0), 0, 3);

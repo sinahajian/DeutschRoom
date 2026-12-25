@@ -399,14 +399,17 @@ public sealed class PlayerInteraction : MonoBehaviour
         {
             promptStyle = new GUIStyle(GUI.skin.box) { alignment = TextAnchor.MiddleCenter, fontSize = 17, wordWrap = true };
         }
+        // Key hints sit inside the safe area (screen.y is bottom-up, GUI y is top-down).
+        Rect safe = RoomExperience.SafeScreenArea;
         if (Cursor.lockState != CursorLockMode.Locked)
         {
-            GUI.Box(new Rect(Screen.width / 2f - 230f, Screen.height - 100f, 460f, 60f),
+            GUI.Box(new Rect(safe.center.x - 230f, Screen.height - safe.yMin - 100f, 460f, 60f),
                 "Klicken zum Spielen | M: Touch-Steuerung\nWASD: Bewegen | Maus: Umsehen | Esc: Maus freigeben", promptStyle);
             return;
         }
+        // The aim mark stays at the exact screen centre: the camera ray uses the full screen.
         GUI.Label(new Rect(Screen.width / 2f - 5f, Screen.height / 2f - 12f, 20f, 24f), "+");
         int flags = (CanUseFocused ? 1 : 0) | (HeldItem != null && !placing ? 2 : 0) | (HeldItem != null && CanRotateHeld ? 4 : 0);
-        GUI.Box(new Rect(Screen.width / 2f - 290f, Screen.height - 65f, 580f, 45f), KeyPrompts[flags], promptStyle);
+        GUI.Box(new Rect(safe.center.x - 290f, Screen.height - safe.yMin - 65f, 580f, 45f), KeyPrompts[flags], promptStyle);
     }
 }

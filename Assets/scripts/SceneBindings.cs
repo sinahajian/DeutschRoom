@@ -19,6 +19,7 @@ public static class SceneBindings
 
     // Lesson device owners (LessonDeviceRegistry).
     public const string KitchenTap = "Faucet_Interactive";
+    public const string HallLightSwitch = "FinalFurnishings/Hall_LightSwitch/LightSwitchMechanism";
     public const string Cupboard = "Schrank_Cabinet/Hinge_der_Unterschrank_Left";
     public const string CutleryDrawer = "Schrank_Cabinet/Schublade_Drawer";
     public const string Fridge = "Kitchen_Stage2/Hinge_der_Kuehlschrank";
@@ -27,6 +28,9 @@ public static class SceneBindings
     public const string ShoeCabinet = "LivingHallFurnishings/Hall_ShoeCabinet/ShoeCabinetHinge";
     public const string Hood = "Dunstabzug_Hood";
     public const string BasinTap = "BathroomFurnishings/Bath_BasinTap/TapLever";
+    public const string BasinTapRoot = "BathroomFurnishings/Bath_BasinTap";
+    // Lesson water stream below the basin spout, in the tap root's local space.
+    public static readonly Vector3 BasinFlowFrom = new Vector3(0, .28f, -.29f), BasinFlowTo = new Vector3(0, .04f, -.29f);
     public const string Shower = "Bath_Shower";
     public const string ShowerEnclosure = "Bath_Enclosure";
     public const string NightLamp = "Bedroom1_NightLamp";

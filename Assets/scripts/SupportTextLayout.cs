@@ -91,6 +91,8 @@ public static class SupportTextLayout
     // because the HUD asks for the same wrapped text on every GUI event.
     private static readonly Dictionary<(Font font,int size,int width,bool rtl,string text),string> Cache =
         new Dictionary<(Font,int,int,bool,string),string>();
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetCache() => Cache.Clear();
     public static string Wrap(string text, GUIStyle style, float width, bool rtl)
     {
         if (string.IsNullOrEmpty(text)) return "";

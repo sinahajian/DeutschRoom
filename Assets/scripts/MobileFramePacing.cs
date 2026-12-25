@@ -10,7 +10,7 @@ public sealed class MobileFramePacing : MonoBehaviour
     public const float MinimumScale = .65f;
     private const float Window = 2f, ProbeAfter = 20f;
     private UniversalRenderPipelineAsset pipeline;
-    private float startScale, windowStart, goodSince;
+    private float windowStart, goodSince;
     private readonly float[] samples = new float[256];
     private int count;
     private bool probing, probeFailed;
@@ -108,7 +108,7 @@ public sealed class MobileFramePacing : MonoBehaviour
         pipeline = GraphicsSettings.currentRenderPipeline as UniversalRenderPipelineAsset;
         if (pipeline == null) { enabled = false; return; }
         // Start from the hardware tier's resolution and adapt from there.
-        startScale = DeviceQualityRules.StartScale(Tier, Mathf.Min(Screen.width, Screen.height), MinimumScale);
+        float startScale = DeviceQualityRules.StartScale(Tier, Mathf.Min(Screen.width, Screen.height), MinimumScale);
         pipeline.renderScale = startScale;
         ApplyPipelineQuality();
         windowStart = Time.unscaledTime;
@@ -127,7 +127,7 @@ public sealed class MobileFramePacing : MonoBehaviour
         float scale = pipeline.renderScale;
         if (median > AdaptiveRenderScale.Slow && scale <= MinimumScale + .001f) { if (++slowAtMinimum >= 2) Demote(); }
         else slowAtMinimum = 0;
-        int decision = AdaptiveRenderScale.Decide(median, scale, startScale, Time.unscaledTime - goodSince >= ProbeAfter && !probeFailed);
+        int decision = AdaptiveRenderScale.Decide(median, scale, Time.unscaledTime - goodSince >= ProbeAfter && !probeFailed);
         if (decision < 0)
         {
             if (probing) probeFailed = true; // the last raise was too much; stay below it
@@ -172,7 +172,7 @@ public static class AdaptiveRenderScale
 {
     public const float Slow = 1f / 52, Smooth = 1f / 57;
     // -1 lowers resolution, +1 tries a little more, 0 keeps it.
-    public static int Decide(float medianFrame, float scale, float startScale, bool mayProbe)
+    public static int Decide(float medianFrame, float scale, bool mayProbe)
     {
         if (medianFrame <= 0) return 0;
         if (medianFrame > Slow && scale > MobileFramePacing.MinimumScale + .001f) return -1;

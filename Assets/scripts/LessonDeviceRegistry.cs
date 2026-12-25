@@ -60,7 +60,7 @@ public sealed class LessonDeviceRegistry
     public static LessonDeviceRegistry Create()
     {
         var r = new LessonDeviceRegistry();
-        r.devices.Add("living", UnityEngine.Object.FindAnyObjectByType<RoomLightSwitch>() ?? throw new InvalidOperationException("Missing hallway light switch."));
+        r.devices.Add("living", Required(SceneBindings.HallLightSwitch).GetComponent<RoomLightSwitch>());
         r.devices.Add("kitchenTap", Required(SceneBindings.KitchenTap).GetComponent<Faucet>());
         foreach (var pair in new[] { ("cupboard",SceneBindings.Cupboard), ("drawer",SceneBindings.CutleryDrawer),
             ("fridge",SceneBindings.Fridge), ("washer",SceneBindings.WasherDoor), ("detergent",SceneBindings.DetergentDrawer), ("shoe",SceneBindings.ShoeCabinet) })
@@ -71,7 +71,8 @@ public sealed class LessonDeviceRegistry
         { var c=hoodRoot.GetComponentInChildren<Collider>().bounds; hood.AddFlow(c.center+Vector3.down*.05f,c.center+Vector3.down*.30f,true); }
         r.devices.Add("hood",hood);
         var basin=Add(Required(SceneBindings.BasinTap),LessonDevice.DeviceMode.Toggle,"die Armatur");
-        if (basin.transform.Find("LessonDeviceEffect") == null) basin.AddFlow(new Vector3(6.15f,1.12f,-11.49f),new Vector3(6.15f,.88f,-11.49f));
+        if (basin.transform.Find("LessonDeviceEffect") == null)
+        { var tap=Required(SceneBindings.BasinTapRoot).transform; basin.AddFlow(tap.TransformPoint(SceneBindings.BasinFlowFrom),tap.TransformPoint(SceneBindings.BasinFlowTo)); }
         r.devices.Add("basin",basin);
         var showerRoot=Required(SceneBindings.Shower); var shower=Add(showerRoot.GetComponentInChildren<Collider>().gameObject,LessonDevice.DeviceMode.Toggle,"die Dusche");
         shower.ConfigureShower(Required(SceneBindings.ShowerEnclosure).GetComponent<ShowerWaterEffect>());

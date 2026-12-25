@@ -154,6 +154,9 @@ DeviceQualityRules picks a Low/Medium/High phone tier from RAM and CPU cores
 at the minimum render scale drops one tier and stores that cap in PlayerPrefs until
 the installed build changes (Application.version plus the Android versionCode that CI increments). Desktop/Editor keep the authored settings.
 Android stays on OpenGL ES 3 only (Vulkan caused a black screen on one phone).
+Mobile_RPAsset has light cookies, lens flares (data-driven and screen-space), terrain
+holes and Adaptive Performance off because nothing uses them; re-enable before adding
+cookies or flares. HDR and light layers stay on.
 The minimap bakes static floors/walls into one texture; the mirror renders only
 with line of sight to its glass.
 Adjacent kitchen doors hinged on a shared edge open less so they never intersect:
@@ -195,4 +198,8 @@ and run `python3 Tools/Lessons/validate_bindings.py`, which checks every binding
 SampleScene and rejects new GameObject.Find literals or "CUR-..." branches in runtime
 code. Task-specific scenario behaviour belongs in IntroA11.json fields (requiredHeld,
 tableRow; "hall" steps draw the hall zone), not in task-ID checks.
+
+Company name is SinaDanialMehdi (user decision, 2026-12-24); application identifiers stay
+com.Sinahm.DeutschRoom. The company name changes desktop/Editor PlayerPrefs and
+persistentDataPath locations, not Android/iOS saves.
 

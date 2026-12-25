@@ -239,7 +239,7 @@ public sealed class PlayerControls : MonoBehaviour
                 if (experience.TryPointer(position)) { interaction.CancelPointerIdentification(); return; }
                 mouseHeld = true;
                 namingFinger=EligibleNameTap(position,layout)?-100:-1;namingPress=position;namingPressedAt=Time.unscaledTime;
-                if (namingFinger < 0 && namingFinger != -100) interaction.CancelPointerIdentification();
+                if (namingFinger != -100) interaction.CancelPointerIdentification();
                 overlay.ShowPress(position);
                 touches.Press(-100, position, layout, canInteract, isHolding);
             }
