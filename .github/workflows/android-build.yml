@@ -15,13 +15,15 @@ permissions:
   contents: read
 
 concurrency:
-  group: android-build-${{ github.ref }}
-  cancel-in-progress: true
+  group: android-build-${{ github.ref }}-${{ github.event_name }}
+  queue: max
 
 jobs:
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
+    outputs:
+      artifact_id: ${{ steps.android_output.outputs.artifact-id }}
     steps:
       - name: Check credentials
         env:
@@ -120,6 +122,7 @@ jobs:
           versioning: None
 
       - name: Save Android output
+        id: android_output
         uses: actions/upload-artifact@v6
         with:
           name: DeutschRoom-${{ inputs.build_format || 'aab' }}-${{ github.run_number }}-${{ github.run_attempt }}
@@ -139,3 +142,40 @@ jobs:
             Logs/**/*.log
           if-no-files-found: ignore
           retention-days: 7
+
+  publish_closed:
+    name: Publish to Google Play Closed testing
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Download verified Android build
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact_id }}
+          path: release
+          merge-multiple: true
+
+      - name: Check bundle and Play credentials
+        env:
+          PLAY_JSON: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          mapfile -t bundles < <(find release -type f -name DeutschRoom.aab)
+          [[ ${#bundles[@]} == 1 ]] && test -s "${bundles[0]}" || exit 1
+          if [[ "${bundles[0]}" != release/DeutschRoom.aab ]]; then
+            mv "${bundles[0]}" release/DeutschRoom.aab
+          fi
+          if ! jq -e '(.type == "service_account") and (.client_email | strings | length > 0) and (.private_key | strings | length > 0)' <<< "$PLAY_JSON" >/dev/null 2>&1; then
+            echo '::error::Set GOOGLE_PLAY_SERVICE_ACCOUNT_JSON to the full service account JSON.'
+            exit 1
+          fi
+
+      - name: Release signed bundle to closed testers
+        uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.Sinahm.DeutschRoom
+          releaseFiles: release/DeutschRoom.aab
+          track: alpha
+          status: completed
