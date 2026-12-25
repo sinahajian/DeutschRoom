@@ -3,6 +3,9 @@
 using System.Text.Json;
 namespace UnityEngine
 {
+    public enum RuntimeInitializeLoadType { SubsystemRegistration }
+    public sealed class RuntimeInitializeOnLoadMethodAttribute : Attribute
+    { public RuntimeInitializeOnLoadMethodAttribute(RuntimeInitializeLoadType type) { } }
     public static class PlayerPrefs
     {
         private static readonly Dictionary<string,int> values=new();

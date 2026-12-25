@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.UI;
 
 // Flat floor-plan rendering avoids an extra camera/render texture on mobile.
 public sealed class LessonMinimap : MonoBehaviour
@@ -14,7 +15,6 @@ public sealed class LessonMinimap : MonoBehaviour
     private readonly Texture2D[] arrows = new Texture2D[36];
     private const int PlanPixelsPerMetre = 32;
     private const float MinimumWallMetres = .14f;
-    private GUIStyle label;
     private static readonly Color Ink = new Color(.035f, .075f, .10f, .97f);
     private static readonly Color Mint = new Color(.3f, 1f, .8f);
     private static readonly Color Gold = new Color(1f, .77f, .25f);
@@ -93,7 +93,7 @@ public sealed class LessonMinimap : MonoBehaviour
         var pixels = new Color32[size * size];
         for (int y = 0; y < size; y++) for (int x = 0; x < size; x++)
         {
-            // Texture rows grow upward; GUI y grows downward.
+            // Texture rows grow upward; UI y grows downward.
             Vector2 p = new Vector2((x + .5f) * unitsPerTexel - 8, 8 - (y + .5f) * unitsPerTexel);
             float d = Mathf.Min(Edge(p, a, b), Mathf.Min(Edge(p, b, c), Edge(p, c, a)));
             bool inside = Cross(b - a, p - a) * Cross(b - a, c - a) >= 0 && Cross(c - b, p - b) * Cross(c - b, a - b) >= 0 &&
@@ -123,35 +123,61 @@ public sealed class LessonMinimap : MonoBehaviour
         Vector2 bottomRight = Project(new Vector3(bounds.max.x, 0, bounds.min.z), WorldArea, map);
         return Rect.MinMaxRect(topLeft.x, topLeft.y, Mathf.Max(topLeft.x + 1, bottomRight.x), Mathf.Max(topLeft.y + 1, bottomRight.y));
     }
-    private static void Fill(Rect rect, Color color, Texture texture = null)
+    // uGUI view, built once under the map layer and moved by Sync.
+    private RectTransform view, doorRoot, routeRoot;
+    private Image frame, background, tableMark;
+    private Image[] doorMarks;
+    private readonly List<Image> routeMarks = new List<Image>();
+    private RawImage planImage, markerBack, markerArrow;
+    private Text header, footerLabel;
+
+    private void BuildView(Transform parent)
     {
-        Color before = GUI.color; GUI.color = color;
-        GUI.DrawTexture(rect, texture != null ? texture : Texture2D.whiteTexture); GUI.color = before;
-    }
-    public void Draw(Rect panel)
-    {
-        if (Event.current.type != EventType.Repaint || player == null || floors == null || circle == null || plan == null) return;
-        if (label == null)
+        view = Stretched("Minimap", parent);
+        frame = UiKit.Panel("Frame", view, new Color(.2f, .39f, .42f, .95f));
+        background = UiKit.Panel("Background", view, Ink);
+        planImage = Picture("Plan", Color.white, plan);
+        doorRoot = Stretched("Doors", view);
+        doorMarks = new Image[doorLeaves.Length];
+        for (int i = 0; i < doorMarks.Length; i++) doorMarks[i] = UiKit.Panel("Door", doorRoot, new Color(.4f, .6f, .61f));
+        tableMark = UiKit.Panel("Table", view, new Color(.33f, .47f, .43f));
+        routeRoot = Stretched("Route", view);
+        markerBack = Picture("Player", Ink, circle);
+        markerArrow = Picture("Heading", Mint, null);
+        header = UiKit.Label("Header", view, "", 11, Color.white);
+        footerLabel = UiKit.Label("Footer", view, "", 11, Color.white);
+        header.verticalOverflow = footerLabel.verticalOverflow = VerticalWrapMode.Overflow;
+
+        RectTransform Stretched(string name, Transform under) { var rect = UiKit.Rect(name, under); UiKit.Stretch(rect); return rect; }
+        RawImage Picture(string name, Color color, Texture texture)
         {
-            label = new GUIStyle(GUI.skin.label) { fontSize = 11, alignment = TextAnchor.MiddleCenter };
-            label.normal.textColor = Color.white;
+            var image = UiKit.Rect(name, view).gameObject.AddComponent<RawImage>();
+            image.raycastTarget = false; image.color = color; image.texture = texture;
+            return image;
         }
-        Fill(new Rect(panel.x - 2, panel.y - 2, panel.width + 4, panel.height + 4), new Color(.2f, .39f, .42f, .95f));
-        Fill(panel, Ink);
+    }
+
+    // Draws the map into panel (UI units, top-left origin) below parent.
+    public void Sync(Transform parent, Rect panel)
+    {
+        if (player == null || floors == null || circle == null || plan == null) return;
+        if (view == null) BuildView(parent);
+        UiKit.PlaceTopLeft(frame.rectTransform, new Rect(panel.x - 2, panel.y - 2, panel.width + 4, panel.height + 4));
+        UiKit.PlaceTopLeft(background.rectTransform, panel);
         Rect available = new Rect(panel.x + 8, panel.y + 16, panel.width - 16, panel.height - 38);
         float scale = Mathf.Min(available.width / WorldArea.width, available.height / WorldArea.height);
         Rect map = new Rect(available.center.x - WorldArea.width * scale / 2, available.center.y - WorldArea.height * scale / 2, WorldArea.width * scale, WorldArea.height * scale);
-        Fill(map, Color.white, plan);
-        foreach (Collider leaf in doorLeaves)
-            if (leaf != null) Fill(BoundsRect(leaf.bounds, map), new Color(.4f, .6f, .61f));
-        Collider table = player.Learning.MapTable;
-        if (table != null) Fill(BoundsRect(table.bounds, map), new Color(.33f, .47f, .43f));
+        UiKit.PlaceTopLeft(planImage.rectTransform, map);
+        for (int i = 0; i < doorMarks.Length; i++) Mark(doorMarks[i], doorLeaves[i], map);
+        Mark(tableMark, player.Learning.MapTable, map);
         Vector2 at = Clamp(Project(player.transform.position, WorldArea, map), available, 7);
         bool hasTarget = player.Learning.TryGetMapTarget(out Vector3 target, out TargetKind kind);
         string footer = "";
+        int segments = 0;
         if (hasTarget)
         {
-            DrawRoute(player.transform.position, target, map);
+            UpdateRoute(player.transform.position, target);
+            segments = PlaceRoute(map);
             float distance = Vector2.Distance(new Vector2(player.transform.position.x, player.transform.position.z), new Vector2(target.x, target.z));
             int tenths = Mathf.RoundToInt(distance * 10);
             if (tenths != footerTenths || kind != footerKind || footerText == null)
@@ -161,12 +187,39 @@ public sealed class LessonMinimap : MonoBehaviour
             }
             footer = footerText;
         }
-        Fill(new Rect(at.x - 8, at.y - 8, 16, 16), Ink, circle);
-        // Heading drawn in the existing scaled GUI space without rotating GUI.matrix.
-        Fill(new Rect(at.x - 8, at.y - 8, 16, 16), Mint, Arrow(player.transform.eulerAngles.y));
-        GUI.Label(new Rect(panel.x, panel.y - 1, panel.width, 17), panel.width > 200 ? "N · Tippen zum Schließen" : "N · Vergrößern", label);
-        GUI.Label(new Rect(panel.x + 3, panel.yMax - 21, panel.width - 6, 20), footer, label);
+        for (int i = 0; i < routeMarks.Count; i++) SetVisible(routeMarks[i], i < segments);
+        Rect marker = new Rect(at.x - 8, at.y - 8, 16, 16);
+        UiKit.PlaceTopLeft(markerBack.rectTransform, marker);
+        UiKit.PlaceTopLeft(markerArrow.rectTransform, marker);
+        markerArrow.texture = Arrow(player.transform.eulerAngles.y);
+        header.text = panel.width > 200 ? "N · Tippen zum Schließen" : "N · Vergrößern";
+        UiKit.PlaceTopLeft(header.rectTransform, new Rect(panel.x, panel.y - 1, panel.width, 17));
+        footerLabel.text = footer;
+        UiKit.PlaceTopLeft(footerLabel.rectTransform, new Rect(panel.x + 3, panel.yMax - 21, panel.width - 6, 20));
     }
+
+    private void Mark(Image image, Collider source, Rect map)
+    {
+        SetVisible(image, source != null);
+        if (source != null) UiKit.PlaceTopLeft(image.rectTransform, BoundsRect(source.bounds, map));
+    }
+
+    private static void SetVisible(Component part, bool visible)
+    { if (part.gameObject.activeSelf != visible) part.gameObject.SetActive(visible); }
+
+    // The grid route is cardinal: every segment is one axis-aligned rectangle.
+    private int PlaceRoute(Rect map)
+    {
+        for (int i = 1; i < route.Count; i++)
+        {
+            if (routeMarks.Count < i) routeMarks.Add(UiKit.Panel("Segment", routeRoot, Gold));
+            Vector2 a = Project(route[i - 1], WorldArea, map), b = Project(route[i], WorldArea, map);
+            UiKit.PlaceTopLeft(routeMarks[i - 1].rectTransform, Rect.MinMaxRect(Mathf.Min(a.x, b.x) - 1, Mathf.Min(a.y, b.y) - 1,
+                Mathf.Max(a.x, b.x) + 1, Mathf.Max(a.y, b.y) + 1));
+        }
+        return Mathf.Max(0, route.Count - 1);
+    }
+
     // Floor-connected walking guidance; closed doors remain traversable because they can be opened.
     private const float RouteCell = .25f;
     private int footerTenths = -1;
@@ -247,7 +300,7 @@ public sealed class LessonMinimap : MonoBehaviour
         return best;
     }
 
-    private void DrawRoute(Vector3 start, Vector3 goal, Rect map)
+    private void UpdateRoute(Vector3 start, Vector3 goal)
     {
         if (walkable == null) BuildRouteGrid();
         // The grid is static; exact unchanged positions have the same nearest cell.
@@ -295,11 +348,6 @@ public sealed class LessonMinimap : MonoBehaviour
                 previous[index] = from; pending.Enqueue(index);
             }
         }
-        for (int i = 1; i < route.Count; i++)
-        {
-            Vector2 a = Project(route[i - 1], WorldArea, map), b = Project(route[i], WorldArea, map);
-            FlatGuiDrawing.Line(a, b, Gold, 2);
-        }
     }
     private static Vector2 Clamp(Vector2 point, Rect rect, float padding) => new Vector2(Mathf.Clamp(point.x, rect.xMin + padding, rect.xMax - padding), Mathf.Clamp(point.y, rect.yMin + padding, rect.yMax - padding));
     private static Texture2D Shape(bool triangle)
@@ -317,40 +365,5 @@ public sealed class LessonMinimap : MonoBehaviour
         if (circle != null) Destroy(circle);
         if (plan != null) Destroy(plan);
         foreach (var arrow in arrows) if (arrow != null) Destroy(arrow);
-    }
-}
-
-// Rasterize short axis-aligned spans in the caller's GUI coordinate system.
-// RotateAroundPivot can displace marks when combined with the scaled safe-area
-// matrix on mobile; this keeps every pixel next to its intended endpoints.
-internal static class FlatGuiDrawing
-{
-    public static void Line(Vector2 start, Vector2 end, Color color, float thickness = 2)
-    {
-        if (Event.current.type != EventType.Repaint) return;
-        Color previous = GUI.color;
-        GUI.color = color;
-        Vector2 delta = end - start;
-        if (Mathf.Abs(delta.x) < .01f || Mathf.Abs(delta.y) < .01f)
-        {
-            GUI.DrawTexture(new Rect(Mathf.Min(start.x, end.x) - thickness / 2,
-                Mathf.Min(start.y, end.y) - thickness / 2,
-                Mathf.Abs(delta.x) + thickness, Mathf.Abs(delta.y) + thickness), Texture2D.whiteTexture);
-            GUI.color = previous;
-            return;
-        }
-        // One rotated quad instead of a square per pixel along the diagonal.
-        // GUIUtility.RotateAroundPivot ignores a scaled GUI.matrix when placing its pivot, which
-        // would shift the line under the safe-area UI scale. Rotate after the existing matrix,
-        // around the start point's final position; the UI scale is uniform. The minimap is
-        // drawn at top level (no GUI group or scroll view), so there is no clip offset.
-        Matrix4x4 matrix = GUI.matrix;
-        float length = delta.magnitude;
-        Vector2 pivot = matrix.MultiplyPoint3x4(start);
-        Quaternion turn = Quaternion.Euler(0, 0, Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg);
-        GUI.matrix = Matrix4x4.TRS(pivot, turn, Vector3.one) * Matrix4x4.TRS(-pivot, Quaternion.identity, Vector3.one) * matrix;
-        GUI.DrawTexture(new Rect(start.x, start.y - thickness / 2, length, thickness), Texture2D.whiteTexture);
-        GUI.matrix = matrix;
-        GUI.color = previous;
     }
 }

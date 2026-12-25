@@ -58,26 +58,8 @@ public sealed partial class RoomExperience : MonoBehaviour
     private BackgroundMusic music;
     private MobileControlsUI mobile;
     private LessonMinimap minimap;
-    private GUIStyle title, subtitle, button, nameStyle, partNameStyle, small, taskNumber;
-    private GUIStyle tutorialTitle, tutorialBody, tutorialLead, tutorialMeta, answerChoice;
-    private readonly GUIContent tutorialBodyContent = new GUIContent(), tutorialLeadContent = new GUIContent();
-    private readonly GUIContent handsOnTitle = new GUIContent(), handsOnName = new GUIContent();
-    private Texture2D actionCircle, closeCross;
+    private Texture2D closeCross;
     private Camera scenarioCamera;
-    // GUI text measurement is costly on phones and the HUD repeats it on every GUI event.
-    private readonly GUIContent measured = new GUIContent();
-    // Every style property that changes measured height is part of the key, so styles
-    // adjusted between calls (font size, wrapping, weight, padding) never reuse a stale value.
-    private readonly Dictionary<(GUIStyle style,Font font,int size,FontStyle weight,bool wrap,int padding,int width,string text),float> measuredHeights =
-        new Dictionary<(GUIStyle,Font,int,FontStyle,bool,int,int,string),float>();
-    private float TextHeight(GUIStyle style, string text, float width)
-    {
-        var key=(style,style.font,style.fontSize,style.fontStyle,style.wordWrap,style.padding.horizontal*1000+style.padding.vertical,Mathf.RoundToInt(width),text ?? "");
-        if (measuredHeights.TryGetValue(key,out float height)) return height;
-        if (measuredHeights.Count>=256) measuredHeights.Clear();
-        measured.text=text;
-        return measuredHeights[key]=style.CalcHeight(measured,width);
-    }
     private bool handsOnCacheValid, handsOnCachedTouch;
     private HandsOnTutorial.PracticeStep handsOnCachedStep;
     private SupportLanguage handsOnCachedLanguage;
@@ -201,72 +183,12 @@ public sealed partial class RoomExperience : MonoBehaviour
         else { player.Learning.RepeatTask(); ShowStageTransition(); }
     }
 
-    private void DrawActionCircle(Rect rect, string caption)
-    {
-        if (actionCircle == null)
-        {
-            actionCircle = new Texture2D(64, 64, TextureFormat.RGBA32, false) { hideFlags = HideFlags.DontSave };
-            for (int y = 0; y < 64; y++) for (int x = 0; x < 64; x++)
-                actionCircle.SetPixel(x, y, new Color(1, 1, 1, Mathf.Clamp01(32 - Vector2.Distance(new Vector2(x + .5f, y + .5f), new Vector2(32, 32)))));
-            actionCircle.Apply();
-        }
-        Color before = GUI.color; GUI.color = new Color(.12f, .38f, .46f, .9f);
-        GUI.DrawTexture(rect, actionCircle); GUI.color = before;
-        GUI.Label(rect, caption, small);
-    }
-
-    private static void Fill(Rect rect, Color color)
-    {
-        Color previous = GUI.color;
-        // The rounded-texture overload uses its explicit tint, not GUI.color.
-        // Supply the surface colour there so white textures cannot hide light text.
-        GUI.color = Color.white;
-        GUI.DrawTexture(rect, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0,
-            new Color(color.r, color.g, color.b, color.a * previous.a), 0,
-            Mathf.Min(12, Mathf.Min(rect.width,rect.height)*.2f));
-        GUI.color = previous;
-    }
-
-    private void Styles()
-    {
-        if (title != null) return;
-        Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        title = new GUIStyle(GUI.skin.label) { font = font, fontSize = 38, alignment = TextAnchor.MiddleCenter, fontStyle = FontStyle.Bold };
-        title.normal.textColor = Color.white;
-        subtitle = new GUIStyle(title) { fontSize = 18, fontStyle = FontStyle.Normal, wordWrap = true };
-        button = new GUIStyle(subtitle) { fontSize = 19, fontStyle = FontStyle.Bold };
-        nameStyle = new GUIStyle(button) { fontSize = 24 };
-        partNameStyle = new GUIStyle(nameStyle) { fontSize = 18 };
-        small = new GUIStyle(subtitle) { fontSize = 13 };
-        taskNumber = new GUIStyle(button) { fontSize = 16, wordWrap = false };
-        tutorialTitle = new GUIStyle(nameStyle) { fontSize = 22, alignment = TextAnchor.UpperLeft };
-        tutorialBody = new GUIStyle(subtitle) { fontSize = 16, alignment = TextAnchor.UpperLeft };
-        tutorialLead = new GUIStyle(tutorialBody) { fontSize = 18, fontStyle = FontStyle.Bold };
-        tutorialLead.normal.textColor = mint;
-        tutorialMeta = new GUIStyle(small) { alignment = TextAnchor.MiddleLeft, wordWrap = false };
-        answerChoice=new GUIStyle(small);
-    }
-
-    private bool MenuButton(Rect rect, string caption, bool primary = false)
-    {
-        string focusName="menu:"+caption;
-        bool focus=GUI.GetNameOfFocusedControl()==focusName;
-        bool hover=rect.Contains(Event.current.mousePosition);
-        bool press=hover && GameInput.GetMouseButton(0);
-        UiSurfaceBox(rect,hover||focus||primary);
-        Color fill=primary?new Color(.085f,.27f,.24f):new Color(.08f,.12f,.17f);
-        if(hover)fill=Color.Lerp(fill,UiAccent,press?.22f:.10f);
-        Fill(new Rect(rect.x+1,rect.y+1,rect.width-2,rect.height-2),fill);
-        var textStyle=SupportStyle(true);
-        GUI.SetNextControlName(focusName);
-        return GUI.Button(rect, SupportLayout(caption,textStyle,rect.width-24,false),textStyle);
-    }
-
     private void OnDestroy()
     {
         if (HandsOnActive && !SceneTeardown.InProgress(this)) HandsOn.Finish();
-        if (actionCircle != null) Destroy(actionCircle);
         if (closeCross != null) Destroy(closeCross);
+        if (replayIcon != null) Destroy(replayIcon);
+        DestroyUiLayer();
         if (player != null && player.Learning != null) player.Learning.TaskChanged -= ShowStageTransition;
         if (MenuOpen || tutorialOpen) Time.timeScale = previousTimeScale;
     }

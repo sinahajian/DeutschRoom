@@ -4,7 +4,7 @@ using UnityEngine.InputSystem.Controls;
 using UnityEngine.InputSystem.EnhancedTouch;
 using EnhancedTouch = UnityEngine.InputSystem.EnhancedTouch.Touch;
 
-// One backend for gameplay and IMGUI. Poll devices without allocating actions or
+// One backend for gameplay and UI. Poll devices without allocating actions or
 // touch arrays; EnhancedTouch preserves short contacts and stable contact IDs.
 public static class GameInput
 {

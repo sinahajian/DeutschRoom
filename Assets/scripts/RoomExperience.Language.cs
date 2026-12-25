@@ -1,66 +1,114 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public sealed partial class RoomExperience
 {
     private bool languageChoiceOpen, languageCheckpointOpen;
     private bool checkpointPending;
     private Vector2 languageSettingsScroll;
-    private GUIStyle supportBody, supportButton;
-    private SupportLanguage styledLanguage = (SupportLanguage)(-1);
     public bool LanguageChoiceOpen => languageChoiceOpen;
     public bool LanguageCheckpointOpen => languageCheckpointOpen;
 
-    private GUIStyle SupportStyle(bool centered = false)
+    // Language choice and 50-task checkpoint screens (uGUI). Both fill the safe area and
+    // block the game (TryPointer consumes input while they are open).
+    private sealed class LanguageUi
     {
-        // Copies are cached: a long task must not allocate styles every frame.
-        if (supportBody == null || styledLanguage != SupportLanguages.Selected)
+        public RectTransform Root, Choice, Checkpoint;
+        public Image ChoiceBackground, CheckpointBackground;
+        public Text Title, Question;
+        public readonly SurfaceBox[] LanguageBoxes = new SurfaceBox[4];
+        public readonly Text[] LanguageCaptions = new Text[4];
+        public readonly UiClick[] LanguageClicks = { new UiClick(), new UiClick(), new UiClick(), new UiClick() };
+        public SurfaceBox CheckpointBox;
+        public MenuButtonUi KeepBoth, GermanOnly;
+    }
+    private LanguageUi languageUi;
+    private int languageFocus = -1;
+
+    private void BuildLanguageScreens()
+    {
+        var ui = languageUi = new LanguageUi();
+        ui.Root = UiKit.Rect("Language screens", layerLanguage); UiKit.Stretch(ui.Root);
+        ui.Choice = UiKit.Rect("Language choice", ui.Root); UiKit.Stretch(ui.Choice);
+        ui.ChoiceBackground = UiFill("Background", ui.Choice, Color.clear);
+        ui.Title = UiKit.Label("Title", ui.Choice, "DeutschRoom · Language", 24, Color.white);
+        ui.Title.fontStyle = FontStyle.Bold;
+        for (int i = 0; i < 4; i++)
         {
-            styledLanguage = SupportLanguages.Selected;
-            var font = SupportLanguages.FontFor(styledLanguage);
-            supportBody = new GUIStyle(tutorialBody) { font = font, fontStyle = FontStyle.Normal,
-                alignment = SupportLanguages.IsRightToLeft ? TextAnchor.UpperRight : TextAnchor.UpperLeft,
-                wordWrap = false, richText = false };
-            supportButton = new GUIStyle(button) { font = font, fontStyle = FontStyle.Normal,
-                alignment = TextAnchor.MiddleCenter, wordWrap = false, richText = false };
+            ui.LanguageBoxes[i] = UiSurfaceGroup(SupportLanguages.Names[i], ui.Choice);
+            ui.LanguageCaptions[i] = UiKit.Label("Caption", ui.Choice, "", 19, Color.white);
+            ui.LanguageCaptions[i].font = SupportLanguages.FontFor((SupportLanguage)i);
+            ui.LanguageCaptions[i].horizontalOverflow = HorizontalWrapMode.Overflow;
         }
-        return centered ? supportButton : supportBody;
+        ui.Checkpoint = UiKit.Rect("Language checkpoint", ui.Root); UiKit.Stretch(ui.Checkpoint);
+        ui.CheckpointBackground = UiFill("Background", ui.Checkpoint, Color.clear);
+        ui.CheckpointBox = UiSurfaceGroup("Box", ui.Checkpoint);
+        ui.Question = UiSupportText("Question", ui.Checkpoint, false);
+        ui.KeepBoth = BuildMenuButton("Continue with both languages", ui.Checkpoint);
+        ui.GermanOnly = BuildMenuButton("Continue in German only", ui.Checkpoint);
     }
-    private string SupportLayout(string source, GUIStyle style, float width, bool translate = true) =>
-        SupportTextLayout.Wrap(translate ? SupportLanguages.Text(source) : source, style, width, SupportLanguages.IsRightToLeft);
-    private void SupportLabel(Rect rect, string source, bool centered = false, bool translate = true)
+
+    private void SyncLanguageScreens()
     {
-        var style = SupportStyle(centered);
-        GUI.Label(rect, SupportLayout(source, style, rect.width, translate), style);
+        bool open = languageChoiceOpen || languageCheckpointOpen;
+        if (!open) { if (languageUi != null) SetActive(languageUi.Root, false); languageFocus = -1; return; }
+        if (languageUi == null) BuildLanguageScreens();
+        var ui = languageUi;
+        SetActive(ui.Root, true);
+        SetActive(ui.Choice, languageChoiceOpen);
+        SetActive(ui.Checkpoint, !languageChoiceOpen);
+        Rect area = UIArea;
+        if (languageChoiceOpen) SyncLanguageChoice(area); else SyncLanguageCheckpoint(area);
     }
-    private bool SupportButton(Rect rect,string source,bool primary=false) => MenuButton(rect,SupportLanguages.Text(source),primary);
-    private readonly GUIStyle[] languageButtonStyles = new GUIStyle[4];
-    private GUIStyle LanguageButtonStyle(SupportLanguage language)
+
+    private void SyncLanguageChoice(Rect area)
     {
-        int i=(int)language;
-        return languageButtonStyles[i] ??= new GUIStyle(button) { font = SupportLanguages.FontFor(language), fontStyle = FontStyle.Normal };
-    }
-    private void DrawLanguageChoice(Rect area)
-    {
-        Fill(area, panel);
-        float width = Mathf.Min(480, area.width - 36), left = (area.width-width)/2;
-        float top = Mathf.Max(8, (area.height-328)/2);
-        GUI.Label(new Rect(left,top,width,38), "DeutschRoom · Language", nameStyle);
-        for (int i=0;i<4;i++)
+        var ui = languageUi;
+        PlaceFill(ui.ChoiceBackground, area, panel);
+        float width = Mathf.Min(480, area.width - 36), left = (area.width - width) / 2;
+        float top = Mathf.Max(8, (area.height - 328) / 2);
+        PlaceUi(ui.Title.rectTransform, new Rect(left, top, width, 38));
+        languageFocus = KeyboardFocus(languageFocus, 4, out bool activate);
+        for (int i = 0; i < 4; i++)
         {
             var language = (SupportLanguage)i;
-            var style = LanguageButtonStyle(language);
-            string caption = SupportLanguages.Names[i];
-            bool rtl = i==0 || i==2;
-            caption = SupportTextLayout.Wrap(caption,style,width-24,rtl);
-            var rect = new Rect(left,top+48+i*62,width,52);
-            UiSurfaceBox(rect,rect.Contains(Event.current.mousePosition));
-            if (GUI.Button(rect,caption,style))
-            {
-                SupportLanguages.Select(language, player.Learning.Stage);
-                languageChoiceOpen=false;
-                // A migrated player also sees onboarding in the newly selected language.
-                tutorialAutoPending=true;
-            }
+            var rect = new Rect(left, top + 48 + i * 62, width, 52);
+            ui.LanguageBoxes[i].Place(rect, PointerOver(rect) || languageFocus == i);
+            if (uiMeasureStyle == null) uiMeasureStyle = new GUIStyle { wordWrap = false, richText = false };
+            uiMeasureStyle.font = SupportLanguages.FontFor(language); uiMeasureStyle.fontSize = 19;
+            ui.LanguageCaptions[i].text = SupportTextLayout.Wrap(SupportLanguages.Names[i], uiMeasureStyle, width - 24, i == 0 || i == 2);
+            PlaceUi(ui.LanguageCaptions[i].rectTransform, rect);
+            bool clicked = ui.LanguageClicks[i].Poll(this, rect) || activate && languageFocus == i;
+            if (!clicked) continue;
+            SupportLanguages.Select(language, player.Learning.Stage);
+            languageChoiceOpen = false;
+            languageFocus = -1;
+            // A migrated player also sees onboarding in the newly selected language.
+            tutorialAutoPending = true;
+            foreach (var click in ui.LanguageClicks) click.Reset();
+            return;
+        }
+    }
+
+    private void SyncLanguageCheckpoint(Rect area)
+    {
+        var ui = languageUi;
+        PlaceFill(ui.CheckpointBackground, area, panel);
+        float width = Mathf.Min(540, area.width - 36), left = (area.width - width) / 2;
+        float top = Mathf.Max(12, (area.height - 280) / 2);
+        ui.CheckpointBox.Place(new Rect(left - 12, top - 16, width + 24, 272), true);
+        Rect question = new Rect(left, top, width, 100);
+        StyleSupportText(ui.Question, false);
+        ui.Question.text = UiSupportLayout("Keep showing German and your language for the next 50 tasks?", question.width);
+        PlaceUi(ui.Question.rectTransform, question);
+        languageFocus = KeyboardFocus(languageFocus, 2, out bool activate);
+        bool both = SyncMenuButton(ui.KeepBoth, new Rect(left, top + 112, width, 58), "Continue with both languages", true, languageFocus == 0, true) || activate && languageFocus == 0;
+        bool german = SyncMenuButton(ui.GermanOnly, new Rect(left, top + 184, width, 58), "Continue in German only", false, languageFocus == 1, true) || activate && languageFocus == 1;
+        if (both || german)
+        {
+            languageFocus = -1;
+            ui.KeepBoth.Click.Reset(); ui.GermanOnly.Click.Reset();
+            ResolveLanguageCheckpoint(both);
         }
     }
     private void CheckLanguageCheckpoint()
@@ -74,16 +122,6 @@ public sealed partial class RoomExperience
             SetMenu(true);
         }
         checkpointPending=false;
-    }
-    private void DrawLanguageCheckpoint(Rect area)
-    {
-        Fill(area,panel);
-        float width=Mathf.Min(540,area.width-36),left=(area.width-width)/2;
-        float top=Mathf.Max(12,(area.height-280)/2);
-        UiSurfaceBox(new Rect(left-12,top-16,width+24,272),true);
-        SupportLabel(new Rect(left,top,width,100),"Keep showing German and your language for the next 50 tasks?");
-        if (SupportButton(new Rect(left,top+112,width,58),"Continue with both languages",true)) ResolveLanguageCheckpoint(true);
-        if (SupportButton(new Rect(left,top+184,width,58),"Continue in German only")) ResolveLanguageCheckpoint(false);
     }
     private void ResolveLanguageCheckpoint(bool keepBoth)
     {
@@ -106,7 +144,6 @@ public sealed partial class RoomExperience
     private Rect referenceTextViewport, menuTextViewport, caseTextViewport;
     private Vector2 caseTextScroll;
     private string lastCaseText;
-    private GUIStyle caseTextStyle;
     private void HandleHelpTextDrag()
     {
         noticeHeld=false; feedbackHeld=false;
@@ -153,30 +190,4 @@ public sealed partial class RoomExperience
     }
     private string TaskSupportSource => player.Learning.IsComplete ?
         "Well done! You have completed the course. You can keep practising freely." : player.Learning.TaskEnglish;
-    private void DrawLanguageSettings(Rect area)
-    {
-        float width=Mathf.Min(480,area.width-36),x=(area.width-width)/2;
-        float viewportHeight=Mathf.Max(100,area.height-24);
-        languageSettingsScroll=GUI.BeginScrollView(new Rect(x,12,width,viewportHeight),languageSettingsScroll,new Rect(0,0,width-20,850));
-        width-=20;
-        SupportLabel(new Rect(0,0,width,40),"Your support language");
-        for (int i=0;i<4;i++)
-        {
-            var language=(SupportLanguage)i;
-            var style=LanguageButtonStyle(language);
-            Rect rect=new Rect(0,48+i*48,width,42);
-            UiSurfaceBox(rect,language==SupportLanguages.Selected);
-            if(language==SupportLanguages.Selected)UiCheck(new Rect(rect.x+16,rect.center.y-8,18,16),UiAccent);
-            if (GUI.Button(rect,SupportTextLayout.Wrap(SupportLanguages.Names[i],style,width-20,i==0||i==2),style))
-                SupportLanguages.Select(language,player.Learning.Stage);
-        }
-        float half=(width-10)/2;
-        if(UiSelectionButton(new Rect(0,250,half,62),"German + translation",SupportLanguages.Bilingual))SupportLanguages.SetBilingual(true);
-        if(UiSelectionButton(new Rect(half+10,250,half,62),"German only",!SupportLanguages.Bilingual))SupportLanguages.SetBilingual(false);
-        SupportLabel(new Rect(0,318,width,120),"German instructions and your selected translation appear together in the centre, then disappear. Every 50 completed tasks, choose whether to keep both languages. Change language or translation in Settings.");
-        GUI.BeginGroup(new Rect(-x,450,area.width,400));
-        DrawAudioSettings(new Rect(0,0,area.width,400));
-        GUI.EndGroup();
-        GUI.EndScrollView();
-    }
 }

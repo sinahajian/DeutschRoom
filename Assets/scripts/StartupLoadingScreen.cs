@@ -202,50 +202,16 @@ public sealed class StartupLoadingScreen : MonoBehaviour
             updateStoreUrl = AppUpdatePolicy.IsSafeStoreUrl(response.storeUrl) ? response.storeUrl : null;
             updateMessage = response.updateMessage;
             status.text = required ? "Update erforderlich" : "Update verfügbar";
-            // Overlay canvases render above IMGUI, so reveal the update controls.
-            loadingCanvas.enabled = false;
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
+            ShowUpdateDialog();
             updateCheckWaiting = true;
             retryUpdateCheck = continueWithoutUpdate = false;
             while (!retryUpdateCheck && !continueWithoutUpdate) yield return null;
             updateCheckWaiting = false;
-            loadingCanvas.enabled = true;
+            updateDialog.gameObject.SetActive(false);
             if (continueWithoutUpdate) yield break;
         }
-    }
-
-    private void OnGUI()
-    {
-        if (!updateCheckWaiting) return;
-        var previousMatrix = GUI.matrix;
-        float scale = Mathf.Min(Screen.width / 720f, Screen.height / 560f);
-        GUI.matrix = Matrix4x4.TRS(Vector3.zero, Quaternion.identity, Vector3.one * scale);
-        Rect safe = Screen.safeArea;
-        if (safe.width <= 0 || safe.height <= 0) safe = new Rect(0, 0, Screen.width, Screen.height);
-        float x = safe.center.x / scale - 320, y = (Screen.height - safe.center.y) / scale - 220;
-        GUI.Box(new Rect(x, y, 640, 440), GUIContent.none);
-        var text = new GUIStyle(GUI.skin.label) { fontSize = 23, wordWrap = true, richText = false, alignment = TextAnchor.UpperCenter };
-        var button = new GUIStyle(GUI.skin.button) { fontSize = 24 };
-        string message = updateRequired
-            ? "Update erforderlich. Bitte installiere die aktuelle Version, um weiterzuspielen."
-            : "Eine neue Version ist verfügbar. Du kannst jetzt aktualisieren oder später weiterspielen.";
-        if (!string.IsNullOrWhiteSpace(updateMessage)) message += "\n" + updateMessage;
-        GUI.Label(new Rect(x + 24, y + 24, 592, 260), message, text);
-        bool enter = Event.current.type == EventType.KeyDown && Event.current.keyCode == KeyCode.Return;
-        if (!string.IsNullOrEmpty(updateStoreUrl))
-        {
-            if (GUI.Button(new Rect(x + 24, y + 290, 592, 58), "Update öffnen", button) || enter)
-            {
-                Application.OpenURL(updateStoreUrl);
-                if (enter) Event.current.Use();
-            }
-        }
-        else if (enter) { if (updateRequired) retryUpdateCheck = true; else continueWithoutUpdate = true; Event.current.Use(); }
-        // Forced: re-check after installing. Optional: continue to the game.
-        if (updateRequired) { if (GUI.Button(new Rect(x + 24, y + 360, 592, 58), "Erneut prüfen", button)) retryUpdateCheck = true; }
-        else if (GUI.Button(new Rect(x + 24, y + 360, 592, 58), "Später", button)) continueWithoutUpdate = true;
-        GUI.matrix = previousMatrix;
     }
 
     // Under the cover, render every room once in four directions. The GPU compiles shader
@@ -295,7 +261,55 @@ public sealed class StartupLoadingScreen : MonoBehaviour
     }
     private static Vector3 EyeAbove(Bounds floor) => new Vector3(floor.center.x, floor.max.y + 1.6f, floor.center.z);
 
-    private void Update() => RefreshLayout();
+    private void Update()
+    {
+        RefreshLayout();
+        if (updateCheckWaiting) PollUpdateDialog();
+    }
+
+    // Update prompt on the loading canvas (uGUI). Forced: open the store or re-check.
+    // Optional: open the store or continue. Enter triggers the first available action.
+    private RectTransform updateDialog;
+    private Text updateText;
+    private UiButton openStoreButton, secondaryButton;
+    private static readonly Color DialogPanel = new Color(.06f, .14f, .20f, .97f);
+    private static readonly Color ButtonNormal = new Color(.15f, .35f, .39f), ButtonHover = new Color(.21f, .45f, .49f);
+
+    private void ShowUpdateDialog()
+    {
+        if (updateDialog == null)
+        {
+            updateDialog = UiKit.Panel("Update dialog", safeRoot, DialogPanel).rectTransform;
+            UiKit.Place(updateDialog, new Vector2(.5f, .5f), new Vector2(.5f, .5f), Vector2.zero, new Vector2(640, 440));
+            updateText = UiKit.Label("Message", updateDialog, "", 23, Color.white, TextAnchor.UpperCenter);
+            UiKit.Place(updateText.rectTransform, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(0, -24), new Vector2(592, 250));
+            openStoreButton = UiKit.Button("Open update", updateDialog, "Update öffnen", 24, ButtonNormal, ButtonHover, Color.white);
+            UiKit.Place(openStoreButton.Rect, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(0, -290), new Vector2(592, 58));
+            secondaryButton = UiKit.Button("Retry or later", updateDialog, "", 24, ButtonNormal, ButtonHover, Color.white);
+            UiKit.Place(secondaryButton.Rect, new Vector2(.5f, 1), new Vector2(.5f, 1), new Vector2(0, -360), new Vector2(592, 58));
+        }
+        string message = updateRequired
+            ? "Update erforderlich. Bitte installiere die aktuelle Version, um weiterzuspielen."
+            : "Eine neue Version ist verfügbar. Du kannst jetzt aktualisieren oder später weiterspielen.";
+        if (!string.IsNullOrWhiteSpace(updateMessage)) message += "\n" + updateMessage;
+        updateText.text = message;
+        openStoreButton.Visible = !string.IsNullOrEmpty(updateStoreUrl);
+        secondaryButton.Caption.text = updateRequired ? "Erneut prüfen" : "Später";
+        secondaryButton.Reset();
+        updateDialog.SetAsLastSibling();
+        updateDialog.gameObject.SetActive(true);
+    }
+
+    private void PollUpdateDialog()
+    {
+        bool enter = GameInput.GetKeyDown(UnityEngine.InputSystem.Key.Enter) || GameInput.GetKeyDown(UnityEngine.InputSystem.Key.NumpadEnter);
+        bool hasStore = !string.IsNullOrEmpty(updateStoreUrl);
+        if (openStoreButton.Poll() || (enter && hasStore)) Application.OpenURL(updateStoreUrl);
+        if (secondaryButton.Poll() || (enter && !hasStore))
+        {
+            if (updateRequired) retryUpdateCheck = true; else continueWithoutUpdate = true;
+        }
+    }
     private void SetProgress(float value)
     {
         progress = Mathf.Max(progress, Mathf.Clamp01(value));

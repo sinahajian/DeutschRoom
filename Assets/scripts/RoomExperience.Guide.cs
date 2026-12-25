@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
 // How to play / controls reference: page texts, highlights and card layout.
@@ -213,8 +214,66 @@ public sealed partial class RoomExperience
     public Rect TutorialBackRect => new Rect(TutorialCard.x + 16, TutorialButtonY, 54, 44);
     public Rect TutorialSkipRect => new Rect(TutorialCard.x + 78, TutorialButtonY, 54, 44);
 
-    private void DrawTutorial(Rect area)
+    // How to play / controls reference card (uGUI), above the HUD and map.
+    private sealed class TutorialUi
     {
+        public RectTransform Root, Viewport, Content;
+        public Image ControlBackground, Link, CardShadow, CardPanel, CardStripe;
+        public Text ControlCaption, Section, Page, Heading, Lead, Body;
+        public readonly Image[] Shade = new Image[4], Frame = new Image[4];
+        public Image[] Segments;
+        public Image BackBackground, SkipBackground, NextBackground;
+        public Text Back, Skip, Next;
+    }
+    private TutorialUi tutorialUi;
+    private int tutorialCachePage = -1;
+    private SupportLanguage tutorialCacheLanguage;
+    private bool tutorialCacheTouch;
+    private float tutorialCacheWidth, tutorialHeadingHeight, tutorialLeadHeight, tutorialBodyHeight;
+
+    private void BuildTutorialCard()
+    {
+        var ui = tutorialUi = new TutorialUi();
+        ui.Root = UiKit.Rect("How to play", layerTutorial); UiKit.Stretch(ui.Root);
+        // The control preview sits inside the transparent hole, below the shade.
+        ui.ControlBackground = UiFill("Control preview", ui.Root, Color.clear);
+        ui.ControlCaption = UiKit.Label("Caption", ui.ControlBackground.transform, "", 13, Color.white);
+        UiKit.Stretch(ui.ControlCaption.rectTransform);
+        for (int i = 0; i < 4; i++) ui.Shade[i] = UiFill("Shade", ui.Root, Color.clear);
+        for (int i = 0; i < 4; i++) ui.Frame[i] = UiFill("Focus frame", ui.Root, Color.clear);
+        ui.Link = UiKit.Panel("Link", ui.Root, mint);
+        ui.CardShadow = UiFill("Card shadow", ui.Root, Color.clear);
+        ui.CardPanel = UiFill("Card", ui.Root, Color.clear);
+        ui.CardStripe = UiFill("Accent", ui.Root, Color.clear);
+        ui.Section = UiSupportText("Section", ui.Root, false);
+        ui.Page = UiKit.Label("Page", ui.Root, "", 13, Color.white);
+        ui.Viewport = UiKit.Rect("Text viewport", ui.Root);
+        ui.Viewport.gameObject.AddComponent<RectMask2D>();
+        ui.Content = UiKit.Rect("Content", ui.Viewport);
+        ui.Heading = UiSupportText("Heading", ui.Content, false);
+        ui.Lead = UiSupportText("Action", ui.Content, false);
+        ui.Body = UiSupportText("Explanation", ui.Content, false);
+        ui.Segments = new Image[TutorialStepCount];
+        for (int i = 0; i < ui.Segments.Length; i++) ui.Segments[i] = UiFill("Step", ui.Root, Color.clear);
+        ui.BackBackground = UiFill("Back", ui.Root, Color.clear);
+        ui.Back = UiSupportText("Caption", ui.BackBackground.transform, true);
+        ui.SkipBackground = UiFill("Skip", ui.Root, Color.clear);
+        ui.Skip = UiSupportText("Caption", ui.SkipBackground.transform, true);
+        ui.NextBackground = UiFill("Next", ui.Root, Color.clear);
+        ui.Next = UiSupportText("Caption", ui.NextBackground.transform, true);
+    }
+
+    private void SyncTutorialCard()
+    {
+        // Language screens and First steps take precedence.
+        bool show = tutorialOpen && !languageChoiceOpen && !languageCheckpointOpen && !HandsOnActive;
+        if (!show) { if (tutorialUi != null) SetActive(tutorialUi.Root, false); return; }
+        if (tutorialUi == null) BuildTutorialCard();
+        var ui = tutorialUi;
+        SetActive(ui.Root, true);
+        Rect area = UIArea;
+        SyncTutorialControl(ui);
+
         Rect focus = TutorialHighlightRect;
         focus = Rect.MinMaxRect(Mathf.Max(0, focus.xMin - 6), Mathf.Max(0, focus.yMin - 6), Mathf.Min(area.width, focus.xMax + 6), Mathf.Min(area.height, focus.yMax + 6));
         // Four panels leave a real transparent hole over the control being explained.
@@ -222,54 +281,75 @@ public sealed partial class RoomExperience
         Rect safe = SafeScreenArea;
         float left = -safe.xMin / UIScale, top = -(Screen.height - safe.yMax) / UIScale;
         float right = left + Screen.width / UIScale, bottom = top + Screen.height / UIScale;
-        Fill(Rect.MinMaxRect(left, top, right, focus.yMin), shade);
-        Fill(Rect.MinMaxRect(left, focus.yMax, right, bottom), shade);
-        Fill(Rect.MinMaxRect(left, focus.yMin, focus.xMin, focus.yMax), shade);
-        Fill(Rect.MinMaxRect(focus.xMax, focus.yMin, right, focus.yMax), shade);
-        Fill(new Rect(focus.xMin,focus.yMin,focus.width,2),mint);
-        Fill(new Rect(focus.xMin,focus.yMax-2,focus.width,2),mint);
-        Fill(new Rect(focus.xMin,focus.yMin,2,focus.height),mint);
-        Fill(new Rect(focus.xMax-2,focus.yMin,2,focus.height),mint);
+        PlaceFill(ui.Shade[0], Rect.MinMaxRect(left, top, right, focus.yMin), shade);
+        PlaceFill(ui.Shade[1], Rect.MinMaxRect(left, focus.yMax, right, bottom), shade);
+        PlaceFill(ui.Shade[2], Rect.MinMaxRect(left, focus.yMin, focus.xMin, focus.yMax), shade);
+        PlaceFill(ui.Shade[3], Rect.MinMaxRect(focus.xMax, focus.yMin, right, focus.yMax), shade);
+        PlaceFill(ui.Frame[0], new Rect(focus.xMin, focus.yMin, focus.width, 2), mint);
+        PlaceFill(ui.Frame[1], new Rect(focus.xMin, focus.yMax - 2, focus.width, 2), mint);
+        PlaceFill(ui.Frame[2], new Rect(focus.xMin, focus.yMin, 2, focus.height), mint);
+        PlaceFill(ui.Frame[3], new Rect(focus.xMax - 2, focus.yMin, 2, focus.height), mint);
         Rect card = TutorialCard;
         bool compact = card.height < 240;
-        DrawTutorialLink(focus, card);
-        Fill(new Rect(card.x + 4, card.y + 6, card.width, card.height), new Color(0, 0, 0, .28f));
-        Fill(card, panel);
-        Fill(new Rect(card.x, card.y, 4, card.height), mint);
+        TutorialLink(focus, card, out Vector2 from, out Vector2 to);
+        PlaceLine(ui.Link, from, to, mint);
+        PlaceFill(ui.CardShadow, new Rect(card.x + 4, card.y + 6, card.width, card.height), new Color(0, 0, 0, .28f));
+        PlaceFill(ui.CardPanel, card, panel);
+        PlaceFill(ui.CardStripe, new Rect(card.x, card.y, 4, card.height), mint);
         string section = tutorialPage < 8 ? "BASICS" : tutorialPage < 13 ? "LESSON TOOLS" : tutorialPage < 17 ? "LATER TASKS" : "MENU & SOUND";
-        SupportLabel(new Rect(card.x+16,card.y+(compact?6:10),card.width-106,22),section);
-        GUI.Label(new Rect(card.xMax-88,card.y+(compact?6:10),72,18),(tutorialPage+1)+" / "+TutorialStepCount,small);
+        Rect sectionRect = new Rect(card.x + 16, card.y + (compact ? 6 : 10), card.width - 106, 22);
+        StyleSupportText(ui.Section, false);
+        ui.Section.text = UiSupportLayout(section, sectionRect.width);
+        PlaceUi(ui.Section.rectTransform, sectionRect);
+        ui.Page.text = (tutorialPage + 1) + " / " + TutorialStepCount;
+        PlaceUi(ui.Page.rectTransform, new Rect(card.xMax - 88, card.y + (compact ? 6 : 10), 72, 18));
+
         // Keep title, action and explanation in one scroll area on short screens too.
-        var referenceStyle=SupportStyle();
-        Rect viewport=new Rect(card.x+16,card.y+42,card.width-32,Mathf.Max(24,TutorialButtonY-card.y-60));
-        referenceTextViewport=viewport;
-        float textWidth=viewport.width-20;
-        string heading=SupportLayout(tutorialTitles[tutorialPage],referenceStyle,textWidth);
-        tutorialLeadContent.text=SupportLayout(TutorialAction,referenceStyle,textWidth);
-        tutorialBodyContent.text=SupportLayout(TutorialText,referenceStyle,textWidth);
-        float headingHeight=TextHeight(referenceStyle,heading,textWidth);
-        float leadHeight=referenceStyle.CalcHeight(tutorialLeadContent,textWidth);
-        float bodyHeight=referenceStyle.CalcHeight(tutorialBodyContent,textWidth);
-        float height=headingHeight+12+leadHeight+12+bodyHeight;
-        tutorialScroll=GUI.BeginScrollView(viewport,tutorialScroll,new Rect(0,0,textWidth,Mathf.Max(height,viewport.height)));
-        GUI.Label(new Rect(0,0,textWidth,headingHeight),heading,referenceStyle);
-        GUI.Label(new Rect(0,headingHeight+12,textWidth,leadHeight),tutorialLeadContent,referenceStyle);
-        GUI.Label(new Rect(0,headingHeight+12+leadHeight+12,textWidth,bodyHeight),tutorialBodyContent,referenceStyle);
-        GUI.EndScrollView();
+        Rect viewport = new Rect(card.x + 16, card.y + 42, card.width - 32, Mathf.Max(24, TutorialButtonY - card.y - 60));
+        referenceTextViewport = viewport;
+        float textWidth = viewport.width - 20;
+        var language = SupportLanguages.Selected;
+        if (tutorialCachePage != tutorialPage || tutorialCacheLanguage != language || tutorialCacheTouch != controls.UsesTouch || tutorialCacheWidth != textWidth)
+        {
+            tutorialCachePage = tutorialPage; tutorialCacheLanguage = language; tutorialCacheTouch = controls.UsesTouch; tutorialCacheWidth = textWidth;
+            StyleSupportText(ui.Heading, false); StyleSupportText(ui.Lead, false); StyleSupportText(ui.Body, false);
+            ui.Heading.text = UiSupportLayout(tutorialTitles[tutorialPage], textWidth);
+            ui.Lead.text = UiSupportLayout(TutorialAction, textWidth);
+            ui.Body.text = UiSupportLayout(TutorialText, textWidth);
+            tutorialHeadingHeight = PreferredHeight(ui.Heading, textWidth);
+            tutorialLeadHeight = PreferredHeight(ui.Lead, textWidth);
+            tutorialBodyHeight = PreferredHeight(ui.Body, textWidth);
+        }
+        float height = tutorialHeadingHeight + 12 + tutorialLeadHeight + 12 + tutorialBodyHeight;
+        tutorialScroll.y = Mathf.Clamp(tutorialScroll.y + WheelScroll(viewport), 0, Mathf.Max(0, height - viewport.height));
+        PlaceUi(ui.Viewport, viewport);
+        PlaceUi(ui.Content, new Rect(0, -tutorialScroll.y, textWidth, height));
+        PlaceUi(ui.Heading.rectTransform, new Rect(0, 0, textWidth, tutorialHeadingHeight));
+        PlaceUi(ui.Lead.rectTransform, new Rect(0, tutorialHeadingHeight + 12, textWidth, tutorialLeadHeight));
+        PlaceUi(ui.Body.rectTransform, new Rect(0, tutorialHeadingHeight + 12 + tutorialLeadHeight + 12, textWidth, tutorialBodyHeight));
+
         float segment = (card.width - 32) / TutorialStepCount;
-        for (int i = 0; i < TutorialStepCount; i++)
-            Fill(new Rect(card.x+16+i*segment,card.yMax-(compact?60:74),segment-2,3),i<=tutorialPage?mint:new Color(.16f,.28f,.32f));
-        Fill(TutorialBackRect, new Color(.08f,.17f,.21f));
-        Color previous = GUI.color;
-        if (tutorialPage == 0) GUI.color = new Color(1, 1, 1, .35f);
-        SupportLabel(TutorialBackRect,"Back",true); GUI.color = previous;
-        Fill(TutorialSkipRect,new Color(.08f,.17f,.21f)); SupportLabel(TutorialSkipRect,"Skip",true);
-        Fill(TutorialNextRect,new Color(.1f,.43f,.36f)); SupportLabel(TutorialNextRect,tutorialPage+1==TutorialStepCount?"Finish":"Next",true);
+        for (int i = 0; i < ui.Segments.Length; i++)
+            PlaceFill(ui.Segments[i], new Rect(card.x + 16 + i * segment, card.yMax - (compact ? 60 : 74), segment - 2, 3), i <= tutorialPage ? mint : new Color(.16f, .28f, .32f));
+        Color quiet = new Color(.08f, .17f, .21f);
+        PlaceFill(ui.BackBackground, TutorialBackRect, quiet);
+        SyncTutorialButton(ui.Back, TutorialBackRect, "Back");
+        ui.Back.color = tutorialPage == 0 ? new Color(1, 1, 1, .35f) : Color.white;
+        PlaceFill(ui.SkipBackground, TutorialSkipRect, quiet);
+        SyncTutorialButton(ui.Skip, TutorialSkipRect, "Skip");
+        PlaceFill(ui.NextBackground, TutorialNextRect, new Color(.1f, .43f, .36f));
+        SyncTutorialButton(ui.Next, TutorialNextRect, tutorialPage + 1 == TutorialStepCount ? "Finish" : "Next");
     }
 
-    private void DrawTutorialLink(Rect focus, Rect card)
+    private void SyncTutorialButton(Text caption, Rect rect, string source)
     {
-        Vector2 from, to;
+        StyleSupportText(caption, true);
+        caption.text = UiSupportLayout(source, rect.width, true, 19);
+        UiKit.Stretch(caption.rectTransform);
+    }
+
+    private static void TutorialLink(Rect focus, Rect card, out Vector2 from, out Vector2 to)
+    {
         if (card.yMin >= focus.yMax)
         { from = new Vector2(focus.center.x, focus.yMax); to = new Vector2(Mathf.Clamp(from.x,card.x+12,card.xMax-12),card.y); }
         else if (card.yMax <= focus.yMin)
@@ -278,10 +358,10 @@ public sealed partial class RoomExperience
         { from = new Vector2(focus.xMax, focus.center.y); to = new Vector2(card.x,Mathf.Clamp(from.y,card.y+12,card.yMax-12)); }
         else
         { from = new Vector2(focus.xMin, focus.center.y); to = new Vector2(card.xMax,Mathf.Clamp(from.y,card.y+12,card.yMax-12)); }
-        UiLine(from, to, mint);
     }
 
-    private void DrawTutorialControl()
+    // A preview of the control being explained, shown inside the highlight hole.
+    private void SyncTutorialControl(TutorialUi ui)
     {
         Rect rect = TutorialHighlightRect;
         bool touch = controls.UsesTouch;
@@ -304,10 +384,17 @@ public sealed partial class RoomExperience
             case 16: caption = touch ? "Tap an answer here after the required action." : "Answer choices appear here after the required action.\n1     2     3"; break;
             case 18: caption = "Pause"; break;
             case 19: caption = "Musik"; break;
-            default: return;
+            default: SetActive(ui.ControlBackground, false); return;
         }
-        if (tutorialPage >= 3 && tutorialPage <= 7 || tutorialPage == 0 && touch)
-            DrawActionCircle(rect, caption);
-        else { Fill(rect,panel); GUI.Label(rect,caption,small); }
+        SetActive(ui.ControlBackground, true);
+        ui.ControlCaption.text = caption;
+        bool circle = tutorialPage >= 3 && tutorialPage <= 7 || tutorialPage == 0 && touch;
+        if (circle)
+        {
+            PlaceUi(ui.ControlBackground.rectTransform, rect);
+            ui.ControlBackground.sprite = UiKit.CircleSprite; ui.ControlBackground.type = Image.Type.Simple;
+            ui.ControlBackground.color = new Color(.12f, .38f, .46f, .9f);
+        }
+        else PlaceFill(ui.ControlBackground, rect, panel);
     }
 }

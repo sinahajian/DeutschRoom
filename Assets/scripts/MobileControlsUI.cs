@@ -169,6 +169,7 @@ public sealed class MobileControlsUI : MonoBehaviour
 
     private void LateUpdate()
     {
+        SyncModeHint();
         if (!visible || controls == null)
             return;
         RefreshLayout();
@@ -373,17 +374,27 @@ public sealed class MobileControlsUI : MonoBehaviour
         return sprite;
     }
 
-    private void OnGUI()
+    // Desktop hint while the mouse is free (uGUI, screen pixels, top-left corner).
+    private Canvas modeCanvas;
+    private void SyncModeHint()
     {
-        if (StartupLoadingScreen.IsVisible) return;
-        if (GetComponent<RoomExperience>()?.MenuOpen == true) return;
-        if (controls == null || controls.UsesTouch || Cursor.lockState == CursorLockMode.Locked)
-            return;
-        GUI.Box(PlayerControls.ModeButtonRect, "Touch-Steuerung (M)");
+        if (experience == null) experience = GetComponent<RoomExperience>();
+        bool show = !StartupLoadingScreen.IsVisible && controls != null && !controls.UsesTouch && Cursor.lockState != CursorLockMode.Locked &&
+            (experience == null || !experience.MenuOpen && !experience.ModalOpen && !experience.TutorialOpen);
+        if (!show) { if (modeCanvas != null && modeCanvas.enabled) modeCanvas.enabled = false; return; }
+        if (modeCanvas == null)
+        {
+            modeCanvas = UiKit.Canvas("Control mode hint", null, 95);
+            var box = UiKit.Panel("Box", modeCanvas.transform, new Color(.12f, .12f, .12f, .78f));
+            UiKit.PlaceTopLeft(box.rectTransform, PlayerControls.ModeButtonRect);
+            UiKit.Stretch(UiKit.Label("Text", box.transform, "Touch-Steuerung (M)", 13, Color.white).rectTransform);
+        }
+        if (!modeCanvas.enabled) modeCanvas.enabled = true;
     }
 
     private void OnDestroy()
     {
+        if (modeCanvas != null) Destroy(modeCanvas.gameObject);
         if (standUpIcon != null) Destroy(standUpIcon);
         if (canvas != null)
             Destroy(canvas.gameObject);

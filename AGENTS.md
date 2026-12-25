@@ -187,8 +187,7 @@ Assembly-CSharp-Editor and third-party scripts (Clock, Brick Project Studio) sta
 Assembly-CSharp, so runtime code must not reference them. New package dependencies in
 Assets/scripts need an asmdef reference. Lesson checks load DeutschRoom.Runtime.dll.
 RoomExperience is split into partial files: main (state, lifecycle, styles), Layout
-(safe area, UI scale, rects), Pointer (hit testing), Hud (OnGUI, menu, HUD, scenario,
-case and answer panels), Guide (How to play/controls reference texts; read by
+(safe area, UI scale, rects), Pointer (hit testing), Hud (gameplay HUD), UiLayer, Menu, Panels, Guide (How to play/controls reference texts; read by
 Tools/Localization/collect_sources.py), HandsOn (First steps card), Language,
 MapHelp and Visuals.
 
@@ -203,3 +202,19 @@ Company name is SinaDanialMehdi (user decision, 2026-12-24); application identif
 com.Sinahm.DeutschRoom. The company name changes desktop/Editor PlayerPrefs and
 persistentDataPath locations, not Android/iOS saves.
 
+## Runtime UI (uGUI)
+
+All runtime UI is uGUI built in code (Assets/scripts/UiKit.cs; no prefabs, no
+EventSystem: buttons poll GameInput). Do not add OnGUI/GUI calls; GUIStyle is used only
+to measure text for SupportTextLayout. RoomExperience.UiLayer.cs hosts a canvas (sorting
+90, below MobileControlsUI 100) in UI units: top-left origin, safe area, scaleFactor =
+UIScale. The layout Rects drive both drawing and TryPointer hit testing. Fixed layer
+order: HUD < map < panels < menu < First steps < How to play < language screens; HUD and
+map have nested canvases because they move while walking. Partials: Hud, MapHelp (map,
+help controls, banner), Panels (notice, feedback, case, answers), Menu, HandsOn, Guide,
+Language. Layouts are synced in LateUpdate every frame, so never write unchanged values
+that dirty a canvas: use PlaceUi/PlaceFill/PlaceLine and pass size/alignment to
+StyleSupportText instead of overwriting them. Do not use a URP overlay UI camera: it
+renders at the reduced mobile renderScale and triggers mirror/map-help camera callbacks.
+After changing SupportLanguage or SupportTextLayout also run
+`dotnet run --project Tools/Localization/Checks` from the repository root.

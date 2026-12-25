@@ -1,5 +1,6 @@
 using UnityEngine.InputSystem;
 using UnityEngine;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(CharacterController))]
 public sealed class PlayerInteraction : MonoBehaviour
@@ -62,7 +63,6 @@ public sealed class PlayerInteraction : MonoBehaviour
     private readonly ObjectNameDoubleTap pointerNames = new ObjectNameDoubleTap();
     public void CancelPointerIdentification() => pointerNames.Reset();
     public void HoldFeedback(float seconds) { if (Time.unscaledTime < messageUntil) messageUntil += Mathf.Max(0, seconds); }
-    private GUIStyle promptStyle;
     public LearningProgress Learning { get; private set; }
 
     public GermanVoice Voice { get; private set; }
@@ -158,6 +158,7 @@ public sealed class PlayerInteraction : MonoBehaviour
 
     private void LateUpdate()
     {
+        UpdateKeyHints();
         releaseElapsed+=Time.deltaTime;
         if (playerCamera == null) return;
         if(placing) {AdvancePlacement(Time.deltaTime);return;}
@@ -389,27 +390,59 @@ public sealed class PlayerInteraction : MonoBehaviour
         return prompts;
     }
 
-    private void OnGUI()
+    // Desktop key hints (uGUI). Same visibility as before: hidden on touch, during startup,
+    // menus and modal panels. Pixel-sized like the former IMGUI boxes, inside the safe area.
+    private Canvas hintCanvas;
+    private RectTransform hintSafe;
+    private Image hintBox;
+    private Text hintText, crosshair;
+    private int hintState = -1;
+
+    private void UpdateKeyHints()
     {
-        if (StartupLoadingScreen.IsVisible) return;
-        if (experience != null && (experience.MenuOpen || experience.ModalOpen)) return;
-        if (playerCamera == null || (controls != null && controls.UsesTouch))
-            return;
-        if (promptStyle == null)
+        bool show = !StartupLoadingScreen.IsVisible && playerCamera != null &&
+            !(experience != null && (experience.MenuOpen || experience.ModalOpen)) &&
+            !(controls != null && controls.UsesTouch);
+        if (!show)
         {
-            promptStyle = new GUIStyle(GUI.skin.box) { alignment = TextAnchor.MiddleCenter, fontSize = 17, wordWrap = true };
-        }
-        // Key hints sit inside the safe area (screen.y is bottom-up, GUI y is top-down).
-        Rect safe = RoomExperience.SafeScreenArea;
-        if (Cursor.lockState != CursorLockMode.Locked)
-        {
-            GUI.Box(new Rect(safe.center.x - 230f, Screen.height - safe.yMin - 100f, 460f, 60f),
-                "Klicken zum Spielen | M: Touch-Steuerung\nWASD: Bewegen | Maus: Umsehen | Esc: Maus freigeben", promptStyle);
+            if (hintCanvas != null && hintCanvas.enabled) hintCanvas.enabled = false;
             return;
         }
-        // The aim mark stays at the exact screen centre: the camera ray uses the full screen.
-        GUI.Label(new Rect(Screen.width / 2f - 5f, Screen.height / 2f - 12f, 20f, 24f), "+");
+        if (hintCanvas == null) BuildKeyHints();
+        hintCanvas.enabled = true;
+        UiKit.FitSafeArea(hintSafe);
+        bool locked = Cursor.lockState == CursorLockMode.Locked;
         int flags = (CanUseFocused ? 1 : 0) | (HeldItem != null && !placing ? 2 : 0) | (HeldItem != null && CanRotateHeld ? 4 : 0);
-        GUI.Box(new Rect(safe.center.x - 290f, Screen.height - safe.yMin - 65f, 580f, 45f), KeyPrompts[flags], promptStyle);
+        int state = locked ? flags : 8;
+        if (state == hintState) return;
+        hintState = state;
+        // The aim mark stays at the exact screen centre: the camera ray uses the full screen.
+        crosshair.enabled = locked;
+        if (locked)
+        {
+            hintText.text = KeyPrompts[flags];
+            UiKit.Place(hintBox.rectTransform, new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(0, 20), new Vector2(580, 45));
+        }
+        else
+        {
+            hintText.text = "Klicken zum Spielen | M: Touch-Steuerung\nWASD: Bewegen | Maus: Umsehen | Esc: Maus freigeben";
+            UiKit.Place(hintBox.rectTransform, new Vector2(.5f, 0), new Vector2(.5f, 0), new Vector2(0, 40), new Vector2(460, 60));
+        }
+    }
+
+    private void BuildKeyHints()
+    {
+        hintCanvas = UiKit.Canvas("Desktop key hints", null, 50);
+        hintSafe = UiKit.Rect("Safe area", hintCanvas.transform);
+        hintBox = UiKit.Panel("Key hints", hintSafe, new Color(.12f, .12f, .12f, .78f));
+        hintText = UiKit.Label("Text", hintBox.transform, "", 17, Color.white);
+        UiKit.Stretch(hintText.rectTransform);
+        crosshair = UiKit.Label("Aim mark", hintCanvas.transform, "+", 18, Color.white);
+        UiKit.Place(crosshair.rectTransform, new Vector2(.5f, .5f), new Vector2(.5f, .5f), Vector2.zero, new Vector2(20, 24));
+    }
+
+    private void OnDestroy()
+    {
+        if (hintCanvas != null) Destroy(hintCanvas.gameObject);
     }
 }
